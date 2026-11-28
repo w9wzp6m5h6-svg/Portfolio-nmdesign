@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cynthia Rimo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cynthia Rimo, artiste plasticienne, présidente du Collectif Culotté et directrice de L’Empreinte – Art Gallery à Valbonne. Œuvres, collections, galerie et contact.">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:title" content="Cynthia Rimo">
+<meta property="og:description" content="Un univers pop et féminin comme une ode à la liberté. Œuvres, Collectif Culotté et L’Empreinte – Art Gallery, Valbonne.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/site/couverture.webp">
+<link rel="icon" href="assets/img/site/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/site/couverture.webp">
+</head>
+<body data-theme="mur">
+<a class="skip" href="#vue" data-skip>Aller au contenu</a>
+
+<header class="tete" id="tete">
+  <a class="marque" href="#accueil" aria-label="Cynthia Rimo, accueil"><span>Cynthia</span><span>Rimo</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#oeuvres" data-route="oeuvres">Œuvres</a>
+    <a href="#collectif" data-route="collectif">Collectif Culotté</a>
+    <a href="#lempreinte" data-route="lempreinte">L’Empreinte</a>
+    <a href="#contact" data-route="contact">Contact</a>
+  </nav>
+  <div class="outils">
+    <button class="pastille" id="btn-selection" type="button" aria-controls="tiroir-selection" aria-expanded="false"><span>Sélection</span><b id="nb-selection">0</b></button>
+    <button class="pastille" id="btn-panier" type="button" aria-controls="tiroir-panier" aria-expanded="false" hidden><span>Panier</span><b id="nb-panier">0</b></button>
+    <button class="burger" id="btn-menu" type="button" aria-controls="menu" aria-expanded="false"><span>Menu</span><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu" inert>
+  <div class="menu__haut"><a href="#accueil">Accueil</a></div>
+  <a class="menu__univers" data-theme="mur" href="#oeuvres"><span class="label">Galerie &amp; boutique</span><span class="h2">Les œuvres</span></a>
+  <a class="menu__univers" data-theme="cerise" href="#collectif"><span class="label">Le collectif</span><span class="h2">Collectif Culotté</span></a>
+  <a class="menu__univers" data-theme="nuit" href="#lempreinte"><span class="label">La galerie, Valbonne</span><span class="h2">L’Empreinte</span></a>
+  <div class="menu__bas"><a href="#contact">Contact</a><a href="https://www.instagram.com/lempreinte_galerie/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1FZ1DVQDns/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/33652937619" target="_blank" rel="noopener">WhatsApp</a></div>
+</nav>
+
+<main id="vue" tabindex="-1"></main>
+<footer class="pied wrap" id="pied" data-theme="nuit"></footer>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir-selection" aria-label="Ma sélection" inert>
+  <div class="tiroir__tete"><h2 class="h3">Ma sélection</h2><button class="rond" type="button" data-fermer aria-label="Fermer la sélection">×</button></div>
+  <div class="tiroir__corps" id="selection-liste"></div>
+  <div class="tiroir__pied" id="selection-pied"></div>
+</aside>
+<aside class="tiroir" id="tiroir-panier" aria-label="Panier" inert>
+  <div class="tiroir__tete"><h2 class="h3">Panier</h2><button class="rond" type="button" data-fermer aria-label="Fermer le panier">×</button></div>
+  <div class="tiroir__corps" id="panier-liste"></div>
+  <div class="tiroir__pied" id="panier-pied"></div>
+</aside>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Explorer l’œuvre" inert>
+  <img alt="">
+  <button class="rond zoom__fermer" type="button" aria-label="Fermer">×</button>
+  <p class="zoom__aide">Touchez l’œuvre pour zoomer, faites glisser pour l’explorer</p>
+</div>
+
+<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photographie en plein écran" inert>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <div class="visionneuse__bas"><button class="rond" type="button" data-pas="-1" aria-label="Photographie précédente">←</button><span aria-live="polite"></span><button class="rond" type="button" data-pas="1" aria-label="Photographie suivante">→</button></div>
+  <button class="rond visionneuse__fermer" type="button" aria-label="Fermer la photographie">×</button>
+</div>
+
+<dialog class="chez-moi" id="chez-moi" aria-labelledby="chez-moi-titre">
+  <button class="rond" type="button" data-fermer aria-label="Fermer">×</button>
+  <h2 class="h3" id="chez-moi-titre"></h2>
+  <div class="piece" id="piece"><div class="canape"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><div class="parquet"></div><div class="cadre" id="piece-cadre"><img alt=""></div><span class="note">Canapé : 210 cm de large</span></div>
+  <div class="murs" id="murs" role="group" aria-label="Couleur du mur"></div>
+  <p class="petit" id="chez-moi-note"></p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div class="wrap" style="padding-block:120px"><p class="h2">Cynthia Rimo</p><p class="lead">Ce site a besoin de JavaScript pour afficher les œuvres. Contact : 06 52 93 76 19 · atelier.culotte06@gmail.com · 9 rue Eugène Giraud, 06560 Valbonne.</p></div></noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shop-config.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/salle.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
