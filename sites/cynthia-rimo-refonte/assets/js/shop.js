@@ -91,8 +91,13 @@
       garderPanier(d.cartLinesRemove.cart);
     },
 
-    /** Paiement sécurisé : redirection vers le checkout hébergé par Shopify. */
-    payer() { if (panier && panier.checkoutUrl && panier.totalQuantity) location.href = panier.checkoutUrl },
+    /** Paiement sécurisé : redirection vers le checkout hébergé par Shopify.
+        Le lien est redemandé au moment de payer (recommandation Shopify : il peut expirer). */
+    async payer() {
+      if (!panier || !panier.totalQuantity) return;
+      try { const d = await gql(`query($id: ID!) { cart(id: $id) { ${CHAMPS_PANIER} } }`, { id: panier.id }); if (d.cart) garderPanier(d.cart) } catch (e) { console.error(e) }
+      if (panier && panier.checkoutUrl) location.href = panier.checkoutUrl;
+    },
   };
   window.Boutique = Boutique;
 })();

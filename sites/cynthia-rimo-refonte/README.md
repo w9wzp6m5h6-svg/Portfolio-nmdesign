@@ -70,12 +70,22 @@ La seule phrase existante sur le collectif (section masquée du site d’origine
 
 L’architecture est prête et **désactivée** : aucune clé, aucune transaction simulée. Sans Shopify, « Acquérir cette œuvre » ouvre la conversation WhatsApp prérédigée du site d’origine.
 
-Pour activer la boutique :
+Pour activer la boutique (procédure vérifiée sur la documentation Shopify, version d’API 2026-10) :
 
-1. Créer la boutique Shopify, puis installer le canal **Headless** et y créer un storefront.
-2. Créer **un produit par œuvre** dont l’identifiant (*handle*) est celui du champ `shopify` dans `data.js` (`pin-up`, `cigarette-after-sex`, …). Régler le stock à 1 et ne pas vendre en rupture.
-3. Créer les collections `affranchie` et `forever-pop`.
-4. Renseigner dans **`assets/js/shop-config.js`** le domaine (`xxx.myshopify.com`) et le **jeton public Storefront API**. Ne jamais y mettre un jeton d’administration.
+1. **Créer la boutique** sur shopify.com (essai gratuit). Elle reçoit une adresse `xxx.myshopify.com`.
+2. **Importer les 16 œuvres** : dans l’admin, *Produits → Importer*, puis choisir **`shopify/oeuvres-shopify.csv`**.
+   - Le fichier crée un produit par œuvre : titre, prix, description, technique, dimensions, photo, texte alternatif.
+   - Chaque œuvre a un stock de 1 et ne peut plus être vendue une fois épuisée.
+   - L’identifiant (*handle*) de chaque produit est celui du champ `shopify` de `data.js` : c’est lui qui relie le site à Shopify.
+   - Le fichier est régénéré par `python3 outils/shopify-csv.py`.
+3. **Canal Headless** : l’installer depuis le Shopify App Store, puis cliquer sur *Create storefront*. Il fournit un jeton **public** et un jeton privé. Dans *Storefront API permissions*, vérifier les accès produits, inventaire et panier.
+4. **Rendre les 16 produits disponibles sur le canal Headless.** Les sélectionner dans *Produits*, puis utiliser l’action groupée d’inclusion dans un canal de vente.
+5. **Renseigner `assets/js/shop-config.js`** : le domaine (`xxx.myshopify.com`) et le **jeton public**. Ne jamais y mettre le jeton privé ni un accès administrateur.
+6. **Réglages à faire dans Shopify** : paiements, frais d’expédition (le poids des œuvres n’est pas renseigné), taxes et mentions légales.
+
+Aucun accès administrateur n’est nécessaire. Depuis 2026, Shopify ne permet plus de créer d’« application personnalisée » directement dans l’admin. L’alternative (application du Dev Dashboard et secret client) n’apporterait rien de plus que l’import pour ces 16 œuvres.
+
+Les collections du site (Affranchie, Forever Pop) restent gérées dans `data.js`. Les créer dans Shopify est facultatif.
 
 Une fois connecté :
 
