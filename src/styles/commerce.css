@@ -168,3 +168,30 @@
 .legal__list { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; }
 .legal__list strong { color: var(--fg); font-weight: 600; }
 .legal__body a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Travailler ensemble : création, lancement, suivi ------------------------------ */
+.paths { padding: var(--section) 0 0; }
+.paths__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); padding: 0 var(--margin); align-items: stretch; }
+.path {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: clamp(24px, 2.4vw, 36px); border-radius: var(--radius-lg); background: var(--tint);
+  transition: transform var(--d-hover) var(--ease-out), background-color var(--d-hover) var(--ease-soft);
+}
+@media (hover: hover) { .path:hover { transform: translateY(-6px); background: var(--tint-2); } }
+/* l'offre accompagnée : en négatif, comme la formule mise en avant */
+.path--plus { --bg: var(--ink); --fg: var(--ivory); background: var(--bg); color: var(--fg); }
+@media (hover: hover) { .path--plus:hover { background: var(--bg); } }
+.path__num { display: flex; justify-content: space-between; gap: 8px; color: var(--fg-3); }
+.path__flag { color: var(--fg); }
+.path__flag--soft { color: var(--fg); font-weight: 500; }
+.path__title { font-size: var(--fs-h3); font-family: var(--f-display); font-weight: var(--w-display); letter-spacing: var(--ls-h3); line-height: var(--lh-h3); }
+.path__text { color: var(--fg-2); max-width: 36ch; }
+.path__list { display: grid; gap: 8px; align-content: start; color: var(--fg-2); font-size: var(--fs-small); flex: 1; }
+.path__list li { display: flex; gap: 10px; }
+.path__list li::before { content: '·'; color: var(--fg-3); }
+.path__meta { color: var(--fg-3); }
+.path__cta { justify-content: space-between; width: 100%; }
+@media (max-width: 1000px) {
+  .paths__list { grid-template-columns: 1fr; }
+  .path__text { max-width: none; }
+}

@@ -35,9 +35,9 @@ Le navigateur s'ouvre sur `http://127.0.0.1:4173/` (accessible depuis ton ordina
 | Envoi direct du formulaire (facultatif) | `.env` → `VITE_FORM_ENDPOINT` (Formspree / Web3Forms) |
 | Modèle 3D Air Jordan 1 Travis Scott (Mocha) | non fourni — voir « Remplacer la sneaker 3D » |
 
-La marche à suivre complète (domaine, hébergement, formulaire, Google Search Console) est dans **`MISE-EN-LIGNE.md`**.
+La marche à suivre complète (domaine, hébergement, formulaire, Google Search Console) est dans **`MISE-EN-LIGNE.md`**. L'analyse de l'intégration Shopify est dans **`SHOPIFY.md`** (rien n'est encore branché), la structure des offres dans **`STRATEGIE-COMMERCIALE.md`**.
 
-E‑mail, Instagram, objet des e‑mails et informations légales sont centralisés dans `src/data/site.js` : contact, pied de page, formulaire et mentions légales se mettent à jour ensemble.
+E‑mail, téléphone, Instagram, objet des e‑mails et informations légales sont centralisés dans `src/data/site.js` : contact, pied de page, formulaire et mentions légales se mettent à jour ensemble.
 
 ### Portrait
 

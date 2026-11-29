@@ -174,7 +174,7 @@ function initBrief(openLegal) {
     });
     showDone(
       'Votre messagerie va s’ouvrir.',
-      `La demande est pré-remplie : il ne reste qu’à l’envoyer depuis votre messagerie. Rien ne s’est ouvert ? Copiez-la et envoyez-la à <a href="${esc(mailto())}">${esc(site.email)}</a>.`,
+      `La demande est pré-remplie : il ne reste qu’à l’envoyer depuis votre messagerie. Rien ne s’est ouvert ? Copiez-la et envoyez-la à <a href="${esc(mailto())}">${esc(site.email)}</a>.${site.phone ? ` Vous pouvez aussi m’appeler au <a href="tel:${esc(site.phone.tel)}">${esc(site.phone.display)}</a>.` : ''}`,
       [
         copy,
         button('Rouvrir la messagerie', 'chip', () => { window.location.href = href; }),
@@ -245,7 +245,7 @@ function initLegal() {
     ['SIRET', esc(L.siret || '')],
     ['Adresse', esc(L.address || '')],
     ['TVA', esc(L.vatNote || '')],
-    ['Contact', `<a href="${esc(mailto())}">${esc(site.email)}</a>`],
+    ['Contact', `<a href="${esc(mailto())}">${esc(site.email)}</a>${site.phone ? ` · <a href="tel:${esc(site.phone.tel)}">${esc(site.phone.display)}</a>` : ''}`],
   ]);
   const host = L.host || {};
   const hostEl = dialog.querySelector('[data-legal-host]');
@@ -283,11 +283,12 @@ function renderFooterContact() {
   if (!ul) return;
   const items = [];
   if (site.email) items.push(`<li><a href="${esc(mailto())}">${esc(site.email)}</a></li>`);
+  if (site.phone) items.push(`<li><a href="tel:${esc(site.phone.tel)}">${esc(site.phone.display)}</a></li>`);
   site.socials.forEach((s) => items.push(`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${esc(s.handle || '')} ↗<span class="visually-hidden"> (nouvel onglet)</span></a></li>`));
   ul.innerHTML = items.join('');
   // menu mobile : coordonnées directement accessibles
   const menu = document.querySelector('[data-menu-contact]');
-  if (menu) menu.innerHTML = `<a href="${esc(mailto())}">${esc(site.email)}</a>${site.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗<span class="visually-hidden"> (nouvel onglet)</span></a>`).join('')}`;
+  if (menu) menu.innerHTML = `<a href="${esc(mailto())}">${esc(site.email)}</a>${site.phone ? `<a href="tel:${esc(site.phone.tel)}">${esc(site.phone.display)}</a>` : ''}${site.socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗<span class="visually-hidden"> (nouvel onglet)</span></a>`).join('')}`;
 }
 
 /* Méthode : les étapes s'allument à l'entrée -------------------------------- */

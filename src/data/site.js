@@ -10,6 +10,8 @@ export const site = {
   url: 'https://nmdesignportfolio.netlify.app',
 
   email: 'nm.officestudiodesign@gmail.com',
+  /** téléphone (fourni par Noah) : affiché tel quel, appelable depuis un téléphone (tel:) */
+  phone: { display: '07 67 59 97 70', tel: '+33767599770' },
   /** objet pré-rempli des liens e-mail et du formulaire */
   emailSubject: 'Demande de projet — Noah Milsztajn',
 

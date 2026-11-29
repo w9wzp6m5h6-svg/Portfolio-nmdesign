@@ -21,6 +21,14 @@ function renderActions(root) {
         <button class="chip contact__copy" type="button" data-copy="${escAttr(site.email)}">Copier<span class="contact__copied label" aria-live="polite">Adresse copiée</span></button>
       </li>`);
   }
+  if (site.phone) {
+    lines.push(`
+      <li class="contact__line-item">
+        <span class="label contact__label">Me contacter par téléphone</span>
+        <a class="contact__value" href="tel:${escAttr(site.phone.tel)}">${escAttr(site.phone.display)}</a>
+        <button class="chip contact__copy" type="button" data-copy="${escAttr(site.phone.display)}">Copier<span class="contact__copied label" aria-live="polite">Numéro copié</span></button>
+      </li>`);
+  }
   site.socials.forEach((s) => {
     lines.push(`
       <li class="contact__line-item">
@@ -32,7 +40,7 @@ function renderActions(root) {
     ? `<ul class="contact__list">${lines.join('')}</ul>`
     : '<p class="contact__note label">Coordonnées bientôt disponibles.</p>';
 
-  root.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+  root.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async (e) => {
     const b = e.currentTarget;
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
@@ -47,7 +55,7 @@ function renderActions(root) {
       sel.removeAllRanges();
       sel.addRange(range);
     }
-  });
+  }));
 }
 
 export function initContact() {

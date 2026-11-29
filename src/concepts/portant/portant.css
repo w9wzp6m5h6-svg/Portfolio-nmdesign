@@ -29,7 +29,7 @@
 .pt-nav.is-scrolled { background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .pt-nav__brand { font-family: var(--f-display); font-size: 1.2rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; justify-self: start; }
 .pt-nav__links { display: flex; gap: 32px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--ls-label); text-transform: uppercase; }
-.pt-nav__links a { padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--d-hover) var(--ease-out); }
+.pt-nav__links a { padding: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat; transition: background-size var(--d-hover) var(--ease-out); }
 @media (hover: hover) { .pt-nav__links a:hover { background-size: 100% 1px; } }
 .pt-bag { position: relative; justify-self: end; }
 .pt-bag__toggle { min-height: 44px; padding: 0 18px; border-radius: var(--radius); background: color-mix(in srgb, var(--pt-ink) 7%, transparent); font-size: var(--fs-small); font-weight: 600; }

@@ -1,4 +1,4 @@
-import{a as r,e as n,b as d}from"./escape-DgOtKD9r.js";import{i as m}from"./concept-DVoNkOUk.js";import{V as s,I as p,m as u}from"./experience-DGHX8EjW.js";import"./preload-helper-PPVm8Dsz.js";const o=document.querySelector("[data-can-root]"),y=document.querySelector('meta[name="theme-color"]'),l=document.querySelector("[data-elan-flavors]");l.innerHTML=s.map((e,t)=>`
+import{a as r,e as n,b as d}from"./escape-DgOtKD9r.js";import{i as m}from"./concept-Y-rtgLi_.js";import{V as s,I as p,m as u}from"./experience-DGHX8EjW.js";import"./preload-helper-PPVm8Dsz.js";const o=document.querySelector("[data-can-root]"),y=document.querySelector('meta[name="theme-color"]'),l=document.querySelector("[data-elan-flavors]");l.innerHTML=s.map((e,t)=>`
   <li class="elan-flavor" data-flavor="${e.id}">
     <div class="elan-flavor__stage">
       <img src="${r(`media/works/elan/elan_can_${e.id}-800.webp`)}" srcset="${r(`media/works/elan/elan_can_${e.id}-800.webp`)} 800w, ${r(`media/works/elan/elan_can_${e.id}-1400.webp`)} 1400w"

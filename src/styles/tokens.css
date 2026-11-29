@@ -77,7 +77,8 @@
 
   /* espace */
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px;
-  --margin: clamp(20px, 4vw, 64px);
+  /* marge latérale ; au-delà de ~2240 px de large, le contenu reste centré (fonds toujours pleine largeur) */
+  --margin: max(clamp(20px, 4vw, 64px), calc((100vw - 2240px) / 2));
   --gutter: clamp(12px, 1.6vw, 24px);
   --section: clamp(104px, 13vw, 200px);
   --header-h: 72px;
