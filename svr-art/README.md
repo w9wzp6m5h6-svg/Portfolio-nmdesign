@@ -17,6 +17,16 @@ cd svr-art && python3 -m http.server 4173    # → http://localhost:4173
 Review parameters: `?intro=1` full intro · `?intro=short` · `?intro=0` none ·
 `?intro=1&t=2.2` freeze the intro on a given second.
 
+## One clickable file
+
+```bash
+python3 svr-art/tools/build-standalone.py     # → svr-art/dist/svr-art.html (~5 MB)
+```
+
+Packs the whole site (fonts, images, the clip) into a single HTML file that opens with a
+double-click, without a server — handy to look at the desktop version anywhere.
+Re-run it after any change.
+
 ## Direction
 
 - **Palette** — the page is paper: off-white beige `#EDE8DE`, ink `#141310`, warm

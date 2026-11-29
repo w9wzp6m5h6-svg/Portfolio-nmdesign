@@ -40,8 +40,8 @@
     return;
   }
   var mode = force === 'short' || ((recent || saveData) && force !== '1' && seekT === null) ? 'short' : 'full';
-  if (force && seekT === null && window.history.replaceState) {
-    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+  if (force && seekT === null) {
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (err) { /* sandboxed */ }
   }
 
   /* ---------- elements ---------- */

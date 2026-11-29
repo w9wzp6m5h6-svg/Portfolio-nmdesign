@@ -258,7 +258,7 @@
     if (root.classList.contains('menu-open')) closeMenu(false);
     var top = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    if (history.replaceState) history.replaceState(null, '', id === '#top' ? window.location.pathname + window.location.search : id);
+    try { history.replaceState(null, '', id === '#top' ? window.location.pathname + window.location.search : id); } catch (err) { /* sandboxed */ }
     if (id !== '#top') {
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });

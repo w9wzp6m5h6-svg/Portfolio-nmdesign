@@ -5,3 +5,4 @@ tools/render/out
 tools/qa/out
 tools/qa/out-prod
 .DS_Store
+svr-art/dist
