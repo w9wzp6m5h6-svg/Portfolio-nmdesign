@@ -50,10 +50,15 @@
 | Offres, méthode, formulaire, mentions (`commerce.mjs`) | Tout passe |
 | Études de cas (`projects.mjs`, ordinateur + téléphone) | Tout passe, aucune erreur console |
 | Sécurité (`check-security.mjs`) et audit des fichiers publiés (`audit-dist.mjs`) | Tout passe |
+| Bouton « Commander en ligne » de la page Offres (carte reliée à un produit de démo) | Prix réel Shopify, lien fiche, aucune erreur |
+| **Site en ligne** (2 adresses × ordinateur, iPhone, identité Instagram iOS émulée × 6 pages) | 200 partout, aucune page de connexion, aucun débordement ; seuls messages : badge Netlify bloqué (voir § 6) |
+| Déploiement du 29/11/2026 | `nmdesignportfolio` : `6b0c8d229d961938d15bbc8a` (précédent `6b0c8565939ac8147ea9bef5`) · `nmdesignportfolioo` : `6b0c8d2a9e21cc785d5d46cb` (précédent `6b0ae446dd07289a86324b7c`) |
 
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.
 
 ## 6. Problèmes connus / à surveiller
+
+- **Messages dans la console du navigateur en ligne** : Netlify ajoute à chaque page un script de badge (« Built with Netlify », réglage `built_with_badge_enabled` des sites gratuits). La CSP du site bloque ses morceaux en ligne : aucun effet visible, ce n'est pas une erreur du site. Désactivable dans les réglages Netlify si l'offre le permet.
 
 - **Instagram (navigateur intégré iOS)** : problème signalé avant cette session, causes côté site écartées. Ouvrir `/diagnostic/` depuis un message Instagram et envoyer le rapport. Un nom de domaine personnel est recommandé.
 - **Boutique** : quel canal de vente lit l'accès sans jeton (Boutique en ligne / Headless) est à confirmer au premier branchement.
