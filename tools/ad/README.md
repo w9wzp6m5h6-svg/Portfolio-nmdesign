@@ -1,0 +1,11 @@
+# Pub vidéo NM Design (9:16, 1080×1920, 60 i/s, 34 s)
+
+Rendu final : `ad/NM_DESIGN_pub_9x16.mp4` (H.264 + AAC 320k, -14 LUFS).
+
+Chaîne de production (tout est généré, aucune banque d'images ni musique tierce) :
+
+1. **Captures** : `npx vite`, puis `node cap.cjs <film>/assets` (maquettes en haute définition) et `node cap2.cjs <film>/assets/home_m.png` (portfolio complet en mobile). Couvertures : `public/media/works/*/*_cover-2200.webp` → jpg. Polices : copiées depuis `node_modules/@fontsource*` vers `<film>/fonts`.
+2. **Film** : `film.html` est une timeline déterministe (`seek(t)`), calée sur les timings mot à mot de la voix (`OFF = 0.5` s d'ouverture).
+   `python3 -m http.server 8765` dans le dossier du film, puis `node render.cjs out.mp4 60 <frameDébut> <frameFin>` (4 segments en parallèle, puis concaténation).
+3. **Voix** : ffmpeg `highpass 75 → afftdn → EQ (-2.5 dB @220, +2 @3.2k, +1.5 @9.5k) → deesser → compresseur 2.5:1 → limiteur`.
+4. **Musique + sound design** : `python3 score.py voice_proc.wav mix.wav` (pads, piano, basses, pulsation, impacts, whooshes, synthétisés ; ducking automatique sous la voix), puis `loudnorm I=-14 TP=-1.2`.

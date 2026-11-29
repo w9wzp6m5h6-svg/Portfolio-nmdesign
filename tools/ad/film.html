@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>NM Design — Film</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-style:normal}
+@font-face{font-family:Mono;src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{--ink:#050506;--bone:#f2f1ee;--silver:#c9cbce;--graphite:#1a1b1d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--bone);font-family:Inter,sans-serif}
+.layer,.scene{position:absolute;inset:0}
+.scene{display:none;perspective:2400px;perspective-origin:50% 48%}
+.c{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform,opacity}
+.metal{background:linear-gradient(100deg,#6f7276 0%,#d9dadc 22%,#8d9095 38%,#ffffff 50%,#8a8d92 62%,#e7e8ea 80%,#74777b 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:Mono;text-transform:uppercase;letter-spacing:.32em;font-weight:400}
+.serif{font-family:Serif;font-style:italic;font-weight:400}
+.wide{font-family:Archivo;font-stretch:125%}
+/* backdrop */
+#bg{background:radial-gradient(120% 70% at 50% 38%,#1b1c1f 0%,#0b0b0d 45%,#030304 100%)}
+#lightA{position:absolute;width:1400px;height:1400px;left:-160px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(210,214,222,.13),rgba(210,214,222,0));filter:blur(10px)}
+#vignette{background:radial-gradient(90% 60% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 100%);pointer-events:none}
+#grain{width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay;image-rendering:pixelated}
+#flash{background:radial-gradient(60% 40% at 50% 50%,#fff,rgba(255,255,255,.0));opacity:0;mix-blend-mode:screen}
+/* devices */
+.panel{position:absolute;left:50%;top:50%;width:960px;height:600px;margin:-300px 0 0 -480px;border-radius:16px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.16),0 60px 120px rgba(0,0,0,.75),0 20px 40px rgba(0,0,0,.5);
+  -webkit-box-reflect:below 34px linear-gradient(transparent 62%,rgba(255,255,255,.16));}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel .sheen,.phone .sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%);background-size:300% 100%;mix-blend-mode:screen;pointer-events:none}
+.phone{position:absolute;left:50%;top:50%;width:600px;height:1298px;margin:-649px 0 0 -300px;border-radius:92px;padding:16px;
+  background:linear-gradient(140deg,#5d6065 0%,#1c1d20 18%,#0d0d0f 50%,#2a2b2f 82%,#8b8e93 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 0 5px #070708,0 80px 140px rgba(0,0,0,.8),0 30px 50px rgba(0,0,0,.55)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:77px;overflow:hidden;background:#0b0b0c}
+.phone .scr img{position:absolute;left:0;top:0;width:100%;display:block}
+.phone .island{position:absolute;left:50%;top:30px;width:150px;height:44px;margin-left:-75px;border-radius:30px;background:#000;z-index:3}
+/* wireframe */
+#wire svg{overflow:visible}
+.w{fill:none;stroke:#d7d9dc;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cap{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.lbl{display:inline-block;margin:0 22px;position:relative;padding-bottom:16px}
+.lbl i{position:absolute;left:0;bottom:0;height:2px;background:#e9e9e7;width:100%;transform-origin:0 50%}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.9)}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.cover{position:absolute;inset:0;background-size:cover;background-position:center}
+.pill{display:inline-flex;align-items:center;gap:26px;padding:30px 54px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);font-family:Mono;font-size:34px;letter-spacing:.24em;text-transform:uppercase;position:relative;overflow:hidden}
+.pill .sheen{position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 65%);background-size:300% 100%}
+</style></head>
+<body>
+<div id="stage">
+  <div class="layer" id="bg"><div id="lightA"></div></div>
+
+  <!-- S1 : 2026 + wireframe -->
+  <div class="scene" id="s1">
+    <div class="c" id="hair" style="width:900px;height:2px;margin:-1px 0 0 -450px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0));box-shadow:0 0 24px 4px rgba(255,255,255,.35)"></div>
+    <div class="c" id="y2026wrap" style="width:1080px;height:420px;margin:-210px 0 0 -540px;overflow:hidden">
+      <div id="y2026" class="wide metal" style="position:absolute;left:0;right:0;top:0;text-align:center;font-size:360px;line-height:420px;font-weight:200;letter-spacing:-.02em">2026</div>
+    </div>
+    <div class="c" id="wire" style="width:880px;height:560px;margin:-280px 0 0 -440px">
+      <svg width="880" height="560" viewBox="0 0 880 560">
+        <rect class="w" x="1" y="1" width="878" height="558" rx="16" pathLength="1"/>
+        <line class="w" x1="1" y1="54" x2="879" y2="54" pathLength="1"/>
+        <circle class="w" cx="34" cy="28" r="8" pathLength="1"/><circle class="w" cx="62" cy="28" r="8" pathLength="1"/><circle class="w" cx="90" cy="28" r="8" pathLength="1"/>
+        <rect class="w" x="60" y="100" width="420" height="44" rx="4" pathLength="1"/>
+        <rect class="w" x="60" y="170" width="300" height="18" rx="4" pathLength="1"/>
+        <rect class="w" x="60" y="204" width="340" height="18" rx="4" pathLength="1"/>
+        <rect class="w" x="60" y="262" width="150" height="48" rx="24" pathLength="1"/>
+        <rect class="w" x="520" y="100" width="300" height="400" rx="8" pathLength="1"/>
+        <line class="w" x1="520" y1="100" x2="820" y2="500" pathLength="1"/><line class="w" x1="820" y1="100" x2="520" y2="500" pathLength="1"/>
+        <rect class="w" x="60" y="360" width="190" height="140" rx="6" pathLength="1"/>
+        <rect class="w" x="270" y="360" width="190" height="140" rx="6" pathLength="1"/>
+      </svg>
+      <div class="sheen" id="wireSheen" style="position:absolute;inset:0;border-radius:16px"></div>
+    </div>
+    <div class="cap mono" id="indisp" style="top:1330px;font-size:40px;color:#e9e9e7">Indispensable.</div>
+  </div>
+
+  <!-- S2 : une chose / une autre -->
+  <div class="scene" id="s2">
+    <div class="cap" id="t2a" style="top:300px;font-family:Inter;font-weight:300;font-size:84px;letter-spacing:-.02em;color:#6d6f73">Un site.</div>
+    <div class="cap" id="t2b" style="top:300px;font-family:Inter;font-weight:300;font-size:84px;letter-spacing:-.02em;color:#f2f1ee">Un site qui donne</div>
+    <div class="cap serif metal" id="t2c" style="top:390px;font-size:230px;line-height:1.05;padding:0 40px">envie.</div>
+    <div class="panel" id="p2" style="width:880px;height:560px;margin:-280px 0 0 -440px">
+      <img id="p2wire" src="" style="display:none">
+      <svg id="p2svg" width="880" height="560" viewBox="0 0 880 560" style="position:absolute;inset:0;background:#0d0d0e"></svg>
+      <img id="p2img" src="assets/ui_vanta_d.jpg" style="position:absolute;inset:0">
+      <div class="sheen" id="p2sheen"></div>
+    </div>
+  </div>
+
+  <!-- S3 : monogram + NM DESIGN -->
+  <div class="scene" id="s3">
+    <div class="c" id="mono3" style="width:520px;height:452px;margin:-226px 0 0 -260px">
+      <svg width="520" height="452" viewBox="-16 -16 152 132" style="overflow:visible">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8a8d92"/><stop id="mg1" offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#9da0a5"/><stop offset="1" stop-color="#e6e7e9"/>
+          </linearGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <polyline id="mpathGlow" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square" pathLength="1" filter="url(#glow)" opacity=".35"/>
+        <polyline id="mpath" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" fill="none" stroke="url(#mg)" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square" pathLength="1"/>
+        <circle id="comet" r="5" fill="#fff" filter="url(#glow)"/>
+        <circle id="comet2" r="2.2" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="cap mono" id="noah" style="top:610px;font-size:34px;color:#a9abaf">Noah Milsztajn</div>
+    <div class="cap wide metal" id="nmd" style="top:1260px;font-size:112px;font-weight:300;letter-spacing:.18em;padding-left:.18em">NM DESIGN</div>
+    <div class="cap mono" id="modern" style="top:1430px;font-size:32px;color:#8f9296">Sites web modernes</div>
+  </div>
+
+  <!-- S4 : design / détails / expérience -->
+  <div class="scene" id="s4">
+    <div class="c" id="cam4" style="width:1080px;height:1920px;margin:-960px 0 0 -540px;transform-style:preserve-3d">
+      <div class="panel" id="p4"><img src="assets/ui_opale_d.jpg"><div class="sheen" id="p4sheen"></div>
+        <div class="ring" id="ring4"></div>
+      </div>
+      <div class="phone" id="ph4"><div class="scr"><img src="assets/ui_opale_m.jpg"><div class="ripple" id="rip4"></div><div class="island"></div><div class="sheen" id="ph4sheen"></div></div></div>
+    </div>
+    <div id="dof4" class="layer" style="background:rgba(5,5,6,.5);backdrop-filter:blur(7px);-webkit-mask-image:radial-gradient(34% 22% at 50% 50%,transparent 40%,#000 100%);mask-image:radial-gradient(34% 22% at 50% 50%,transparent 40%,#000 100%);opacity:0"></div>
+    <div class="cap mono" id="lbls" style="top:1500px;font-size:34px">
+      <span class="lbl" id="l1">Design<i></i></span><span class="lbl" id="l2">Détails<i></i></span><span class="lbl" id="l3">Expérience<i></i></span>
+    </div>
+  </div>
+
+  <!-- S5 : carousel -> push into portfolio -->
+  <div class="scene" id="s5">
+    <div id="ring5" class="layer"></div>
+    <div id="spot5" class="layer" style="background:conic-gradient(from 168deg at 50% -8%,rgba(255,255,255,0) 0deg,rgba(235,238,245,.16) 12deg,rgba(255,255,255,0) 24deg);opacity:0;mix-blend-mode:screen"></div>
+    <div class="cover" id="card5" style="background-image:url(assets/shoe_cover.jpg);display:none"></div>
+  </div>
+
+  <!-- S6 : lancer / développer / améliorer -->
+  <div class="scene" id="s6"></div>
+
+  <!-- S6b : montage + identité -->
+  <div class="scene" id="s7" style="background:#050506">
+    <div class="c" id="win7" style="width:760px;height:1000px;margin:-500px 0 0 -380px;overflow:hidden;border-radius:6px">
+      <div class="cover" id="win7img"></div>
+    </div>
+    <div class="cap mono" id="vraie" style="top:780px;font-size:36px;color:#b9bbbf">Une vraie</div>
+    <div class="cap serif metal" id="ident" style="top:830px;font-size:250px;line-height:1.1;padding:0 30px">identité.</div>
+  </div>
+
+  <!-- S8 : CTA + lockup -->
+  <div class="scene" id="s8">
+    <div class="cap serif" id="proj" style="top:560px;font-size:150px;color:#f2f1ee">Un projet ?</div>
+    <div class="c" id="mono8" style="width:300px;height:261px;margin:-130px 0 0 -150px">
+      <svg width="300" height="261" viewBox="-16 -16 152 132" style="overflow:visible">
+        <polyline id="m8glow" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" fill="none" stroke="#fff" stroke-width="7" pathLength="1" filter="url(#glow)" opacity=".3"/>
+        <polyline id="m8" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" fill="none" stroke="url(#mg)" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square" pathLength="1"/>
+      </svg>
+    </div>
+    <div class="cap wide metal" id="nmd8" style="top:1080px;font-size:104px;font-weight:300;letter-spacing:.18em;padding-left:.18em">NM DESIGN</div>
+    <div class="cap mono" id="tag8" style="top:1225px;font-size:28px;color:#8f9296">Design · Détails · Expérience</div>
+    <div class="cap" id="cta8" style="top:1360px"><span class="pill"><span>Me contacter</span><span style="opacity:.5">—</span><span>Lien en bio</span><span class="sheen" id="ctaSheen"></span></span></div>
+  </div>
+
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="vignette"></div>
+  <canvas class="layer" id="grain" width="540" height="960"></canvas>
+</div>
+
+<script>
+const OFF = 0.5;                 // voice starts 0.5 s into the film
+const DUR = 34.0;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = {
+  lin: (t) => t,
+  out: (t) => 1 - Math.pow(1 - t, 4),
+  out3: (t) => 1 - Math.pow(1 - t, 3),
+  expo: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+  inOut: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2),
+  inOut3: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  in: (t) => t * t * t,
+  sine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+};
+const k = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const show = (el, on) => { el.style.display = on ? 'block' : 'none'; };
+const css = (el, o) => Object.assign(el.style, o);
+// text reveal: rise + blur + fade
+const rise = (el, p, dy = 40, blur = 14) => css(el, { opacity: p, transform: `translateY(${(1 - p) * dy}px)`, filter: `blur(${(1 - p) * blur}px)` });
+
+/* ---------- grain (deterministic per frame) ---------- */
+const gctx = $('grain').getContext('2d');
+const gimg = gctx.createImageData(540, 960);
+function grain(frame) {
+  let s = (frame * 2654435761) >>> 0;
+  const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) {
+    s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+    const v = s & 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+  }
+  gctx.putImageData(gimg, 0, 0);
+}
+
+/* ---------- monogram helpers ---------- */
+const MPTS = [[0,100],[0,0],[60,100],[60,0],[90,60],[120,0],[120,100]];
+const MSEG = MPTS.slice(1).map((p, i) => Math.hypot(p[0] - MPTS[i][0], p[1] - MPTS[i][1]));
+const MLEN = MSEG.reduce((a, b) => a + b, 0);
+function mpoint(f) {
+  let d = clamp(f) * MLEN;
+  for (let i = 0; i < MSEG.length; i++) {
+    if (d <= MSEG[i] || i === MSEG.length - 1) {
+      const r = clamp(d / MSEG[i]);
+      return [lerp(MPTS[i][0], MPTS[i + 1][0], r), lerp(MPTS[i][1], MPTS[i + 1][1], r)];
+    }
+    d -= MSEG[i];
+  }
+}
+const draw = (el, f) => { el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = String(1 - f); };
+
+/* ---------- wireframe copy for S2 ---------- */
+$('p2svg').innerHTML = document.querySelector('#wire svg').innerHTML;
+const wireEls = [...document.querySelectorAll('#wire .w')];
+
+/* ---------- S5 carousel phones ---------- */
+const PH5 = ['stride', 'vanta', 'opale', 'rooms', 'oscillo'];
+const ring5 = $('ring5');
+const phones5 = PH5.map((n, i) => {
+  const d = document.createElement('div');
+  d.className = 'phone';
+  d.innerHTML = `<div class="scr"><img src="assets/ui_${n}_m.jpg"><div class="island"></div><div class="sheen"></div></div>`;
+  ring5.appendChild(d);
+  return d;
+});
+// the front phone (stride, index 0) also holds the scrolling portfolio
+const homeImg = document.createElement('img');
+homeImg.src = 'assets/home_m.jpg';
+homeImg.style.opacity = 0;
+phones5[0].querySelector('.scr').insertBefore(homeImg, phones5[0].querySelector('.island'));
+
+/* ---------- S6 projects ---------- */
+const P6 = [
+  { br: 0.8, a: 21.82, b: 22.68, word: 'Lancer', no: '01', cover: 'shoe_cover', ui: 'ui_stride_d', name: 'Stride' },
+  { br: 0.85, a: 22.68, b: 24.18, word: 'Développer', no: '02', cover: 'car_cover', ui: 'ui_vanta_d', name: 'Vanta' },
+  { br: 0.42, a: 24.18, b: 26.20, word: 'Améliorer', no: '03', cover: 'interior_cover', ui: 'ui_rooms_d', name: 'Quiet Rooms' },
+];
+const s6 = $('s6');
+P6.forEach((p) => {
+  const g = document.createElement('div');
+  g.className = 'layer';
+  g.innerHTML = `
+    <div class="cover" style="background-image:url(assets/${p.cover}.jpg)"></div>
+    <div class="layer" style="background:linear-gradient(180deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,.35) 40%,rgba(5,5,6,.85) 100%)"></div>
+    <div class="cap mono" style="top:300px;font-size:30px;color:#c9cbce">${p.no} — ${p.name}</div>
+    <div class="cap wide metal w6" style="top:350px;font-size:150px;font-weight:600;letter-spacing:-.01em;line-height:1.2">${p.word.toUpperCase()}</div>
+    <div class="panel"><img src="assets/${p.ui}.jpg"><div class="sheen"></div></div>`;
+  s6.appendChild(g);
+  p.el = g;
+  p.cov = g.querySelector('.cover');
+  p.panel = g.querySelector('.panel');
+  p.sheen = g.querySelector('.sheen');
+  p.word_el = g.querySelector('.w6');
+  p.kick = g.querySelector('.mono');
+  p.dim = g.children[1];
+});
+const COV7 = ['osc_cover', 'glasses_cover', 'art_cover', 'car_cover', 'interior_cover', 'shoe_cover'];
+
+/* fit wide words to 940px */
+function fitWords() {
+  show($('s6'), true);
+  P6.forEach((p) => {
+    show(p.el, true);
+    const el = p.word_el; el.style.fontSize = '150px';
+    const sp = document.createElement('span'); sp.textContent = el.textContent; sp.style.display = 'inline-block';
+    el.textContent = ''; el.appendChild(sp);
+    const tw = sp.getBoundingClientRect().width;
+    el.textContent = sp.textContent;
+    el.style.fontSize = (tw > 900 ? Math.floor(150 * 900 / tw) : 150) + 'px';
+    show(p.el, false);
+  });
+  show($('s6'), false);
+}
+/* ================= TIMELINE ================= */
+function seek(T, frame = 0) {
+  const t = T - OFF;               // t = voice time
+  grain(frame);
+
+  // ambient light drift
+  css($('lightA'), { transform: `translate(${Math.sin(T * 0.21) * 140}px, ${Math.cos(T * 0.17) * 160 + T * 6}px)` });
+
+  let flash = 0;
+
+  /* ---- S1  (-0.5 .. 4.7) ---- */
+  const s1on = t < 4.75; show($('s1'), s1on);
+  if (s1on) {
+    const hairIn = k(t, -0.5, 0.15, E.expo);
+    const hairOut = k(t, 0.72, 1.05, E.out);
+    css($('hair'), { transform: `scaleX(${hairIn * (1 + hairOut * 0.3)})`, opacity: 1 - hairOut });
+    // 2026 rises out of the line
+    const yIn = k(t, 0.68, 1.35, E.out);
+    const yBack = k(t, 1.9, 2.8, E.inOut3);
+    css($('y2026'), { transform: `translateY(${(1 - yIn) * 420}px)`, backgroundPosition: `${lerp(110, -10, k(t, 0.9, 2.2, E.inOut3))}% 0` });
+    css($('y2026wrap'), {
+      transform: `translateY(${lerp(0, -560, yBack)}px) scale(${lerp(1, 0.55, yBack) * (1 + k(t, 0.7, 2.0, E.lin) * 0.04)})`,
+      opacity: lerp(1, 0.22, yBack), filter: `blur(${yBack * 3}px)`,
+    });
+    // wireframe draws
+    const wIn = k(t, 1.96, 3.1, E.inOut3);
+    wireEls.forEach((el, i) => { const n = wireEls.length; draw(el, k(t, 1.96 + i * 0.05, 2.6 + i * 0.06, E.inOut3)); });
+    const wOut = k(t, 4.3, 4.75, E.in);
+    css($('wire'), {
+      opacity: (wIn > 0 ? 1 : 0) * (1 - wOut),
+      transform: `translateY(${lerp(80, 40, wIn)}px) rotateX(${lerp(28, 12, wIn)}deg) rotateY(${lerp(-10, 4, k(t, 1.96, 4.7, E.lin))}deg) scale(${lerp(0.92, 1, wIn) - wOut * 0.08})`,
+    });
+    $('wireSheen').style.backgroundPosition = `${lerp(120, -20, k(t, 3.22, 3.9, E.inOut3))}% 0`;
+    $('wireSheen').style.opacity = k(t, 3.2, 3.3) * (1 - k(t, 3.85, 3.95));
+    const ip = k(t, 3.22, 3.8, E.out);
+    css($('indisp'), { opacity: ip * (1 - wOut), letterSpacing: `${lerp(0.7, 0.36, ip)}em`, filter: `blur(${(1 - ip) * 10}px)` });
+    flash = Math.max(flash, (k(t, -0.1, 0.12) - k(t, 0.12, 0.9, E.out)) * 0.5);
+  }
+
+  /* ---- S2  (4.66 .. 8.5) ---- */
+  const s2on = t >= 4.66 && t < 8.55; show($('s2'), s2on);
+  if (s2on) {
+    // grey "Un site." then lit "Un site qui donne envie."
+    const a1 = k(t, 5.02, 5.5), a2 = k(t, 6.0, 6.35, E.in);
+    rise($('t2a'), a1 * (1 - a2), 30, 10);
+    const b1 = k(t, 6.5, 7.0);
+    rise($('t2b'), b1, 30, 12);
+    const c1 = k(t, 7.42, 8.1, E.out3);
+    css($('t2c'), { opacity: c1, transform: `translateY(${(1 - c1) * 50}px) scale(${lerp(1.12, 1, c1)})`, filter: `blur(${(1 - c1) * 18}px)`, backgroundPosition: `${lerp(100, 0, k(t, 7.5, 8.5, E.inOut3))}% 0` });
+    // panel: flat grey wireframe -> light sweep reveals Vanta
+    const reveal = k(t, 6.05, 7.2, E.inOut3);
+    const img = $('p2img');
+    img.style.webkitMaskImage = img.style.maskImage = `linear-gradient(105deg,#000 ${reveal * 130 - 30}%,transparent ${reveal * 130 - 5}%)`;
+    $('p2sheen').style.backgroundPosition = `${lerp(130, -30, reveal)}% 0`;
+    $('p2svg').style.opacity = 0.55;
+    const enter = k(t, 4.66, 5.4, E.out);
+    const out = k(t, 7.9, 8.5, E.in);
+    css($('p2'), {
+      opacity: enter * (1 - out * 0.9),
+      transform: `translateY(${lerp(140, 230, k(t, 4.66, 8.5, E.lin)) - out * 90}px) rotateX(${lerp(14, 6, reveal)}deg) rotateY(${lerp(10, -14, k(t, 4.66, 8.4, E.inOut3))}deg) scale(${lerp(0.88, 1.0, enter) + reveal * 0.04 + out * 0.9})`,
+      filter: `grayscale(${1 - reveal}) brightness(${lerp(0.55, 1, reveal)})`,
+    });
+    css($('p2svg'), { filter: '' });
+    flash = Math.max(flash, k(t, 8.2, 8.48, E.in) * 0.0);
+  }
+
+  /* ---- S3  (8.48 .. 11.75) monogram ---- */
+  const s3on = t >= 8.45 && t < 11.75; show($('s3'), s3on);
+  if (s3on) {
+    const d = k(t, 8.48, 9.75, E.inOut);
+    draw($('mpath'), d); draw($('mpathGlow'), d);
+    const [cx, cy] = mpoint(d);
+    const cometOn = d > 0 && d < 1 ? 1 : 0;
+    ['comet', 'comet2'].forEach((id) => { $(id).setAttribute('cx', cx); $(id).setAttribute('cy', cy); $(id).style.opacity = cometOn; });
+    $('mg1').setAttribute('offset', String(lerp(-0.3, 1.3, k(t, 9.7, 10.6, E.inOut3))));
+    const up = k(t, 10.6, 11.6, E.inOut3);
+    css($('mono3'), { transform: `translateY(${lerp(-90, -90, 0) - up * 60}px) scale(${lerp(0.94, 1.0, k(t, 8.48, 11.6, E.lin)) - up * 0.1})`, opacity: 1 - k(t, 11.35, 11.72) });
+    const np = k(t, 8.94, 9.6);
+    css($('noah'), { opacity: np * (1 - k(t, 11.35, 11.72)), letterSpacing: `${lerp(0.6, 0.42, np)}em` });
+    const wp = k(t, 9.78, 10.6, E.out3);
+    css($('nmd'), { opacity: wp * (1 - k(t, 11.35, 11.72)), letterSpacing: `${lerp(0.42, 0.18, wp)}em`, paddingLeft: `${lerp(0.42, 0.18, wp)}em`, filter: `blur(${(1 - wp) * 16}px)`, backgroundPosition: `${lerp(100, 0, k(t, 9.9, 11.0, E.inOut3))}% 0`, transform: `translateY(${-up * 40}px)` });
+    const mp = k(t, 10.66, 11.2);
+    css($('modern'), { opacity: mp * (1 - k(t, 11.35, 11.72)), transform: `translateY(${(1 - mp) * 20 - up * 40}px)` });
+    flash = Math.max(flash, (k(t, 9.72, 9.8) - k(t, 9.8, 10.5, E.out)) * 0.22);
+  }
+
+  /* ---- S4  (11.6 .. 16.1) design / détails / expérience ---- */
+  const s4on = t >= 11.55 && t < 16.15; show($('s4'), s4on);
+  if (s4on) {
+    const enter = k(t, 11.55, 12.6, E.out);
+    const front = k(t, 13.2, 13.85, E.inOut3);     // design: faces camera
+    const zoom = k(t, 13.86, 14.45, E.inOut);       // détails: macro zoom
+    const back = k(t, 14.5, 15.1, E.inOut);         // expérience: pull back, phone rises
+    // panel transform; zoom target = Aviateur title & lens swatches region (~ x 0.66, y 0.66 of panel)
+    const zx = (0.5 - 0.64) * 960, zy = (0.5 - 0.40) * 600;
+    const zs = lerp(1, 3.0, zoom * (1 - back));
+    const ry = lerp(lerp(-26, -8, k(t, 11.55, 13.2, E.inOut3)), 0, front);
+    const rx = lerp(12, 0, front);
+    const pOut = back;
+    css($('p4'), {
+      opacity: enter * (1 - k(t, 14.5, 14.85)),
+      transform: `translate3d(${zx * (zs - 1) / 1 - pOut * 0}px, ${zy * (zs - 1) + lerp(120, 0, enter) - pOut * 260}px, ${-pOut * 600}px) rotateX(${rx + pOut * 18}deg) rotateY(${ry}deg) scale(${zs * lerp(0.9, 1, enter)})`,
+      filter: `brightness(${1 - pOut * 0.5}) blur(${pOut * 10}px)`,
+    });
+    $('p4sheen').style.backgroundPosition = `${lerp(130, -30, k(t, 13.3, 14.0, E.inOut3))}% 0`;
+    // focus ring around the selected lens swatch (in panel coords: x ~ 0.626, y ~ 0.757 of panel)
+    const rp = k(t, 14.0, 14.35, E.out) * (1 - k(t, 14.5, 14.7));
+    const rs = 46 * lerp(1.6, 1, rp);
+    css($('ring4'), { left: `${0.6245 * 960 - rs / 2}px`, top: `${0.514 * 600 - rs / 2}px`, width: rs + 'px', height: rs + 'px', opacity: rp, borderWidth: `${2 / zs}px` });
+    $('dof4').style.opacity = zoom * (1 - back) * 0.9;
+    // phone
+    const ph = k(t, 14.55, 15.35, E.out);
+    css($('ph4'), {
+      opacity: ph * (1 - k(t, 16.0, 16.12)),
+      transform: `translate3d(0, ${lerp(1300, 40, ph) - k(t, 15.4, 16.12, E.inOut3) * 0}px, 0) rotateX(${lerp(30, 4, ph)}deg) rotateY(${lerp(-18, -6, ph) + k(t, 15.2, 16.1, E.inOut3) * 8}deg) scale(${lerp(0.9, 1.02, ph) - k(t, 15.6, 16.12, E.inOut3) * 0.3})`,
+    });
+    $('ph4sheen').style.backgroundPosition = `${lerp(130, -30, k(t, 14.9, 15.7, E.inOut3))}% 0`;
+    const rr = k(t, 15.1, 15.75, E.out);
+    css($('rip4'), { left: `${284 - rr * 240}px`, top: `${0.881 * 1266 - rr * 240}px`, width: `${rr * 480}px`, height: `${rr * 480}px`, opacity: (1 - rr) * (rr > 0 ? 1 : 0) });
+    // labels
+    [['l1', 13.32], ['l2', 13.86], ['l3', 14.54]].forEach(([id, at]) => {
+      const p = k(t, at, at + 0.35);
+      const el = $(id);
+      el.style.color = `rgba(242,241,238,${lerp(0.28, 1, p)})`;
+      el.querySelector('i').style.transform = `scaleX(${p})`;
+    });
+    const lb = k(t, 11.9, 12.5) * (1 - k(t, 15.7, 16.1));
+    rise($('lbls'), lb, 20, 8);
+    css($('cam4'), { transform: `translateY(${-k(t, 15.4, 16.15, E.in) * 0}px)` });
+  }
+
+  /* ---- S5  (16.0 .. 21.95) carousel -> portfolio scroll -> card zoom ---- */
+  const s5on = t >= 15.95 && t < 22.0; show($('s5'), s5on);
+  if (s5on) {
+    const enter = k(t, 15.95, 16.9, E.out);
+    const settle = k(t, 18.6, 19.25, E.inOut3);      // stride to the front at "attire l'attention"
+    // rotation: start spinning, settle with index 0 at front (angle 0)
+    const spin = lerp(-1.9 * Math.PI, -0.0, E.out3(clamp((t - 15.95) / (19.25 - 15.95))));
+    const push = k(t, 20.35, 21.35, E.inOut);
+    const R = 560;
+    phones5.forEach((el, i) => {
+      const th = spin + (i * 2 * Math.PI) / 5;
+      const x = Math.sin(th) * R, z = (Math.cos(th) - 1) * R;
+      const facing = (Math.cos(th) + 1) / 2;
+      const isFront = i === 0;
+      const extra = isFront ? push : 0;
+      const sc = 0.62 * lerp(0.85, 1, enter) + (isFront ? settle * 0.06 + extra * (1.62 - 0.68) : 0);
+      const others = isFront ? 1 : 1 - k(t, 19.1, 19.8) * 0.7 - push;
+      el.style.zIndex = Math.round(1000 + z);
+      css(el, {
+        opacity: clamp(enter * others * lerp(0.25, 1, facing)),
+        transform: `translate3d(${x * (1 - extra)}px, ${lerp(60, 0, enter)}px, ${z * (1 - extra)}px) rotateY(${(th * 180) / Math.PI * (1 - extra)}deg) scale(${sc})`,
+        filter: `brightness(${lerp(0.35, 1, facing) * (isFront ? 1 + k(t, 19.2, 19.7) * 0.15 : 1 - k(t, 19.1, 19.8) * 0.5)})`,
+      });
+      el.querySelector('.sheen').style.backgroundPosition = `${lerp(130, -30, (Math.sin(th) + 1) / 2)}% 0`;
+    });
+    $('spot5').style.opacity = k(t, 19.15, 19.6) * (1 - k(t, 20.6, 21.2));
+    // front phone: portfolio home appears and scrolls to the Stride card
+    const hp = k(t, 20.25, 20.6);
+    homeImg.style.opacity = hp;
+    const scr = 568 / 1170;
+    const sy = lerp(0, 5101, k(t, 20.45, 21.62, E.inOut));
+    homeImg.style.transform = `translateY(${-sy * scr}px)`;
+    // match cut: card expands to full frame
+    const cz = k(t, 21.55, 21.9, E.inOut3);
+    const card = $('card5');
+    show(card, t >= 21.55);
+    if (t >= 21.55) {
+      const ps = 0.68 + (1.62 - 0.68) + 0; // front phone scale at end of push (0.62 base handled above) approx
+      const sc = 0.62 + 0.06 + (1.62 - 0.68);
+      const w0 = 521 * sc, h0 = 325 * sc;
+      const w = lerp(w0, 1080, cz), h = lerp(h0, 1920, cz);
+      css(card, { left: `${540 - w / 2}px`, top: `${960 - h / 2}px`, width: `${w}px`, height: `${h}px`, right: 'auto', bottom: 'auto', borderRadius: `${lerp(4, 0, cz)}px`, backgroundSize: 'cover', filter: `brightness(${lerp(1, 0.75, cz)})` });
+    }
+  }
+
+  /* ---- S6  (21.82 .. 26.25) lancer / développer / améliorer ---- */
+  const s6on = t >= 21.82 && t < 26.3; show($('s6'), s6on);
+  if (s6on) {
+    P6.forEach((p, i) => {
+      const on = t >= p.a - 0.02 && t < p.b + 0.35;
+      show(p.el, on);
+      if (!on) return;
+      const lt = t - p.a, len = p.b - p.a;
+      const inn = k(t, p.a, p.a + 0.45, E.out);
+      // incoming wipe: vertical slit of light opening (except first, which inherits the card zoom)
+      const wipe = i === 0 ? 1 : k(t, p.a - 0.02, p.a + 0.32, E.inOut3);
+      p.el.style.clipPath = `inset(0 0 ${(1 - wipe) * 100}% 0)`;
+      p.el.style.zIndex = i + 1;
+      css(p.cov, { transform: `scale(${1.18 - lt * 0.03}) translateY(${lt * -12}px)`, filter: `brightness(${p.br})` });
+      p.dim.style.opacity = i === 0 ? lerp(0.0, 1, k(t, p.a, p.a + 0.4)) : 1;
+      const wp = k(t, p.a + 0.04, p.a + 0.5, E.out3);
+      css(p.word_el, { opacity: wp, transform: `translateY(${(1 - wp) * 60}px)`, letterSpacing: `${lerp(0.06, -0.01, wp)}em`, filter: `blur(${(1 - wp) * 14}px)`, backgroundPosition: `${lerp(100, 0, k(t, p.a, p.b + 0.3, E.inOut3))}% 0` });
+      rise(p.kick, k(t, p.a + 0.12, p.a + 0.5), 16, 6);
+      const pi = k(t, p.a + 0.08, p.a + 0.7, E.out3);
+      const drift = k(t, p.a, p.b + 0.35, E.lin);
+      css(p.panel, {
+        opacity: pi,
+        transform: `translateY(${lerp(260, 170, pi)}px) rotateX(${lerp(22, 8, pi)}deg) rotateY(${lerp(i % 2 ? 16 : -16, i % 2 ? -6 : 6, drift)}deg) scale(${lerp(0.86, 1, pi) + drift * 0.03})`,
+      });
+      p.sheen.style.backgroundPosition = `${lerp(130, -30, k(t, p.a + 0.2, p.a + 1.0, E.inOut3))}% 0`;
+    });
+  }
+
+  /* ---- S7  (26.2 .. 28.2) montage + identité ---- */
+  const s7on = t >= 26.18 && t < 28.25; show($('s7'), s7on);
+  if (s7on) {
+    const mt = clamp((t - 26.2) / (27.12 - 26.2));
+    const idx = Math.min(COV7.length - 1, Math.floor(mt * COV7.length));
+    $('win7img').style.backgroundImage = `url(assets/${COV7[idx]}.jpg)`;
+    const grow = k(t, 26.2, 27.12, E.in);
+    const close = k(t, 27.0, 27.16, E.in);
+    css($('win7'), { opacity: t < 27.16 ? 1 : 0, transform: `scale(${lerp(0.55, 1.15, grow) * (1 - close * 0.0)})`, clipPath: `inset(${close * 50}% 0 ${close * 50}% 0)` });
+    css($('win7img'), { transform: `scale(${1.25 - (mt * COV7.length % 1) * 0.12})` });
+    const vp = k(t, 27.14, 27.5);
+    css($('vraie'), { opacity: vp * (1 - k(t, 27.95, 28.2)), letterSpacing: `${lerp(0.7, 0.4, vp)}em` });
+    const ip = k(t, 27.28, 28.0, E.out3);
+    css($('ident'), {
+      opacity: ip * (1 - k(t, 27.95, 28.22)),
+      transform: `translateY(${(1 - ip) * 50}px) scale(${lerp(1.15, 1, ip) + k(t, 27.3, 28.2, E.lin) * 0.03})`,
+      filter: `blur(${(1 - ip) * 20 + k(t, 27.95, 28.22) * 12}px)`,
+      backgroundPosition: `${lerp(100, 0, k(t, 27.3, 28.2, E.inOut3))}% 0`,
+    });
+    flash = Math.max(flash, (k(t, 27.2, 27.28) - k(t, 27.28, 27.9, E.out)) * 0.3);
+  }
+
+  /* ---- S8  (28.05 .. end) CTA + lockup ---- */
+  const s8on = t >= 28.05; show($('s8'), s8on);
+  if (s8on) {
+    const pp = k(t, 28.46, 29.0, E.out3);
+    const pOut = k(t, 29.5, 29.95, E.inOut3);
+    css($('proj'), { opacity: pp * (1 - pOut), transform: `translateY(${(1 - pp) * 40 - pOut * 60}px)`, filter: `blur(${(1 - pp) * 14 + pOut * 10}px)` });
+    const d = k(t, 28.1, 29.9, E.inOut);
+    draw($('m8'), d); draw($('m8glow'), d);
+    const lock = k(t, 29.5, 30.3, E.inOut3);
+    css($('mono8'), { opacity: k(t, 28.1, 28.3), transform: `translateY(${lerp(80, -170, lock)}px) scale(${lerp(0.8, 1, lock) * (1 + k(t, 29.9, 33.5, E.lin) * 0.03)})` });
+    $('mg1').setAttribute('offset', String(lerp(-0.3, 1.3, k(t, 29.96, 31.0, E.inOut3))));
+    const wp = k(t, 29.96, 30.7, E.out3);
+    css($('nmd8'), { opacity: wp, letterSpacing: `${lerp(0.42, 0.18, wp)}em`, paddingLeft: `${lerp(0.42, 0.18, wp)}em`, filter: `blur(${(1 - wp) * 16}px)`, backgroundPosition: `${lerp(100, 0, k(t, 30.0, 31.2, E.inOut3))}% 0` });
+    rise($('tag8'), k(t, 30.5, 31.1), 16, 6);
+    const cp = k(t, 29.56, 30.2, E.out3);
+    rise($('cta8'), cp, 40, 10);
+    $('ctaSheen').style.backgroundPosition = `${lerp(130, -30, k(t, 30.9, 31.8, E.inOut3))}% 0`;
+    flash = Math.max(flash, (k(t, 29.9, 29.98) - k(t, 29.98, 30.8, E.out)) * 0.28);
+    // final fade
+    $('stage').style.filter = `brightness(${1 - k(T, DUR - 0.45, DUR, E.in)})`;
+  } else $('stage').style.filter = '';
+
+  $('flash').style.opacity = flash;
+}
+
+window.__ready = (async () => {
+  await Promise.all(['200 100px Archivo','300 100px Archivo','600 100px Archivo','italic 100px Serif','100px Serif','400 30px Mono','300 30px Inter'].map((f) => document.fonts.load(f)));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => (i.complete ? i.decode().catch(() => {}) : new Promise((r) => { i.onload = () => i.decode().then(r, r); i.onerror = r; }))));
+  // warm cover images used as css backgrounds
+  await Promise.all([...COV7, 'shoe_cover'].map((n) => new Promise((r) => { const im = new Image(); im.onload = () => im.decode().then(r, r); im.onerror = r; im.src = `assets/${n}.jpg`; })));
+  fitWords();
+  seek(0, 0);
+  return true;
+})();
+window.seek = seek;
+window.DUR = DUR;
+</script>
+</body></html>
