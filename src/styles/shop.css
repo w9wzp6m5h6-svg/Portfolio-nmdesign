@@ -4,6 +4,9 @@
    Space Grotesk pour les titres, pastilles arrondies.
    ========================================================================== */
 
+/* Liens et panier de la boutique : affichés seulement quand la boutique est ouverte */
+[data-shop-link][hidden], [data-shop-closed][hidden], [data-shop-catalog][hidden] { display: none !important; }
+
 /* Bouton panier de l'en-tête ------------------------------------------------ */
 .header__cart {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px 0 16px;

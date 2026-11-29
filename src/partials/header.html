@@ -12,11 +12,11 @@
       <a href="{{href:projects}}" data-nav="projects"><span class="roll" data-text="Projets">Projets</span></a>
       <a href="{{href:about}}" data-nav="about"><span class="roll" data-text="À propos">À propos</span></a>
       <a href="{{href:offers}}" data-nav="offers"><span class="roll" data-text="Offres">Offres</span></a>
-      <!-- if:shop --><a href="{{href:shop}}" data-nav="shop"><span class="roll" data-text="Boutique">Boutique</span></a><!-- endif:shop -->
+      <!-- if:shop --><a href="{{href:shop}}" data-nav="shop" data-shop-link hidden><span class="roll" data-text="Boutique">Boutique</span></a><!-- endif:shop -->
       <a href="#contact" data-nav="contact"><span class="roll" data-text="Contact">Contact</span></a>
     </nav>
     <!-- if:shop -->
-    <button class="header__cart" type="button" data-cart-open aria-haspopup="dialog" aria-controls="cart" aria-label="Panier, 0 article">
+    <button class="header__cart" type="button" data-cart-open data-shop-link hidden aria-haspopup="dialog" aria-controls="cart" aria-label="Panier, 0 article">
       <span class="header__cart-label">Panier</span><span class="header__cart-count is-empty" data-cart-count aria-hidden="true">0</span>
     </button>
     <!-- endif:shop -->
@@ -35,9 +35,8 @@
       <a href="{{href:projects}}" data-nav="projects"><span class="menu__num label">02</span><span class="menu__label">Projets</span></a>
       <a href="{{href:about}}" data-nav="about"><span class="menu__num label">03</span><span class="menu__label">À propos</span></a>
       <a href="{{href:offers}}" data-nav="offers"><span class="menu__num label">04</span><span class="menu__label">Offres</span></a>
-      <!-- if:shop --><a href="{{href:shop}}" data-nav="shop"><span class="menu__num label">05</span><span class="menu__label">Boutique</span></a>
-      <a href="#contact"><span class="menu__num label">06</span><span class="menu__label">Contact</span></a><!-- endif:shop -->
-      <!-- if:noshop --><a href="#contact"><span class="menu__num label">05</span><span class="menu__label">Contact</span></a><!-- endif:noshop -->
+      <a href="#contact"><span class="menu__num label">05</span><span class="menu__label">Contact</span></a>
+      <!-- if:shop --><a href="{{href:shop}}" data-nav="shop" data-shop-link hidden><span class="menu__num label">06</span><span class="menu__label">Boutique</span></a><!-- endif:shop -->
     </nav>
     <div class="menu__foot">
       <button class="btn menu__cta" type="button" data-open-brief>Démarrer un projet<span class="btn__arrow" aria-hidden="true">→</span></button>

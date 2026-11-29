@@ -2,7 +2,7 @@
 <html lang="fr" data-root="../">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: https://cdn.shopify.com; font-src 'self'; connect-src 'self' blob: https://bsr16y-0d.myshopify.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="author" content="Noah Milsztajn — NM Design" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -62,13 +62,13 @@
   <meta name="description" content="Boutique NM Design : offres et produits disponibles à la commande en ligne, avec paiement sécurisé Shopify." />
   <meta property="og:title" content="Boutique — NM Design" />
   <meta property="og:description" content="Offres et produits NM Design à commander en ligne, paiement sécurisé." />
-  <meta name="robots" content="noindex" />
+  
   <link rel="canonical" href="https://nmdesignportfolio.netlify.app/boutique/" />
   <meta property="og:url" content="https://nmdesignportfolio.netlify.app/boutique/" />
   <script type="module" crossorigin src="../assets/escape-DgOtKD9r.js"></script>
   <script type="module" crossorigin src="../assets/preload-helper-PPVm8Dsz.js"></script>
-  <script type="module" crossorigin src="../assets/main-DNB7SO81.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-D79Smx1-.css">
+  <script type="module" crossorigin src="../assets/main-B3WJFREz.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-DPDLUMzh.css">
 </head>
 <body data-page="shop">
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -85,9 +85,13 @@
       <a href="../projets/" data-nav="projects"><span class="roll" data-text="Projets">Projets</span></a>
       <a href="../a-propos/" data-nav="about"><span class="roll" data-text="À propos">À propos</span></a>
       <a href="../offres/" data-nav="offers"><span class="roll" data-text="Offres">Offres</span></a>
-      
+      <a href="../boutique/" data-nav="shop" data-shop-link hidden><span class="roll" data-text="Boutique">Boutique</span></a>
       <a href="#contact" data-nav="contact"><span class="roll" data-text="Contact">Contact</span></a>
     </nav>
+    
+    <button class="header__cart" type="button" data-cart-open data-shop-link hidden aria-haspopup="dialog" aria-controls="cart" aria-label="Panier, 0 article">
+      <span class="header__cart-label">Panier</span><span class="header__cart-count is-empty" data-cart-count aria-hidden="true">0</span>
+    </button>
     
     <button class="header__cta btn" type="button" data-open-brief>Démarrer un projet<span class="btn__arrow" aria-hidden="true">→</span></button>
     <button class="header__menu" type="button" aria-expanded="false" aria-controls="menu">
@@ -104,8 +108,8 @@
       <a href="../projets/" data-nav="projects"><span class="menu__num label">02</span><span class="menu__label">Projets</span></a>
       <a href="../a-propos/" data-nav="about"><span class="menu__num label">03</span><span class="menu__label">À propos</span></a>
       <a href="../offres/" data-nav="offers"><span class="menu__num label">04</span><span class="menu__label">Offres</span></a>
-      
       <a href="#contact"><span class="menu__num label">05</span><span class="menu__label">Contact</span></a>
+      <a href="../boutique/" data-nav="shop" data-shop-link hidden><span class="menu__num label">06</span><span class="menu__label">Boutique</span></a>
     </nav>
     <div class="menu__foot">
       <button class="btn menu__cta" type="button" data-open-brief>Démarrer un projet<span class="btn__arrow" aria-hidden="true">→</span></button>
@@ -122,9 +126,25 @@
     </header>
 
     
+    <section class="shop" data-tone="light" aria-labelledby="shop-title" data-shop-catalog>
+      <h2 class="visually-hidden" id="shop-title">Catalogue</h2>
+      <div class="shop__filters" role="group" aria-label="Collections" data-shop-filters hidden></div>
+      <p class="shop__status" role="status" aria-live="polite" data-shop-status></p>
+      <ul class="shop__grid is-loading" aria-busy="true" aria-label="Produits" data-shop-grid>
+        <li class="shop-card shop-card--ghost" aria-hidden="true"><span class="shop-card__media"></span><span class="shop-card__meta"><span></span><span></span></span></li>
+        <li class="shop-card shop-card--ghost" aria-hidden="true"><span class="shop-card__media"></span><span class="shop-card__meta"><span></span><span></span></span></li>
+        <li class="shop-card shop-card--ghost" aria-hidden="true"><span class="shop-card__media"></span><span class="shop-card__meta"><span></span><span></span></span></li>
+        <li class="shop-card shop-card--ghost" aria-hidden="true"><span class="shop-card__media"></span><span class="shop-card__meta"><span></span><span></span></span></li>
+      </ul>
+      <aside class="shop__custom" aria-label="Projet sur mesure">
+        <p class="shop__custom-text">Un besoin qui ne rentre dans aucune case ? Chaque projet sur mesure commence par un échange.</p>
+        <button class="btn btn--ghost" type="button" data-open-brief>Décrire mon projet<span class="btn__arrow" aria-hidden="true">→</span></button>
+      </aside>
+    </section>
+    
 
     
-    <section class="shop shop--closed" data-tone="light" aria-labelledby="shop-closed-title">
+    <section class="shop shop--closed" data-tone="light" aria-labelledby="shop-closed-title" data-shop-closed hidden>
       <h2 class="shop__closed-title" id="shop-closed-title">La boutique en ligne ouvre bientôt.</h2>
       <p class="shop__closed-text">En attendant, toutes les offres sont présentées sur la page Offres, et chaque projet peut démarrer par une simple demande.</p>
       <div class="shop__closed-actions">
@@ -132,6 +152,7 @@
         <button class="btn btn--ghost" type="button" data-open-brief>Démarrer un projet<span class="btn__arrow" aria-hidden="true">→</span></button>
       </div>
     </section>
+    
     
 
     <!-- Fin de site : une conclusion, pas un formulaire de plus -------------->
@@ -169,7 +190,7 @@
           <li><a href="../projets/">Projets</a></li>
           <li><a href="../a-propos/">À propos</a></li>
           <li><a href="../offres/">Offres &amp; méthode</a></li>
-          
+          <li data-shop-link hidden><a href="../boutique/">Boutique</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -337,6 +358,32 @@
   </div>
 
   <div class="cursor-tag label" aria-hidden="true"><span class="cursor-tag__text"></span></div>
+
+  <!-- Panier Shopify : contenu, quantités et montants fournis par Shopify (src/shop/cart-ui.js) -->
+  <dialog class="sheet cart" id="cart" aria-labelledby="cart-title">
+    <div class="sheet__panel cart__panel" data-lenis-prevent aria-busy="false">
+      <div class="sheet__head">
+        <p class="label sheet__k">Boutique</p>
+        <button class="sheet__close label" type="button" data-close>Fermer<span class="project__close-x" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="sheet__title" id="cart-title">Votre <em>panier.</em></h2>
+      <p class="cart__status" role="status" aria-live="polite" data-cart-status></p>
+      <ul class="cart__lines" data-cart-lines aria-label="Articles du panier"></ul>
+      <div class="cart__empty" data-cart-empty>
+        <p>Votre panier est vide.</p>
+        <a class="btn btn--ghost" href="../boutique/">Voir la boutique<span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="cart__foot" data-cart-foot hidden>
+        <dl class="cart__sum">
+          <div><dt>Sous-total</dt><dd data-cart-subtotal></dd></div>
+          <div data-cart-total-row hidden><dt>Total</dt><dd data-cart-total></dd></div>
+        </dl>
+        <p class="cart__note">Taxes et frais éventuels calculés à l’étape suivante, sur la page de paiement sécurisée de Shopify.</p>
+        <a class="btn cart__checkout" href="../boutique/" data-cart-checkout>Passer au paiement<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <p class="cart__policies" data-shop-policies hidden></p>
+      </div>
+    </div>
+  </dialog>
 
 
 

@@ -30,6 +30,15 @@ export function cardTemplate(p, { eager = false } = {}) {
     </li>`;
 }
 
+/** Boutique fermée ou sans produit : le bloc « ouvre bientôt » remplace le catalogue. */
+export function showClosed() {
+  const catalog = document.querySelector('[data-shop-catalog]');
+  const closed = document.querySelector('[data-shop-closed]');
+  if (catalog) catalog.hidden = true;
+  if (closed) closed.hidden = false;
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+}
+
 export function initCatalog() {
   const root = document.querySelector('[data-shop-catalog]');
   if (!root) return;
@@ -78,6 +87,7 @@ export function initCatalog() {
     try {
       const data = await storefront(CATALOG);
       const all = data.products?.nodes || [];
+      if (!all.length) { showClosed(); return; }
       cache.set('', all);
       const collections = (data.collections?.nodes || []).filter((c) => c.products?.nodes?.length && c.handle !== 'frontpage');
       if (collections.length > 1) {

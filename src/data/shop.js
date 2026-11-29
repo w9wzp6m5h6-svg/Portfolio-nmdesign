@@ -15,8 +15,8 @@
  * est public par nature (visible dans le navigateur) : JAMAIS de jeton privé ici.
  */
 export const shopConfig = {
-  /** ex. 'nm-design.myshopify.com' — vide = boutique désactivée */
-  domain: '',
+  /** boutique « Ma boutique 2 » de Noah (adresse publique, pas un secret) — vide = boutique désactivée */
+  domain: 'bsr16y-0d.myshopify.com',
   /** facultatif : jeton PUBLIC Storefront (canal Headless) */
   publicToken: '',
   /** version stable de l'API (shopify.dev/docs/api/usage/versioning) */

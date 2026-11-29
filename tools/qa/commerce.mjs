@@ -129,6 +129,10 @@ for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile
   await page.waitForFunction(() => document.getElementById('brief').open, null, { timeout: 30000 }).catch(() => {});
   ok(`${vp.name}: lien direct #demarrer`, await page.evaluate(() => document.getElementById('brief').open));
 
+  // boutique Shopify verrouillée (mot de passe) : la vérification d'ouverture reçoit un 400 attendu
+  if (await page.evaluate(() => document.documentElement.dataset.shop === 'locked')) {
+    for (let i = errors.length - 1; i >= 0; i -= 1) if (/status of 400/.test(errors[i])) errors.splice(i, 1);
+  }
   ok(`${vp.name}: aucune erreur console`, errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

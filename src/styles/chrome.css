@@ -133,5 +133,4 @@ html.is-leaving main, html.is-leaving .footer { opacity: 0; }
 @media (pointer: coarse) {
   .header__nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
-  .swatch { min-height: 44px; }
 }

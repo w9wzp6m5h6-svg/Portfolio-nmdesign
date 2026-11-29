@@ -8,11 +8,29 @@ import { ScrollTrigger } from '../core/scroll.js';
 import { storefront } from './client.js';
 import { PRODUCT } from './queries.js';
 import { money, imageTag, cleanDescription, shopHref } from './format.js';
+import { pageUrl } from '../core/asset.js';
 import { addLine } from './cart.js';
 import { openCart, fillPolicies } from './cart-ui.js';
 
 const isDefault = (options) => options.length === 1 && options[0].optionValues.length === 1 && options[0].optionValues[0].name === 'Default Title';
 const numericId = (gid) => String(gid || '').split('/').pop();
+
+/** Boutique fermée : la fiche renvoie vers les offres, sans page vide. */
+export function productClosed(status) {
+  const root = document.querySelector('[data-product]');
+  if (!root) return;
+  root.setAttribute('aria-busy', 'false');
+  root.innerHTML = `
+    <div class="product-missing">
+      <p class="label">Boutique</p>
+      <h1 class="product-missing__title">${status === 'error' ? 'La boutique ne répond pas pour le moment.' : 'La boutique en ligne ouvre bientôt.'}</h1>
+      <div class="product-missing__actions">
+        <a class="btn" href="${esc(pageUrl('offres'))}">Voir les offres<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <button class="btn btn--ghost" type="button" data-open-brief>Démarrer un projet<span class="btn__arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>`;
+  document.title = 'Boutique — NM Design';
+}
 
 export function initProduct() {
   const root = document.querySelector('[data-product]');

@@ -8,7 +8,7 @@
 | Sujet | État |
 | --- | --- |
 | Site public | **En ligne** : https://nmdesignportfolio.netlify.app (canonique) et https://nmdesignportfolioo.netlify.app — même version |
-| Boutique Shopify | **Intégration développée et testée** (boutique de démo officielle). **En attente de ta boutique** : adresse `….myshopify.com` à renseigner dans `src/data/shop.js` |
+| Boutique Shopify | **Reliée à la vraie boutique** « Ma boutique 2 » (`bsr16y-0d.myshopify.com`, Basic, EUR). Fermée pour l'instant (mot de passe actif, 0 produit) : le site masque la boutique et l'affichera **automatiquement** dès qu'elle sera ouverte avec au moins un produit |
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
@@ -31,6 +31,7 @@
 | 29/11/2026 | Recréation du site Netlify `nmdesignportfolio` + déploiement identique sur `nmdesignportfolioo` | L'adresse d'origine renvoyait « site introuvable » ; les deux liens déjà partagés fonctionnent |
 | 29/11/2026 | `dist/` reste suivi par Git | Les lanceurs de démo (Mac/Windows) servent `dist/` après téléchargement du dépôt |
 | 29/11/2026 | Aucun produit créé, aucun prix fixé par Claude | Décision commerciale de Noah (grille 149–550 € affichée / 390–990 € provisoire) |
+| 29/11/2026 | Site relié à `bsr16y-0d.myshopify.com` avec **ouverture automatique** (`src/shop/status.js`) | La boutique apparaît seule dès qu'elle est ouverte et non vide : aucune intervention dans le code pour la lancer |
 
 ## 4. Fait pendant la session du 29/11/2026
 
@@ -44,6 +45,8 @@
 | Test | Résultat |
 | --- | --- |
 | Parcours d'achat sur la boutique de démo Shopify (`tools/qa/shop.mjs`, ordinateur + téléphone) | **56/56** |
+| Version publiée reliée à la vraie boutique (verrouillée) : rien d'affiché, page Boutique « ouvre bientôt », fiche → Offres | **14/14** |
+| Boutique ouverte mais vide (simulée) | **14/14** |
 | Requêtes Storefront une par une (catalogue, collection, produit, panier : création, ajout, quantité, retrait, relecture, panier expiré) | Toutes OK, coût max 516/1000 |
 | Responsive 19 formats × 8 pages (`tools/qa/responsive.mjs`) | 0 défilement horizontal, 0 élément hors écran, 0 erreur console ; zones tactiles corrigées |
 | Navigation, menu, clavier, débordements 320→2560 px (`interactions.mjs`) | **72/72** après correction |
@@ -61,13 +64,14 @@
 - **Messages dans la console du navigateur en ligne** : Netlify ajoute à chaque page un script de badge (« Built with Netlify », réglage `built_with_badge_enabled` des sites gratuits). La CSP du site bloque ses morceaux en ligne : aucun effet visible, ce n'est pas une erreur du site. Désactivable dans les réglages Netlify si l'offre le permet.
 
 - **Instagram (navigateur intégré iOS)** : problème signalé avant cette session, causes côté site écartées. Ouvrir `/diagnostic/` depuis un message Instagram et envoyer le rapport. Un nom de domaine personnel est recommandé.
-- **Boutique** : quel canal de vente lit l'accès sans jeton (Boutique en ligne / Headless) est à confirmer au premier branchement.
-- **Checkout** pendant l'essai Shopify : la boutique reste protégée par mot de passe tant qu'aucun abonnement payant n'est choisi (aide Shopify) — à vérifier sur ta boutique.
+- **Boutique** : l'accès sans jeton passe par le canal **Boutique en ligne** (confirmé : refus « Online Store channel is locked » tant que le mot de passe est actif). Produits à publier sur ce canal.
+- Tant que la boutique est verrouillée, la vérification d'ouverture reçoit un **400** de Shopify (visible seulement dans la console développeur, au plus une fois toutes les 15 min par visiteur). Disparaît à l'ouverture.
+- Paiements : statut non lisible avec l'accès du connecteur — à vérifier dans l'administration (Paramètres → Paiements).
 - Mentions légales incomplètes (avertissement à chaque build).
 - Durée de conservation des données (3 ans) dans la politique de confidentialité : à valider.
 
 ## 7. Prochaine étape
 
-1. **Toi** : créer la boutique Shopify (ou reconnecter le connecteur Shopify dans claude.ai), créer les produits avec tes prix, activer les paiements, rédiger les CGV — voir `SHOPIFY.md` § 3.
+1. **Toi** : décider les produits et les prix (ou valider que Claude les crée — voir proposition dans le compte rendu), activer les paiements, ajouter CGV et politique de remboursement, puis **retirer le mot de passe** de la boutique — voir `SHOPIFY.md` § 3.
 2. **Toi** : fournir statut, SIRET, adresse (mentions légales).
-3. **Claude** : renseigner `domain`, tester sur ta vraie boutique (commande test sans paiement réel), redéployer, vérifier en ligne.
+3. **Claude** : refaire le parcours d'achat complet sur ta vraie boutique (commande en mode test), vérifier en ligne.

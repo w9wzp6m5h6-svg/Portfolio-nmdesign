@@ -1,7 +1,9 @@
 # Boutique Shopify — architecture et mise en service
 
-> État au 29/11/2026 : **l'intégration est développée et testée** (boutique de démo officielle Shopify, voir « Tests »).
-> **Elle attend ta boutique** : tant que `src/data/shop.js` → `domain` est vide, le site ne montre ni lien Boutique, ni panier, ni bouton d'achat.
+> État au 29/11/2026 : **le site est relié à ta vraie boutique** « Ma boutique 2 » (`bsr16y-0d.myshopify.com`, abonnement Basic, euros, France).
+> Constaté dans ta boutique : **protégée par mot de passe** (Shopify refuse l'accès : « Online Store channel is locked »), **0 produit**, une seule politique (confidentialité).
+> Le site le détecte : **tant que la boutique est fermée ou vide, aucun lien Boutique ni panier n'apparaît** et la page Boutique annonce « ouvre bientôt ».
+> **Dès que tu retires le mot de passe et publies un produit, la boutique apparaît toute seule sur le site** (vérification toutes les 5 à 15 minutes par visiteur), sans modifier le code ni redéployer.
 
 ## 1. Architecture retenue
 
@@ -41,12 +43,13 @@ Un produit absent ou non publié = la carte garde son bouton « demande de proje
 
 ## 3. Mise en service — ce que tu dois faire (dans l'ordre)
 
-1. **Créer la boutique** sur shopify.com (essai possible), ou me reconnecter le connecteur Shopify (claude.ai → Paramètres → Connecteurs → Shopify) pour que je voie la boutique.
+1. ~~Créer la boutique~~ — fait (« Ma boutique 2 », abonnement Basic) et reliée au site.
 2. **Identité et paiements** (Paramètres → Paiements) : statut, SIRET, adresse, compte bancaire. Mode test disponible pour essayer sans payer.
 3. **Politiques** (Paramètres → Politiques) : conditions générales de vente (acompte, délais, révisions, propriété, rétractation), remboursement, confidentialité. Elles apparaîtront automatiquement dans le panier.
 4. **Produits** : créer tes offres (prix décidés par toi), décocher « produit physique » pour une prestation, statut **Actif**, disponible sur le canal **Boutique en ligne** (c'est celui que lit l'accès sans jeton — à confirmer au premier branchement ; sinon, installer le canal Headless et me donner le jeton public).
-5. **Abonnement payant** : Shopify indique qu'une boutique ne s'ouvre au public (mot de passe retiré, paiement réel) qu'après le choix d'un abonnement payant.
-6. **Me donner l'adresse `….myshopify.com`** (ce n'est pas un secret). Je la mets dans `src/data/shop.js`, je teste sur ta vraie boutique (commande test sans paiement réel), puis je redéploie.
+5. ~~Abonnement payant~~ — fait (Basic).
+6. **Retirer le mot de passe** : administration Shopify → Canaux de vente → **Boutique en ligne** → **Préférences** → **Protection par mot de passe** → décocher → Enregistrer. (Ta boutique Shopify devient publique, y compris son thème par défaut à l'adresse `bsr16y-0d.myshopify.com`.)
+7. **Vérifier** : ouvre https://nmdesignportfolio.netlify.app/boutique/ dans une fenêtre privée : tes produits doivent apparaître. Puis passe une commande test (mode test des paiements) jusqu'à la confirmation. Dis-le-moi : je refais tout le parcours d'achat sur ta vraie boutique.
 
 ## 4. Tests réalisés (29/11/2026)
 

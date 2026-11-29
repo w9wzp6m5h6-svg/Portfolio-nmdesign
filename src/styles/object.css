@@ -124,6 +124,7 @@
   color: var(--fg-2);
   transition: border-color var(--d-micro), color var(--d-micro), background-color var(--d-micro);
 }
+@media (pointer: coarse) { .swatch { min-height: 44px; } }
 .swatch__chip { width: 20px; height: 20px; border-radius: 50%; background: var(--c1); position: relative; overflow: hidden; }
 .swatch__chip::after { content: ''; position: absolute; inset: 0; background: var(--c2); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .swatch[aria-pressed='true'] { border-color: var(--fg); color: var(--fg); background: var(--white); }
