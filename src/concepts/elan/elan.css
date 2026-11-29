@@ -204,3 +204,9 @@
 .elan-footer__nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: var(--fs-small); font-weight: 500; }
 .elan-footer__legal { color: rgb(242 241 237 / 0.66); font-size: var(--fs-small); max-width: 70ch; }
 .elan-footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* écrans tactiles : cibles de 44 px */
+@media (pointer: coarse) {
+  .elan-tools button { min-width: 44px; height: 44px; }
+  .elan-link { min-height: 44px; }
+}

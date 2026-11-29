@@ -104,7 +104,7 @@ html.menu-open .header { color: var(--ivory); background: transparent; transform
 .footer__k { color: var(--fg-3); margin-bottom: 14px; }
 .footer__col ul { display: grid; gap: 0; }
 /* au doigt, chaque lien du pied de page offre une cible de 40 px */
-@media (pointer: coarse) { .footer__col a { display: inline-flex; align-items: center; min-height: 40px; } }
+@media (pointer: coarse) { .footer__col a, .footer__col .footer__link { display: inline-flex; align-items: center; min-height: 44px; } }
 @media (pointer: fine) { .footer__col ul { gap: 8px; } }
 .footer__col a, .footer__link {
   color: var(--fg-2); font: inherit; text-align: left; padding: 2px 0; cursor: pointer;
@@ -128,3 +128,10 @@ html.menu-open .header { color: var(--ivory); background: transparent; transform
 main, .footer { transition: opacity 0.28s var(--ease-soft); }
 html.is-leaving main, html.is-leaving .footer { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { main, .footer { transition: none; } }
+
+/* Écrans tactiles : toutes les cibles principales font au moins 44 px (recommandation Apple / Android) */
+@media (pointer: coarse) {
+  .header__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
+  .swatch { min-height: 44px; }
+}

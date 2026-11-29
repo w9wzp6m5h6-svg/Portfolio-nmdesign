@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, relative, dirname } from 'node:path';
 import { site } from './src/data/site.js';
+import { resolveShop } from './src/data/shop.js';
 
 const ROOT = process.cwd();
 
@@ -15,6 +16,10 @@ const PAGES = {
   // sites des concepts (marques fictives) : hors sitemap, non indexés
   elan: { file: 'concepts/elan/index.html', url: 'concepts/elan/', concept: true },
   portant: { file: 'concepts/portant/index.html', url: 'concepts/portant/', concept: true },
+  // boutique Shopify : dans le sitemap seulement quand une boutique est branchée (src/data/shop.js)
+  shop: { file: 'boutique/index.html', url: 'boutique/', shop: true },
+  // fiche produit : contenu chargé depuis Shopify (?p=identifiant), hors sitemap
+  product: { file: 'boutique/produit/index.html', url: 'boutique/produit/', shop: true, dynamic: true },
 };
 
 /**
@@ -23,8 +28,10 @@ const PAGES = {
  *  {{root}}              → chemin relatif vers la racine du site ('./' ou '../')
  *  {{href:page}}         → lien relatif vers une page (« projets/ », ou « projets/index.html »
  *                          quand ARTIFACT=1 : l'hébergeur d'artefacts ne sert pas les index de dossier)
+ *  <!-- if:shop -->…<!-- endif:shop -->      → gardé seulement si une boutique Shopify est branchée
+ *  <!-- if:noshop -->…<!-- endif:noshop -->  → gardé seulement s'il n'y en a pas
  */
-function pages({ explicitIndex }) {
+function pages({ explicitIndex, shopEnabled }) {
   const include = (html, depth = 0) => html.replace(/<!-- include:([\w-]+) -->/g, (_, name) => {
     if (depth > 5) throw new Error(`include trop profond : ${name}`);
     return include(readFileSync(resolve(ROOT, 'src/partials', `${name}.html`), 'utf8'), depth + 1);
@@ -38,6 +45,7 @@ function pages({ explicitIndex }) {
         const dir = dirname(file);
         const root = dir === '.' ? './' : '../'.repeat(dir.split('/').length);
         return include(html)
+          .replace(/<!-- if:(no)?shop -->([\s\S]*?)<!-- endif:(?:no)?shop -->/g, (_, no, inner) => ((!no) === shopEnabled ? inner : ''))
           .replaceAll('{{root}}', root)
           .replace(/\{\{href:(\w+)\}\}/g, (_, key) => {
             const page = PAGES[key];
@@ -55,7 +63,7 @@ function pages({ explicitIndex }) {
  * og:url, URL absolues des images de partage et sitemap.xml :
  *   SITE_URL=https://www.mon-domaine.fr npm run build   (ou dans .env)
  */
-function seo(siteUrl) {
+function seo(siteUrl, shopEnabled) {
   const base = siteUrl ? siteUrl.replace(/\/+$/, '') + '/' : '';
   const urlOf = (filename) => {
     const file = relative(ROOT, filename).split('\\').join('/');
@@ -68,9 +76,11 @@ function seo(siteUrl) {
     transformIndexHtml: { order: 'post', handler(html, ctx) {
       if (!base) return html.replace(/\s*<!-- %SEO_URL%[^>]*-->/, '');
       const url = urlOf(ctx.filename);
+      // page au contenu dynamique (fiche produit) : l'adresse canonique est posée par le script, avec ?p=…
+      const dynamic = Object.values(PAGES).find((p) => p.dynamic && base + p.url === url);
       const abs = (p) => base + p.replace(/^\/+/, '');
       return html
-        .replace(/<!-- %SEO_URL%[^>]*-->/, `<link rel="canonical" href="${url}" />\n  <meta property="og:url" content="${url}" />`)
+        .replace(/<!-- %SEO_URL%[^>]*-->/, dynamic ? '' : `<link rel="canonical" href="${url}" />\n  <meta property="og:url" content="${url}" />`)
         .replace(/content="(?:\.\.\/|\.\/)*\/?media\/og\.jpg"/, `content="${abs('media/og.jpg')}"`)
         .replace(/"image": "[^"]*og\.jpg"/, `"image": "${abs('media/og.jpg')}", "url": "${base}"`)
         .replace('"@id": "#noah",', `"@id": "${base}#noah", "url": "${base}",`)
@@ -84,7 +94,7 @@ function seo(siteUrl) {
       });
       if (base) {
         const today = new Date().toISOString().slice(0, 10);
-        const urls = Object.values(PAGES).filter((p) => !p.concept).map((p) => `  <url><loc>${base}${p.url}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+        const urls = Object.values(PAGES).filter((p) => !p.concept && !p.dynamic && (!p.shop || shopEnabled)).map((p) => `  <url><loc>${base}${p.url}</loc><lastmod>${today}</lastmod></url>`).join('\n');
         this.emitFile({
           type: 'asset', fileName: 'sitemap.xml',
           source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
@@ -122,7 +132,7 @@ function formEndpointOrigin(endpoint) {
   return url.origin;
 }
 
-function security({ enabled, endpoint, siteUrl }) {
+function security({ enabled, endpoint, siteUrl, shop }) {
   const origin = formEndpointOrigin(endpoint);
   const rules = JSON.parse(readFileSync(resolve(ROOT, 'vercel.json'), 'utf8')).headers || [];
   const sha256 = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
@@ -136,9 +146,11 @@ function security({ enabled, endpoint, siteUrl }) {
         "default-src 'self'",
         "script-src 'self' 'wasm-unsafe-eval'",
         ["style-src 'self'", ...styleHashes].join(' '),
-        "img-src 'self' blob:",
+        // boutique : images du CDN Shopify
+        ['img-src', "'self'", 'blob:', shop.enabled && 'https://cdn.shopify.com'].filter(Boolean).join(' '),
         "font-src 'self'",
-        ['connect-src', "'self'", 'blob:', origin].filter(Boolean).join(' '),
+        // boutique : uniquement l'adresse de la boutique configurée (Storefront API)
+        ['connect-src', "'self'", 'blob:', origin, shop.origin].filter(Boolean).join(' '),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -172,6 +184,9 @@ function security({ enabled, endpoint, siteUrl }) {
       const expires = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 360)).toISOString();
       const securityTxt = [`Contact: mailto:${site.email}`, `Expires: ${expires}`, 'Preferred-Languages: fr, en', base && `Canonical: ${base}.well-known/security.txt`].filter(Boolean).join('\n');
       this.emitFile({ type: 'asset', fileName: '.well-known/security.txt', source: `${securityTxt}\n` });
+      // Netlify ignore les dossiers commençant par un point dans un dépôt : copie à la racine + réécriture
+      this.emitFile({ type: 'asset', fileName: 'security.txt', source: `${securityTxt}\n` });
+      this.emitFile({ type: 'asset', fileName: '_redirects', source: '# Généré au build (vite.config.js)\n/.well-known/security.txt  /security.txt  200\n' });
     },
   };
 }
@@ -181,12 +196,21 @@ export default defineConfig(({ mode }) => {
   const siteUrl = process.env.SITE_URL || env.SITE_URL || site.url || '';
   const explicitIndex = (process.env.ARTIFACT || env.ARTIFACT) === '1';
   const endpoint = process.env.VITE_FORM_ENDPOINT || env.VITE_FORM_ENDPOINT || '';
+  const shop = resolveShop({ ...env, ...process.env });
+  // la boutique de démo Shopify (mock.shop) ne sert qu'aux tests : jamais dans une version publiée
+  if (shop.test && (process.env.NM_SHOP_TEST || env.NM_SHOP_TEST) !== '1') {
+    throw new Error('VITE_SHOP_ENDPOINT est réservé aux tests (NM_SHOP_TEST=1) : une version publiée doit utiliser la vraie boutique (src/data/shop.js).');
+  }
   return {
     // chemins relatifs : le build fonctionne à la racine d'un domaine, dans un sous-dossier ou en démo locale
     base: './',
     // liens vers les sous-sites (concepts) : 'dossier/index.html' quand l'hébergeur ne sert pas les index
-    define: { __EXPLICIT_INDEX__: JSON.stringify(explicitIndex) },
-    plugins: [pages({ explicitIndex }), seo(siteUrl), security({ enabled: !explicitIndex, endpoint, siteUrl })],
+    define: {
+      __EXPLICIT_INDEX__: JSON.stringify(explicitIndex),
+      // configuration publique de la boutique (adresse, jeton public facultatif) : jamais de secret
+      __SHOP__: JSON.stringify(shop),
+    },
+    plugins: [pages({ explicitIndex, shopEnabled: shop.enabled }), seo(siteUrl, shop.enabled), security({ enabled: !explicitIndex, endpoint, siteUrl, shop })],
     build: {
       target: 'es2020',
       // three.js (~140 kB gzip) est un chunk chargé à la demande

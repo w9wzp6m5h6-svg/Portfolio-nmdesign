@@ -42,8 +42,18 @@ export function initScroll() {
   });
 }
 
+/* Défilement déclenché par le site (lien d'ancre, menu) : l'en-tête reste visible pendant
+   le trajet (il ne se masque que quand le visiteur fait défiler lui-même la page). */
+let autoTimer = 0;
+const markAuto = (ms) => {
+  document.documentElement.classList.add('is-auto-scrolling');
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => document.documentElement.classList.remove('is-auto-scrolling'), ms);
+};
 export function scrollToTarget(target, opts = {}) {
-  if (lenis) lenis.scrollTo(target, { duration: 1.6, easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2), ...opts });
+  const duration = opts.duration ?? 1.6;
+  markAuto(duration * 1000 + 400);
+  if (lenis) lenis.scrollTo(target, { duration, easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2), ...opts, onComplete: () => { markAuto(250); opts.onComplete?.(); } });
   else target.scrollIntoView({ behavior: env.reducedMotion ? 'auto' : 'smooth' });
 }
 

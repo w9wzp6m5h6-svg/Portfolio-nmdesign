@@ -11,7 +11,8 @@ import { env } from '../core/env.js';
 export function initHeader() {
   const header = document.querySelector('.header');
   if (!header) return;
-  const page = document.body.dataset.page;
+  // la fiche produit appartient à la rubrique Boutique
+  const page = document.body.dataset.page === 'product' ? 'shop' : document.body.dataset.page;
   document.querySelectorAll('.header__nav [data-nav], .menu__nav [data-nav]').forEach((a) => {
     if (a.dataset.nav === page) { a.setAttribute('aria-current', 'page'); a.classList.add('is-active'); }
   });
@@ -22,7 +23,8 @@ export function initHeader() {
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 24);
     const menuOpen = document.documentElement.classList.contains('menu-open');
-    if (y < 140 || y < lastY - 6 || menuOpen) header.classList.remove('is-hidden');
+    const auto = document.documentElement.classList.contains('is-auto-scrolling'); // trajet lancé par un lien
+    if (y < 140 || y < lastY - 6 || menuOpen || auto) header.classList.remove('is-hidden');
     else if (y > lastY + 6 && !header.contains(document.activeElement)) header.classList.add('is-hidden');
     lastY = y;
     ticking = false;

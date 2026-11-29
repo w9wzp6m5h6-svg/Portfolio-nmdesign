@@ -1,4 +1,26 @@
-# Mise en ligne — checklist
+# Mise en ligne
+
+## 0. Où est le site aujourd'hui (Netlify)
+
+| Adresse | Site Netlify | Rôle |
+| --- | --- | --- |
+| **https://nmdesignportfolio.netlify.app** | `nmdesignportfolio` (id `880bb24f-…`) | Adresse d'origine, **canonique** (partages, Instagram, référencement). Recréée le 29/11/2026 : l'ancien site de ce nom avait disparu (« site introuvable »). |
+| https://nmdesignportfolioo.netlify.app | `nmdesignportfolioo` (id `d5ede963-…`) | Seconde adresse créée le 28/11, **même version** déployée sur les deux. |
+
+Compte Netlify : `noah-milsztajn`. Les deux sites sont publics en production (protection « Netlify login » limitée aux aperçus).
+
+**Déployer** (depuis le dépôt, version vérifiée) :
+```bash
+npm run build
+NETLIFY_AUTH_TOKEN=<clé personnelle Netlify> NODE_USE_ENV_PROXY=1 node tools/deploy/netlify.mjs dist
+```
+Le script refuse une version de test (boutique de démo), envoie la même version sur les deux adresses, attend la fin, puis vérifie que les pages principales répondent publiquement (200, sans page de connexion).
+
+**Revenir à la version précédente** : Netlify → site → *Deploys* → choisir l'ancien déploiement → **Publish deploy** (instantané). Ou par l'API : `POST /api/v1/sites/{id}/deploys/{deploy_id}/restore`. Les anciens déploiements ne sont jamais supprimés par une mise à jour.
+
+**Sans la clé** (glisser-déposer) : Netlify → site `nmdesignportfolio` → *Deploys* → déposer le dossier `dist` dans la zone « Drag and drop » **de ce site** (et non sur la page d'accueil de Netlify Drop, qui crée un nouveau site à une autre adresse).
+
+## Checklist d'origine
 
 Le site est prêt techniquement. Ces étapes demandent **ton intervention** (compte, domaine, informations légales) : je ne peux pas les faire à ta place.
 

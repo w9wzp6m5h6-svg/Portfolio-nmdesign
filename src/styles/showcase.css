@@ -145,3 +145,4 @@
 @media (max-width: 420px) {
   .case--live .case__views { display: none; }
 }
+@media (pointer: coarse) { .showcase__index a { height: 44px; } }

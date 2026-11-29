@@ -48,6 +48,11 @@ safe('contact', initContact);
 safe('à propos', initAbout);
 const projectView = safe('études de cas', initProjectView, { openFromURL() {} });
 const commerce = safe('offres', initCommerce, { openFromURL() {} });
+// boutique Shopify : chargée seulement quand une boutique est configurée (src/data/shop.js)
+/* global __SHOP__ */
+if (typeof __SHOP__ !== 'undefined' && __SHOP__.enabled) {
+  import('./shop/index.js').then((m) => safe('boutique', m.initShop)).catch((err) => console.error('[NM] boutique :', err));
+}
 safe('tons', initTone);
 if (!hero || safe('entrée', () => { hero.play(); return true; }, false) === false) showHero();
 

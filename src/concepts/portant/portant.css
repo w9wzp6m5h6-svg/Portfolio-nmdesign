@@ -136,3 +136,6 @@
 .pt-footer__nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--ls-label); text-transform: uppercase; }
 .pt-footer__legal { color: rgb(239 233 223 / 0.68); font-size: var(--fs-small); max-width: 70ch; }
 .pt-footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* écrans tactiles : cibles de 44 px */
+@media (pointer: coarse) { .pt-link { min-height: 44px; align-items: center; } }

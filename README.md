@@ -12,6 +12,8 @@ npm run preview            # sert dist/ sur http://localhost:4173
 npm run check:security     # contrôle de sécurité du dossier dist/
 ```
 
+**Boutique :** reliée à Shopify (Storefront API : catalogue, fiches, variantes, panier réel, paiement Shopify), activée dès que l'adresse de la boutique est renseignée dans `src/data/shop.js`. Architecture, mise en service et tests : [`SHOPIFY.md`](SHOPIFY.md). État du projet et prochaines étapes : [`docs/ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md). Mise en ligne Netlify et retour arrière : [`MISE-EN-LIGNE.md`](MISE-EN-LIGNE.md).
+
 **Sécurité :** CSP stricte, en-têtes HTTP, formulaire anti‑abus, vérifications automatiques. Tout est décrit dans [`SECURITE.md`](SECURITE.md), avec ce qu'il te reste à activer sur tes comptes.
 
 ### Démonstration (sans rien installer d'autre que Node.js ou Python)

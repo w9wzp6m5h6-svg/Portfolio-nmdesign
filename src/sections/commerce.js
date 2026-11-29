@@ -27,7 +27,7 @@ const serviceName = () => { try { return new URL(ENDPOINT).hostname.replace(/^ww
 
 /* Feuilles ---------------------------------------------------------------- */
 const openSheets = new Set();
-function makeSheet(dialog) {
+export function makeSheet(dialog) {
   let returnFocus = null;
   const open = () => {
     if (dialog.open) return;

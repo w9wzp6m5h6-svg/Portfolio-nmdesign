@@ -1,0 +1,27 @@
+<!-- if:shop -->
+  <!-- Panier Shopify : contenu, quantités et montants fournis par Shopify (src/shop/cart-ui.js) -->
+  <dialog class="sheet cart" id="cart" aria-labelledby="cart-title">
+    <div class="sheet__panel cart__panel" data-lenis-prevent aria-busy="false">
+      <div class="sheet__head">
+        <p class="label sheet__k">Boutique</p>
+        <button class="sheet__close label" type="button" data-close>Fermer<span class="project__close-x" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="sheet__title" id="cart-title">Votre <em>panier.</em></h2>
+      <p class="cart__status" role="status" aria-live="polite" data-cart-status></p>
+      <ul class="cart__lines" data-cart-lines aria-label="Articles du panier"></ul>
+      <div class="cart__empty" data-cart-empty>
+        <p>Votre panier est vide.</p>
+        <a class="btn btn--ghost" href="{{href:shop}}">Voir la boutique<span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="cart__foot" data-cart-foot hidden>
+        <dl class="cart__sum">
+          <div><dt>Sous-total</dt><dd data-cart-subtotal></dd></div>
+          <div data-cart-total-row hidden><dt>Total</dt><dd data-cart-total></dd></div>
+        </dl>
+        <p class="cart__note">Taxes et frais éventuels calculés à l’étape suivante, sur la page de paiement sécurisée de Shopify.</p>
+        <a class="btn cart__checkout" href="{{href:shop}}" data-cart-checkout>Passer au paiement<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <p class="cart__policies" data-shop-policies hidden></p>
+      </div>
+    </div>
+  </dialog>
+<!-- endif:shop -->

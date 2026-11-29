@@ -68,7 +68,8 @@ const local = text.match(/\/home\/user|\/tmp\/claude|localhost:\d+|file:\/\/\//g
 ok('no local machine paths in the build', !local, local ? [...new Set(local)].join(', ') : '');
 const ext = [...new Set([...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]))];
 console.log(`info  external hosts mentioned in code (not loaded unless used): ${ext.join(', ') || 'none'}`);
-ok('no runtime CDN script/style tags', !/<(script|link)[^>]+(src|href)="https?:/.test(html));
+// une balise canonical (adresse absolue du site) n'est pas une ressource chargée
+ok('no runtime CDN script/style tags', !/<script[^>]+src="https?:|<link(?![^>]*rel="canonical")[^>]+href="https?:/.test(html));
 
 /* --- runtime --- */
 if (base) {
