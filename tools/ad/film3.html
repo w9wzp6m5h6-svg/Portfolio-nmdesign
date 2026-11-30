@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>NM Design — Ivoire</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:Mono;src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{--ivory:#F4F1EA;--ink:#121212;--graphite:#3b3b3d;--mute:#8f8a80}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--ivory);overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ivory);color:var(--ink);font-family:Inter,sans-serif}
+.layer,.scene{position:absolute;inset:0}
+.scene{display:none;perspective:2600px;perspective-origin:50% 50%;overflow:hidden}
+#paper{background:radial-gradient(120% 75% at 50% 32%,#faf8f3 0%,#f4f1ea 48%,#e8e3d8 100%)}
+#light{position:absolute;width:1600px;height:1600px;left:-260px;top:-300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,253,247,.75),rgba(255,253,247,0))}
+#vignette{background:radial-gradient(95% 65% at 50% 48%,rgba(0,0,0,0) 60%,rgba(70,58,40,.16) 100%)}
+#grain{width:1080px;height:1920px;opacity:.06;mix-blend-mode:overlay}
+#veil{background:var(--ivory);opacity:0}
+.word{position:absolute;left:80px;right:60px;top:1330px;font-family:Serif;font-style:italic;font-size:150px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.idx{position:absolute;left:84px;top:1290px;font-family:Mono;font-size:24px;letter-spacing:.3em;text-transform:uppercase}
+.band{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(180deg,rgba(244,241,234,0) 0%,rgba(244,241,234,.86) 55%,rgba(244,241,234,.96) 100%)}
+.band.rb{height:920px;background:linear-gradient(180deg,rgba(244,241,234,0) 0%,rgba(244,241,234,.985) 19%,#F4F1EA 100%)}
+.plane{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 50px 110px rgba(40,32,20,.22),0 14px 30px rgba(40,32,20,.12)}
+.rec{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.cap{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.mono{font-family:Mono;text-transform:uppercase;letter-spacing:.3em}
+.serif{font-family:Serif;font-style:italic;font-weight:400}
+.pillcta{position:absolute;left:50%;top:1060px;width:640px;height:118px;margin-left:-320px;border-radius:999px;background:#121212;color:#F4F1EA;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 52px;font-family:Inter;font-weight:500;font-size:40px;overflow:hidden}
+.pillcta b{width:84px;height:84px;border-radius:50%;background:#F4F1EA;color:#121212;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:40px}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.sk{position:absolute;background:#e4dfd5;border-radius:10px;overflow:hidden}
+.sk i{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 70%);background-size:300% 100%}
+.metal-g{background:linear-gradient(100deg,#121212 0%,#121212 38%,#8e9095 50%,#121212 62%,#121212 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+</style></head>
+<body>
+<div id="stage">
+  <div class="layer" id="paper"><div id="light"></div></div>
+
+  <!-- H : hook, macro monogram -->
+  <div class="scene" id="sH">
+    <svg id="hSvg" width="470" height="454" viewBox="-22 -24 410 396" style="position:absolute;left:0;top:0;overflow:visible;transform-origin:0 0">
+      <polyline id="hPath" points="0,323 0,0 190,348 190,25 274,218 366,25 366,323" fill="none" stroke="#121212" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="12" pathLength="1"/>
+    </svg>
+  </div>
+
+  <!-- A : exceptionnel / unique / extraordinaire -->
+  <div class="scene" id="sA">
+    <div class="layer" id="a1"><div class="plane" id="a1img" style="width:2200px;height:1375px;background-image:url(assets/rimo_d1.jpg);border-radius:0;box-shadow:none"></div>
+      <div class="layer" style="background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(10,8,6,.55) 72%,rgba(10,8,6,.92) 100%)"></div></div>
+    <div class="layer" id="a2"><img id="a2can" style="position:absolute;left:50%;top:880px;width:1500px;margin:-711px 0 0 -750px"></div>
+    <div class="layer" id="a3"><div class="plane" id="a3img" style="width:2200px;height:1375px;background-image:url(assets/rimo_loupe.jpg)"></div><div class="band"></div></div>
+    <div class="idx" id="aIdx"></div>
+    <div class="word" id="aWord"></div>
+  </div>
+
+  <!-- B : invisible -->
+  <div class="scene" id="sB">
+    <div id="bCard" style="position:absolute;left:110px;top:330px;width:860px;height:1160px;border-radius:28px;background:#fbfaf6;box-shadow:0 40px 100px rgba(40,32,20,.14);overflow:hidden">
+      <div class="sk" style="left:56px;top:56px;width:170px;height:30px"><i></i></div>
+      <div class="sk" style="left:660px;top:56px;width:144px;height:30px"><i></i></div>
+      <div class="sk" style="left:56px;top:170px;width:620px;height:70px"><i></i></div>
+      <div class="sk" style="left:56px;top:262px;width:470px;height:70px"><i></i></div>
+      <div class="sk" style="left:56px;top:380px;width:700px;height:22px"><i></i></div>
+      <div class="sk" style="left:56px;top:420px;width:640px;height:22px"><i></i></div>
+      <div class="sk" style="left:56px;top:510px;width:748px;height:430px"><i></i></div>
+      <div class="sk" style="left:56px;top:980px;width:360px;height:110px;border-radius:999px"><i></i></div>
+    </div>
+    <div class="cap serif" id="bTxt" style="top:1540px;font-size:66px;color:#6b675f">Personne ne peut le deviner.</div>
+  </div>
+
+  <!-- C : votre image parle avant vous -->
+  <div class="scene" id="sC">
+    <div id="cBlock" class="layer">
+      <div class="cap" id="cL1" style="top:650px;font-family:Inter;font-weight:300;font-size:150px;letter-spacing:-.035em">Votre image</div>
+      <div class="cap serif" style="top:830px;font-size:138px;line-height:1.1"><span id="cW1" style="margin-right:.24em">parle</span><span id="cW2" style="margin-right:.24em">avant</span><span id="cW3">vous.</span></div>
+      <div id="cRule" style="position:absolute;left:50%;top:600px;width:520px;height:1.5px;margin-left:-260px;background:#121212;transform-origin:50% 50%"></div>
+    </div>
+  </div>
+
+  <!-- D : découvrir / rassurer / différence / client -->
+  <div class="scene" id="sD">
+    <div class="layer" id="d1"><img class="rec" id="d1rec"><div class="band rb"></div></div>
+    <div class="layer" id="d2"><div class="plane" id="d2img" style="width:2200px;height:1375px;background-image:url(assets/rimo_fiche.jpg)"></div><div class="band"></div></div>
+    <div class="layer" id="d3"><img class="rec" id="d3rec"><div class="band rb"></div></div>
+    <div class="layer" id="d4">
+      <div class="cap" id="dVis" style="top:610px;font-family:Inter;font-weight:300;font-size:92px;letter-spacing:-.025em;color:#a19c92">Un simple visiteur</div>
+      <div class="cap serif" id="dCli" style="top:730px;font-size:150px;line-height:1.1">un futur client.</div>
+      <div class="pillcta" id="dCta"><span>Démarrer un projet</span><b>→</b><div class="ripple" id="dRip"></div></div>
+    </div>
+    <div class="idx" id="dIdx"></div>
+    <div class="word" id="dWord"></div>
+  </div>
+
+  <!-- E : montage, limited frame then open -->
+  <div class="scene" id="sE">
+    <div class="layer" id="eWin" style="background:#ece8df">
+      <div class="layer" id="eCov" style="background-size:cover;background-position:center"></div>
+      <img id="eSeq" style="position:absolute;left:50%;top:50%;width:1500px;margin:-711px 0 0 -750px;display:none">
+      <img class="rec" id="eRec" style="display:none">
+    </div>
+  </div>
+
+  <!-- F : lockup -->
+  <div class="scene" id="sF">
+    <div class="cap" id="fNoah" style="top:470px;font-family:Inter;font-weight:400;font-size:34px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase">Noah Milsztajn</div>
+    <svg id="fSvg" width="470" height="454" viewBox="-22 -24 410 396" style="position:absolute;left:0;top:0;overflow:visible;transform-origin:0 0">
+      <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121212"/><stop id="gm1" offset=".5" stop-color="#121212"/><stop offset="1" stop-color="#121212"/></linearGradient></defs>
+      <polyline id="fPath" points="0,323 0,0 190,348 190,25 274,218 366,25 366,323" fill="none" stroke="url(#gm)" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="12" pathLength="1"/>
+    </svg>
+    <div class="cap metal-g" id="fNmd" style="top:1080px;font-family:Archivo;font-stretch:125%;font-size:92px;font-weight:400;letter-spacing:.2em;padding-left:.2em">NM DESIGN</div>
+    <div class="cap" id="fSites" style="top:1222px;font-family:Inter;font-weight:400;font-size:30px;letter-spacing:.42em;padding-left:.42em">SITES WEB MODERNES</div>
+    <div id="fRule" style="position:absolute;left:50%;top:1300px;width:140px;height:1.5px;margin-left:-70px;background:#121212"></div>
+    <div class="cap mono" id="fBio" style="top:1400px;font-size:24px;color:#6b675f">Lien en bio</div>
+  </div>
+
+  <svg id="cursor" width="44" height="64" viewBox="0 0 23 33" style="position:absolute;left:0;top:0;filter:drop-shadow(0 8px 12px rgba(40,32,20,.3));display:none"><path d="M1 1 L1 26 L7.5 20 L12 31 L16 29.5 L11.6 18.8 L20 18.8 Z" fill="#121212" stroke="#F4F1EA" stroke-width="1.2"/></svg>
+  <div class="layer" id="veil"></div>
+  <div class="layer" id="vignette"></div>
+  <canvas class="layer" id="grain" width="540" height="960"></canvas>
+</div>
+<script>
+const OFF = 0.5, DUR = 23.0;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = { lin: (t) => t, out: (t) => 1 - Math.pow(1 - t, 4), out3: (t) => 1 - Math.pow(1 - t, 3), expo: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+  inOut: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2), inOut3: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2), in: (t) => t * t * t, in2: (t) => t * t };
+const k = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const show = (el, on) => { el.style.display = on ? 'block' : 'none'; };
+const css = (el, o) => Object.assign(el.style, o);
+const rise = (el, p, dy = 40, blur = 12) => css(el, { opacity: p, transform: `translateY(${(1 - p) * dy}px)`, filter: `blur(${(1 - p) * blur}px)` });
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(frame) { let s = (frame * 2654435761) >>> 0; const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; const v = s & 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0); }
+window.__pending = [];
+function setSrc(img, src) { if (img.getAttribute('src') !== src) { img.setAttribute('src', src); window.__pending.push(img); } }
+const recSrc = (name, f, n) => `rec/${name}/${String(Math.max(0, Math.min(n - 1, Math.round(f)))).padStart(3, '0')}.jpg`;
+const draw = (el, f) => { el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = String(1 - f); };
+
+/* monogram geometry (svg units) and camera onto it */
+const MP = [[0, 323], [0, 0], [190, 348], [190, 25], [274, 218], [366, 25], [366, 323]];
+const MS = MP.slice(1).map((p, i) => Math.hypot(p[0] - MP[i][0], p[1] - MP[i][1]));
+const ML = MS.reduce((a, b) => a + b, 0);
+function tip(f) { let d = clamp(f) * ML; for (let i = 0; i < MS.length; i++) { if (d <= MS[i] || i === MS.length - 1) { const r = clamp(d / MS[i]); return [lerp(MP[i][0], MP[i + 1][0], r), lerp(MP[i][1], MP[i + 1][1], r)]; } d -= MS[i]; } }
+const U = 470 / 410; // px per svg unit
+const toPx = ([x, y]) => [(x + 22) * U, (y + 24) * U];
+function camera(el, focusUnits, s, cx = 540, cy = 960) {
+  const [px, py] = toPx(focusUnits);
+  el.style.transform = `translate(${cx}px, ${cy}px) scale(${s}) translate(${-px}px, ${-py}px)`;
+}
+// a plane (screenshot) placed so that image point (fx,fy) sits at (cx,cy)
+function planeAt(el, fx, fy, s, ry = 0, rx = 0, cx = 540, cy = 960, extra = '') {
+  el.style.transform = `translate(${cx}px, ${cy}px) ${extra} rotateY(${ry}deg) rotateX(${rx}deg) scale(${s}) translate(${-fx}px, ${-fy}px)`;
+}
+const CENTER = [183, 174];
+const DIAG = Math.atan2(348, 190);
+
+function wordSet(el, idxEl, text, idx, p, color) {
+  el.textContent = text; idxEl.textContent = idx;
+  css(el, { color, opacity: p, transform: `translateY(${(1 - p) * 50}px)`, filter: `blur(${(1 - p) * 14}px)` });
+  css(idxEl, { color, opacity: p * 0.8, letterSpacing: `${lerp(0.5, 0.3, p)}em` });
+}
+
+const E_SEQ = [
+  ['img', 'rimo_selection'], ['can', 40], ['img', 'rimo_chezsoi'], ['rack', 70], ['img', 'ui_opale_d'], ['img', 'rimo_filtres'], ['img', 'elan_duo'], ['img', 'rimo_d4'],
+];
+
+function seek(T, frame = 0) {
+  const t = T - OFF; grain(frame);
+  css($('light'), { transform: `translate(${Math.sin(T * 0.19) * 160}px, ${Math.cos(T * 0.15) * 180}px)` });
+  let veil = 0; let cursorOn = false;
+
+  /* H  hook (-0.5 .. 1.12) */
+  const hOn = t < 1.12; show($('sH'), hOn);
+  if (hOn) {
+    const d = k(t, -0.5, 0.82, (x) => 0.82 * x + 0.18 * (1 - Math.pow(1 - x, 3)));
+    draw($('hPath'), d);
+    const pull = k(t, 0.05, 0.9, E.inOut3);
+    const tp = tip(Math.max(d, 0.001));
+    const dive = k(t, 0.86, 1.12, E.in2);
+    const mid = [95, 174];
+    let foc = [lerp(tp[0], CENTER[0], pull), lerp(tp[1], CENTER[1], pull)];
+    foc = [lerp(foc[0], mid[0], dive), lerp(foc[1], mid[1], dive)];
+    const s = lerp(lerp(9, 1.35, pull), 46, dive);
+    camera($('hSvg'), foc, s);
+  }
+
+  /* A  (1.1 .. 3.55) */
+  const aOn = t >= 1.1 && t < 3.6; show($('sA'), aOn);
+  if (aOn) {
+    // opening through the diagonal: a band of image widens from the stroke
+    const w = k(t, 1.1, 1.45, E.out3) * 1600;
+    const ux = Math.cos(DIAG), uy = Math.sin(DIAG), nx = -uy, ny = ux, L = 2600, C = [540, 960];
+    const P = (a, b) => `${C[0] + ux * a + nx * b}px ${C[1] + uy * a + ny * b}px`;
+    $('sA').style.clipPath = t < 1.45 ? `polygon(${P(-L, -w)}, ${P(L, -w)}, ${P(L, w)}, ${P(-L, w)})` : 'none';
+    const s1 = t < 1.78, s2 = t >= 1.78 && t < 2.62, s3 = t >= 2.62;
+    show($('a1'), s1); show($('a2'), s2); show($('a3'), s3);
+    if (s1) {
+      const lt = t - 1.1;
+      planeAt($('a1img'), 760, 520, 1.9 + lt * 0.05, 0, 0, 540, 960);
+      wordSet($('aWord'), $('aIdx'), 'Exceptionnel.', '01 — 03', k(t, 1.14, 1.5, E.out3), '#F4F1EA');
+    } else if (s2) {
+      const fi = Math.round((t - 1.6) * 60);
+      setSrc($('a2can'), `assets/canw/c${String(clamp(fi, 0, 117)).padStart(3, '0')}.webp`);
+      const p = k(t, 1.78, 2.1, E.out3);
+      css($('a2can'), { transform: `translateY(${lerp(90, 0, p)}px) scale(${lerp(1.05, 1.0, p) + (t - 1.78) * 0.04})` });
+      wordSet($('aWord'), $('aIdx'), 'Unique.', '02 — 03', k(t, 1.8, 2.15, E.out3), '#121212');
+    } else {
+      const lt = t - 2.62;
+      planeAt($('a3img'), 715, 560, lerp(1.32, 1.42, k(t, 2.62, 3.5, E.lin)), lerp(-8, -3, k(t, 2.62, 3.5, E.inOut3)), 2, 540, 820);
+      wordSet($('aWord'), $('aIdx'), 'Extraordinaire.', '03 — 03', k(t, 2.64, 3.0, E.out3), '#121212');
+      const off = k(t, 3.48, 3.6, E.in);
+      $('sA').style.filter = `grayscale(${off}) opacity(${1 - off})`;
+    }
+    if (t < 2.62) $('sA').style.filter = '';
+  }
+
+  /* B  (3.5 .. 6.0) */
+  const bOn = t >= 3.55 && t < 6.02; show($('sB'), bOn);
+  if (bOn) {
+    const inn = k(t, 3.6, 4.15, E.out3), out = k(t, 5.4, 5.95, E.inOut3);
+    css($('bCard'), { opacity: inn * (1 - out), transform: `translateY(${lerp(50, 0, inn) - out * 30}px) scale(${lerp(0.97, 1, inn) - out * 0.03})`, filter: `blur(${out * 6}px)` });
+    document.querySelectorAll('#bCard .sk i').forEach((el) => { el.style.backgroundPosition = `${lerp(130, -30, ((t - 3.6) / 1.1) % 1)}% 0`; });
+    const ci = k(t, 3.95, 4.65, E.inOut3), co = k(t, 4.95, 5.6, E.in);
+    cursorOn = t > 3.9 && t < 5.65;
+    css($('cursor'), { transform: `translate(${lerp(lerp(1150, 640, ci), 1220, co)}px, ${lerp(lerp(1500, 860, ci), 560, co)}px)`, opacity: k(t, 3.95, 4.15) * (1 - k(t, 5.45, 5.6)) });
+    rise($('bTxt'), k(t, 4.8, 5.3) * (1 - out), 24, 10);
+  }
+
+  /* C  (6.0 .. 7.75) */
+  const cOn = t >= 5.98 && t < 7.8; show($('sC'), cOn);
+  if (cOn) {
+    css($('cRule'), { transform: `scaleX(${k(t, 6.0, 6.5, E.inOut3)})`, opacity: 1 - k(t, 6.5, 6.9) * 0.6 });
+    const l1 = k(t, 6.5, 6.95, E.out3);
+    css($('cL1'), { opacity: l1, transform: `translateY(${(1 - l1) * 40}px)`, letterSpacing: `${lerp(0.02, -0.035, l1)}em`, filter: `blur(${(1 - l1) * 10}px)` });
+    [['cW1', 6.94], ['cW2', 7.16], ['cW3', 7.38]].forEach(([id, at]) => { const p = k(t, at, at + 0.3, E.out3); css($(id), { opacity: p, filter: `blur(${(1 - p) * 10}px)`, display: 'inline-block', transform: `translateY(${(1 - p) * 30}px)` }); });
+    const push = k(t, 7.55, 7.8, E.inOut3);
+    css($('cBlock'), { transform: `translateY(${-push * 1920 + k(t, 6.0, 7.55, E.lin) * -20}px)` });
+  }
+
+  /* D  (7.55 .. 13.4) */
+  const dOn = t >= 7.55 && t < 13.4; show($('sD'), dOn);
+  if (dOn) {
+    const push = k(t, 7.55, 7.8, E.inOut3);
+    const d1 = t < 8.92, d2 = t >= 8.86 && t < 9.98, d3 = t >= 9.92 && t < 11.32, d4 = t >= 11.25;
+    show($('d1'), d1); show($('d2'), d2); show($('d3'), d3); show($('d4'), d4);
+    $('sD').style.transform = t < 7.8 ? `translateY(${(1 - push) * 1920}px)` : '';
+    if (d1) {
+      setSrc($('d1rec'), recSrc('rimo_scroll', (t - 7.55) * 60 * 2.0, 300));
+      css($('d1'), { transform: `scale(${1 + (t - 7.6) * 0.01})` });
+      wordSet($('dWord'), $('dIdx'), 'Découvrir.', "L'Empreinte — projet réel", k(t, 8.24, 8.6, E.out3), '#121212');
+    }
+    if (d2) {
+      const p = k(t, 8.86, 9.3, E.out3);
+      const pan = k(t, 8.9, 9.95, E.inOut3);
+      planeAt($('d2img'), 1560, lerp(520, 760, pan), lerp(1.12, 1.2, pan), lerp(-14, -6, p), 3, lerp(1500, 560, p), 760);
+      $('d2').style.opacity = 1;
+      if (!d1) wordSet($('dWord'), $('dIdx'), 'Rassurer.', 'Chaque détail compte', k(t, 9.06, 9.4, E.out3), '#121212');
+    }
+    if (d3) {
+      const p = k(t, 9.92, 10.2, E.inOut3);
+      css($('d3'), { transform: `translateY(${(1 - p) * 1920}px)` });
+      setSrc($('d3rec'), recSrc('nm_home', 150 + (t - 9.92) * 60 * 1.7, 360));
+      if (t >= 9.98) wordSet($('dWord'), $('dIdx'), 'La différence.', 'NM Design — le studio', k(t, 10.44, 10.8, E.out3), '#121212');
+      const zo = k(t, 11.05, 11.32, E.in);
+      css($('d3'), { transform: `translateY(${(1 - p) * 1920}px) scale(${1 - zo * 0.12})`, opacity: 1 - zo, borderRadius: `${zo * 40}px` });
+      $('dWord').style.opacity = String(parseFloat($('dWord').style.opacity || 1) * (1 - zo));
+      $('dIdx').style.opacity = String(parseFloat($('dIdx').style.opacity || 1) * (1 - zo));
+    }
+    if (d4) {
+      if (t >= 11.32) { $('dWord').style.opacity = 0; $('dIdx').style.opacity = 0; }
+      rise($('dVis'), k(t, 11.3, 11.75, E.out3), 30, 10);
+      const c = k(t, 12.4, 12.85, E.out3);
+      css($('dCli'), { opacity: c, transform: `translateY(${(1 - c) * 40}px)`, filter: `blur(${(1 - c) * 14}px)` });
+      const pc = k(t, 12.42, 12.8, E.out3);
+      const press = k(t, 12.62, 12.7) - k(t, 12.72, 12.9);
+      css($('dCta'), { opacity: pc, transform: `translateY(${(1 - pc) * 50}px) scale(${1 - press * 0.035})` });
+      const rr = k(t, 12.66, 13.2, E.out);
+      css($('dRip'), { left: `${120 - rr * 360}px`, top: `${59 - rr * 360}px`, width: `${rr * 720}px`, height: `${rr * 720}px`, opacity: (1 - rr) * (rr > 0 ? 1 : 0) });
+      // the visitor comes back, and this time clicks
+      cursorOn = t > 11.4;
+      const ci = k(t, 11.4, 12.55, E.inOut3);
+      css($('cursor'), { transform: `translate(${lerp(1160, 690, ci)}px, ${lerp(1620, 1110, ci)}px) scale(${1 - press * 0.12})`, opacity: k(t, 11.4, 11.6) * (1 - k(t, 13.15, 13.35)) });
+      const out = k(t, 13.15, 13.4, E.in);
+      $('d4').style.opacity = 1 - out;
+    } else $('d4').style.opacity = 1;
+  } else $('sD').style.transform = '';
+
+  /* E  (13.34 .. 16.5) */
+  const eOn = t >= 13.34 && t < 16.52; show($('sE'), eOn);
+  if (eOn) {
+    const opened = t >= 15.64;
+    const idx = Math.min(E_SEQ.length - 1, Math.floor((t - 13.34) / ((15.64 - 13.34) / E_SEQ.length)));
+    const [kind, v] = E_SEQ[idx];
+    show($('eCov'), !opened && kind === 'img'); show($('eSeq'), !opened && kind !== 'img'); show($('eRec'), opened);
+    const local = (t - 13.34) % ((15.64 - 13.34) / E_SEQ.length);
+    if (!opened && kind === 'img') { $('eCov').style.backgroundImage = `url(assets/${v}.jpg)`; css($('eCov'), { transform: `scale(${1.12 - local * 0.25})` }); }
+    if (!opened && kind !== 'img') {
+      const fi = v + Math.round(local * 60);
+      setSrc($('eSeq'), kind === 'can' ? `assets/canw/c${String(clamp(fi, 0, 117)).padStart(3, '0')}.webp` : `assets/rackw/r${String(clamp(fi, 2, 145)).padStart(3, '0')}.webp`);
+      css($('eSeq'), { width: kind === 'can' ? '1500px' : '2600px', marginLeft: kind === 'can' ? '-750px' : '-1300px', marginTop: kind === 'can' ? '-711px' : '-540px', transform: `scale(${1.0 + local * 0.15})` });
+    }
+    if (opened) { setSrc($('eRec'), recSrc('rimo_scroll', (t - 15.64) * 60 * 0.6, 300)); css($('eRec'), { transform: `scale(${1.06 - k(t, 15.64, 16.5, E.out) * 0.06})` }); }
+    const inn = k(t, 13.34, 13.75, E.out3), lim = k(t, 14.94, 15.32, E.inOut3), open = k(t, 15.6, 16.02, E.inOut);
+    const h = lerp(lerp(lerp(500, 1300, inn), 96, lim), 1920, open);
+    const w = lerp(lerp(700, 900, inn), 1080, open);
+    $('eWin').style.clipPath = `inset(${(1920 - h) / 2}px ${(1080 - w) / 2}px round ${lerp(10, 0, open)}px)`;
+    veil = Math.max(veil, k(t, 16.25, 16.52, E.in2));
+  }
+
+  /* F  (16.5 .. end) */
+  const fOn = t >= 16.5; show($('sF'), fOn);
+  if (fOn) {
+    veil = Math.max(veil, 1 - k(t, 16.5, 16.75));
+    const d = k(t, 16.5, 17.12, E.inOut3);
+    draw($('fPath'), d);
+    const pull = k(t, 16.55, 17.15, E.inOut3);
+    const tp = tip(Math.max(d, 0.001));
+    const rise_ = k(t, 18.3, 19.3, E.inOut3);
+    camera($('fSvg'), [lerp(tp[0], CENTER[0], pull), lerp(tp[1], CENTER[1], pull)], lerp(5, 1, pull), 540, 790 - rise_ * 22);
+    const gx = lerp(-0.2, 1.2, k(t, 17.5, 18.6, E.inOut3));
+    const glint = gx > 0.03 && gx < 0.97;
+    $('gm1').setAttribute('stop-color', glint ? '#a4a6ab' : '#121212');
+    $('gm1').setAttribute('offset', String(glint ? gx : 0.5));
+    const np = k(t, 17.05, 17.6);
+    css($('fNoah'), { opacity: np, letterSpacing: `${lerp(0.6, 0.42, np)}em`, transform: `translateY(${-rise_ * 22}px)` });
+    const wp = k(t, 16.9, 17.7, E.out3);
+    css($('fNmd'), { opacity: wp, letterSpacing: `${lerp(0.42, 0.2, wp)}em`, paddingLeft: `${lerp(0.42, 0.2, wp)}em`, filter: `blur(${(1 - wp) * 12}px)`, transform: `translateY(${-rise_ * 22}px)`, backgroundPosition: `${lerp(100, 0, k(t, 17.6, 18.8, E.inOut3))}% 0` });
+    const sp = k(t, 17.36, 17.9);
+    css($('fSites'), { opacity: sp, transform: `translateY(${(1 - sp) * 16 - rise_ * 22}px)`, filter: `blur(${(1 - sp) * 6}px)` });
+    css($('fRule'), { transform: `translateY(${-rise_ * 22}px) scaleX(${k(t, 18.3, 18.9, E.inOut3)})` });
+    rise($('fBio'), k(t, 19.3, 19.9, E.out3), 16, 6);
+  }
+
+  show($('cursor'), cursorOn);
+  $('veil').style.opacity = veil;
+}
+window.seek = seek; window.DUR = DUR;
+window.__settle = async () => { const l = window.__pending.splice(0); await Promise.all(l.map((i) => i.decode().catch(() => {}))); };
+window.__ready = (async () => {
+  await Promise.all(['300 100px Inter', '400 100px Inter', '500 100px Inter', '400 100px Archivo', 'italic 100px Serif', '400 30px Mono'].map((f) => document.fonts.load(f)));
+  const imgs = ['rimo_d1', 'rimo_loupe', 'rimo_fiche', ...E_SEQ.filter((e) => e[0] === 'img').map((e) => e[1])];
+  await Promise.all(imgs.map((n) => new Promise((r) => { const im = new Image(); im.onload = () => im.decode().then(r, r); im.onerror = r; im.src = `assets/${n}.jpg`; })));
+  seek(0, 0); return true;
+})();
+</script>
+</body></html>

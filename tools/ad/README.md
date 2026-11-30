@@ -16,3 +16,10 @@ Chaîne de production (tout est généré, aucune banque d'images ni musique tie
 `film2.html` + `score2.py`, même chaîne (`PAGE=film2.html node render.cjs …`).
 Rendus : `ad/NM_DESIGN_pub2_image_9x16.mp4` (60 i/s, master) et `ad/NM_DESIGN_pub2_image_light.mp4` (30 i/s, 7,6 Mo).
 Fin sur le logo NM (monogramme tracé d'un seul trait : `0,323 0,0 190,348 190,25 274,218 366,25 366,323`).
+
+## Pub 3 — film ivoire (23 s)
+
+`film3.html` + `score3.py`, sur la même voix que la pub 2. Palette ivoire `#F4F1EA`, noir, graphite, reflet argent.
+Enregistrements plein écran des sites (`record-sites.cjs`) : viewport mobile 390×693 à ×2,77 = 1080×1920 natif, horloge contrôlée, 60 i/s.
+Sources : site Cynthia Rimo (branche `claude/nm-design-visual-remaster-kjkse5`, `sites/cynthia-rimo`) et le portfolio en ligne.
+Rendus : `ad/NM_DESIGN_pub3_ivoire_9x16.mp4` (60 i/s) et `ad/NM_DESIGN_pub3_ivoire_light.mp4` (30 i/s, 7,7 Mo).
