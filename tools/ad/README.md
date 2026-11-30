@@ -23,3 +23,10 @@ Fin sur le logo NM (monogramme tracé d'un seul trait : `0,323 0,0 190,348 190,2
 Enregistrements plein écran des sites (`record-sites.cjs`) : viewport mobile 390×693 à ×2,77 = 1080×1920 natif, horloge contrôlée, 60 i/s.
 Sources : site Cynthia Rimo (branche `claude/nm-design-visual-remaster-kjkse5`, `sites/cynthia-rimo`) et le portfolio en ligne.
 Rendus : `ad/NM_DESIGN_pub3_ivoire_9x16.mp4` (60 i/s) et `ad/NM_DESIGN_pub3_ivoire_light.mp4` (30 i/s, 7,7 Mo).
+
+## Pub 3 v2 — film ivoire, plans tous différents + sous-titres (23 s)
+
+`film4.html` (+ `words.json`, timings mot à mot) et `score4.py`. 22 plans, aucun réutilisé.
+Voix : `highpass 85 → adeclick → arnndn (RNNoise, modèle std.rnnn de Xiph) → EQ (-4 dB @300, +3,5 dB @3 kHz, aigus +3 dB) → de-esser → compresseur 3:1 → gate doux → limiteur`.
+Captures des études de cas en ligne : `capture-cases.cjs` (barre « 0X / 07 — Fermer » masquée, 1080×1920 natif).
+Rendus : `ad/NM_DESIGN_pub3_ivoire_v2_9x16.mp4` (60 i/s) et `ad/NM_DESIGN_pub3_ivoire_v2_light.mp4` (30 i/s, 8,5 Mo).
