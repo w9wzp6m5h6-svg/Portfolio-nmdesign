@@ -5,6 +5,7 @@ Rendu final : `ad/NM_DESIGN_pub_9x16.mp4` (H.264 + AAC 320k, -14 LUFS).
 Chaîne de production (tout est généré, aucune banque d'images ni musique tierce) :
 
 1. **Captures** : `npx vite`, puis `node cap.cjs <film>/assets` (maquettes en haute définition) et `node cap2.cjs <film>/assets/home_m.png` (portfolio complet en mobile). Couvertures : `public/media/works/*/*_cover-2200.webp` → jpg. Polices : copiées depuis `node_modules/@fontsource*` vers `<film>/fonts`.
+1b. **Plans 3D ÉLAN et PORTANT** : `node shoot.cjs <film>/assets` filme la canette (three.js) et le portant (CSS 3D) du site en ligne, image par image à 60 i/s grâce à une horloge contrôlée, sur fond transparent. Les PNG sont ensuite convertis en WebP avec alpha (`canw/`, `rackw/`).
 2. **Film** : `film.html` est une timeline déterministe (`seek(t)`), calée sur les timings mot à mot de la voix (`OFF = 0.5` s d'ouverture).
    `python3 -m http.server 8765` dans le dossier du film, puis `node render.cjs out.mp4 60 <frameDébut> <frameFin>` (4 segments en parallèle, puis concaténation).
 3. **Voix** : ffmpeg `highpass 75 → afftdn → EQ (-2.5 dB @220, +2 @3.2k, +1.5 @9.5k) → deesser → compresseur 2.5:1 → limiteur`.

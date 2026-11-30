@@ -14,6 +14,7 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
 .scene{display:none;perspective:2400px;perspective-origin:50% 48%}
 .c{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform,opacity}
 .metal{background:linear-gradient(100deg,#6f7276 0%,#d9dadc 22%,#8d9095 38%,#ffffff 50%,#8a8d92 62%,#e7e8ea 80%,#74777b 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.metal-dark{background:linear-gradient(100deg,#1d1d1f 0%,#55565a 25%,#1a1a1c 42%,#8a8b8f 50%,#232325 60%,#4a4b4f 80%,#151517 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .mono{font-family:Mono;text-transform:uppercase;letter-spacing:.32em;font-weight:400}
 .serif{font-family:Serif;font-style:italic;font-weight:400}
 .wide{font-family:Archivo;font-stretch:125%}
@@ -84,7 +85,7 @@ html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
     <div class="panel" id="p2" style="width:880px;height:560px;margin:-280px 0 0 -440px">
       <img id="p2wire" src="" style="display:none">
       <svg id="p2svg" width="880" height="560" viewBox="0 0 880 560" style="position:absolute;inset:0;background:#0d0d0e"></svg>
-      <img id="p2img" src="assets/ui_vanta_d.jpg" style="position:absolute;inset:0">
+      <img id="p2img" src="assets/ui_elan_d.jpg" style="position:absolute;inset:0">
       <div class="sheen" id="p2sheen"></div>
     </div>
   </div>
@@ -218,7 +219,7 @@ $('p2svg').innerHTML = document.querySelector('#wire svg').innerHTML;
 const wireEls = [...document.querySelectorAll('#wire .w')];
 
 /* ---------- S5 carousel phones ---------- */
-const PH5 = ['stride', 'vanta', 'opale', 'rooms', 'oscillo'];
+const PH5 = ['stride', 'elan', 'opale', 'portant', 'oscillo'];
 const ring5 = $('ring5');
 const phones5 = PH5.map((n, i) => {
   const d = document.createElement('div');
@@ -236,29 +237,37 @@ phones5[0].querySelector('.scr').insertBefore(homeImg, phones5[0].querySelector(
 /* ---------- S6 projects ---------- */
 const P6 = [
   { br: 0.8, a: 21.82, b: 22.68, word: 'Lancer', no: '01', cover: 'shoe_cover', ui: 'ui_stride_d', name: 'Stride' },
-  { br: 0.85, a: 22.68, b: 24.18, word: 'Développer', no: '02', cover: 'car_cover', ui: 'ui_vanta_d', name: 'Vanta' },
-  { br: 0.42, a: 24.18, b: 26.20, word: 'Améliorer', no: '03', cover: 'interior_cover', ui: 'ui_rooms_d', name: 'Quiet Rooms' },
+  { br: 0.3, a: 22.68, b: 24.18, word: 'Développer', no: '02', cover: 'elan_lineup', name: 'Élan', seq: 'can', n: 118, f0: 0 },
+  { br: 1, a: 24.18, b: 26.20, word: 'Améliorer', no: '03', cover: '', name: 'Portant', seq: 'rack', n: 146, f0: 2, light: true },
 ];
 const s6 = $('s6');
 P6.forEach((p) => {
   const g = document.createElement('div');
   g.className = 'layer';
+  const coverBg = p.light ? 'background:radial-gradient(90% 60% at 50% 55%,#f4f1ec 0%,#e4dfd7 55%,#cfc9bf 100%)' : `background-image:url(assets/${p.cover}.jpg);filter:blur(10px)`;
+  const dim = p.light ? 'background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(40,36,30,.18) 100%)'
+    : p.seq ? 'background:radial-gradient(60% 40% at 50% 62%,var(--glow,rgba(255,90,31,.35)),rgba(5,5,6,0) 70%),linear-gradient(180deg,rgba(5,5,6,.8) 0%,rgba(5,5,6,.55) 45%,rgba(5,5,6,.9) 100%)'
+    : 'background:linear-gradient(180deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,.35) 40%,rgba(5,5,6,.85) 100%)';
+  const media = p.seq === 'can' ? '<img class="seq" style="position:absolute;left:50%;top:1150px;width:1500px;margin:-711px 0 0 -750px">'
+    : p.seq === 'rack' ? '<img class="seq" style="position:absolute;left:50%;top:1110px;width:2450px;margin:-509px 0 0 -1225px">'
+    : `<div class="panel"><img src="assets/${p.ui}.jpg"><div class="sheen"></div></div>`;
   g.innerHTML = `
-    <div class="cover" style="background-image:url(assets/${p.cover}.jpg)"></div>
-    <div class="layer" style="background:linear-gradient(180deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,.35) 40%,rgba(5,5,6,.85) 100%)"></div>
-    <div class="cap mono" style="top:300px;font-size:30px;color:#c9cbce">${p.no} — ${p.name}</div>
-    <div class="cap wide metal w6" style="top:350px;font-size:150px;font-weight:600;letter-spacing:-.01em;line-height:1.2">${p.word.toUpperCase()}</div>
-    <div class="panel"><img src="assets/${p.ui}.jpg"><div class="sheen"></div></div>`;
+    <div class="cover" style="${coverBg}"></div>
+    <div class="layer" style="${dim}"></div>
+    <div class="cap mono" style="top:300px;font-size:30px;color:${p.light ? '#5d5953' : '#c9cbce'}">${p.no} — ${p.name}</div>
+    <div class="cap wide ${p.light ? 'metal-dark' : 'metal'} w6" style="top:350px;font-size:150px;font-weight:600;letter-spacing:-.01em;line-height:1.2">${p.word.toUpperCase()}</div>
+    ${media}`;
   s6.appendChild(g);
   p.el = g;
   p.cov = g.querySelector('.cover');
   p.panel = g.querySelector('.panel');
   p.sheen = g.querySelector('.sheen');
+  p.seqEl = g.querySelector('.seq');
   p.word_el = g.querySelector('.w6');
   p.kick = g.querySelector('.mono');
   p.dim = g.children[1];
 });
-const COV7 = ['osc_cover', 'glasses_cover', 'art_cover', 'car_cover', 'interior_cover', 'shoe_cover'];
+const COV7 = ['osc_cover', 'elan_lineup', 'glasses_cover', 'portant_rack', 'art_cover', 'elan_duo', 'shoe_cover'];
 
 /* fit wide words to 940px */
 function fitWords() {
@@ -466,11 +475,27 @@ function seek(T, frame = 0) {
       p.el.style.zIndex = i + 1;
       css(p.cov, { transform: `scale(${1.18 - lt * 0.03}) translateY(${lt * -12}px)`, filter: `brightness(${p.br})` });
       p.dim.style.opacity = i === 0 ? lerp(0.0, 1, k(t, p.a, p.a + 0.4)) : 1;
+      if (p.seq && !p.light) p.cov.style.filter = `brightness(${p.br}) blur(10px)`;
       const wp = k(t, p.a + 0.04, p.a + 0.5, E.out3);
       css(p.word_el, { opacity: wp, transform: `translateY(${(1 - wp) * 60}px)`, letterSpacing: `${lerp(0.06, -0.01, wp)}em`, filter: `blur(${(1 - wp) * 14}px)`, backgroundPosition: `${lerp(100, 0, k(t, p.a, p.b + 0.3, E.inOut3))}% 0` });
       rise(p.kick, k(t, p.a + 0.12, p.a + 0.5), 16, 6);
       const pi = k(t, p.a + 0.08, p.a + 0.7, E.out3);
       const drift = k(t, p.a, p.b + 0.35, E.lin);
+      if (p.seq) {
+        const fi = Math.min(p.n - 1, p.f0 + Math.max(0, Math.round((t - p.a) * 60)));
+        const src = `assets/${p.seq}w/${p.seq[0]}${String(fi).padStart(3, '0')}.webp`;
+        if (p.seqEl.getAttribute('src') !== src) { p.seqEl.setAttribute('src', src); window.__pending.push(p.seqEl); }
+        const ent = k(t, p.a, p.a + 0.6, E.out3);
+        if (p.seq === 'can') {
+          css(p.seqEl, { opacity: ent, transform: `translateY(${lerp(120, 0, ent) - drift * 30}px) scale(${lerp(0.9, 1, ent) + drift * 0.05})` });
+          // glow follows the flavour: orange -> cobalt as the label refills (switch at +0.5 s)
+          const sw = k(t, p.a + 0.5, p.a + 1.0, E.inOut3);
+          p.dim.style.setProperty('--glow', `rgba(${Math.round(lerp(255, 30, sw))},${Math.round(lerp(90, 59, sw))},${Math.round(lerp(31, 255, sw))},.38)`);
+        } else {
+          css(p.seqEl, { opacity: ent, transform: `translateY(${lerp(80, 0, ent)}px) scale(${lerp(0.94, 1, ent) + drift * 0.04})` });
+        }
+        return;
+      }
       css(p.panel, {
         opacity: pi,
         transform: `translateY(${lerp(260, 170, pi)}px) rotateX(${lerp(22, 8, pi)}deg) rotateY(${lerp(i % 2 ? 16 : -16, i % 2 ? -6 : 6, drift)}deg) scale(${lerp(0.86, 1, pi) + drift * 0.03})`,
@@ -537,6 +562,8 @@ window.__ready = (async () => {
   return true;
 })();
 window.seek = seek;
+window.__pending = [];
+window.__settle = async () => { const l = window.__pending.splice(0); await Promise.all(l.map((i) => i.decode().catch(() => {}))); };
 window.DUR = DUR;
 </script>
 </body></html>
