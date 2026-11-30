@@ -10,3 +10,9 @@ Chaîne de production (tout est généré, aucune banque d'images ni musique tie
    `python3 -m http.server 8765` dans le dossier du film, puis `node render.cjs out.mp4 60 <frameDébut> <frameFin>` (4 segments en parallèle, puis concaténation).
 3. **Voix** : ffmpeg `highpass 75 → afftdn → EQ (-2.5 dB @220, +2 @3.2k, +1.5 @9.5k) → deesser → compresseur 2.5:1 → limiteur`.
 4. **Musique + sound design** : `python3 score.py voice_proc.wav mix.wav` (pads, piano, basses, pulsation, impacts, whooshes, synthétisés ; ducking automatique sous la voix), puis `loudnorm I=-14 TP=-1.2`.
+
+## Pub 2 — « Votre image parle avant vous » (23 s)
+
+`film2.html` + `score2.py`, même chaîne (`PAGE=film2.html node render.cjs …`).
+Rendus : `ad/NM_DESIGN_pub2_image_9x16.mp4` (60 i/s, master) et `ad/NM_DESIGN_pub2_image_light.mp4` (30 i/s, 7,6 Mo).
+Fin sur le logo NM (monogramme tracé d'un seul trait : `0,323 0,0 190,348 190,25 274,218 366,25 366,323`).

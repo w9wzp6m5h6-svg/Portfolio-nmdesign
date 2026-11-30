@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>NM Design — Film 2</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:Mono;src:url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#050506;color:#f2f1ee;font-family:Inter,sans-serif}
+.layer,.scene{position:absolute;inset:0}
+.scene{display:none;perspective:2400px;perspective-origin:50% 48%}
+.c{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+.metal{background:linear-gradient(100deg,#6f7276 0%,#d9dadc 22%,#8d9095 38%,#ffffff 50%,#8a8d92 62%,#e7e8ea 80%,#74777b 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:Mono;text-transform:uppercase;letter-spacing:.32em}
+.serif{font-family:Serif;font-style:italic;font-weight:400}
+.wide{font-family:Archivo;font-stretch:125%}
+.cap{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.cover{position:absolute;inset:0;background-size:cover;background-position:center}
+#bg{background:radial-gradient(120% 70% at 50% 38%,#1b1c1f 0%,#0b0b0d 45%,#030304 100%)}
+#lightA{position:absolute;width:1400px;height:1400px;left:-160px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(210,214,222,.12),rgba(210,214,222,0))}
+#vignette{background:radial-gradient(90% 60% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%)}
+#grain{width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay}
+#flash{background:radial-gradient(70% 50% at 50% 50%,#fff,rgba(255,255,255,0));opacity:0;mix-blend-mode:screen}
+.panel{position:absolute;left:50%;top:50%;width:960px;height:600px;margin:-300px 0 0 -480px;border-radius:16px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.16),0 60px 120px rgba(0,0,0,.75);-webkit-box-reflect:below 34px linear-gradient(transparent 62%,rgba(255,255,255,.16))}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%);background-size:300% 100%;mix-blend-mode:screen;pointer-events:none}
+.phone{position:absolute;left:50%;top:50%;width:600px;height:1298px;margin:-649px 0 0 -300px;border-radius:92px;padding:16px;
+  background:linear-gradient(140deg,#5d6065 0%,#1c1d20 18%,#0d0d0f 50%,#2a2b2f 82%,#8b8e93 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 0 5px #070708,0 80px 140px rgba(0,0,0,.8)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:77px;overflow:hidden;background:#0b0b0c}
+.phone .scr img{position:absolute;left:0;top:0;width:100%;display:block}
+.phone .island{position:absolute;left:50%;top:30px;width:150px;height:44px;margin-left:-75px;border-radius:30px;background:#000;z-index:3}
+.w{fill:none;stroke:#8d9095;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.lbl{display:inline-block;margin:0 22px;position:relative;padding-bottom:16px}
+.lbl i{position:absolute;left:0;bottom:0;height:2px;background:#e9e9e7;width:100%;transform-origin:0 50%}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,0))}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.9)}
+.pill{display:inline-flex;align-items:center;gap:24px;padding:28px 50px;border-radius:999px;border:1.5px solid rgba(20,20,22,.6);font-family:Mono;font-size:30px;letter-spacing:.24em;text-transform:uppercase;position:relative;overflow:hidden;color:#141416}
+</style></head>
+<body>
+<div id="stage">
+  <div class="layer" id="bg"><div id="lightA"></div></div>
+
+  <!-- A : the work, in the dark -->
+  <div class="scene" id="sA">
+    <div class="cover" id="aImg"></div>
+    <div class="cap serif metal" id="aW" style="top:1250px;font-size:150px;line-height:1.1;padding:0 30px"></div>
+  </div>
+
+  <!-- B : invisible online -->
+  <div class="scene" id="sB">
+    <div class="c" id="bWire" style="width:880px;height:560px;margin:-280px 0 0 -440px">
+      <svg width="880" height="560" viewBox="0 0 880 560">
+        <rect class="w" x="1" y="1" width="878" height="558" rx="16"/><line class="w" x1="1" y1="54" x2="879" y2="54"/>
+        <circle class="w" cx="34" cy="28" r="8"/><circle class="w" cx="62" cy="28" r="8"/><circle class="w" cx="90" cy="28" r="8"/>
+        <rect class="w" x="60" y="100" width="420" height="44" rx="4"/><rect class="w" x="60" y="170" width="300" height="18" rx="4"/>
+        <rect class="w" x="60" y="204" width="340" height="18" rx="4"/><rect class="w" x="520" y="100" width="300" height="400" rx="8"/>
+        <line class="w" x1="520" y1="100" x2="820" y2="500"/><line class="w" x1="820" y1="100" x2="520" y2="500"/>
+        <rect class="w" x="60" y="360" width="190" height="140" rx="6"/><rect class="w" x="270" y="360" width="190" height="140" rx="6"/>
+      </svg>
+    </div>
+    <svg id="cursor" width="46" height="66" viewBox="0 0 23 33" style="position:absolute;left:0;top:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><path d="M1 1 L1 26 L7.5 20 L12 31 L16 29.5 L11.6 18.8 L20 18.8 Z" fill="#f2f1ee" stroke="#111" stroke-width="1.2"/></svg>
+    <div class="cap mono" id="bTxt" style="top:1330px;font-size:34px;color:#8d9095">Personne ne peut le deviner.</div>
+  </div>
+
+  <!-- C : your image speaks first -->
+  <div class="scene" id="sC">
+    <div class="cap" id="cT1" style="top:250px;font-family:Inter;font-weight:300;font-size:80px;letter-spacing:-.02em">Votre image</div>
+    <div class="cap serif metal" id="cT2" style="top:335px;font-size:150px;line-height:1.1">parle avant vous.</div>
+    <div class="phone" id="cPh"><div class="scr"><img src="assets/ui_elan_m.jpg"><div class="island"></div><div class="sheen" id="cSh"></div></div></div>
+  </div>
+
+  <!-- D : envie / rassurer / différence -->
+  <div class="scene" id="sD">
+    <div class="layer" id="dGlow" style="background:radial-gradient(60% 40% at 50% 50%,rgba(255,90,31,.32),rgba(5,5,6,0) 70%)"></div>
+    <img id="dCan" style="position:absolute;left:50%;top:960px;width:1500px;margin:-760px 0 0 -750px">
+    <div class="panel" id="dPan"><img src="assets/ui_opale_d.jpg"><div class="sheen" id="dPanSh"></div><div class="ring" id="dRing"></div></div>
+    <div class="phone" id="dPh"><div class="scr"><img src="assets/ui_stride_m.jpg"><div class="ripple" id="dRip"></div><div class="island"></div><div class="sheen" id="dPhSh"></div></div></div>
+    <div class="cap" id="dVis" style="top:250px;font-family:Inter;font-weight:300;font-size:66px;color:#6d6f73;letter-spacing:-.01em">Un simple visiteur</div>
+    <div class="cap serif metal" id="dCli" style="top:320px;font-size:140px;line-height:1.1">un futur client.</div>
+    <div class="cap mono" id="dLbls" style="top:200px;font-size:32px">
+      <span class="lbl" id="l1">Envie<i></i></span><span class="lbl" id="l2">Confiance<i></i></span><span class="lbl" id="l3">Différence<i></i></span>
+    </div>
+  </div>
+
+  <!-- E : limited frame -> opened -->
+  <div class="scene" id="sE">
+    <div class="c" id="eWin" style="width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden">
+      <div class="cover" id="eImg"></div>
+    </div>
+  </div>
+
+  <!-- F : white lockup (client logo) -->
+  <div class="scene" id="sF" style="background:#f1f0ee;color:#141416">
+    <div class="cap" id="fNoah" style="text-transform:uppercase;top:470px;font-family:Inter;font-weight:400;font-size:34px;letter-spacing:.42em;padding-left:.42em">Noah Milsztajn</div>
+    <div class="c" id="fMono" style="width:470px;height:454px;margin:-227px 0 0 -235px;top:790px">
+      <svg width="470" height="454" viewBox="-22 -24 410 396" style="overflow:visible">
+        <polyline id="fPath" points="0,323 0,0 190,348 190,25 274,218 366,25 366,323" fill="none" stroke="#141416" stroke-width="22" stroke-linejoin="miter" stroke-miterlimit="12" stroke-linecap="butt" pathLength="1"/>
+      </svg>
+    </div>
+    <div class="cap wide" id="fNmd" style="top:1080px;font-size:92px;font-weight:400;letter-spacing:.2em;padding-left:.2em">NM DESIGN</div>
+    <div class="cap" id="fSites" style="top:1222px;font-family:Inter;font-weight:400;font-size:30px;letter-spacing:.42em;padding-left:.42em">SITES WEB MODERNES</div>
+    <div class="cap serif" id="fTag" style="top:1330px;font-size:64px;color:#4a4a4e">À la hauteur de votre ambition.</div>
+    <div class="cap" id="fCta" style="top:1450px"><span class="pill"><span>Me contacter</span><span style="opacity:.45">—</span><span>Lien en bio</span></span></div>
+  </div>
+
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="vignette"></div>
+  <canvas class="layer" id="grain" width="540" height="960"></canvas>
+</div>
+<script>
+const OFF = 0.5, DUR = 23.0;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = { lin: (t) => t, out: (t) => 1 - Math.pow(1 - t, 4), out3: (t) => 1 - Math.pow(1 - t, 3), expo: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+  inOut: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2), inOut3: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2), in: (t) => t * t * t };
+const k = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const show = (el, on) => { el.style.display = on ? 'block' : 'none'; };
+const css = (el, o) => Object.assign(el.style, o);
+const rise = (el, p, dy = 40, blur = 14) => css(el, { opacity: p, transform: `translateY(${(1 - p) * dy}px)`, filter: `blur(${(1 - p) * blur}px)` });
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(frame) { let s = (frame * 2654435761) >>> 0; const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; const v = s & 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0); }
+window.__pending = [];
+function setSrc(img, src) { if (img.getAttribute('src') !== src) { img.setAttribute('src', src); window.__pending.push(img); } }
+const draw = (el, f) => { el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = String(1 - f); };
+
+const A_WORDS = [[1.1, 'Exceptionnel.', 'shoe_cover', [0.4, 0.42]], [1.78, 'Unique.', 'osc_cover', [0.5, 0.45]], [2.62, 'Extraordinaire.', 'elan_lineup', [0.5, 0.42]]];
+const E_IMGS = ['elan_lineup', 'glasses_cover', 'portant_rack', 'osc_cover', 'art_cover', 'interior_cover', 'shoe_cover', 'elan_duo'];
+
+function seek(T, frame = 0) {
+  const t = T - OFF; grain(frame);
+  css($('lightA'), { transform: `translate(${Math.sin(T * 0.21) * 140}px, ${Math.cos(T * 0.17) * 160 + T * 6}px)` });
+  let flash = 0;
+
+  /* A  (-0.5 .. 3.55) */
+  const aOn = t < 3.6; show($('sA'), aOn);
+  if (aOn) {
+    let cur = 0; A_WORDS.forEach((w, i) => { if (t >= w[0] - 0.05) cur = i; });
+    const w = A_WORDS[cur];
+    const st = cur === 0 ? -0.5 : w[0] - 0.05;
+    const lt = t - st;
+    const img = $('aImg');
+    img.style.backgroundImage = `url(assets/${w[2]}.jpg)`;
+    // a spotlight wanders over the work: the work exists, but in the dark
+    const sx = (w[3][0] + Math.sin(lt * 1.3) * 0.08) * 100, sy = (w[3][1] + Math.cos(lt * 1.1) * 0.06) * 100;
+    const rad = lerp(24, 46, k(lt, 0, 0.6, E.out));
+    const m = `radial-gradient(${rad}% ${rad * 0.62}% at ${sx}% ${sy}%, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%)`;
+    img.style.webkitMaskImage = img.style.maskImage = m;
+    const off = k(t, 3.4, 3.55, E.in);
+    css(img, { transform: `scale(${1.25 - lt * 0.04})`, filter: `brightness(${(w[2] === 'elan_lineup' ? 0.8 : 1.15) * (1 - off)})`, opacity: k(t, -0.4, 0.3) });
+    const wp = cur === 0 ? k(t, 1.1, 1.5, E.out3) : k(t, w[0], w[0] + 0.35, E.out3);
+    css($('aW'), { opacity: wp * (1 - off), transform: `translateY(${(1 - wp) * 40}px)`, filter: `blur(${(1 - wp) * 16}px)`, backgroundPosition: `${lerp(100, 0, k(lt, 0, 1.2, E.inOut3))}% 0` });
+    $('aW').textContent = t >= 1.05 ? w[1] : '';
+    flash = Math.max(flash, (k(t, -0.2, 0.0) - k(t, 0.0, 0.8, E.out)) * 0.3);
+  }
+
+  /* B  (3.5 .. 5.95) */
+  const bOn = t >= 3.5 && t < 6.0; show($('sB'), bOn);
+  if (bOn) {
+    const inn = k(t, 3.6, 4.2, E.out), out = k(t, 5.35, 5.95, E.inOut3);
+    css($('bWire'), { opacity: inn * (1 - out) * 0.9, transform: `translateY(${lerp(60, 0, inn)}px) rotateX(14deg) rotateY(${lerp(-8, 6, k(t, 3.6, 6, E.lin))}deg) scale(${1 - out * 0.12})`, filter: `blur(${out * 8}px)` });
+    // a visitor passes by... and leaves
+    const ci = k(t, 3.9, 4.6, E.inOut3), co = k(t, 4.9, 5.55, E.in);
+    const cx = lerp(lerp(1150, 610, ci), 1250, co), cy = lerp(lerp(1500, 1010, ci), 700, co);
+    css($('cursor'), { transform: `translate(${cx}px, ${cy}px)`, opacity: k(t, 3.9, 4.1) * (1 - k(t, 5.4, 5.6)) });
+    rise($('bTxt'), k(t, 4.8, 5.3) * (1 - out), 20, 10);
+  }
+
+  /* C  (6.0 .. 7.75) */
+  const cOn = t >= 5.95 && t < 7.8; show($('sC'), cOn);
+  if (cOn) {
+    const ph = k(t, 6.0, 6.9, E.out3);
+    const out = k(t, 7.45, 7.8, E.in);
+    css($('cPh'), { opacity: ph * (1 - out), transform: `translateY(${lerp(1100, 220, ph) + out * 120}px) rotateX(${lerp(26, 6, ph)}deg) rotateY(${lerp(-14, -4, ph)}deg) scale(${lerp(0.72, 0.8, ph) + k(t, 6.9, 7.8, E.lin) * 0.03})` });
+    $('cSh').style.backgroundPosition = `${lerp(130, -30, k(t, 6.4, 7.3, E.inOut3))}% 0`;
+    rise($('cT1'), k(t, 6.5, 6.95) * (1 - out), 30, 10);
+    const p2 = k(t, 6.94, 7.5, E.out3);
+    css($('cT2'), { opacity: p2 * (1 - out), transform: `translateY(${(1 - p2) * 40}px) scale(${lerp(1.1, 1, p2)})`, filter: `blur(${(1 - p2) * 16 + out * 10}px)`, backgroundPosition: `${lerp(100, 0, k(t, 6.94, 7.8, E.inOut3))}% 0` });
+    flash = Math.max(flash, (k(t, 5.9, 6.02) - k(t, 6.02, 6.8, E.out)) * 0.45);
+  }
+
+  /* D  (7.68 .. 13.3) */
+  const dOn = t >= 7.62 && t < 13.35; show($('sD'), dOn);
+  if (dOn) {
+    // beat 1: envie de découvrir -> the ÉLAN can turns, flavour switches on "découvrir"
+    const c1 = k(t, 7.62, 8.1, E.out3), c1o = k(t, 8.75, 9.0, E.in);
+    const fi = Math.min(117, Math.max(0, Math.round((t - 7.68) * 60)));
+    setSrc($('dCan'), `assets/canw/c${String(fi).padStart(3, '0')}.webp`);
+    css($('dCan'), { opacity: c1 * (1 - c1o), transform: `translateY(${lerp(140, 0, c1) - c1o * 80}px) scale(${lerp(0.85, 0.95, c1) - c1o * 0.1})`, filter: `blur(${c1o * 10}px)` });
+    const sw = k(t, 8.18, 8.6, E.inOut3);
+    $('dGlow').style.background = `radial-gradient(60% 40% at 50% 50%,rgba(${Math.round(lerp(255, 30, sw))},${Math.round(lerp(90, 59, sw))},${Math.round(lerp(31, 255, sw))},.34),rgba(5,5,6,0) 70%)`;
+    $('dGlow').style.opacity = c1 * (1 - c1o);
+    // beat 2: rassurer -> Opale, calm, frontal, focus on price / add to bag
+    const p2 = k(t, 8.85, 9.4, E.out3), p2o = k(t, 9.85, 10.15, E.in);
+    css($('dPan'), { opacity: p2 * (1 - p2o), transform: `translateY(${lerp(120, -40, p2) - p2o * 60}px) rotateX(${lerp(14, 3, p2)}deg) rotateY(${lerp(-16, -2, k(t, 8.85, 10.1, E.inOut3))}deg) scale(${lerp(0.9, 1.0, p2) + p2o * 0.4})`, filter: `blur(${p2o * 10}px)` });
+    $('dPanSh').style.backgroundPosition = `${lerp(130, -30, k(t, 9.06, 9.8, E.inOut3))}% 0`;
+    const rp = k(t, 9.2, 9.5) * (1 - k(t, 9.85, 10));
+    css($('dRing'), { left: `${0.785 * 960 - 150}px`, top: `${0.8 * 600 - 40}px`, width: '300px', height: '80px', borderRadius: '6px', opacity: rp, transform: `scale(${lerp(1.25, 1, rp)})` });
+    // beat 3: visiteur -> futur client
+    const p3 = k(t, 10.0, 10.8, E.out3);
+    const end = k(t, 13.05, 13.35, E.in);
+    css($('dPh'), { opacity: p3 * (1 - end), transform: `translateY(${lerp(1100, 210, p3)}px) rotateX(${lerp(26, 5, p3)}deg) rotateY(${lerp(14, 4, p3) - k(t, 11.5, 13, E.inOut3) * 6}deg) scale(${lerp(0.72, 0.78, p3) + k(t, 12.42, 13.3, E.out) * 0.04})` });
+    $('dPhSh').style.backgroundPosition = `${lerp(130, -30, k(t, 12.42, 13.1, E.inOut3))}% 0`;
+    // gray, flat until "futur client": then colour and light
+    $('dPh').querySelector('.scr img').style.filter = `grayscale(${1 - k(t, 12.42, 12.9)}) brightness(${lerp(0.6, 1, k(t, 12.42, 12.9))})`;
+    const rr = k(t, 12.5, 13.05, E.out);
+    css($('dRip'), { left: `${0.80 * 568 - rr * 220}px`, top: `${0.944 * 1266 - rr * 220}px`, width: `${rr * 440}px`, height: `${rr * 440}px`, opacity: (1 - rr) * (rr > 0 ? 1 : 0) });
+    const v = k(t, 11.2, 11.7);
+    rise($('dVis'), v * (1 - end), 24, 8);
+    $('dVis').style.textDecoration = 'none';
+    const cl = k(t, 12.42, 12.95, E.out3);
+    css($('dCli'), { opacity: cl * (1 - end), transform: `translateY(${(1 - cl) * 40 + 30}px)`, filter: `blur(${(1 - cl) * 16}px)`, backgroundPosition: `${lerp(100, 0, k(t, 12.42, 13.3, E.inOut3))}% 0` });
+    [['l1', 8.0], ['l2', 9.06], ['l3', 10.46]].forEach(([id, at]) => { const p = k(t, at, at + 0.35); $(id).style.color = `rgba(242,241,238,${lerp(0.28, 1, p)})`; $(id).querySelector('i').style.transform = `scaleX(${p})`; });
+    rise($('dLbls'), k(t, 7.7, 8.1) * (1 - k(t, 10.9, 11.15)), 20, 8);
+  }
+
+  /* E  (13.3 .. 16.55) frame limited -> opened */
+  const eOn = t >= 13.3 && t < 16.6; show($('sE'), eOn);
+  if (eOn) {
+    const idx = Math.min(E_IMGS.length - 1, Math.floor(clamp((t - 13.34) / (16.45 - 13.34)) * E_IMGS.length));
+    $('eImg').style.backgroundImage = `url(assets/${E_IMGS[idx]}.jpg)`;
+    const inn = k(t, 13.3, 13.8, E.out3);
+    const lim = k(t, 14.9, 15.35, E.inOut3);     // "limitée": the frame closes to a slit
+    const open = k(t, 15.6, 16.05, E.inOut);      // "l'image": it opens full frame
+    const h = lerp(lerp(lerp(300, 1240, inn), 140, lim), 1920, open);
+    const w = lerp(lerp(800, 860, inn), 1080, open);
+    css($('eWin'), { clipPath: `inset(${(1920 - h) / 2}px ${(1080 - w) / 2}px round ${lerp(6, 0, open)}px)`, opacity: 1 });
+    css($('eImg'), { transform: `scale(${1.2 - ((t - 13.34) % 0.39) * 0.15 + open * 0.05})`, filter: `brightness(${lerp(0.9, 1, open) * (1 - k(t, 16.35, 16.55) * 0.3)})` });
+    flash = Math.max(flash, (k(t, 15.55, 15.64) - k(t, 15.64, 16.2, E.out)) * 0.35);
+  }
+
+  /* F  (16.5 .. end) white lockup */
+  const fOn = t >= 16.48; show($('sF'), fOn);
+  if (fOn) {
+    flash = Math.max(flash, (1 - k(t, 16.5, 17.0, E.out)) * 0.9);
+    draw($('fPath'), k(t, 16.56, 17.45, E.inOut));
+    css($('fMono'), { transform: `scale(${lerp(0.96, 1, k(t, 16.5, 20, E.out3))})` });
+    const np = k(t, 16.6, 17.2);
+    css($('fNoah'), { opacity: np, letterSpacing: `${lerp(0.6, 0.42, np)}em` });
+    const wp = k(t, 16.74, 17.5, E.out3);
+    css($('fNmd'), { opacity: wp, letterSpacing: `${lerp(0.42, 0.2, wp)}em`, paddingLeft: `${lerp(0.42, 0.2, wp)}em`, filter: `blur(${(1 - wp) * 12}px)` });
+    rise($('fSites'), k(t, 17.36, 17.9), 16, 6);
+    rise($('fTag'), k(t, 18.14, 18.8, E.out3), 30, 12);
+    rise($('fCta'), k(t, 19.0, 19.6, E.out3), 30, 10);
+    $('stage').style.filter = `brightness(${1 - k(T, DUR - 0.4, DUR, E.in)})`;
+    $('vignette').style.opacity = 0.35;
+    $('grain').style.opacity = 0.045;
+  } else { $('stage').style.filter = ''; $('vignette').style.opacity = 1; $('grain').style.opacity = 0.07; }
+  $('flash').style.opacity = flash;
+  $('flash').style.mixBlendMode = fOn ? 'normal' : 'screen';
+}
+window.seek = seek; window.DUR = DUR;
+window.__settle = async () => { const l = window.__pending.splice(0); await Promise.all(l.map((i) => i.decode().catch(() => {}))); };
+window.__ready = (async () => {
+  await Promise.all(['300 100px Archivo', '400 100px Archivo', 'italic 100px Serif', '400 30px Mono', '300 30px Inter', '400 30px Inter'].map((f) => document.fonts.load(f)));
+  await Promise.all([...document.images].map((i) => (i.complete ? i.decode().catch(() => {}) : new Promise((r) => { i.onload = () => i.decode().then(r, r); i.onerror = r; }))));
+  await Promise.all([...E_IMGS, ...A_WORDS.map((w) => w[2])].map((n) => new Promise((r) => { const im = new Image(); im.onload = () => im.decode().then(r, r); im.onerror = r; im.src = `assets/${n}.jpg`; })));
+  seek(0, 0); return true;
+})();
+</script>
+</body></html>
