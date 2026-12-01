@@ -1,0 +1,27 @@
+<section class="page-shopify wrap">
+  <p class="label">Recherche</p>
+  <h1 class="h1" tabindex="-1">Rechercher</h1>
+  <form class="page-shopify__recherche" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="label" for="recherche-q">Une œuvre, une technique, un mot</label>
+    <div class="page-shopify__champ"><input id="recherche-q" type="search" name="q" value="{{ search.terms | escape }}" autocomplete="off"><button class="btn" type="submit">Rechercher</button></div>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="label page-shopify__compte">{{ search.results_count }} résultat{% if search.results_count > 1 %}s{% endif %}</p>
+      <ul class="page-shopify__resultats">
+        {%- for item in search.results -%}
+          <li>
+            <a href="{{ item.url }}">
+              {%- if item.featured_image -%}{{ item.featured_image | image_url: width: 400 | image_tag: alt: item.title, loading: 'lazy' }}{%- endif -%}
+              <span class="carte__titre">{{ item.title }}</span>
+              {%- if item.object_type == 'product' -%}<span class="carte__prix">{% if item.available %}{{ item.price | money }}{% else %}Vendu{% endif %}</span>{%- endif -%}
+            </a>
+          </li>
+        {%- else -%}
+          <li class="vide">Aucun résultat. Essayez un autre mot.</li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}<nav class="page-shopify__pages" aria-label="Pages de résultats">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>

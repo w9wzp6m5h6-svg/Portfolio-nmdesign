@@ -70,6 +70,47 @@ La seule phrase existante sur le collectif (section masquée du site d’origine
 
 ### 4. Shopify (vente en ligne)
 
+**Solution retenue : le site est installé comme thème de la boutique Shopify.** L’adresse de la boutique affiche alors ce site, et non le thème Shopify par défaut. Shopify fournit les prix, le stock, le panier et le paiement. Aucune clé ni jeton n’est nécessaire.
+
+#### Installer le thème
+
+1. Dans l’admin Shopify : *Boutique en ligne → Thèmes → Ajouter un thème*, puis importer le fichier **`shopify/theme-cynthia-rimo.zip`**.
+2. Le thème « Cynthia Rimo » apparaît dans la bibliothèque. *Aperçu* pour le vérifier, puis *Publier*.
+3. Les 16 œuvres doivent être disponibles sur le canal *Boutique en ligne*. C’est le cas si elles s’affichent déjà dans la boutique.
+4. Pendant l’essai gratuit, la boutique reste protégée par un mot de passe. Les visiteurs voient une page d’attente aux couleurs du site jusqu’au choix d’un forfait.
+
+#### Ce qui vient de Shopify, ce qui vient du site
+
+- **Shopify** (modifiable dans l’admin) : prix, stock, œuvre vendue, panier, paiement, commandes, pages légales (affichées en bas de page), pages et recherche.
+  - Une œuvre dont le stock tombe à 0 passe automatiquement en « Vendu » : tampon, bouton d’achat retiré.
+- **Le site** (`assets/js/data.js`) : textes, photos, descriptions, collections, galerie, collectif.
+  - Une nouvelle œuvre créée dans Shopify doit aussi être ajoutée à `data.js`, avec le même identifiant (*handle*), pour avoir sa fiche sur le site.
+
+#### Adresses de la boutique
+
+- `/products/<identifiant>` ouvre la fiche de l’œuvre.
+- `/collections/...` ouvre la galerie.
+- `/cart` ouvre la galerie, panier ouvert.
+- Les pages propres à Shopify (mentions légales, CGV, recherche, 404, pages, blog) gardent l’habillage du site.
+
+#### Mettre à jour le thème
+
+Après une modification du site, lancer `python3 outils/theme-shopify.py`.
+
+- Le script régénère `theme-shopify/` et `shopify/theme-cynthia-rimo.zip` à partir des fichiers du site, qui restent la seule source.
+- Il faut ensuite réimporter le fichier .zip dans Shopify.
+
+Fichiers propres au thème :
+
+- `theme-shopify/layout/`, `templates/`, `config/`, `locales/` ;
+- `assets/shop-theme.js` : le panier, par l’API panier de Shopify ;
+- `assets/theme-donnees.js` : les adresses des images ;
+- `assets/pages-shopify.css`.
+
+#### Variante : site hébergé à part (« headless »)
+
+Le site peut aussi rester hébergé ailleurs (GitHub Pages…), avec Shopify caché derrière. Cette version est décrite ci-dessous. Elle demande le jeton public du canal Headless.
+
 L’architecture est prête et **désactivée** : aucune clé, aucune transaction simulée. Sans Shopify, « Acquérir cette œuvre » ouvre la conversation WhatsApp prérédigée du site d’origine.
 
 Pour activer la boutique (procédure vérifiée sur la documentation Shopify, version d’API 2026-10) :

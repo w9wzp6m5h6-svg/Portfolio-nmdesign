@@ -26,6 +26,8 @@
   const SUJETS = [["achat", "Achat d’une œuvre"], ["information", "Demande d’information"], ["projet", "Projet artistique"], ["creation", "Création personnalisée"], ["collectif", "Collectif Culotté"], ["galerie", "Galerie"], ["collaboration", "Collaboration"]];
 
   const etat = { col: "toutes", F: { p: "all", t: "all", f: "all" }, contact: null, retour: null };
+  // Thème Shopify : sur les pages rendues par Shopify (mentions légales, recherche, 404…), le contenu est déjà là
+  const SANS_SPA = !!window.CR_SANS_SPA;
 
   /* ---------- Boutique : statut, prix, achat ---------- */
   const shop = o => B.active ? B.produit(o.shopify) : null;
@@ -450,7 +452,7 @@
   const THEMES = { accueil: "mur", oeuvres: "mur", oeuvre: "mur", collectif: "cerise", lempreinte: "nuit", contact: "mur" };
   const COULEURS = { mur: "#f6f5f1", cerise: "#d3182a", nuit: "#0e0c0b" };
   function lireRoute() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(location.hash.slice(1)) || window.CR_ROUTE || "";
     if (!h || h === "accueil") return { name: "accueil" };
     if (/^o\d\d$/.test(h)) { const o = OEUVRES[+h.slice(1) - 1]; return o ? { name: "oeuvre", slug: o.slug } : { name: "oeuvres" } }
     if (h.startsWith("oeuvre-")) return parSlug.has(h.slice(7)) ? { name: "oeuvre", slug: h.slice(7) } : { name: "oeuvres" };
@@ -491,7 +493,7 @@
     } else changer();
     actuelle = r;
   }
-  function naviguer() { const r = lireRoute(); if (!r) return; avant = ici; ici = location.hash; afficher(r, !actuelle) }
+  function naviguer() { if (SANS_SPA) return; const r = lireRoute(); if (!r) return; avant = ici; ici = location.hash; afficher(r, !actuelle) }
   addEventListener("hashchange", () => { clearTimeout(tMem); naviguer() });
 
   /* ---------- Rails (glisser à la souris, flèches) ---------- */
@@ -585,6 +587,7 @@
   document.addEventListener("click", async e => {
     const t = e.target;
     const skip = t.closest("[data-skip]"); if (skip) { e.preventDefault(); const h = $("h1", vue) || vue; h.focus(); return }
+    if (SANS_SPA) { const a = t.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) { e.preventDefault(); location.href = (window.CR_RACINE || "/") + a.getAttribute("href"); return } }
     if (t.closest('a[href^="#"]')) memoriser();
     const c = t.closest("[data-coeur]"); if (c) { e.preventDefault(); basculerSelection(c.dataset.coeur); return }
     const ret = t.closest("[data-retirer]"); if (ret) { basculerSelection(ret.dataset.retirer); return }
@@ -628,13 +631,17 @@
       <div class="pied__col"><p class="label">Contact</p><span>${esc(TEL.label)}</span><span>${esc(EMAIL)}</span><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div>
       <div class="pied__col"><p class="label">Suivre</p><a href="${esc(D.contact.instagram.url)}" target="_blank" rel="noopener">Instagram ${esc(D.contact.instagram.compte)}</a><a href="${esc(D.contact.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
     </div>
+    ${(window.CR_POLITIQUES || []).length ? `<nav class="pied__legal" aria-label="Informations légales">${window.CR_POLITIQUES.map(p => `<a href="${esc(p.url)}">${esc(p.titre)}</a>`).join("")}</nav>` : ""}
     <div class="pied__bas"><img src="${D.galerie.logo.src}" alt="${esc(D.galerie.logo.alt)}" width="500" height="379" loading="lazy"><span>${esc(D.footer)}</span></div>`;
 
   /* ---------- Démarrage ---------- */
   majSelection(); majPanier();
   B.surChangement(majPanier);
   naviguer();
-  if (!actuelle) afficher({ name: "accueil" }, true);
+  if (!actuelle && !SANS_SPA) afficher({ name: "accueil" }, true);
+  if (SANS_SPA) { reveler(); ajuster() }
   // Shopify : une fois prix et disponibilités lus, la vue courante est redessinée
-  B.active && B.synchroniser().then(() => { if (actuelle && scrollY < 40) afficher(actuelle, true) });
+  // (le thème Shopify les fournit dès le chargement : synchroniser() répond false, rien à redessiner)
+  B.active && B.synchroniser().then(change => { if (change !== false && actuelle && scrollY < 40) afficher(actuelle, true) });
+  if (window.CR_OUVRIR_PANIER && B.active) tiroir("tiroir-panier", true);
 })();
