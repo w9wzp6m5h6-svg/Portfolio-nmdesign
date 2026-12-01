@@ -15,15 +15,18 @@
   const lire = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const ecrire = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };
 
+  const INDISPONIBLE = "La boutique est momentanément indisponible. Vous pouvez nous écrire pour acquérir une œuvre.";
   async function gql(query, variables) {
-    const r = await fetch(`https://${cfg.domaine}/api/${cfg.versionApi || "2026-10"}/graphql.json`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": cfg.jeton },
-      body: JSON.stringify({ query, variables }),
-    });
-    if (!r.ok) throw new Error("Shopify a répondu " + r.status);
-    const j = await r.json();
-    if (j.errors && j.errors.length) throw new Error(j.errors.map(e => e.message).join(" · "));
+    let r, j;
+    try {
+      r = await fetch(`https://${cfg.domaine}/api/${cfg.versionApi || "2026-10"}/graphql.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": cfg.jeton },
+        body: JSON.stringify({ query, variables }),
+      });
+      j = await r.json();
+    } catch (e) { console.error(e); throw new Error(INDISPONIBLE) } // réseau coupé, réponse illisible
+    if (!r.ok || (j.errors && j.errors.length)) { console.error("Shopify", r.status, j.errors); throw new Error(INDISPONIBLE) }
     return j.data;
   }
 
@@ -66,7 +69,7 @@
         const id = lire(CLE);
         if (id) { const d = await gql(`query($id: ID!) { cart(id: $id) { ${CHAMPS_PANIER} } }`, { id }); garderPanier(d.cart) }
         erreur = ""; signaler();
-      } catch (e) { erreur = "La boutique est momentanément indisponible. Vous pouvez nous écrire pour acquérir une œuvre."; console.error(e); signaler() }
+      } catch (e) { erreur = INDISPONIBLE; signaler() }
     },
 
     /** Ajoute l’œuvre au panier Shopify (crée le panier si besoin). */
@@ -88,6 +91,7 @@
     async retirer(ligneId) {
       if (!panier) return;
       const d = await gql(`mutation($id: ID!, $l: [ID!]!) { cartLinesRemove(cartId: $id, lineIds: $l) { cart { ${CHAMPS_PANIER} } userErrors { message } } }`, { id: panier.id, l: [ligneId] });
+      if (d.cartLinesRemove.userErrors.length) throw new Error(d.cartLinesRemove.userErrors[0].message);
       garderPanier(d.cartLinesRemove.cart);
     },
 
@@ -95,8 +99,11 @@
         Le lien est redemandé au moment de payer (recommandation Shopify : il peut expirer). */
     async payer() {
       if (!panier || !panier.totalQuantity) return;
-      try { const d = await gql(`query($id: ID!) { cart(id: $id) { ${CHAMPS_PANIER} } }`, { id: panier.id }); if (d.cart) garderPanier(d.cart) } catch (e) { console.error(e) }
-      if (panier && panier.checkoutUrl) location.href = panier.checkoutUrl;
+      const d = await gql(`query($id: ID!) { cart(id: $id) { ${CHAMPS_PANIER} } }`, { id: panier.id });
+      if (!d.cart) { garderPanier(null); throw new Error("Votre panier a expiré. Ajoutez à nouveau l’œuvre pour la régler.") }
+      garderPanier(d.cart);
+      if (!panier.totalQuantity || !panier.checkoutUrl) throw new Error("Votre panier est vide.");
+      location.href = panier.checkoutUrl;
     },
   };
   window.Boutique = Boutique;

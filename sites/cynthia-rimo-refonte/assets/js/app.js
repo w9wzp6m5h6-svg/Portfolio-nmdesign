@@ -30,7 +30,10 @@
   /* ---------- Boutique : statut, prix, achat ---------- */
   const shop = o => B.active ? B.produit(o.shopify) : null;
   const statut = o => { const p = shop(o); return p ? (p.dispo ? "disponible" : "vendu") : o.statut };
-  const prix = o => { const p = shop(o); return p ? new Intl.NumberFormat("fr-FR", { style: "currency", currency: p.devise, maximumFractionDigits: 0 }).format(p.prix) : o.prix };
+  // Montants Shopify au format du site : « 1 200 € » (centimes seulement s’il y en a)
+  const montant = (n, devise) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: devise, minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const prix = o => { const p = shop(o); return p ? montant(p.prix, p.devise) : o.prix };
+  const valeur = o => { const p = shop(o); return p ? p.prix : o.prixValeur };
   const lienAchat = o => statut(o) === "vendu" ? null : (shop(o) ? { label: "Ajouter au panier", href: null } : { label: "Acquérir cette œuvre", href: o.whatsapp });
   const collectionsDe = o => D.collections.filter(c => c.oeuvres.includes(o.slug));
   const liste = col => col === "toutes" ? OEUVRES : (D.collections.find(c => c.slug === col) || { oeuvres: [] }).oeuvres.map(s => parSlug.get(s)).filter(Boolean);
@@ -52,9 +55,9 @@
     const nb = sel.size; $("#nb-selection").textContent = nb; $("#btn-selection").toggleAttribute("data-vide", !nb);
     const L = $("#selection-liste"), P = $("#selection-pied");
     if (!nb) { L.innerHTML = '<p class="vide">Aucune œuvre pour l’instant. Touchez le ♥ sur une œuvre pour l’ajouter.</p>'; P.innerHTML = ""; return }
-    const items = [...sel].map(s => parSlug.get(s)), tot = items.reduce((t, o) => t + o.prixValeur, 0), eur = n => n.toLocaleString("fr-FR") + " €";
-    L.innerHTML = items.map(o => `<div class="ligne-oeuvre"><img src="${o.image.vignette}" alt=""><div><strong>${esc(o.titre)}</strong><span class="petit">${esc(o.dimensions)} · ${esc(prix(o))}</span></div><button type="button" data-retirer="${o.slug}">Retirer</button></div>`).join("");
-    const msg = "Bonjour, voici ma sélection à L’Empreinte :\n" + items.map(o => "• " + o.titre + " (" + o.dimensions + ", " + o.prix + ")").join("\n") + "\nTotal : " + eur(tot) + "\nPouvez-vous me confirmer leur disponibilité ?";
+    const items = [...sel].map(s => parSlug.get(s)), tot = items.filter(o => statut(o) !== "vendu").reduce((t, o) => t + valeur(o), 0), eur = n => n.toLocaleString("fr-FR") + " €";
+    L.innerHTML = items.map(o => `<div class="ligne-oeuvre"><img src="${o.image.vignette}" alt=""><div><strong>${esc(o.titre)}</strong><span class="petit">${esc(o.dimensions)} · ${statut(o) === "vendu" ? "Vendu" : esc(prix(o))}</span></div><button type="button" data-retirer="${o.slug}" aria-label="Retirer ${esc(o.titre)} de ma sélection">Retirer</button></div>`).join("");
+    const msg = "Bonjour, voici ma sélection à L’Empreinte :\n" + items.map(o => "• " + o.titre + " (" + o.dimensions + ", " + prix(o) + ")").join("\n") + "\nTotal : " + eur(tot) + "\nPouvez-vous me confirmer leur disponibilité ?";
     P.innerHTML = `<div class="total"><span>Total</span><span>${eur(tot)}</span></div><a class="btn btn--achat" href="${wa(msg)}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>`;
   }
 
@@ -66,7 +69,7 @@
     if (!c || !nb) { L.innerHTML = `<p class="vide">${B.erreur ? esc(B.erreur) : "Votre panier est vide."}</p>`; P.innerHTML = ""; return }
     L.innerHTML = c.lines.nodes.map(l => { const o = parSlug.get(l.merchandise.product.handle); return `<div class="ligne-oeuvre"><img src="${o ? o.image.vignette : ""}" alt=""><div><strong>${esc(o ? o.titre : l.merchandise.product.title)}</strong><span class="petit">${o ? esc(o.dimensions) : ""}</span></div><button type="button" data-ligne="${esc(l.id)}">Retirer</button></div>` }).join("");
     const t = c.cost.totalAmount;
-    P.innerHTML = `<div class="total"><span>Total</span><span>${new Intl.NumberFormat("fr-FR", { style: "currency", currency: t.currencyCode }).format(+t.amount)}</span></div><button class="btn btn--achat" type="button" data-payer>Paiement sécurisé</button><p class="petit">Le paiement s’effectue sur la page sécurisée de Shopify.</p>`;
+    P.innerHTML = `<div class="total"><span>Total</span><span>${montant(+t.amount, t.currencyCode)}</span></div><button class="btn btn--achat" type="button" data-payer>Paiement sécurisé</button><p class="petit">Le paiement s’effectue sur la page sécurisée de Shopify.</p>`;
   }
 
   /* ---------- Composants ---------- */
@@ -115,7 +118,7 @@
       </section>
       <section class="univers" aria-label="Ses univers">
         <a class="porte porte--oeuvres wrap" data-theme="mur2" href="#oeuvres">
-          <span class="porte__texte"><span class="label">Galerie &amp; boutique</span><span class="h1">Les œuvres</span><span class="lead">${OEUVRES.length} œuvres originales · collections ${D.collections.map(c => esc(c.nom)).join(" et ")}</span></span>
+          <span class="porte__texte"><span class="label">Galerie &amp; boutique</span><span class="h1">Les œuvres</span><span class="lead">${OEUVRES.length} œuvres originales · collections ${D.collections.map(c => esc(c.nom).replace(/ /g, "&nbsp;")).join(" et ")}</span></span>
           <span class="porte__visuel" aria-hidden="true">${["culottee", "wonder-minnie", "rouge-liberte"].map(s => `<img src="${parSlug.get(s).image.vignette}" alt="" loading="lazy">`).join("")}</span>
           <span class="porte__fleche" aria-hidden="true">→</span>
         </a>
@@ -339,8 +342,8 @@
       if (fin) hero.addEventListener("pointerleave", () => { fig.style.setProperty("--rx", "0deg"); fig.style.setProperty("--ry", "0deg") }, { signal: sig });
     },
     oeuvres() {
-      const racine = $("#salle");
-      salle = window.Salle(racine, liste(etat.col), { lienAchat, ouvrir: (o, img) => { nommer(img); etat.retour = o.slug } });
+      const racine = $("#salle"), L = liste(etat.col), depart = etat.retour ? L.findIndex(o => o.slug === etat.retour) : -1;
+      salle = window.Salle(racine, L, { lienAchat, prix, statut, depart, ouvrir: (o, img) => { nommer(img); etat.retour = o.slug } });
       majCollection(false); majGrille();
     },
     contact(sig) {
@@ -377,7 +380,12 @@
   function reveler() {
     io && io.disconnect();
     if (reduit || !("IntersectionObserver" in window)) return;
-    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target) } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; el.classList.add("vu"); io.unobserve(el);
+      // Le masque de la montée s’arrête au bord du titre : on le retire une fois la montée finie, pour que les accents restent entiers
+      if (el.classList.contains("rv-titre")) { const fini = () => el.classList.add("fini"); el.addEventListener("transitionend", fini, { once: true }); setTimeout(fini, 1500) }
+    }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
     const h = innerHeight;
     $$("[data-rv],[data-rv-titre]", vue).forEach(el => {
       if (el.getBoundingClientRect().top < h * .92) return; // déjà visible : on ne cache rien
@@ -385,8 +393,57 @@
     });
   }
 
+  /* ---------- Titres : tenir dans la largeur, accents dégagés ----------
+     1. Un mot plus large que son bloc (police de secours plus large qu’Archivo, très petit écran) :
+        la taille baisse juste ce qu’il faut, au lieu de couper le mot en deux.
+     2. Un titre serré sur plusieurs lignes qui porte une capitale accentuée : l’interligne s’ouvre
+        légèrement pour que l’accent ne touche pas la ligne du dessus (« CULOTTÉ » sous « COLLECTIF »). */
+  const TITRES = ".geant,.h1,.h2,.h3,.carte__titre,.onglet,.pied__nom,.ligne-oeuvre strong";
+  const ACCENTUEES = /[ÀÁÂÄÈÉÊËÌÍÎÏÒÓÔÖÙÚÛÜŸÇ]/;
+  function ajuster() {
+    const els = $$(TITRES).filter(el => !el.closest("dialog:not([open]),.porte__mot"));
+    els.forEach(el => { el.style.fontSize = el.style.lineHeight = ""; el.style.overflowWrap = "normal" });
+    const k = els.map(el => {
+      let r = 1;
+      (el.matches(".accueil-hero__nom") ? $$(".ligne>span", el) : [el]).forEach(c => { const cw = c.clientWidth, sw = c.scrollWidth; if (cw && sw > cw + 1) r = Math.min(r, cw / sw) });
+      return r < 1 ? parseFloat(getComputedStyle(el).fontSize) * r * .97 : 0;
+    });
+    els.forEach((el, i) => { el.style.overflowWrap = ""; if (k[i]) el.style.fontSize = k[i].toFixed(1) + "px" });
+    const aerer = els.map(el => { const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight); return lh / parseFloat(cs.fontSize) < .9 && el.clientHeight > lh * 1.5 && ACCENTUEES.test(el.textContent.toUpperCase()) });
+    els.forEach((el, i) => { if (aerer[i]) el.style.lineHeight = ".91" });
+  }
+  let largeur = innerWidth, tAj = 0;
+  addEventListener("resize", () => { if (innerWidth === largeur) return; largeur = innerWidth; clearTimeout(tAj); tAj = setTimeout(ajuster, 120) });
+  if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => ajuster()); document.fonts.ready.then(() => ajuster()) }
+
+  /* ---------- Mémoire du défilement : le retour arrière revient là où l’on était ---------- */
+  try { history.scrollRestoration = "manual" } catch (e) {}
+  let tMem = 0;
+  function memoriser() { clearTimeout(tMem); try { history.replaceState(Object.assign({}, history.state, { y: Math.round(scrollY) }), "") } catch (e) {} }
+  addEventListener("scroll", () => { clearTimeout(tMem); tMem = setTimeout(memoriser, 200) }, { passive: true });
+
+  /* ---------- Description de chaque page (moteurs de recherche, partage) ---------- */
+  const META = $('meta[name="description"]'), META_ACCUEIL = META.content;
+  const court = (t, n = 158) => t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…";
+  function description(r) {
+    if (r.name === "oeuvre") { const o = parSlug.get(r.slug); return court(`${o.titre} (${o.technique}, ${o.dimensions}), œuvre originale de Cynthia Rimo. ${o.description}`) }
+    return court({
+      accueil: META_ACCUEIL,
+      oeuvres: `Les ${OEUVRES.length} œuvres originales de Cynthia Rimo : collections, salle d’exposition, prix, techniques, formats et disponibilités.`,
+      collectif: `Collectif Culotté, présidé par ${D.collectif.presidente}. ${D.collectif.presentation}`,
+      lempreinte: `L’Empreinte – Art Gallery, ${D.galerie.adresse.join(", ")} : manifeste, reportage du vernissage, artistes exposés, horaires et visite.`,
+      contact: "Contacter Cynthia Rimo et L’Empreinte – Art Gallery à Valbonne : téléphone, e-mail, WhatsApp, Instagram, adresse et horaires.",
+    }[r.name] || META_ACCUEIL);
+  }
+
   /* ---------- Transitions partagées (View Transitions) ---------- */
   function nommer(img) { $$("[data-vt-nom]").forEach(x => { x.style.viewTransitionName = ""; x.removeAttribute("data-vt-nom") }); if (img) { img.style.viewTransitionName = "oeuvre-visuel"; img.setAttribute("data-vt-nom", "") } }
+  function nommerRetour() {
+    if (!etat.retour) return;
+    const visible = el => { if (!el) return false; const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight };
+    const g = $(`#grille [data-slug="${etat.retour}"] img`), s = $(".toile[aria-current=true] img");
+    nommer(visible(g) ? g : visible(s) ? s : null);
+  }
 
   /* ---------- Routeur ---------- */
   const ANCIENNES = { manifeste: ["lempreinte", "manifeste"], artiste: ["accueil", "artiste"], portfolio: ["oeuvres", "boutique"], trouver: ["oeuvres", "boutique"], galerie: ["oeuvres"], visiter: ["lempreinte", "visite"], evenements: ["lempreinte", "vernissage"], vernissages: ["lempreinte", "vernissage"] };
@@ -405,18 +462,22 @@
     if (r.name === "oeuvre") { const o = parSlug.get(r.slug); return o.titre + " · Cynthia Rimo" }
     return { accueil: "Cynthia Rimo", oeuvres: "Les œuvres · Cynthia Rimo", collectif: "Collectif Culotté · Cynthia Rimo", lempreinte: "L’Empreinte – Art Gallery, Valbonne", contact: "Contact · Cynthia Rimo" }[r.name];
   }
-  let actuelle = null;
+  let actuelle = null, ici = location.hash, avant = null;
   function afficher(r, premiere) {
+    // Position mémorisée de cette entrée d’historique : retour arrière / avant, rechargement
+    const y = history.state && typeof history.state.y === "number" ? history.state.y : 0;
     const changer = () => {
       salle && salle.detruire(); salle = null; vueAC && vueAC.abort(); vueAC = new AbortController();
       const th = THEMES[r.name]; document.body.dataset.theme = th; $('meta[name="theme-color"]').content = COULEURS[th];
       vue.innerHTML = VUES[r.name](r);
-      document.title = titre(r);
+      document.title = titre(r); META.content = description(r);
       $$(".nav a").forEach(a => { if (a.dataset.route === (r.name === "oeuvre" ? "oeuvres" : r.name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current") });
-      if (r.section) { const cible = document.getElementById(r.section); scrollTo(0, cible ? cible.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) : 0) } else scrollTo(0, 0);
       (INIT[r.name] || (() => {}))(vueAC.signal);
       if (r.name !== "oeuvres") etat.retour = r.name === "oeuvre" ? r.slug : null;
       $$("[data-rail-liste]", vue).forEach(rail);
+      ajuster();
+      if (r.section) { const cible = document.getElementById(r.section); scrollTo(0, cible ? cible.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) : 0) } else scrollTo(0, y);
+      if (r.name === "oeuvres") nommerRetour();
       majTete();
       reveler();
       if (!premiere) { const h1 = $("h1", vue); h1 && h1.focus({ preventScroll: true }) }
@@ -424,12 +485,14 @@
     fermerTout();
     if (!premiere && document.startViewTransition && !reduit) {
       const t = document.startViewTransition(changer);
-      t.finished.finally(() => { if (r.name !== "oeuvres") nommer(null) });
+      t.ready.catch(() => {}); // transition sautée (navigation très rapide) : ce n’est pas une erreur
+      t.updateCallbackDone.catch(e => console.error(e));
+      t.finished.catch(() => {}).then(() => { if (r.name !== "oeuvres") nommer(null) });
     } else changer();
     actuelle = r;
   }
-  function naviguer() { const r = lireRoute(); if (!r) return; afficher(r, !actuelle) }
-  addEventListener("hashchange", naviguer);
+  function naviguer() { const r = lireRoute(); if (!r) return; avant = ici; ici = location.hash; afficher(r, !actuelle) }
+  addEventListener("hashchange", () => { clearTimeout(tMem); naviguer() });
 
   /* ---------- Rails (glisser à la souris, flèches) ---------- */
   function rail(el) {
@@ -446,15 +509,24 @@
   /* ---------- En-tête, menu, tiroirs ---------- */
   function majTete() { tete.classList.toggle("defile", scrollY > 24) }
   let qT = 0; addEventListener("scroll", () => { if (!qT) qT = requestAnimationFrame(() => { qT = 0; majTete() }) }, { passive: true });
-  const menu = $("#menu"), btnMenu = $("#btn-menu"), voile = $("#voile");
-  function ouvrirMenu(o) { menu.classList.toggle("ouvert", o); menu.inert = !o; btnMenu.setAttribute("aria-expanded", String(o)); document.documentElement.style.overflow = o ? "hidden" : ""; if (o) menu.querySelector("a").focus({ preventScroll: true }) }
+  const menu = $("#menu"), btnMenu = $("#btn-menu"), voile = $("#voile"), lienSkip = $(".skip"), pied = $("#pied");
+  // Panneau ouvert : le reste de la page devient inerte (ni clic, ni tabulation, ni lecteur d’écran)
+  function majFond() {
+    const plein = ["zoom", "visionneuse"].some(id => document.getElementById(id).classList.contains("ouvert")) || !!$(".tiroir.ouvert");
+    const fond = plein || menu.classList.contains("ouvert");
+    [lienSkip, vue, pied].forEach(el => { el.inert = fond });
+    tete.inert = plein;
+  }
+  function ouvrirMenu(o) { menu.classList.toggle("ouvert", o); menu.inert = !o; btnMenu.setAttribute("aria-expanded", String(o)); document.documentElement.style.overflow = o ? "hidden" : ""; majFond(); if (o) menu.querySelector("a").focus({ preventScroll: true }) }
   btnMenu.addEventListener("click", () => ouvrirMenu(!menu.classList.contains("ouvert")));
   function tiroir(id, o) {
-    const t = $("#" + id), btn = $(`[aria-controls="${id}"]`);
+    const t = $("#" + id), btn = $(`[aria-controls="${id}"]`), avaitFocus = t.contains(document.activeElement);
     $$(".tiroir.ouvert").forEach(x => { if (x !== t) { x.classList.remove("ouvert"); x.inert = true } });
     t.classList.toggle("ouvert", o); t.inert = !o; btn && btn.setAttribute("aria-expanded", String(o));
     voile.classList.toggle("ouvert", o); document.documentElement.style.overflow = o ? "hidden" : "";
+    majFond();
     if (o) { const f = t.querySelector("[data-fermer]"); f && f.focus({ preventScroll: true }) }
+    else if (avaitFocus && btn && !btn.hidden) btn.focus({ preventScroll: true }); // le focus revient au bouton qui l’a ouvert
   }
   function fermerTout() {
     ouvrirMenu(false);
@@ -471,10 +543,10 @@
   let zOuvreur = null, zTire = null;
   function ouvrirZoom(o, depuis) {
     zOuvreur = depuis; zImg.src = o.image.src; zImg.alt = o.image.alt; zoom.classList.remove("grossi");
-    zoom.classList.add("ouvert"); zoom.inert = false; document.documentElement.style.overflow = "hidden";
+    zoom.classList.add("ouvert"); zoom.inert = false; document.documentElement.style.overflow = "hidden"; majFond();
     zoom.querySelector(".zoom__fermer").focus({ preventScroll: true });
   }
-  function fermerZoom() { if (!zoom.classList.contains("ouvert")) return; zoom.classList.remove("ouvert", "grossi"); zoom.inert = true; document.documentElement.style.overflow = ""; zOuvreur && zOuvreur.focus({ preventScroll: true }) }
+  function fermerZoom() { if (!zoom.classList.contains("ouvert")) return; zoom.classList.remove("ouvert", "grossi"); zoom.inert = true; document.documentElement.style.overflow = ""; majFond(); zOuvreur && zOuvreur.focus({ preventScroll: true }) }
   const origine = e => { const r = zImg.getBoundingClientRect(); zImg.style.setProperty("--ox", Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + "%"); zImg.style.setProperty("--oy", Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)) + "%") };
   zoom.addEventListener("click", e => { if (e.target.closest(".zoom__fermer")) return fermerZoom(); if (zTire && zTire.bouge) return; if (!zoom.classList.contains("grossi")) origine(e); zoom.classList.toggle("grossi") });
   zoom.addEventListener("pointermove", e => { if (!zoom.classList.contains("grossi")) return; if (e.pointerType === "mouse") return origine(e); if (zTire) { const dx = e.clientX - zTire.x, dy = e.clientY - zTire.y; if (Math.abs(dx) + Math.abs(dy) > 6) zTire.bouge = true; zImg.style.setProperty("--ox", Math.max(0, Math.min(100, zTire.ox - dx / 3)) + "%"); zImg.style.setProperty("--oy", Math.max(0, Math.min(100, zTire.oy - dy / 3)) + "%") } });
@@ -486,8 +558,8 @@
   const vis = $("#visionneuse"), vImg = vis.querySelector("img"), vCap = vis.querySelector("figcaption"), vNum = vis.querySelector(".visionneuse__bas span");
   let vI = 0, vOuvreur = null, vX = 0;
   function montrer(i) { vI = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[vI]; vImg.style.opacity = 0; vImg.onload = () => vImg.style.opacity = 1; vImg.src = p.src; vImg.alt = p.alt; vCap.textContent = p.caption; vNum.textContent = pad(vI + 1) + " / " + pad(PHOTOS.length); [1, -1].forEach(d => { (new Image()).src = PHOTOS[(vI + d + PHOTOS.length) % PHOTOS.length].src }) }
-  function ouvrirVisionneuse(i, depuis) { vOuvreur = depuis; montrer(i); vis.classList.add("ouvert"); vis.inert = false; document.documentElement.style.overflow = "hidden"; vis.querySelector(".visionneuse__fermer").focus({ preventScroll: true }) }
-  function fermerVisionneuse() { if (!vis.classList.contains("ouvert")) return; vis.classList.remove("ouvert"); vis.inert = true; document.documentElement.style.overflow = ""; vOuvreur && vOuvreur.focus({ preventScroll: true }) }
+  function ouvrirVisionneuse(i, depuis) { vOuvreur = depuis; montrer(i); vis.classList.add("ouvert"); vis.inert = false; document.documentElement.style.overflow = "hidden"; majFond(); vis.querySelector(".visionneuse__fermer").focus({ preventScroll: true }) }
+  function fermerVisionneuse() { if (!vis.classList.contains("ouvert")) return; vis.classList.remove("ouvert"); vis.inert = true; document.documentElement.style.overflow = ""; majFond(); vOuvreur && vOuvreur.focus({ preventScroll: true }) }
   vis.addEventListener("click", e => { const p = e.target.closest("[data-pas]"); if (p) return montrer(vI + +p.dataset.pas); if (e.target.closest(".visionneuse__fermer") || e.target === vis) fermerVisionneuse() });
   vis.addEventListener("pointerdown", e => vX = e.clientX);
   vis.addEventListener("pointerup", e => { const dx = e.clientX - vX; if (Math.abs(dx) > 50 && !e.target.closest("button")) montrer(vI + (dx < 0 ? 1 : -1)) });
@@ -513,6 +585,7 @@
   document.addEventListener("click", async e => {
     const t = e.target;
     const skip = t.closest("[data-skip]"); if (skip) { e.preventDefault(); const h = $("h1", vue) || vue; h.focus(); return }
+    if (t.closest('a[href^="#"]')) memoriser();
     const c = t.closest("[data-coeur]"); if (c) { e.preventDefault(); basculerSelection(c.dataset.coeur); return }
     const ret = t.closest("[data-retirer]"); if (ret) { basculerSelection(ret.dataset.retirer); return }
     const achat = t.closest("[data-achat]");
@@ -524,8 +597,8 @@
       return;
     }
     const lg = t.closest("[data-ligne]"); if (lg) { try { await B.retirer(lg.dataset.ligne) } catch (err) { toast(err.message) } return }
-    if (t.closest("[data-payer]")) { B.payer(); return }
-    const cr = t.closest("[data-creation]"); if (cr) { etat.contact = { sujet: "creation", oeuvre: cr.dataset.creation }; location.hash = "contact"; return }
+    const pay = t.closest("[data-payer]"); if (pay) { pay.setAttribute("aria-disabled", "true"); try { await B.payer() } catch (err) { toast(err.message) } finally { pay.removeAttribute("aria-disabled") } return }
+    const cr = t.closest("[data-creation]"); if (cr) { etat.contact = { sujet: "creation", oeuvre: cr.dataset.creation }; memoriser(); location.hash = "contact"; return }
     const su = t.closest("a[data-sujet]"); if (su) { etat.contact = { sujet: su.dataset.sujet } }
     const z = t.closest("[data-zoom]"); if (z) { ouvrirZoom(parSlug.get(z.dataset.zoom), z); return }
     const cm = t.closest("[data-chez-moi]"); if (cm) { chezMoi(parSlug.get(cm.dataset.chezMoi)); return }
@@ -536,7 +609,8 @@
     const puce = t.closest("#filtres [data-g]"); if (puce) { etat.F[puce.dataset.g] = puce.dataset.v; $$(`#filtres [data-g="${puce.dataset.g}"]`).forEach(x => x.setAttribute("aria-pressed", String(x === puce))); majGrille(); return }
     const vt = t.closest("a[data-vt]"); if (vt) { nommer(vt.querySelector("img")); return }
     const vs = t.closest("a[data-vt-salle]"); if (vs) { const im = $(".toile[aria-current=true] img"); im && nommer(im); return }
-    const rt = t.closest("a[data-retour]"); if (rt) { etat.retour = rt.dataset.retour; return }
+    // « Les œuvres » depuis une fiche ouverte depuis la galerie : vrai retour arrière (même position, même œuvre)
+    const rt = t.closest("a[data-retour]"); if (rt) { etat.retour = rt.dataset.retour; if (avant === rt.getAttribute("href")) { e.preventDefault(); history.back() } return }
     if (t.closest("[data-fermer]") && t.closest(".tiroir")) { tiroir(t.closest(".tiroir").id, false); return }
     if (t.closest(".menu a")) ouvrirMenu(false);
   });

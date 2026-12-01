@@ -26,6 +26,8 @@ Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `
 
   La couleur indique où l’on se trouve, jusque dans le menu.
 - **Deux familles de caractères.** Archivo, de l’étroit monumental (titres) au texte courant, et Bodoni Moda en italique (la voix, les mots de l’artiste).
+  - Si Archivo ne se charge pas, les titres prennent une police étroite du système et leur taille s’ajuste pour qu’aucun mot ne soit coupé.
+  - Sur les titres de plusieurs lignes, l’interligne s’ouvre juste assez pour que les accents (« CULOTTÉ ») ne touchent pas la ligne du dessus.
 - **La signature : le timbre.** Les œuvres de la boutique sont présentées comme des timbres aux bords dentelés. C’est un clin d’œil à ses collages de timbres, à la collection « Affranchie » et à *L’Empreinte*. Une œuvre vendue reçoit un tampon postal « Vendu ».
 - **Mouvement.** Deux courbes pour tout le site. Toutes les animations ne jouent qu’une fois :
   - entrée du nom et de la toile ;
@@ -96,6 +98,12 @@ Une fois connecté :
 - les commandes se gèrent dans l’admin Shopify.
 
 Fichiers concernés : `assets/js/shop-config.js` (configuration) et `assets/js/shop.js` (Storefront API : produits, panier, paiement).
+
+## Mise en ligne
+
+- Le site se publie tel quel (GitHub Pages, Netlify, tout hébergeur statique) : aucune compilation.
+- Une fois l’adresse définitive connue, remplacer dans `index.html` le chemin relatif de `og:image` par l’adresse complète (`https://…/assets/img/site/couverture.webp`) : les réseaux sociaux l’exigent pour afficher l’aperçu.
+- Le retour arrière du navigateur ramène à la position quittée (la grille, la salle sur l’œuvre consultée).
 
 ## Vérifications (`outils/verifier.cjs`)
 

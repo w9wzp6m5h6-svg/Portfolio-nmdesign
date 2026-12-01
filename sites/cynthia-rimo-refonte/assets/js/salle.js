@@ -2,7 +2,8 @@
    Anneau (16 œuvres) ou arc (petite collection), ressort critique sans rebond,
    glisser + inertie, molette, clavier. Toutes les œuvres ont le même poids visuel
    et partagent une ligne des regards ; l’horizon passe sous les œuvres.
-   Salle(racine, oeuvres, { lienAchat(o), ouvrir(o, img) }) → { definir(oeuvres), detruire() } */
+   Salle(racine, oeuvres, { lienAchat(o), prix(o), statut(o), depart, ouvrir(o, img) }) → { definir(oeuvres), versIndice(i), detruire() }
+   prix et statut viennent de Shopify quand la boutique est connectée, sinon de data.js. */
 (function () {
   "use strict";
   const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,6 +17,7 @@
     const barre = racine.querySelector(".salle__progres i");
     const c = s => cartel.querySelector(`[data-c='${s}']`);
     const mobile = matchMedia("(max-width:800px)");
+    const prixDe = o => options.prix ? options.prix(o) : o.prix, statutDe = o => options.statut ? options.statut(o) : o.statut;
     let T = [], liste = [], n = 0, places = 10, anneau = true, angle = 36;
     let W = 0, H = 0, pas = 300, pos = 0, cible = 0, vit = 0, raf = 0, dernier = 0, courant = -1, tire = null, bouge = false, histo = [], intro = false;
 
@@ -25,7 +27,7 @@
       T = liste.map((o, i) => {
         const a = document.createElement("a");
         a.className = "toile"; a.href = "#oeuvre-" + o.slug; a.dataset.i = i; a.draggable = false;
-        a.setAttribute("aria-label", "Voir " + o.titre + ", " + o.prix);
+        a.setAttribute("aria-label", "Voir " + o.titre + ", " + (statutDe(o) === "vendu" ? "vendu" : prixDe(o)));
         const im = new Image(); im.src = o.image.vignette; im.alt = ""; im.decoding = "async"; im.draggable = false;
         const brume = document.createElement("i"); brume.className = "toile__brume";
         a.append(im, brume); scene.append(a);
@@ -84,7 +86,7 @@
       c("num").textContent = pad(i + 1) + " / " + pad(n);
       c("titre").textContent = o.titre;
       c("meta").textContent = o.dimensions + " · " + o.technique;
-      c("prix").textContent = o.statut === "vendu" ? "Vendu" : o.prix;
+      c("prix").textContent = statutDe(o) === "vendu" ? "Vendu" : prixDe(o);
       const voir = c("voir"); voir.href = "#oeuvre-" + o.slug;
       const achat = c("achat"), lien = options.lienAchat(o);
       achat.hidden = !lien; if (lien) { achat.textContent = lien.label; if (lien.href) { achat.href = lien.href; achat.target = "_blank"; achat.rel = "noopener" } else { achat.removeAttribute("href"); achat.removeAttribute("target") } achat.dataset.slug = o.slug }
@@ -159,12 +161,14 @@
     io && io.observe(racine);
 
     construire(oeuvres);
+    // Retour depuis une fiche : la salle s’ouvre directement sur l’œuvre quittée
+    if (options.depart > 0 && options.depart < n) { intro = true; pos = cible = options.depart; dessiner(); hud(true) }
 
     return {
       definir(nouvelles) {
         if (reduit) { construire(nouvelles); return }
         racine.classList.add("change");
-        setTimeout(() => { construire(nouvelles); pos = anneau ? -1 : -.6; dessiner(); requestAnimationFrame(() => { racine.classList.remove("change"); reveil() }) }, 260);
+        setTimeout(() => { if (ac.signal.aborted) return; construire(nouvelles); pos = anneau ? -1 : -.6; dessiner(); requestAnimationFrame(() => { racine.classList.remove("change"); reveil() }) }, 260);
       },
       versIndice,
       detruire() { ac.abort(); io && io.disconnect(); cancelAnimationFrame(raf) },
