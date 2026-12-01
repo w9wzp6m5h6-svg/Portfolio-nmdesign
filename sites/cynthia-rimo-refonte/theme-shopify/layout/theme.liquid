@@ -142,6 +142,7 @@
 {%- if spa %}
 {{ content_for_layout }}
 {%- endif %}
+{% render 'cr-images' %}
 <script src="{{ 'data.js' | asset_url }}"></script>
 <script src="{{ 'theme-donnees.js' | asset_url }}"></script>
 <script src="{{ 'shop-theme.js' | asset_url }}"></script>

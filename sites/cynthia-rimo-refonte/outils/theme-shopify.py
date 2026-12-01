@@ -5,7 +5,8 @@
    tels quels dans theme-shopify/assets (Shopify n’accepte pas de sous-dossier : les images y sont à plat),
    et le corps de index.html est recopié dans layout/theme.liquid entre DEBUT_CORPS et FIN_CORPS.
    Fichiers propres au thème, écrits à la main : layout/, templates/, config/, locales/,
-   assets/shop-theme.js (panier Shopify), assets/theme-donnees.js (adresses des images), assets/pages-shopify.css."""
+   assets/shop-theme.js (panier Shopify), assets/theme-donnees.js (adresses des images), assets/pages-shopify.css.
+   Généré : snippets/cr-images.liquid (adresse Shopify de chaque image)."""
 import pathlib, re, shutil, sys, zipfile
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
@@ -21,6 +22,13 @@ for img in sorted((ICI / "assets/img").rglob("*")):
         if img.name in noms: sys.exit(f"Deux images portent le même nom : {img} et {noms[img.name]}")
         noms[img.name] = img
         shutil.copy2(img, A / img.name)
+
+# Adresses exactes des images, données par Shopify (asset_url) : snippets/cr-images.liquid
+(THEME / "snippets").mkdir(exist_ok=True)
+lignes = ",\n".join(f"  {n!r}: {{{{ {n!r} | asset_url | json }}}}".replace("'", '"', 2) for n in sorted(noms))
+(THEME / "snippets/cr-images.liquid").write_text(
+    "{%- comment -%} Généré par outils/theme-shopify.py : adresse de chaque image du site sur le CDN de Shopify. {%- endcomment -%}\n"
+    "<script>window.CR_IMAGES = {\n" + lignes + "\n};</script>\n", encoding="utf-8")
 
 # 2. Corps de la page : celui de index.html, avec le contenu des pages Shopify dans <main>
 html = (ICI / "index.html").read_text(encoding="utf-8")
