@@ -16,7 +16,7 @@ const KEYS = EV.key.map((e) => (typeof e === 'number' ? e : e.t)).filter((x) => 
 const CLICKS = EV.click.map((e) => (typeof e === 'number' ? e : e.t)).filter((x) => x >= T0 && x < T1);
 const T_PEN = CLICKS[0] ?? T0 + 0.79, T_CLOSE = CLICKS[2] ?? T_PEN + 6 * E8 / 2;
 const ANCHOR = NM_POINTS.map((_, i) => T_PEN + (i * (T_CLOSE - T_PEN)) / (NM_POINTS.length - 1));
-const T_GLITCH = T0 + 0.75 * (T1 - T0), T_SWAP = T1 - 0.32;
+const T_GLITCH = T0 + 0.75 * (T1 - T0), T_SWAP = T1 - E8;     // grésillement sur les craquements, bascule sur la dernière croche
 const CODE = [
   'uniform float uBeat;      // 152 bpm',
   'vec3 glow(vec2 uv){',
