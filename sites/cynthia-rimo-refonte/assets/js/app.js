@@ -279,7 +279,7 @@
       const DEFAUT = [{ forme: "grand", col: "1 / span 7", mcol: "1 / -1", ratio: "3 / 2" }, { forme: "moyen", col: "8 / -1", dec: "clamp(48px, 10vw, 160px)", mcol: "2 / -1", ratio: "4 / 3" }];
       let k = 0;
       const photo = ph => {
-        const i = k++, c = CADRAGES[ph.src.split("/").pop()] || DEFAUT[i % 2], grande = c.forme !== "detail";
+        const i = k++, c = CADRAGES[ph.src.split("/").pop().split("?")[0]] || DEFAUT[i % 2], grande = c.forme !== "detail";
         const style = [c.col && "--col:" + c.col, c.mcol && "--mcol:" + c.mcol, c.dec && "--dec:" + c.dec, "--ratio:" + c.ratio, "--mratio:" + (c.mratio || c.ratio), "--pos:" + (c.pos || "50% 50%")].filter(Boolean).join(";");
         return `<figure class="ph ph--${c.forme}" style="${style}"${c.forme === "plein" ? " data-profondeur" : ""}>
           <button class="ph__cadre" type="button" data-photo="${i}" aria-label="Agrandir la photographie ${pad(i + 1)} : ${esc(ph.alt)}"><span class="ph__prof"><img src="${grande ? ph.src : ph.vignette}" alt="${esc(ph.alt)}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"></span></button>
