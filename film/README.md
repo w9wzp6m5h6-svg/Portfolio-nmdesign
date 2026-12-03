@@ -10,7 +10,7 @@ mesure de demi-tempo dure 3,158 s et le drop tombe à **0:09,474**.
 > **À publier avec « Headlines » ajouté dans Instagram** : `06_export/NM-DESIGN_Creative-Universe_V02_1080x1920_IG_SFX-seuls.mp4`
 > (sound design seul, sans musique, voir « Poser Headlines » plus bas)
 > **Master** : `06_export/NM-DESIGN_Creative-Universe_V02_1080x1920.mp4` (CRF 16, archive).
-> H.264 High 4.2, débit plafonné à 20 Mb/s pour les versions IG, AAC 320 kb/s, *faststart*.
+> H.264 High 4.2, 57,0 s, ~18,5 Mb/s pour les versions IG, AAC 320 kb/s 48 kHz, *faststart*. Version A : −13,9 LUFS, crête −2,2 dBFS.
 
 ## V2.1 — Déroulé et points de synchro
 
@@ -37,7 +37,7 @@ Pas de slogan publicitaire : la signature dit « il y a une suite ».
 Deux versions de la même image sont donc livrées :
 
 - **Version A : beat original, même humeur.** Rap mélodique de nuit en fa♯ mineur, 152 BPM en demi-tempo, avec 808, pads, cloches et voix synthétique. Il est composé pour ce film (`03_audio/score_v2.py`), donc il est **publiable et exploitable commercialement**.
-- **Version B : sound design seul.** Impacts, ambiances, pas, clavier, obturateurs, vinyle et CRT, à −18 LUFS et sans musique. Elle sert à ajouter « Headlines » dans Instagram.
+- **Version B : sound design seul.** Impacts, ambiances, pas, clavier, obturateurs, vinyle et CRT, à ≈ −17 LUFS (laisse de la place à la musique) et sans musique. Elle sert à ajouter « Headlines » dans Instagram.
 
 ### Poser « Headlines » sur la version B (2 minutes)
 
