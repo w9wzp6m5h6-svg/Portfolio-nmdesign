@@ -37,7 +37,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok(!missing.length, `liens d’origine (WhatsApp, e-mail, téléphone, Instagram, Facebook, Maps) présents : ${orig.size - missing.length}/${orig.size}` + (missing.length ? ' manquants: ' + missing.join(' | ') : ''));
 
   // 3. Texts carried over (manifesto, bio, reportage captions, hours, footer)
-  const texts = [...X.manifesto.lines.map(l => l.text.replace(/\n/g, ' ')), ...X.artist.paragraphs, X.artist.tagline, X.events.note.text, ...X.events.chapters.filter(c => c.n !== '04').flatMap(c => [c.title, c.text, ...c.photos.map(ph => ph.caption)]) /* chapitre 04 « Les souvenirs » retiré à la demande (3 déc. 2026) */, X.events.end.sign, X.vernissages.text, X.footer, ...X.visit.hours.map(h => h.hours)];
+  const texts = [...X.manifesto.lines.map(l => l.text.replace(/\n/g, ' ')), ...X.artist.paragraphs, X.artist.tagline, X.events.note.text, ...X.events.chapters.filter(c => c.n !== '04').flatMap(c => [c.title, c.text, ...c.photos.filter(ph => !/vernissage\/0[36]\.webp$/.test(ph.src)).map(ph => ph.caption)]) /* retirés à la demande (3 déc. 2026) : le chapitre 04 « Les souvenirs » et les photographies 03 (la sculpture floue) et 06 (la femme au chapeau rouge) */, X.events.end.sign, X.vernissages.text, X.footer, ...X.visit.hours.map(h => h.hours)];
   const all = [];
   for (const r of ['accueil', 'lempreinte']) { await go(r, 400); all.push(await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' ')); return c.textContent.replace(/\s+/g, ' ') })) }
   const corpus = all.join(' ');
@@ -90,9 +90,9 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok((await p.textContent('#compte')) === '5 œuvres sur 16', 'filtre prix > 800 € : 5 œuvres (comme l’original)');
   await p.click('#filtres [data-g=p][data-v=all]');
   await go('lempreinte', 1500); await p.click('[data-photo="4"]'); await p.waitForTimeout(800); await p.screenshot({ path: out + '-visionneuse.png' });
-  ok((await p.textContent('#visionneuse .visionneuse__bas span')) === '05 / 14', 'L’Empreinte : visionneuse des photos du vernissage (05 / 14)');
+  ok((await p.textContent('#visionneuse .visionneuse__bas span')) === '05 / 12', 'L’Empreinte : visionneuse des photos du vernissage (05 / 12)');
   await p.keyboard.press('ArrowRight'); await p.waitForTimeout(400);
-  ok((await p.textContent('#visionneuse .visionneuse__bas span')) === '06 / 14', 'visionneuse : flèche clavier');
+  ok((await p.textContent('#visionneuse .visionneuse__bas span')) === '06 / 12', 'visionneuse : flèche clavier');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.getElementById('btn-panier').hidden), 'Shopify non configuré : aucun panier affiché, aucun appel réseau');
   await p.close();

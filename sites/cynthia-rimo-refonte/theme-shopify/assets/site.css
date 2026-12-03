@@ -355,49 +355,7 @@ ul{list-style:none;padding:0}
 .a-venir{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--discret)}
 .a-venir::before{content:"";width:22px;height:1.5px;background:currentColor}
 
-/* L’EMPREINTE ------------------------------------------------------------ */
-.emp-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--tete) + 40px);padding-bottom:clamp(48px,6vw,96px);overflow:hidden;isolation:isolate}
-.emp-hero__photo{position:absolute;inset:0;z-index:-2}
-.emp-hero__photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:respire 2.4s var(--sortie) both}
-.emp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,11,.6),rgba(14,12,11,.1) 30%,rgba(14,12,11,.55) 62%,var(--nuit))}
-.emp-hero__logo{width:clamp(130px,13vw,200px);margin-bottom:clamp(22px,3vw,40px);mix-blend-mode:lighten;animation:apparait 1.2s .3s var(--douce) both}
-.emp-hero .h1 .voix{display:block;font-size:.5em;line-height:1.1;color:var(--or)}
-.emp-hero__pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(24px,3vw,40px)}
-@keyframes respire{from{opacity:0;transform:scale(1.12)}}
-.manifeste{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:clamp(18px,2.4vw,34px)}
-.manifeste>.label{grid-column:1/-1;margin-bottom:12px}
-.manifeste .h2{grid-column:1/span 11;max-width:15em;font-size:clamp(36px,5.2vw,88px);line-height:.92}
-.manifeste .lead{grid-column:6/span 6;color:var(--texte-2);white-space:pre-line}
-.manifeste .lead+.h2{margin-top:clamp(24px,4vw,64px)}
-.reportage-note{max-width:34em;margin-top:24px;font:italic 400 clamp(22px,2.4vw,34px)/1.4 var(--serif);color:var(--texte)}
-.chapitre{padding-top:clamp(80px,10vw,150px)}
-.chapitre__tete{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(18px,3vw,48px);align-items:end;margin-bottom:clamp(30px,4vw,64px)}
-.chapitre__n{font:800 clamp(84px,13vw,220px)/.78 var(--etroit);font-stretch:62%;color:transparent;-webkit-text-stroke:1.2px var(--or)}
-.chapitre__tete .label{color:var(--or);margin-bottom:10px}
-.chapitre__texte{max-width:36em;margin-top:14px;font:italic 400 clamp(19px,1.9vw,26px)/1.48 var(--serif);color:var(--texte-2)}
-.photos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,3vw,44px);align-items:start}
-.photo{grid-column:var(--c);grid-row:var(--r,auto);margin-top:var(--mt,0)}
-.photo button{display:block;width:100%;aspect-ratio:var(--ar);overflow:hidden;background:#1a1512;cursor:zoom-in}
-.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--sortie)}
-@media(hover:hover){.photo button:hover img{transform:scale(1.035)}}
-.photo figcaption{max-width:30em;margin-top:14px;font:italic 400 clamp(16px,1.25vw,19px)/1.5 var(--serif);color:var(--texte-2)}
-.photo figcaption::before{content:"";display:inline-block;width:22px;height:1px;margin-right:10px;vertical-align:middle;background:var(--or)}
-.liste-artistes{display:grid;gap:0;border-top:1px solid var(--trait-2)}
-.liste-artistes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--trait-2)}
-.liste-artistes .h3{font-size:clamp(30px,3.4vw,54px)}
-.horaires{width:100%;max-width:560px;border-collapse:collapse;font-size:16px}
-.horaires td{padding:13px 0;border-bottom:1px solid var(--trait);color:var(--texte-2)}
-.horaires tr:first-child td{border-top:1px solid var(--trait)}
-.horaires td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.horaires .ferme td:last-child{color:var(--accent-txt)}
-[data-theme=nuit] .horaires .ferme td:last-child{color:#ef8b80}
-.horaires .aujourdhui td{color:var(--texte);font-weight:600}
-.horaires .aujourdhui td:first-child::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(210,174,105,.25);vertical-align:.12em}
-.visite{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:36px}
-.visite>:first-child{grid-column:1/span 5}
-.visite>:last-child{grid-column:7/-1}
-.visite address{margin:18px 0 30px;font-style:normal;font-size:clamp(26px,2.6vw,40px);line-height:1.2}
-.reseaux{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* L’EMPREINTE : voir « L’EMPREINTE — carnet de vernissage », en fin de fichier */
 
 /* CONTACT ---------------------------------------------------------------- */
 .contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:56px;padding-bottom:var(--sec)}
@@ -536,11 +494,6 @@ legend{margin-bottom:14px;padding:0}
   .fiche__dl{column-gap:22px}
   .sommaire__item{grid-column:1/-1;padding-right:0!important}
   .collectif-hero__pied>:first-child,.collectif-hero__pied>:last-child{grid-column:1/-1}
-  .manifeste{display:flex;flex-direction:column;align-items:flex-start}
-  .chapitre__tete{grid-template-columns:1fr;row-gap:6px}
-  .photos{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .photo{grid-column:var(--mc);grid-row:auto;margin-top:0}
-  .visite>:first-child,.visite>:last-child{grid-column:1/-1}
   .contact__envoi .btn{flex:1 1 100%}
   .pied__col{grid-column:1/-1}
   .tiroir{width:100vw}
@@ -565,4 +518,136 @@ legend{margin-bottom:14px;padding:0}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv,.rv-titre{opacity:1;transform:none;-webkit-mask:none;mask:none}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* ==========================================================================
+   L’EMPREINTE — carnet de vernissage
+   La soirée racontée comme un magazine d’exposition. Fond ivoire chaud, tons de
+   terre pris dans les photographies (l’auvent rouge, le mur ocre, la lumière des
+   lampes), contrastes doux. Les photographies changent de format et se posent en
+   compositions asymétriques, entre grandes vues immersives et petits détails.
+   Propre à la page L’Empreinte (data-theme="empreinte") : rien d’autre n’est touché.
+   ========================================================================== */
+[data-theme=empreinte]{--sol:#f6f0e6;--texte:#2b221c;--texte-2:#54463b;--discret:#6f5d4c;--trait:rgba(43,34,28,.12);--trait-2:rgba(43,34,28,.28);--accent:#a24f2e;--accent-txt:#984726;--focus:#2b221c;--emp-creme:#eee4d4;--emp-sable:#ddcdb3;--emp-ocre:#b5874a;--emp-brun:#231b15;--emp-amp:7%;color-scheme:light}
+[data-theme=empreinte].emp-bande{--sol:var(--emp-creme)}
+[data-theme=empreinte] ::selection{background:#a24f2e;color:#fff}
+
+/* La couverture */
+.emp-une{padding-top:calc(var(--tete) + clamp(32px,5vw,84px));padding-bottom:clamp(64px,8vw,132px);overflow:hidden}
+.emp-une__sur{margin-bottom:clamp(10px,1.4vw,18px);animation:apparait 1s .05s var(--douce) both}
+.emp-une__titre{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.18em;row-gap:.06em;font-size:clamp(64px,12.4vw,232px);line-height:.84;animation:apparait 1.2s .12s var(--douce) both}
+.emp-une__titre .voix{font-size:.3em;line-height:1.1;color:var(--accent-txt)}
+.emp-une__grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:28px;align-items:end;margin-top:clamp(28px,3.6vw,56px)}
+.emp-une__photo{grid-column:4/-1;grid-row:1}
+.emp-une__cote{grid-column:1/span 3;grid-row:1;display:grid;justify-items:start;gap:24px;padding-bottom:clamp(34px,3.4vw,52px);animation:apparait 1s .5s var(--douce) both}
+.emp-plaque{display:grid;place-items:center;width:clamp(104px,9vw,140px);aspect-ratio:1;background:var(--emp-brun);border-radius:3px;box-shadow:0 18px 40px -26px rgba(35,27,21,.7)}
+.emp-plaque img{width:86%;mix-blend-mode:lighten}
+.emp-une__adresse{font-size:17px;line-height:1.55;color:var(--texte-2)}
+.emp-une__actions{display:grid;justify-items:start;gap:6px}
+
+/* Les photographies : un cadre, une image posée dedans, une légende */
+.ph{min-width:0;margin:0}
+.ph__cadre{position:relative;display:block;width:100%;aspect-ratio:var(--ratio,3/2);overflow:hidden;background:var(--emp-sable);cursor:zoom-in;transition:clip-path 1.5s var(--sortie)}
+span.ph__cadre{cursor:default}
+.ph__prof{position:absolute;inset:0}
+[data-profondeur] .ph__prof{top:calc(-1*var(--emp-amp));bottom:calc(-1*var(--emp-amp));transform:translate3d(0,calc(var(--p,0)*var(--emp-amp)*-1),0)}
+.ph__prof img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(var(--z,1));transition:transform 1.8s var(--sortie)}
+.ph figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;max-width:31em;margin-top:16px;font:italic 400 clamp(16px,1.2vw,19px)/1.5 var(--serif);color:var(--texte-2);transition:opacity 1s .3s var(--douce),transform 1.2s .3s var(--sortie)}
+.ph__n{padding-top:.2em;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.14em;color:var(--accent-txt)}
+@media(hover:hover){button.ph__cadre:hover img{--z:1.035}}
+.ph__cadre:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
+/* Apparition au défilement (ajoutée par app.js, jamais en mouvement réduit) */
+.ph--attente:not(.vu) .ph__cadre{clip-path:inset(10% 8% 10% 8%)}
+.ph--attente.vu:not(.fini) .ph__cadre{clip-path:inset(0)}
+.ph--attente:not(.vu) img{--z:1.14}
+.ph--attente:not(.vu) figcaption{opacity:0;transform:translate3d(0,14px,0)}
+
+/* Le reportage */
+.emp-repo__tete{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:36px;align-items:end}
+.emp-repo__titre{grid-column:1/span 6}
+.emp-repo__titre .lead{margin-top:22px}
+.emp-repo__note{grid-column:8/-1}
+.reportage-note{margin-top:14px;font:italic 400 clamp(21px,2vw,30px)/1.45 var(--serif);color:var(--texte)}
+.emp-chap{padding-top:clamp(104px,13vw,200px)}
+.emp-chap__tete{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);align-items:end;margin-bottom:clamp(44px,5.4vw,92px);padding-bottom:clamp(24px,2.6vw,40px);border-bottom:1px solid var(--trait-2)}
+.emp-chap__n{grid-column:1/span 3;font:800 clamp(96px,14vw,236px)/.76 var(--etroit);font-stretch:62%;color:transparent;-webkit-text-stroke:1.4px var(--emp-ocre);transform:translate3d(0,calc(var(--p,0)*-28px),0)}
+.emp-chap__titres{grid-column:4/span 8}
+.emp-chap__titres .label{margin-bottom:12px;color:var(--accent-txt)}
+.emp-chap__texte{max-width:34em;margin-top:18px;font:italic 400 clamp(19px,1.75vw,25px)/1.5 var(--serif);color:var(--texte-2)}
+.emp-planche{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;column-gap:var(--gout);row-gap:clamp(64px,8vw,140px);align-items:start}
+.emp-planche>.ph{grid-column:var(--col,1/-1);margin-top:var(--dec,0)}
+.emp-planche>.ph--plein{grid-column:1/-1;margin-left:calc(-1*max(var(--marge),env(safe-area-inset-left,0px)));margin-right:calc(-1*max(var(--marge),env(safe-area-inset-right,0px)))}
+.ph--plein figcaption{margin-left:max(var(--marge),env(safe-area-inset-left,0px));margin-right:max(var(--marge),env(safe-area-inset-right,0px))}
+.ph--detail figcaption{font-size:clamp(15px,1.05vw,17px)}
+.emp-fin{grid-column:1/span 6;align-self:center;padding-right:clamp(0px,3vw,48px)}
+.emp-fin .label{margin-bottom:18px}
+.emp-fin__mot{font:italic 400 clamp(30px,3.4vw,56px)/1.2 var(--serif);color:var(--texte)}
+
+/* Le manifeste, les artistes, la visite */
+.manifeste{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:clamp(18px,2.4vw,34px)}
+.manifeste>.label{grid-column:1/-1;margin-bottom:12px}
+.manifeste .h2{grid-column:1/span 10;max-width:15em;font-size:clamp(34px,5vw,84px);line-height:.94}
+.manifeste .lead{grid-column:6/span 6;padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--emp-sable);color:var(--texte-2);white-space:pre-line}
+.manifeste .lead+.h2{margin-top:clamp(24px,4vw,64px)}
+.visite{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gout);row-gap:56px}
+.visite>:first-child{grid-column:1/span 5}
+.visite>:last-child{grid-column:7/-1}
+.visite .h2,.visite .lead{margin-top:18px}
+.visite address{margin:18px 0 30px;font-style:normal;font-size:clamp(26px,2.6vw,40px);line-height:1.2}
+.liste-artistes{display:grid;margin-top:22px;border-top:1px solid var(--trait-2)}
+.liste-artistes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--trait-2)}
+.liste-artistes .h3{font-size:clamp(30px,3.4vw,54px)}
+.liste-artistes+.a-venir{margin-top:22px}
+.reseaux{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.emp-horaires__titre{margin-bottom:18px}
+.horaires{width:100%;max-width:560px;border-collapse:collapse;font-size:16px}
+.horaires td{padding:13px 0;border-bottom:1px solid var(--trait);color:var(--texte-2)}
+.horaires tr:first-child td{border-top:1px solid var(--trait)}
+.horaires td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.horaires .ferme td:last-child{color:var(--accent-txt)}
+.horaires .aujourdhui td{color:var(--texte);font-weight:600}
+.horaires .aujourdhui td:first-child::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(162,79,46,.18);vertical-align:.12em}
+.emp-telephone{margin-top:22px}
+
+/* La visionneuse des photographies (utilisée par L’Empreinte seulement) */
+.visionneuse{background:rgba(26,20,15,.97);color:#f3ebde}
+.visionneuse img{transition:opacity .45s var(--douce)}
+.visionneuse img.entre{animation:vis-entre .75s var(--sortie) both}
+@keyframes vis-entre{from{opacity:0;transform:translate3d(var(--vx,0px),0,0) scale(.985)}}
+
+@media(max-width:1100px){
+  .emp-une__photo{grid-column:5/-1}
+  .emp-une__cote{grid-column:1/span 4}
+  .emp-repo__titre{grid-column:1/span 7}
+  .emp-repo__note{grid-column:8/-1}
+}
+@media(max-width:800px){
+  [data-theme=empreinte]{--emp-amp:5%}
+  .emp-une{padding-top:calc(var(--tete) + 26px);padding-bottom:64px}
+  .emp-une__titre{flex-direction:column;align-items:flex-start;font-size:clamp(64px,20vw,140px)}
+  .emp-une__titre .voix{font-size:.36em}
+  .emp-une__grille{grid-template-columns:minmax(0,1fr);row-gap:30px;margin-top:26px}
+  .emp-une__photo,.emp-une__cote{grid-column:1;grid-row:auto}
+  .emp-une__photo{margin-left:calc(-1*max(var(--marge),env(safe-area-inset-left,0px)));margin-right:calc(-1*max(var(--marge),env(safe-area-inset-right,0px)))}
+  .emp-une__photo figcaption{margin-left:max(var(--marge),env(safe-area-inset-left,0px));margin-right:max(var(--marge),env(safe-area-inset-right,0px))}
+  .emp-une__cote{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px;row-gap:22px;padding-bottom:0}
+  .emp-une__actions{grid-column:1/-1}
+  .emp-plaque{width:96px}
+  .ph__cadre{aspect-ratio:var(--mratio,var(--ratio,3/2))}
+  .emp-repo__titre,.emp-repo__note{grid-column:1/-1}
+  .emp-chap{padding-top:96px}
+  .emp-chap__tete{grid-template-columns:minmax(0,1fr);row-gap:14px;margin-bottom:40px}
+  .emp-chap__n,.emp-chap__titres{grid-column:1}
+  .emp-chap__n{font-size:clamp(84px,26vw,120px);transform:none} /* au téléphone le numéro est au-dessus du titre : il ne bouge pas */
+  .emp-planche{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:52px}
+  .emp-planche>.ph{grid-column:var(--mcol,1/-1);margin-top:0}
+  .emp-planche>.ph--plein{grid-column:1/-1}
+  .emp-fin{grid-column:1/-1;padding-right:0}
+  .manifeste{display:flex;flex-direction:column;align-items:flex-start}
+  .manifeste .lead{padding-left:16px}
+  .visite>:first-child,.visite>:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-profondeur] .ph__prof,.emp-chap__n{transform:none}
+  [data-profondeur] .ph__prof{top:0;bottom:0}
 }

@@ -12,7 +12,7 @@ Site statique sans dépendance : HTML, CSS et JavaScript, sans framework ni éta
 | `#oeuvres` | Galerie & boutique | Collections en onglets, salle d’exposition 3D, filtres (prix, technique, format), grille de timbres, catalogue |
 | `#oeuvre-<slug>` | Fiche œuvre | Image haute définition, exploration au zoom, informations, disponibilité, acquisition, renseignements, création personnalisée, « Voir chez moi », sélection, œuvres voisines |
 | `#collectif` | Collectif Culotté | Présentation, vision, identité, projets, événements, actions, artistes, contact |
-| `#lempreinte` | L’Empreinte | Galerie, manifeste, reportage du vernissage (3 chapitres, 14 photos), artistes exposés, expositions, visite et horaires |
+| `#lempreinte` | L’Empreinte | Carnet de vernissage : couverture, manifeste, reportage (3 chapitres, 12 photos en compositions éditoriales), artistes exposés, expositions, visite et horaires |
 | `#contact` | Contact | 7 sujets, message prêt à envoyer par WhatsApp ou par e-mail, coordonnées |
 
 Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `#visiter`, `#portfolio`, `#evenements`…
@@ -22,7 +22,10 @@ Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `
 - **Trois univers, trois sols.**
   - Le mur blanc de l’atelier pour les œuvres.
   - Le rouge cerise du Collectif Culotté, celui de ses toiles : lèvres, cerises, bandeaux.
-  - La nuit et l’or de L’Empreinte, ceux du logo de la galerie et du vernissage.
+  - La nuit et l’or de L’Empreinte, ceux du logo de la galerie, dans le menu et sur l’accueil.
+  - La page L’Empreinte elle-même est un carnet de vernissage : fond ivoire chaud et tons de terre pris dans les photographies (l’auvent rouge, le mur ocre, la lumière des lampes).
+    - Les photographies changent de format et se posent en compositions asymétriques : grandes vues pleine largeur, portraits, petits détails.
+    - Leur cadrage est réglé dans `CADRAGES`, dans `assets/js/app.js`.
 
   La couleur indique où l’on se trouve, jusque dans le menu.
 - **Deux familles de caractères.** Archivo, de l’étroit monumental (titres) au texte courant, et Bodoni Moda en italique (la voix, les mots de l’artiste).

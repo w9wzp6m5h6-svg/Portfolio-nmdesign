@@ -588,18 +588,6 @@ window.CR = {
        "vignette": "assets/img/vernissage/02-960.webp"
       },
       {
-       "alt": "Une sculpture en bois au premier plan, la salle et ses tableaux en arrière-plan",
-       "src": "assets/img/vernissage/03.webp",
-       "w": 1179,
-       "h": 1752,
-       "caption": "J’adore cette photo floue : on regarde la sculpture, et la salle se devine derrière, comme un souvenir qui se précise.",
-       "zoom": "Agrandir la photographie 3",
-       "mise": "--c:1/5;--r:2;--mt:6vh;--mc:1/5;--mmt:0;--ar:1179/1752",
-       "sha1": "681096556bd1",
-       "bytes": 115050,
-       "vignette": "assets/img/vernissage/03-960.webp"
-      },
-      {
        "alt": "La salle d’exposition : tableaux sur murs blancs, sculptures en bois et damier doré",
        "src": "assets/img/vernissage/04.webp",
        "w": 1179,
@@ -630,18 +618,6 @@ window.CR = {
        "sha1": "4552e718ef78",
        "bytes": 100618,
        "vignette": "assets/img/vernissage/05-960.webp"
-      },
-      {
-       "alt": "Tableau d’une femme au chapeau rouge, de dos, devant la vitrine d’un bar",
-       "src": "assets/img/vernissage/06.webp",
-       "w": 1178,
-       "h": 932,
-       "caption": "Une femme au chapeau rouge, de dos, devant un bar. On a presque envie de savoir ce qu’elle va commander, non ?",
-       "zoom": "Agrandir la photographie 6",
-       "mise": "--c:8/13;--r:1;--mt:16vh;--mc:2/7;--mmt:0;--ar:1178/932",
-       "sha1": "b50a392f8202",
-       "bytes": 174862,
-       "vignette": "assets/img/vernissage/06-960.webp"
       },
       {
        "alt": "Détail d’un portrait aux cheveux dorés, sur un fond de collage de journaux",

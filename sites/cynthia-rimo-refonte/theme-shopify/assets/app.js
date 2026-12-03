@@ -257,44 +257,81 @@
     },
 
     lempreinte() {
+      // L’Empreinte, carnet de vernissage : une couverture, le manifeste, le reportage en planches
+      // éditoriales (formats variés, compositions asymétriques), les artistes, la visite.
       const G = D.galerie, ev = G.reportage, m = G.manifeste;
+      // Cadrage de chaque photographie : forme, colonnes (ordinateur / téléphone), décalage, proportions, point d’intérêt.
+      // Une photographie ajoutée plus tard reçoit un cadrage par défaut, en alternance gauche / droite.
+      const CADRAGES = {
+        "01.webp": { forme: "portrait", col: "1 / span 5", mcol: "1 / span 5", ratio: "4 / 5", pos: "52% 50%" },
+        "02.webp": { forme: "moyen", col: "7 / -1", dec: "clamp(64px, 15vw, 250px)", mcol: "2 / -1", ratio: "3 / 2", pos: "55% 50%" },
+        "04.webp": { forme: "plein", ratio: "21 / 9", mratio: "4 / 3", pos: "50% 58%" },
+        "05.webp": { forme: "grand", col: "1 / span 8", mcol: "1 / -1", ratio: "4 / 3", pos: "62% 42%" },
+        "07.webp": { forme: "detail", col: "10 / -1", dec: "clamp(56px, 12vw, 210px)", mcol: "3 / -1", ratio: "1 / 1", pos: "57% 42%" },
+        "08.webp": { forme: "plein", ratio: "21 / 9", mratio: "4 / 3", pos: "50% 46%" },
+        "09.webp": { forme: "portrait", col: "1 / span 5", mcol: "1 / span 5", ratio: "4 / 5", pos: "45% 38%" },
+        "10.webp": { forme: "moyen", col: "7 / -1", dec: "clamp(64px, 14vw, 240px)", mcol: "2 / -1", ratio: "3 / 2", pos: "50% 38%" },
+        "11.webp": { forme: "detail", col: "2 / span 3", dec: "clamp(40px, 8vw, 140px)", mcol: "1 / span 4", ratio: "1 / 1", pos: "40% 48%" },
+        "12.webp": { forme: "grand", col: "6 / -1", mcol: "2 / -1", ratio: "16 / 10", pos: "38% 40%" },
+        "13.webp": { forme: "grand", col: "1 / span 9", mcol: "1 / -1", ratio: "2 / 1", mratio: "3 / 2", pos: "50% 56%" },
+        "14.webp": { forme: "portrait", col: "8 / -1", mcol: "2 / -1", ratio: "4 / 5", pos: "50% 30%" },
+      };
+      const DEFAUT = [{ forme: "grand", col: "1 / span 7", mcol: "1 / -1", ratio: "3 / 2" }, { forme: "moyen", col: "8 / -1", dec: "clamp(48px, 10vw, 160px)", mcol: "2 / -1", ratio: "4 / 3" }];
       let k = 0;
+      const photo = ph => {
+        const i = k++, c = CADRAGES[ph.src.split("/").pop()] || DEFAUT[i % 2], grande = c.forme !== "detail";
+        const style = [c.col && "--col:" + c.col, c.mcol && "--mcol:" + c.mcol, c.dec && "--dec:" + c.dec, "--ratio:" + c.ratio, "--mratio:" + (c.mratio || c.ratio), "--pos:" + (c.pos || "50% 50%")].filter(Boolean).join(";");
+        return `<figure class="ph ph--${c.forme}" style="${style}"${c.forme === "plein" ? " data-profondeur" : ""}>
+          <button class="ph__cadre" type="button" data-photo="${i}" aria-label="Agrandir la photographie ${pad(i + 1)} : ${esc(ph.alt)}"><span class="ph__prof"><img src="${grande ? ph.src : ph.vignette}" alt="${esc(ph.alt)}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"></span></button>
+          <figcaption><span class="ph__n" aria-hidden="true">${pad(i + 1)}</span><span>${esc(ph.caption)}</span></figcaption>
+        </figure>`;
+      };
+      const dernier = ev.chapters.length - 1;
       return `
-      <section class="emp-hero wrap" data-theme="nuit">
-        <div class="emp-hero__photo"><img src="${ev.heroImg.vignette}" alt="${esc(ev.heroImg.alt)}" fetchpriority="high"></div>
-        <img class="emp-hero__logo" src="${G.logo.src}" alt="${esc(G.logo.alt)}" width="500" height="379">
-        <h1 class="h1" tabindex="-1">L’Empreinte<span class="voix">Art Gallery · ${esc(G.ville)}</span></h1>
-        <div class="emp-hero__pied"><p class="label">${G.adresse.map(esc).join(" · ")}</p>
-          <div class="accueil-hero__actions"><button class="btn" type="button" data-defiler="visite">Préparer sa visite</button><a class="lien" href="${esc(D.contact.instagram.url)}" target="_blank" rel="noopener">${esc(D.contact.instagram.compte)}</a></div></div>
+      <section class="emp-une wrap" data-theme="empreinte">
+        <p class="label emp-une__sur">La galerie · Dirigée par ${esc(D.artiste.nom)}</p>
+        <h1 class="h1 emp-une__titre" tabindex="-1"><span>L’Empreinte</span><span class="voix">Art Gallery · ${esc(G.ville)}</span></h1>
+        <div class="emp-une__grille">
+          <figure class="ph emp-une__photo" data-profondeur style="--ratio:16 / 9;--mratio:4 / 3;--pos:50% 48%">
+            <span class="ph__cadre"><span class="ph__prof"><img src="${ev.heroImg.src}" alt="${esc(ev.heroImg.alt)}" width="1179" height="853" fetchpriority="high"></span></span>
+            <figcaption><span class="ph__n" aria-hidden="true">—</span><span>${ev.meta.map(esc).join(" · ")}</span></figcaption>
+          </figure>
+          <div class="emp-une__cote">
+            <span class="emp-plaque"><img src="${G.logo.src}" alt="${esc(G.logo.alt)}" width="500" height="379"></span>
+            <p class="emp-une__adresse">${G.adresse.map(esc).join("<br>")}</p>
+            <div class="emp-une__actions"><button class="btn" type="button" data-defiler="visite">Préparer sa visite</button><a class="lien" href="${esc(D.contact.instagram.url)}" target="_blank" rel="noopener">${esc(D.contact.instagram.compte)}</a></div>
+          </div>
+        </div>
       </section>
-      <section class="section wrap" data-theme="nuit" id="manifeste">
+      <section class="section wrap emp-bande" data-theme="empreinte" id="manifeste">
         <div class="manifeste"><p class="label label--accent" data-rv>${esc(m.label)}</p>
           ${m.lines.map(l => l.kind === "statement" ? `<p class="h2" data-rv>${esc(l.text).replace(/\n/g, "<br>")}</p>` : `<p class="lead" data-rv>${esc(l.text)}</p>`).join("")}</div>
       </section>
-      <section class="section wrap" data-theme="nuit" id="vernissage">
-        <div class="section-tete"><div><p class="label label--accent" data-rv>${esc(ev.kick)}</p><h2 class="h1" data-rv-titre>${esc(ev.title)}</h2><p class="lead" data-rv style="margin-top:22px">${ev.meta.map(esc).join(" · ")}</p></div></div>
-        <p class="label" data-rv>${esc(ev.note.label)}</p><p class="reportage-note" data-rv>${esc(ev.note.text)}</p>
-        ${ev.chapters.map(c => `<div class="chapitre">
-          <div class="chapitre__tete"><span class="chapitre__n" aria-hidden="true">${esc(c.n)}</span><div><p class="label">${esc(c.label)}</p><h3 class="h2" data-rv-titre>${esc(c.title)}</h3><p class="chapitre__texte" data-rv>${esc(c.text)}</p></div></div>
-          <div class="photos">${c.photos.map(ph => { const i = k++; return `<figure class="photo" style="${esc(ph.mise)}" data-rv><button type="button" data-photo="${i}" aria-label="${esc(ph.zoom)}"><img src="${ph.vignette}" alt="${esc(ph.alt)}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"></button><figcaption>${esc(ph.caption)}</figcaption></figure>` }).join("")}</div>
+      <section class="section wrap emp-repo" data-theme="empreinte" id="vernissage">
+        <div class="emp-repo__tete">
+          <div class="emp-repo__titre"><p class="label label--accent" data-rv>${esc(ev.kick)}</p><h2 class="h1" data-rv-titre>${esc(ev.title)}</h2><p class="lead" data-rv>${ev.meta.map(esc).join(" · ")}</p></div>
+          <div class="emp-repo__note"><p class="label" data-rv>${esc(ev.note.label)}</p><p class="reportage-note" data-rv>${esc(ev.note.text)}</p></div>
+        </div>
+        ${ev.chapters.map((c, n) => `<div class="emp-chap">
+          <div class="emp-chap__tete"><span class="emp-chap__n" aria-hidden="true" data-profondeur>${esc(c.n)}</span><div class="emp-chap__titres"><p class="label" data-rv>${esc(c.label)}</p><h3 class="h2" data-rv-titre>${esc(c.title)}</h3><p class="emp-chap__texte" data-rv>${esc(c.text)}</p></div></div>
+          <div class="emp-planche">${c.photos.map(photo).join("")}${n === dernier ? `<div class="emp-fin" data-rv><p class="label">${esc(ev.end.meta)}</p><p class="emp-fin__mot">${esc(ev.end.sign)}</p></div>` : ""}</div>
         </div>`).join("")}
-        <p class="reportage-note" data-rv style="margin-top:clamp(64px,8vw,120px)">${esc(ev.end.sign)}</p>
       </section>
-      <section class="section wrap" data-theme="nuit">
+      <section class="section wrap emp-bande" data-theme="empreinte">
         <div class="visite">
           <div><p class="label label--accent" data-rv>Artistes exposés</p>
-            <ul class="liste-artistes" style="margin-top:22px">${G.artistes.map(a => `<li data-rv><span class="h3">${esc(a.nom)}</span><a class="lien" href="#oeuvres">${esc(a.role)}</a></li>`).join("")}</ul>
-            <p class="a-venir" style="margin-top:22px">Artistes invités : à venir</p></div>
-          <div><p class="label label--accent" data-rv>${esc(G.evenements.note)}</p><h2 class="h2" data-rv-titre style="margin-top:16px">${esc(G.evenements.title)}</h2><p class="lead" data-rv style="margin-top:22px">${esc(G.evenements.text)}</p>
+            <ul class="liste-artistes">${G.artistes.map(a => `<li data-rv><span class="h3">${esc(a.nom)}</span><a class="lien" href="#oeuvres">${esc(a.role)}</a></li>`).join("")}</ul>
+            <p class="a-venir">Artistes invités : à venir</p></div>
+          <div><p class="label label--accent" data-rv>${esc(G.evenements.note)}</p><h2 class="h2" data-rv-titre>${esc(G.evenements.title)}</h2><p class="lead" data-rv>${esc(G.evenements.text)}</p>
             <div class="reseaux" data-rv>${G.evenements.ctas.map(c => `<a class="btn btn--ligne" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("")}</div></div>
         </div>
       </section>
-      <section class="section wrap" data-theme="nuit" id="visite">
+      <section class="section wrap" data-theme="empreinte" id="visite">
         <div class="visite">
           <div><p class="label label--accent" data-rv>Visiter</p><h2 class="h1" data-rv-titre>La galerie</h2><address data-rv>${G.adresse.map(esc).join("<br>")}</address>
             <a class="btn" href="${esc(G.maps.href)}" target="_blank" rel="noopener">${esc(G.maps.label)}</a>
             <div class="reseaux"><a class="btn btn--ligne" href="${esc(D.contact.instagram.url)}" target="_blank" rel="noopener">Instagram ${esc(D.contact.instagram.compte)}</a><a class="btn btn--ligne" href="${esc(D.contact.whatsappGalerie)}" target="_blank" rel="noopener">WhatsApp</a></div></div>
-          <div data-rv><p class="label" style="margin-bottom:18px">Horaires</p>${horaires()}<p class="petit" style="margin-top:22px">Téléphone : ${esc(TEL.label)}</p></div>
+          <div data-rv><p class="label emp-horaires__titre">Horaires</p>${horaires()}<p class="petit emp-telephone">Téléphone : ${esc(TEL.label)}</p></div>
         </div>
       </section>`;
     },
@@ -360,6 +397,26 @@
       f.addEventListener("input", maj, { signal: sig });
       f.addEventListener("click", e => { const b = e.target.closest("[data-sujet-choix]"); if (!b) return; $$("[data-sujet-choix]", f).forEach(x => x.setAttribute("aria-checked", String(x === b))); maj() }, { signal: sig });
       f.addEventListener("submit", e => e.preventDefault(), { signal: sig });
+      maj();
+    },
+    lempreinte(sig) {
+      // Apparition des photographies (le cadre s’ouvre, l’image se pose) et profondeur douce au défilement
+      const photos = $$(".ph", vue), prof = $$("[data-profondeur]", vue);
+      if (reduit || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const f = e.target; f.classList.add("vu"); io.unobserve(f);
+        const fini = () => f.classList.add("fini"); f.querySelector(".ph__cadre").addEventListener("transitionend", fini, { once: true }); setTimeout(fini, 1800);
+      }), { threshold: .14, rootMargin: "0px 0px -6% 0px" });
+      photos.forEach(f => { f.classList.add("ph--attente"); io.observe(f) });
+      sig.addEventListener("abort", () => io.disconnect());
+      let q = 0;
+      const maj = () => {
+        q = 0; const h = innerHeight;
+        prof.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > h + 80) return; el.style.setProperty("--p", Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2))).toFixed(3)) });
+      };
+      addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(maj) }, { passive: true, signal: sig });
+      addEventListener("resize", maj, { signal: sig });
       maj();
     },
   };
@@ -449,8 +506,8 @@
 
   /* ---------- Routeur ---------- */
   const ANCIENNES = { manifeste: ["lempreinte", "manifeste"], artiste: ["accueil", "artiste"], portfolio: ["oeuvres", "boutique"], trouver: ["oeuvres", "boutique"], galerie: ["oeuvres"], visiter: ["lempreinte", "visite"], evenements: ["lempreinte", "vernissage"], vernissages: ["lempreinte", "vernissage"] };
-  const THEMES = { accueil: "mur", oeuvres: "mur", oeuvre: "mur", collectif: "cerise", lempreinte: "nuit", contact: "mur" };
-  const COULEURS = { mur: "#f6f5f1", cerise: "#d3182a", nuit: "#0e0c0b" };
+  const THEMES = { accueil: "mur", oeuvres: "mur", oeuvre: "mur", collectif: "cerise", lempreinte: "empreinte", contact: "mur" };
+  const COULEURS = { mur: "#f6f5f1", cerise: "#d3182a", nuit: "#0e0c0b", empreinte: "#f6f0e6" };
   function lireRoute() {
     const h = decodeURIComponent(location.hash.slice(1)) || window.CR_ROUTE || "";
     if (!h || h === "accueil") return { name: "accueil" };
@@ -559,7 +616,7 @@
   const PHOTOS = D.galerie.reportage.chapters.flatMap(c => c.photos);
   const vis = $("#visionneuse"), vImg = vis.querySelector("img"), vCap = vis.querySelector("figcaption"), vNum = vis.querySelector(".visionneuse__bas span");
   let vI = 0, vOuvreur = null, vX = 0;
-  function montrer(i) { vI = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[vI]; vImg.style.opacity = 0; vImg.onload = () => vImg.style.opacity = 1; vImg.src = p.src; vImg.alt = p.alt; vCap.textContent = p.caption; vNum.textContent = pad(vI + 1) + " / " + pad(PHOTOS.length); [1, -1].forEach(d => { (new Image()).src = PHOTOS[(vI + d + PHOTOS.length) % PHOTOS.length].src }) }
+  function montrer(i) { const sens = i > vI ? 1 : i < vI ? -1 : 0; vI = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[vI]; const voir = () => { vImg.style.opacity = 1; vImg.classList.remove("entre"); void vImg.offsetWidth; vImg.classList.add("entre") }; vImg.style.opacity = 0; vImg.style.setProperty("--vx", sens * 28 + "px"); vImg.onload = voir; vImg.alt = p.alt; if (vImg.getAttribute("src") === p.src && vImg.complete) voir(); else vImg.src = p.src; vCap.textContent = p.caption; vNum.textContent = pad(vI + 1) + " / " + pad(PHOTOS.length); [1, -1].forEach(d => { (new Image()).src = PHOTOS[(vI + d + PHOTOS.length) % PHOTOS.length].src }) }
   function ouvrirVisionneuse(i, depuis) { vOuvreur = depuis; montrer(i); vis.classList.add("ouvert"); vis.inert = false; document.documentElement.style.overflow = "hidden"; majFond(); vis.querySelector(".visionneuse__fermer").focus({ preventScroll: true }) }
   function fermerVisionneuse() { if (!vis.classList.contains("ouvert")) return; vis.classList.remove("ouvert"); vis.inert = true; document.documentElement.style.overflow = ""; majFond(); vOuvreur && vOuvreur.focus({ preventScroll: true }) }
   vis.addEventListener("click", e => { const p = e.target.closest("[data-pas]"); if (p) return montrer(vI + +p.dataset.pas); if (e.target.closest(".visionneuse__fermer") || e.target === vis) fermerVisionneuse() });
