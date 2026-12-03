@@ -5,3 +5,10 @@ tools/render/out
 tools/qa/out
 tools/qa/out-prod
 .DS_Store
+
+# film : médias lourds et intermédiaires (dépôt public — on ne versionne que scripts et docs)
+film/**/build/
+film/01_footage-original/*
+!film/01_footage-original/.gitkeep
+film/06_export/*
+!film/06_export/.gitkeep

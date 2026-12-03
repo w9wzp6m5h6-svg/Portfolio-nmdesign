@@ -1,0 +1,55 @@
+{
+  "title": "NM DESIGN — Inside the Creative Mind",
+  "version": "V01",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 56.0,
+  "bpm": 120,
+  "drop": 9.6,
+
+  "act1": {
+    "note": "out = temps du film, src = temps des rushes (IMG_1952). rate < 1 = ralenti (fondu d'images).",
+    "segments": [
+      { "id": "A_salon",    "out": [0.00, 2.75],  "src": [0.00, 2.20] },
+      { "id": "B_tv_off",   "out": [2.15, 3.85],  "src": [4.70, 6.40] },
+      { "id": "C1_lever",   "out": [3.85, 4.517], "src": [6.40, 7.40] },
+      { "id": "C2_marche",  "out": [4.517, 7.341],"src": [7.40, 9.80] },
+      { "id": "D_approche", "out": [7.341, 8.82], "src": [9.80, 11.133] }
+    ],
+    "dissolve": [2.15, 2.75]
+  },
+
+  "cues": {
+    "title_in": 0.9,
+    "title_out": 2.9,
+    "remote_click": 3.33,
+    "tv_off": 3.40,
+    "stand_up": 3.85,
+    "steps": [4.25, 4.85, 5.45, 6.05, 6.65, 7.25],
+    "pad_in": 4.2,
+    "pulse_in": 5.6,
+    "riser": [6.4, 9.35],
+    "screen_glitch": [8.3, 9.35],
+    "enter_screen": 8.4,
+    "breath": 9.35,
+    "drop": 9.6,
+    "collapse": 45.0,
+    "monogram": [45.6, 47.6],
+    "logo": 47.9,
+    "tagline": 49.4,
+    "fade_out": [54.6, 56.0]
+  },
+
+  "chapters": [
+    { "id": "transition",  "start": 8.3,  "end": 9.6,  "label": null },
+    { "id": "spark",       "start": 9.6,  "end": 13.6, "label": null },
+    { "id": "inspiration", "start": 13.6, "end": 17.6, "label": "01 — Inspiration" },
+    { "id": "type",        "start": 17.6, "end": 21.6, "label": "02 — Type & composition" },
+    { "id": "interface",   "start": 21.6, "end": 27.6, "label": "03 — Interface" },
+    { "id": "form",        "start": 27.6, "end": 35.6, "label": "04 — Form" },
+    { "id": "colour",      "start": 35.6, "end": 39.6, "label": "05 — Colour & detail" },
+    { "id": "motion",      "start": 39.6, "end": 45.6, "label": "06 — Motion" },
+    { "id": "finale",      "start": 45.6, "end": 56.0, "label": null }
+  ]
+}
