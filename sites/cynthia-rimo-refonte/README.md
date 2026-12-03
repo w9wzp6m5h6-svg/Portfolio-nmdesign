@@ -12,7 +12,7 @@ Site statique sans dépendance : HTML, CSS et JavaScript, sans framework ni éta
 | `#oeuvres` | Galerie & boutique | Collections en onglets, salle d’exposition 3D, filtres (prix, technique, format), grille de timbres, catalogue |
 | `#oeuvre-<slug>` | Fiche œuvre | Image haute définition, exploration au zoom, informations, disponibilité, acquisition, renseignements, création personnalisée, « Voir chez moi », sélection, œuvres voisines |
 | `#collectif` | Collectif Culotté | Présentation, vision, identité, projets, événements, actions, artistes, contact |
-| `#lempreinte` | L’Empreinte | Galerie, manifeste, reportage du vernissage (4 chapitres, 15 photos), artistes exposés, expositions, visite et horaires |
+| `#lempreinte` | L’Empreinte | Galerie, manifeste, reportage du vernissage (3 chapitres, 14 photos), artistes exposés, expositions, visite et horaires |
 | `#contact` | Contact | 7 sujets, message prêt à envoyer par WhatsApp ou par e-mail, coordonnées |
 
 Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `#visiter`, `#portfolio`, `#evenements`…

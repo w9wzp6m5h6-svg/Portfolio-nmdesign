@@ -748,26 +748,6 @@ window.CR = {
        "vignette": "assets/img/vernissage/14-960.webp"
       }
      ]
-    },
-    {
-     "n": "04",
-     "label": "Chapitre 04",
-     "title": "Les souvenirs",
-     "text": "Je termine avec cette image parce qu’elle résume bien cette soirée à mes yeux : l’auvent rouge, la ruelle allumée, les œuvres au fond, deux sourires. C’est comme ça que je la garde.",
-     "photos": [
-      {
-       "alt": "Deux femmes enlacées sous l’auvent rouge, dans la ruelle de la galerie",
-       "src": "assets/img/vernissage/15.webp",
-       "w": 1178,
-       "h": 770,
-       "caption": "Voilà. La ruelle allumée, l’auvent rouge, les œuvres au fond et deux sourires. Merci à celles et ceux qui ont poussé la porte.",
-       "zoom": "Agrandir la photographie 15",
-       "mise": "--c:1/13;--r:1;--mt:0;--mc:1/7;--mmt:0;--ar:1178/770",
-       "sha1": "e4f2c02aa946",
-       "bytes": 143722,
-       "vignette": "assets/img/vernissage/15-960.webp"
-      }
-     ]
     }
    ],
    "end": {

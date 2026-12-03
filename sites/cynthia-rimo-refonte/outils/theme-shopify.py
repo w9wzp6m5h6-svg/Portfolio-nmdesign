@@ -17,6 +17,9 @@ A = THEME / "assets"
 for src in ["assets/css/site.css", "assets/js/app.js", "assets/js/salle.js", "assets/js/data.js"]:
     shutil.copy2(ICI / src, A / pathlib.Path(src).name)
 noms = {}
+images_site = {p.name for p in (ICI / "assets/img").rglob("*") if p.is_file()}
+for p in A.iterdir():  # image retirée du site → retirée du thème
+    if p.suffix in (".webp", ".svg", ".jpg", ".png") and p.name not in images_site: p.unlink(); print("retiré du thème :", p.name)
 for img in sorted((ICI / "assets/img").rglob("*")):
     if img.is_file():
         if img.name in noms: sys.exit(f"Deux images portent le même nom : {img} et {noms[img.name]}")
