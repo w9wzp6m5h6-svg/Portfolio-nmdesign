@@ -1,3 +1,14 @@
+# Sources et licences : V02 *Creative Universe*
+
+- **Médias externes intégrés : aucun.** Les téléchargements depuis les banques libres ont été refusés par le contrôle de sécurité du mode agent (voir `film/README.md`, V2.3). Pinterest n'a pas été consulté ; aucune image n'en provient.
+- **Musique :**
+  - Version A : beat original (`film/03_audio/score_v2.py`), propriété du projet.
+  - *Headlines* (Drake) **n'est inclus dans aucun fichier**. La version B (sound design seul) permet de l'ajouter dans Instagram, sous les conditions de la bibliothèque musicale (usage personnel et non commercial). Voir `film/README.md`, V2.2.
+- **Rendus Vanta, Stride, Maison Opale et Quiet Rooms :** même attribution CC BY 4.0 que la V1 (tableau ci-dessous). La V2 utilise beaucoup les rendus Vanta (modèle *Car Concept*, © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick, CC BY 4.0). **Mettre la mention dans la légende du Reel.**
+- **Polices :** inchangées (SIL OFL 1.1).
+
+---
+
 # Sources et licences : NM DESIGN *Inside the Creative Mind* V01
 
 ## Médias externes intégrés au film

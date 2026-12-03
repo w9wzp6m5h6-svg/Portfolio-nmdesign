@@ -5,7 +5,7 @@
  */
 import { TL, W, H, CUE, C, E, inv, font, clamp, lerp } from '../lib.js';
 
-export const span = [0, 8.82];
+export const span = [0, TL.act1.end ?? 8.82];
 const SEG = TL.act1.segments;
 const [DIS0, DIS1] = TL.act1.dissolve;
 const N_SRC = 384;
@@ -86,10 +86,11 @@ export async function draw(g, t, p) {
     g.globalAlpha = a;
     font(g, { size: 28, family: 'display', weight: 700, stretch: 'expanded', spacing: 12 });
     g.fillStyle = C.bone;
-    g.fillText('NM DESIGN', W / 2 + 6, 1330 + rise);
+    const [L1, L2] = TL.title_lines || ['NM DESIGN', 'Inside the creative mind'];
+    g.fillText(L1, W / 2 + 6, 1330 + rise);
     font(g, { size: 44, family: 'serif', italic: true });
     g.fillStyle = C.boneDim;
-    g.fillText('Inside the creative mind', W / 2, 1392 + rise * 1.4);
+    g.fillText(L2, W / 2, 1392 + rise * 1.4);
     g.restore();
   }
 

@@ -5,6 +5,7 @@
  *   node film/04_graphiques/render.mjs board  film/05_montage/build/board.png
  *   node film/04_graphiques/render.mjs frames <from> <to> <out.mp4>      (intervalle [from, to))
  *   node film/04_graphiques/render.mjs stills <f1,f2,…> <dir>             (contrôle qualité)
+ *   PAGE=v2.html node film/04_graphiques/render.mjs …                   (V2 « Creative Universe »)
  */
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -13,13 +14,14 @@ import { dirname, join } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const BASE = process.env.BASE || 'http://localhost:5199';
+const PAGE = process.env.PAGE || 'index.html';     // PAGE=v2.html pour la V2
 const [mode, a, b, c] = process.argv.slice(2);
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-vsync'] });
 const page = await browser.newPage({ viewport: mode === 'board' ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[console]', m.text()); });
-await page.goto(`${BASE}/film/04_graphiques/index.html${mode === 'board' ? '?mode=board' : ''}`);
+await page.goto(`${BASE}/film/04_graphiques/${PAGE}${mode === 'board' ? '?mode=board' : ''}`);
 await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 300000 });
 const err = await page.evaluate(() => window.__error);
 if (err) { console.error(err); process.exit(1); }

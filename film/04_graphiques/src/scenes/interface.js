@@ -149,7 +149,7 @@ export function draw(g, t, p) {
   g.restore();
 
   // micro-interaction e-commerce : « Add to bag » (Maison Opale)
-  const tapT = 26.2 - T0;
+  const tapT = 4.6;
   const tp = inv(tapT - 0.12, tapT + 0.7, u);
   if (cur.key === 'opale' && tp > 0 && tp < 1) {
     const bx = PX + PW * 0.5, by = PY + PH * 0.88;

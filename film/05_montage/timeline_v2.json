@@ -1,0 +1,265 @@
+{
+ "version": 2,
+ "title": "NM — Creative Universe · Vol. 01",
+ "note": "Grille calée sur « Headlines » (Drake, ~152 BPM, ressenti demi-tempo 76) : 1 mesure = 8 temps à 152 = 3,1579 s. Tous les raccords tombent sur cette grille.",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 152,
+ "beat": 0.395,
+ "quarter": 0.789,
+ "bar": 3.157895,
+ "duration": 57.0,
+ "drop": 9.474,
+ "title_lines": [
+  "NM DESIGN",
+  "Vol. 01"
+ ],
+ "act1": {
+  "note": "out = temps du film, src = temps des rushes (IMG_1952).",
+  "segments": [
+   {
+    "id": "A_salon",
+    "out": [
+     0.0,
+     2.3
+    ],
+    "src": [
+     0.0,
+     2.3
+    ]
+   },
+   {
+    "id": "B_tv_off",
+    "out": [
+     1.908,
+     3.608
+    ],
+    "src": [
+     4.7,
+     6.4
+    ]
+   },
+   {
+    "id": "C1_lever",
+    "out": [
+     3.608,
+     4.45
+    ],
+    "src": [
+     6.4,
+     7.4
+    ]
+   },
+   {
+    "id": "C2_marche",
+    "out": [
+     4.45,
+     7.3
+    ],
+    "src": [
+     7.4,
+     9.8
+    ]
+   },
+   {
+    "id": "D1_approche",
+    "out": [
+     7.3,
+     8.0
+    ],
+    "src": [
+     9.8,
+     10.45
+    ]
+   },
+   {
+    "id": "D2_acceleration",
+    "out": [
+     8.0,
+     8.55
+    ],
+    "src": [
+     10.45,
+     11.133
+    ]
+   }
+  ],
+  "dissolve": [
+   1.908,
+   2.3
+  ],
+  "end": 8.55
+ },
+ "cues": {
+  "title_in": 0.7,
+  "title_out": 2.75,
+  "remote_click": 3.088,
+  "tv_off": 3.158,
+  "stand_up": 3.608,
+  "steps": [
+   4.737,
+   5.526,
+   6.316,
+   7.105,
+   7.895
+  ],
+  "pad_in": 3.947,
+  "riser": [
+   6.316,
+   9.354
+  ],
+  "dive_lock": 8.0,
+  "footage_end": 8.55,
+  "screen_fill": 8.86,
+  "subpixel": 8.95,
+  "tilt": 9.079,
+  "breath": 9.354,
+  "drop": 9.474,
+  "tunnel_exit": 12.432,
+  "needle": 15.789,
+  "return": 28.421,
+  "desk_hold": 30.0,
+  "dive_ui": 31.579,
+  "collapse": 43.422,
+  "monogram": [
+   44.211,
+   45.79
+  ],
+  "logo": 47.368,
+  "vol": 48.947,
+  "tracklist": [
+   50.526,
+   52.501
+  ],
+  "next": 52.894,
+  "tv_off_end": 55.263,
+  "end": 56.842
+ },
+ "chapters": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "end": 8.0,
+   "track": "Lights off"
+  },
+  {
+   "id": "dive",
+   "start": 8.0,
+   "end": 9.474,
+   "track": "Into the screen"
+  },
+  {
+   "id": "night",
+   "start": 9.474,
+   "end": 12.632,
+   "track": "Night drive"
+  },
+  {
+   "id": "car",
+   "start": 12.632,
+   "end": 15.789,
+   "track": "Carmine"
+  },
+  {
+   "id": "sound",
+   "start": 15.789,
+   "end": 18.947,
+   "track": "Side A"
+  },
+  {
+   "id": "photo",
+   "start": 18.947,
+   "end": 22.105,
+   "track": "Frames"
+  },
+  {
+   "id": "compo",
+   "start": 22.105,
+   "end": 25.263,
+   "track": "Concrete"
+  },
+  {
+   "id": "digital",
+   "start": 25.263,
+   "end": 28.421,
+   "track": "Signal"
+  },
+  {
+   "id": "return",
+   "start": 28.421,
+   "end": 31.579,
+   "track": "The desk"
+  },
+  {
+   "id": "interface",
+   "start": 31.579,
+   "end": 37.579,
+   "cut": 36.316,
+   "rate": 1.266667,
+   "label": null
+  },
+  {
+   "id": "form",
+   "start": 36.316,
+   "end": 44.316,
+   "cut": 39.474,
+   "rate": 1.266667,
+   "label": null
+  },
+  {
+   "id": "edit",
+   "start": 39.474,
+   "end": 44.211,
+   "track": "Cut"
+  },
+  {
+   "id": "finale",
+   "start": 44.211,
+   "end": 57.0,
+   "track": "Vol. 02"
+  }
+ ],
+ "tracks": [
+  [
+   "Lights off",
+   0.0
+  ],
+  [
+   "Into the screen",
+   8.0
+  ],
+  [
+   "Night drive",
+   9.474
+  ],
+  [
+   "Carmine",
+   12.632
+  ],
+  [
+   "Side A",
+   15.789
+  ],
+  [
+   "Frames",
+   18.947
+  ],
+  [
+   "Concrete",
+   22.105
+  ],
+  [
+   "Signal",
+   25.263
+  ],
+  [
+   "The desk",
+   28.421
+  ],
+  [
+   "Cut",
+   39.474
+  ]
+ ]
+}

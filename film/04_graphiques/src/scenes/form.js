@@ -9,9 +9,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { readVariants } from '../../../../src/three/variants.js';
-import { W, H, C, E, inv, clamp, lerp, chapterLabel, caption, CHAP, work, im, cover, rgba, font, BEAT } from '../lib.js';
+import { W, H, C, E, inv, clamp, lerp, chapterLabel, caption, CHAP, work, im, cover, rgba, font, BEAT as BEAT0 } from '../lib.js';
 
 const CH = CHAP.form;
+// V2 : la scène tourne en temps « virtuel » (remap ×rate) → garder le temps V1
+const BEAT = CH.rate ? BEAT0 * CH.rate : BEAT0;
 export const span = [CH.start, CH.end];
 const T0 = CH.start;
 const T3D = T0 + 4.0;               // fin de la partie 3D

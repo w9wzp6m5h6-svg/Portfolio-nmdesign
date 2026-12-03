@@ -2,8 +2,12 @@
  * Outils partagés du film : maths, courbes, hasard reproductible, typo, images.
  * Tout est fonction du temps : une image du film ne dépend que de t.
  */
-import timeline from '../../05_montage/timeline.json';
+import timeline1 from '../../05_montage/timeline.json';
+import timeline2 from '../../05_montage/timeline_v2.json';
 
+/** index.html = V1 « Inside the Creative Mind » ; v2.html = V2 « Creative Universe ». */
+export const VERSION = typeof location !== 'undefined' && /v2\.html$/.test(location.pathname) ? 2 : 1;
+const timeline = VERSION === 2 ? timeline2 : timeline1;
 export const TL = timeline;
 export const W = timeline.width;
 export const H = timeline.height;
@@ -94,6 +98,7 @@ export function font(g, { size = 32, family = 'mono', weight = 400, italic = fal
 
 /** Libellé mono façon site (« 01 — Inspiration »), révélé de gauche à droite. */
 export function chapterLabel(g, text, t, tin, tout, { x = 64, y = 170, color = C.bone } = {}) {
+  if (!text) return;
   const a = inv(tin, tin + 0.5, t) * (1 - inv(tout - 0.35, tout, t));
   if (a <= 0) return;
   g.save();
