@@ -1,0 +1,840 @@
+{
+ "meta": {
+  "title": "Cynthia Rimo – L’Empreinte Art Gallery, Valbonne",
+  "description": "Cynthia Rimo, artiste permanente de L’Empreinte – Art Gallery, Valbonne."
+ },
+ "logoRimo": {
+  "alt": "Cynthia Rimo",
+  "src": "assets/img/site/logo-cynthia-rimo.webp",
+  "w": 0,
+  "h": 0,
+  "sha1": "4daa2422ddb5",
+  "bytes": 19070
+ },
+ "logoEmpreinte": {
+  "alt": "L’Empreinte – Art Gallery Valbonne",
+  "src": "assets/img/site/logo-lempreinte.webp",
+  "w": 0,
+  "h": 0,
+  "sha1": "91329cb04ebf",
+  "bytes": 25884
+ },
+ "hero": {
+  "img": {
+   "alt": "Cynthia Rimo – Couverture",
+   "src": "assets/img/site/couverture.webp",
+   "w": 0,
+   "h": 0,
+   "sha1": "549f456c94ba",
+   "bytes": 241104
+  },
+  "name": "Cynthia Rimo",
+  "subtitle": "Artiste permanente · L’Empreinte Art Gallery, Valbonne",
+  "cta": "Explorer les œuvres →"
+ },
+ "menu": [
+  {
+   "n": "01",
+   "label": "Galerie",
+   "href": "#oeuvres"
+  },
+  {
+   "n": "02",
+   "label": "Manifeste",
+   "href": "#manifeste"
+  },
+  {
+   "n": "03",
+   "label": "L’artiste",
+   "href": "#artiste"
+  },
+  {
+   "n": "04",
+   "label": "Portfolio",
+   "href": "#portfolio"
+  },
+  {
+   "n": "05",
+   "label": "Événements",
+   "href": "#evenements"
+  },
+  {
+   "n": "06",
+   "label": "Visiter",
+   "href": "#visiter"
+  },
+  {
+   "n": "07",
+   "label": "Contact",
+   "href": "#contact"
+  }
+ ],
+ "socials": [
+  {
+   "label": "Instagram",
+   "href": "https://www.instagram.com/lempreinte_galerie/"
+  },
+  {
+   "label": "Facebook",
+   "href": "https://www.facebook.com/share/1FZ1DVQDns/?mibextid=wwXIfr"
+  },
+  {
+   "label": "WhatsApp",
+   "href": "https://wa.me/33652937619"
+  },
+  {
+   "label": "E-mail",
+   "href": "mailto:atelier.culotte06@gmail.com"
+  }
+ ],
+ "manifesto": {
+  "label": "Notre manifeste",
+  "lines": [
+   {
+    "kind": "statement",
+    "text": "Il y a des œuvres que l’on regarde.\nEt puis il y a celles qui restent."
+   },
+   {
+    "kind": "lead",
+    "text": "Celles qui réveillent une émotion, un souvenir,\nune sensation, une part de nous que l’on croyait oubliée."
+   },
+   {
+    "kind": "statement",
+    "text": "L’Empreinte est née pour ces rencontres-là."
+   },
+   {
+    "kind": "lead",
+    "text": "Pour les artistes qui créent avec leurs émotions,\nleurs blessures, leurs rêves, leur liberté.\nPour les œuvres qui racontent quelque chose\nsans avoir besoin de tout expliquer."
+   },
+   {
+    "kind": "statement",
+    "text": "Ici, l’art n’est pas là pour décorer.\nIl est là pour faire ressentir."
+   },
+   {
+    "kind": "lead",
+    "text": "Une couleur peut bouleverser.\nUne matière peut raconter une histoire.\nUn regard peut suffire à nous ramener ailleurs."
+   },
+   {
+    "kind": "lead",
+    "text": "Certaines œuvres repartiront avec vous.\nD’autres resteront simplement dans votre mémoire.\nMais si elles ont touché quelque chose en vous,\nalors elles auront accompli l’essentiel."
+   }
+  ]
+ },
+ "gallery": {
+  "label": "16 œuvres · toutes disponibles",
+  "title": "Galerie"
+ },
+ "works": [
+  {
+   "id": "o01",
+   "num": "01",
+   "title": "PIN UP",
+   "dims": "70 × 90 cm",
+   "technique": "Acrylique sur toile",
+   "price": "650 €",
+   "description": "J’aime les femmes qui ne baissent pas les yeux. Celles qui assument leur féminité, leur allure, leur façon d’être au monde. Avec cette Pin Up, je m’amuse des codes de la séduction. Il y a de l’humour, du caractère et surtout cette liberté qui m’est chère : ne pas avoir à demander la permission d’être soi.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20PIN%20UP.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "PIN UP, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/pin-up.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "7c3c3b6be983",
+    "bytes": 327698
+   },
+   "viewLabel": "Voir PIN UP en détail",
+   "slug": "pin-up"
+  },
+  {
+   "id": "o02",
+   "num": "02",
+   "title": "CIGARETTE AFTER SEX",
+   "dims": "118 × 89 cm",
+   "technique": "Timbres et acrylique",
+   "price": "950 €",
+   "description": "Il y a des instants qui n’appartiennent qu’à nous. Un regard, un silence, l’après d’un moment intense. C’est cet instant-là que j’ai voulu saisir. Les timbres racontent des voyages, des histoires, des vies passées. Je les assemble à la peinture pour parler de désir, de sensualité et de ces souvenirs qui nous collent à la peau.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20CIGARETTE%20AFTER%20SEX.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "CIGARETTE AFTER SEX, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/cigarette-after-sex.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "bab683791f4a",
+    "bytes": 240188
+   },
+   "viewLabel": "Voir CIGARETTE AFTER SEX en détail",
+   "slug": "cigarette-after-sex"
+  },
+  {
+   "id": "o03",
+   "num": "03",
+   "title": "CULOTTÉE",
+   "dims": "60 × 80 cm",
+   "technique": "Timbres et acrylique",
+   "price": "650 €",
+   "description": "Culottée, c’est un peu ma façon de voir la vie. Oser, rire, provoquer parfois, et surtout ne pas rentrer dans les cases. J’aime mêler les vieux timbres à une image résolument actuelle. Un petit pied de nez aux conventions, pour célébrer les femmes qui décident elles-mêmes de leurs limites.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20CULOTT%C3%89E.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "CULOTTÉE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/culottee.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "f7861109549c",
+    "bytes": 162346
+   },
+   "viewLabel": "Voir CULOTTÉE en détail",
+   "slug": "culottee"
+  },
+  {
+   "id": "o04",
+   "num": "04",
+   "title": "L’EAU À LA BOUCHE",
+   "dims": "118 × 89 cm",
+   "technique": "Technique mixte",
+   "price": "950 €",
+   "description": "La gourmandise n’est pas seulement une histoire de goût. C’est aussi le plaisir, l’envie, la curiosité, cette façon de vouloir croquer la vie. Avec cette œuvre, je joue sans complexe avec la sensualité et les images populaires. J’aime quand la matière attire le regard, puis laisse chacun imaginer sa propre histoire.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20L%E2%80%99EAU%20%C3%80%20LA%20BOUCHE.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "L’EAU À LA BOUCHE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/l-eau-a-la-bouche.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "eef541bf0edf",
+    "bytes": 104762
+   },
+   "viewLabel": "Voir L’EAU À LA BOUCHE en détail",
+   "slug": "l-eau-a-la-bouche"
+  },
+  {
+   "id": "o05",
+   "num": "05",
+   "title": "LA SAVEUR DE LA LIBERTÉ",
+   "dims": "30 × 40 cm",
+   "technique": "Bande dessinée, acrylique et résine",
+   "price": "180 €",
+   "description": "J’aime les héroïnes qui n’attendent personne pour exister. Ici, Catwoman porte cette liberté avec malice et une pointe d’insolence. La cerise, les lèvres, les vieilles bandes dessinées : tout parle de tentation et d’audace. Pour moi, être libre, c’est aimer intensément sans jamais se perdre soi-même. C’est croquer la vie à pleines dents.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20LA%20SAVEUR%20DE%20LA%20LIBERT%C3%89.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "LA SAVEUR DE LA LIBERTÉ, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/la-saveur-de-la-liberte.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "4e22023bad78",
+    "bytes": 186774
+   },
+   "viewLabel": "Voir LA SAVEUR DE LA LIBERTÉ en détail",
+   "slug": "la-saveur-de-la-liberte"
+  },
+  {
+   "id": "o06",
+   "num": "06",
+   "title": "LE REFUGE DES INVINCIBLES",
+   "dims": "30 × 40 cm",
+   "technique": "Technique mixte",
+   "price": "180 €",
+   "description": "On a tous besoin d’un refuge. Pas forcément un lieu, mais un endroit à soi où l’on garde ses rêves, ses blessures et ses forces. J’aime l’idée qu’on puisse être fragile et invincible à la fois. Cette œuvre parle de ce qu’on protège au fond de nous, même quand la vie nous secoue.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20LE%20REFUGE%20DES%20INVINCIBLES.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "LE REFUGE DES INVINCIBLES, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/le-refuge-des-invincibles.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "9095833808aa",
+    "bytes": 96964
+   },
+   "viewLabel": "Voir LE REFUGE DES INVINCIBLES en détail",
+   "slug": "le-refuge-des-invincibles"
+  },
+  {
+   "id": "o07",
+   "num": "07",
+   "title": "WONDER MINNIE",
+   "dims": "30 × 40 cm",
+   "technique": "Bande dessinée et acrylique",
+   "price": "180 €",
+   "description": "J’ai toujours aimé détourner les images que tout le monde connaît. Leur donner une autre vie, un peu de fantaisie et beaucoup de caractère. Avec Wonder Minnie, je retrouve cette part d’enfance qui refuse de disparaître. Du pop, de la couleur et le plaisir de ne pas se prendre trop au sérieux.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20WONDER%20MINNIE.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "WONDER MINNIE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/wonder-minnie.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "3502b5d946f6",
+    "bytes": 160326
+   },
+   "viewLabel": "Voir WONDER MINNIE en détail",
+   "slug": "wonder-minnie"
+  },
+  {
+   "id": "o08",
+   "num": "08",
+   "title": "LES ENFANTS ÉTERNELS",
+   "dims": "30 × 40 cm",
+   "technique": "Bande dessinée, peinture et résine",
+   "price": "180 €",
+   "description": "Grandir ne devrait pas nous obliger à tout prendre au sérieux. Je crois qu’on garde tous quelque part une part d’enfance, avec ses envies et ses rêves un peu fous. C’est cette part-là que j’avais envie de faire vivre : la spontanéité, l’imagination et cette liberté de regarder le monde autrement.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20LES%20ENFANTS%20%C3%89TERNELS.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "LES ENFANTS ÉTERNELS, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/les-enfants-eternels.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "c85fc9f94465",
+    "bytes": 99548
+   },
+   "viewLabel": "Voir LES ENFANTS ÉTERNELS en détail",
+   "slug": "les-enfants-eternels"
+  },
+  {
+   "id": "o09",
+   "num": "09",
+   "title": "L’EMPREINTE DU TEMPS",
+   "dims": "40 × 50 cm",
+   "technique": "Technique mixte",
+   "price": "340 €",
+   "description": "Le temps passe, mais il ne fait pas disparaître toutes les traces. Les images, les mots et les matières gardent en eux des morceaux de nos histoires. J’aime travailler ce qui a déjà vécu. Transformer les marques du passé en quelque chose de nouveau. Parce qu’au fond, nos empreintes racontent qui nous sommes devenus.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20L%E2%80%99EMPREINTE%20DU%20TEMPS.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "L’EMPREINTE DU TEMPS, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/l-empreinte-du-temps.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "e7e63c1a3ce7",
+    "bytes": 213256
+   },
+   "viewLabel": "Voir L’EMPREINTE DU TEMPS en détail",
+   "slug": "l-empreinte-du-temps"
+  },
+  {
+   "id": "o10",
+   "num": "10",
+   "title": "UNIVERSAL HEART",
+   "dims": "40 × 120 cm",
+   "technique": "Timbres anciens, peinture et résine",
+   "price": "420 €",
+   "description": "Un cœur, ça paraît simple. Pourtant, il peut raconter tellement de choses : l’amour, le manque, l’élan, les liens qui nous unissent. J’ai voulu en faire un symbole sans frontière, accessible à tous. Une œuvre qui parle directement aux émotions, sans avoir besoin de longs discours.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20UNIVERSAL%20HEART.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "UNIVERSAL HEART, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/universal-heart.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "5285969ebf1e",
+    "bytes": 132912
+   },
+   "viewLabel": "Voir UNIVERSAL HEART en détail",
+   "slug": "universal-heart"
+  },
+  {
+   "id": "o11",
+   "num": "11",
+   "title": "BLANCHE NEIGE",
+   "dims": "90 × 70 cm",
+   "technique": "Bande dessinée et peinture à l’huile",
+   "price": "450 €",
+   "description": "J’aime bousculer les contes que l’on croyait connaître par cœur. Ma Blanche Neige n’est pas seulement douce et sage : elle a aussi du tempérament. Avec la bande dessinée et la peinture à l’huile, je fais se rencontrer nostalgie et audace. Une façon de rappeler que les femmes ne sont pas obligées de rester dans le rôle qu’on leur a écrit.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20BLANCHE%20NEIGE.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "BLANCHE NEIGE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/blanche-neige.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "4e01ef1876f0",
+    "bytes": 165282
+   },
+   "viewLabel": "Voir BLANCHE NEIGE en détail",
+   "slug": "blanche-neige"
+  },
+  {
+   "id": "o12",
+   "num": "12",
+   "title": "MARILYN",
+   "dims": "90 × 70 cm",
+   "technique": "Peinture à l’huile, collage Paris Match",
+   "price": "650 €",
+   "description": "Derrière l’icône, j’aime imaginer la femme. Pas seulement le glamour, le sourire et la légende, mais aussi tout ce qu’on ne voyait pas. Je suis repartie d’un Paris Match de 1959 pour lui rendre hommage à ma manière, à l’huile. Marylin incarne pour moi cette féminité à la fois lumineuse, libre et terriblement humaine.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20MARILYN.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "MARILYN, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/marilyn.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "bcdcfeca3f0b",
+    "bytes": 111250
+   },
+   "viewLabel": "Voir MARILYN en détail",
+   "slug": "marilyn"
+  },
+  {
+   "id": "o13",
+   "num": "13",
+   "title": "L’ART DE VIVRE",
+   "dims": "118 × 89 cm",
+   "technique": "Bande dessinée, peinture et résine",
+   "price": "920 €",
+   "description": "L’art de vivre, pour moi, ce n’est pas attendre le bon moment. C’est saisir ceux qui se présentent. Partager, rire, aimer, se faire plaisir, même quand tout n’est pas parfait. Je revendique ce goût de la vie, de ses excès et de ses petites joies. Une œuvre pour rappeler qu’on n’a pas besoin d’une occasion spéciale pour être vivant.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20L%E2%80%99ART%20DE%20VIVRE.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "L’ART DE VIVRE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/l-art-de-vivre.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "2344cbd1ada3",
+    "bytes": 110842
+   },
+   "viewLabel": "Voir L’ART DE VIVRE en détail",
+   "slug": "l-art-de-vivre"
+  },
+  {
+   "id": "o14",
+   "num": "14",
+   "title": "À LA SANTÉ DES VIVANTS",
+   "dims": "118 × 89 cm",
+   "technique": "Sous-bocks, collages et acrylique",
+   "price": "920 €",
+   "description": "J’ai un faible pour ces objets qu’on ne regarde plus : un sous-bock sur un comptoir, une publicité ancienne, une image qui a déjà vécu. Je les récupère, je les assemble, je leur redonne une place. Au milieu de cette mémoire populaire, une femme lève sa bouteille. Ce n’est pas un toast à l’ivresse, mais à la vie. À ceux qui tombent, se relèvent, aiment encore et continuent d’avancer. À la santé des vivants !",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20%C3%80%20LA%20SANT%C3%89%20DES%20VIVANTS.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "À LA SANTÉ DES VIVANTS, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/a-la-sante-des-vivants.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "123046f96c12",
+    "bytes": 114176
+   },
+   "viewLabel": "Voir À LA SANTÉ DES VIVANTS en détail",
+   "slug": "a-la-sante-des-vivants"
+  },
+  {
+   "id": "o15",
+   "num": "15",
+   "title": "ROUGE LIBERTÉ",
+   "dims": "120 × 40 cm",
+   "technique": "Papier journal et acrylique",
+   "price": "350 €",
+   "description": "J’aime le papier journal pour ce qu’il transporte : des mots, des époques, des histoires déjà racontées. Je le superpose jusqu’à ce qu’il devienne presque un mur chargé de souvenirs. Et puis Betty Boop surgit, rouge, libre et impertinente. Elle me plaît parce qu’elle ne demande rien à personne. Une petite figure pop qui fait un grand pied de nez au temps qui passe.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20ROUGE%20LIBERT%C3%89.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "ROUGE LIBERTÉ, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/rouge-liberte.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "64fdbd310df2",
+    "bytes": 76742
+   },
+   "viewLabel": "Voir ROUGE LIBERTÉ en détail",
+   "slug": "rouge-liberte"
+  },
+  {
+   "id": "o16",
+   "num": "16",
+   "title": "HORS CADRE",
+   "dims": "116 × 89 cm",
+   "technique": "Sous-bocks et peinture acrylique",
+   "price": "1 200 €",
+   "description": "J’ai toujours eu du mal avec les cases. Celles qu’on nous impose, celles dans lesquelles on essaie de nous faire entrer. Hors Cadre, c’est ma réponse. À partir de sous-bocks et de peinture acrylique, je construis une image qui ose prendre sa place. Une femme libre, sans filtre, qui déborde des limites. Parce que l’audace, ça se peint aussi.",
+   "buyLabel": "Acheter cette œuvre",
+   "buyUrl": "https://wa.me/33652937619?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20l%E2%80%99%C5%93uvre%20HORS%20CADRE.%20Pourriez-vous%20me%20donner%20davantage%20d%E2%80%99informations%20%3F",
+   "img": {
+    "alt": "HORS CADRE, œuvre de Cynthia Rimo",
+    "src": "assets/img/oeuvres/hors-cadre.webp",
+    "w": 0,
+    "h": 0,
+    "sha1": "3c0d8faf7e54",
+    "bytes": 141806
+   },
+   "viewLabel": "Voir HORS CADRE en détail",
+   "slug": "hors-cadre"
+  }
+ ],
+ "finder": {
+  "label": "Trouver mon œuvre",
+  "title": "Filtrer"
+ },
+ "artist": {
+  "label": "Artiste permanente",
+  "name": "Cynthia Rimo",
+  "tagline": "Un univers pop et féminin comme une ode à la liberté.",
+  "paragraphs": [
+   "Cynthia Rimo explore la féminité, la sensualité et la culture populaire à travers des collages, des images vintage, des timbres, des BD, des journaux, des matières variées et aussi le carton, qu’elle détourne pour lui donner une seconde vie.",
+   "Ses œuvres mêlent peinture, huile, acrylique, collage, résine et mixed media, créant un univers coloré, audacieux et plein d’énergie."
+  ],
+  "materials": [
+   "Peinture",
+   "Collage",
+   "Résine",
+   "Huile",
+   "Acrylique",
+   "Mixed media",
+   "Carton"
+  ],
+  "portrait": {
+   "alt": "Portrait de Cynthia Rimo",
+   "src": "assets/img/site/portrait-cynthia-rimo.webp",
+   "w": 0,
+   "h": 0,
+   "sha1": "401e9446182f",
+   "bytes": 93334
+  }
+ },
+ "vernissages": {
+  "note": "Dates à venir",
+  "title": "Vernissages & événements",
+  "text": "Vernissages, expositions et animations : les prochaines dates seront annoncées ici, avec les photos des soirées.",
+  "ctas": [
+   {
+    "label": "Suivre sur Instagram",
+    "href": "https://www.instagram.com/lempreinte_galerie/"
+   },
+   {
+    "label": "Être informé(e)",
+    "href": "https://wa.me/33652937619?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9(e)%20des%20prochains%20%C3%A9v%C3%A9nements%20de%20L%E2%80%99Empreinte."
+   }
+  ],
+  "img": {
+   "alt": "Portrait pop art sur un fond d’étiquettes de bière",
+   "src": "assets/img/oeuvres/a-la-sante-des-vivants.webp",
+   "w": 0,
+   "h": 0,
+   "sha1": "123046f96c12",
+   "bytes": 114176
+  }
+ },
+ "portfolio": {
+  "label": "Index des œuvres",
+  "title": "Portfolio",
+  "ctas": [
+   {
+    "label": "Demander le catalogue",
+    "href": "https://wa.me/33652937619?text=Bonjour%2C%20pourriez-vous%20m%E2%80%99envoyer%20le%20catalogue%20complet%20des%20%C5%93uvres%20de%20Cynthia%20Rimo%20%3F"
+   },
+   {
+    "label": "Par e-mail",
+    "href": "mailto:atelier.culotte06@gmail.com"
+   }
+  ],
+  "email": "atelier.culotte06@gmail.com"
+ },
+ "visit": {
+  "label": "L’Empreinte – Art Gallery",
+  "title": "Visiter",
+  "address": [
+   "9 rue Eugène Giraud",
+   "06560 Valbonne, France"
+  ],
+  "hours": [
+   {
+    "day": "Lundi",
+    "hours": "fermé",
+    "closed": true
+   },
+   {
+    "day": "Mardi",
+    "hours": "11h00 – 19h30",
+    "closed": false
+   },
+   {
+    "day": "Mercredi",
+    "hours": "11h00 – 19h30",
+    "closed": false
+   },
+   {
+    "day": "Jeudi",
+    "hours": "11h00 – 19h30",
+    "closed": false
+   },
+   {
+    "day": "Vendredi",
+    "hours": "11h00 – 20h00",
+    "closed": false
+   },
+   {
+    "day": "Samedi",
+    "hours": "11h00 – 20h00",
+    "closed": false
+   },
+   {
+    "day": "Dimanche",
+    "hours": "11h00 – 19h30",
+    "closed": false
+   }
+  ],
+  "maps": {
+   "label": "Ouvrir dans Google Maps",
+   "href": "https://www.google.com/maps/search/?api=1&query=9+rue+Eug%C3%A8ne+Giraud+06560+Valbonne"
+  }
+ },
+ "contact": {
+  "label": "Informations pratiques",
+  "title": "Contact",
+  "links": [
+   {
+    "label": "06 52 93 76 19",
+    "href": "tel:+33652937619"
+   },
+   {
+    "label": "E-mail",
+    "href": "mailto:atelier.culotte06@gmail.com"
+   },
+   {
+    "label": "WhatsApp",
+    "href": "https://wa.me/33652937619?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20galerie%20L%E2%80%99Empreinte."
+   },
+   {
+    "label": "Instagram",
+    "href": "https://www.instagram.com/lempreinte_galerie/"
+   },
+   {
+    "label": "Facebook",
+    "href": "https://www.facebook.com/share/1FZ1DVQDns/?mibextid=wwXIfr"
+   }
+  ]
+ },
+ "footer": "© 2026 Cynthia Rimo · L’Empreinte Art Gallery · 9 rue Eugène Giraud, 06560 Valbonne",
+ "events": {
+  "back": "← Retour au site",
+  "kick": "Reportage rétrospectif",
+  "title": "Le vernissage",
+  "meta": [
+   "Vendredi 13 novembre 2026",
+   "À la Gallery"
+  ],
+  "heroImg": {
+   "alt": "Visiteurs admirant les tableaux dans la salle d’exposition de la galerie",
+   "src": "assets/img/vernissage/00-salle.webp",
+   "w": 1179,
+   "h": 853,
+   "sha1": "93137ea0d682",
+   "bytes": 159868
+  },
+  "scroll": "Faire défiler",
+  "note": {
+   "label": "Avant d’entrer",
+   "text": "Vendredi 13 novembre, la galerie a ouvert ses portes pour le vernissage. J’avais envie de garder une trace de cette soirée et de vous la raconter comme je la revois : en images, chapitre après chapitre. Installez-vous, faites défiler, et entrez."
+  },
+  "chapters": [
+   {
+    "n": "01",
+    "label": "Chapitre 01",
+    "title": "L’atmosphère",
+    "text": "Tout commence dans la ruelle. À la tombée de la nuit, les lumières chaudes, l’enseigne, la porte grande ouverte : c’est ce que je voulais qu’on voie en premier. Et puis on entre. Les murs blancs, les spots, les sculptures en bois qui prennent toute la place qu’elles veulent.",
+    "photos": [
+     {
+      "alt": "Entrée de la galerie de nuit : enseigne L’Empreinte Art Gallery, porte vitrée ouverte, sculptures sur socles et tableaux visibles à l’intérieur",
+      "src": "assets/img/vernissage/01.webp",
+      "w": 1178,
+      "h": 871,
+      "caption": "La porte ouverte, la lumière qui déborde sur la ruelle. C’est la première image que je voulais vous montrer : celle qui dit « venez ».",
+      "zoom": "Agrandir la photographie 1",
+      "mise": "--c:1/8;--r:1;--mt:0;--mc:1/7;--mmt:0;--ar:1178/871",
+      "sha1": "697c2267deac",
+      "bytes": 114896
+     },
+     {
+      "alt": "Façade de la galerie de nuit : enseigne L’Empreinte Art Gallery, grille d’œuvres et buffet dans la ruelle éclairée",
+      "src": "assets/img/vernissage/02.webp",
+      "w": 1179,
+      "h": 777,
+      "caption": "Dehors aussi, il y avait de l’art. La grille d’œuvres, le buffet, les lampes… la ruelle faisait partie de la soirée.",
+      "zoom": "Agrandir la photographie 2",
+      "mise": "--c:8/13;--r:1;--mt:14vh;--mc:2/7;--mmt:0;--ar:1179/777",
+      "sha1": "101e415858d8",
+      "bytes": 118674
+     },
+     {
+      "alt": "Une sculpture en bois au premier plan, la salle et ses tableaux en arrière-plan",
+      "src": "assets/img/vernissage/03.webp",
+      "w": 1179,
+      "h": 1752,
+      "caption": "J’adore cette photo floue : on regarde la sculpture, et la salle se devine derrière, comme un souvenir qui se précise.",
+      "zoom": "Agrandir la photographie 3",
+      "mise": "--c:1/5;--r:2;--mt:6vh;--mc:1/5;--mmt:0;--ar:1179/1752",
+      "sha1": "681096556bd1",
+      "bytes": 115050
+     },
+     {
+      "alt": "La salle d’exposition : tableaux sur murs blancs, sculptures en bois et damier doré",
+      "src": "assets/img/vernissage/04.webp",
+      "w": 1179,
+      "h": 729,
+      "caption": "Voilà la salle, comme je l’aime : des murs blancs pour laisser parler les tableaux, du bois, de l’or, de la couleur partout.",
+      "zoom": "Agrandir la photographie 4",
+      "mise": "--c:5/13;--r:2;--mt:0;--mc:2/7;--mmt:0;--ar:1179/729",
+      "sha1": "6bdf3ef6da13",
+      "bytes": 159106
+     }
+    ]
+   },
+   {
+    "n": "02",
+    "label": "Chapitre 02",
+    "title": "Les œuvres",
+    "text": "Les œuvres, c’est pour elles qu’on était là. Je ne vais pas vous les expliquer : je préfère vous laisser les regarder, de loin d’abord, puis de très près, jusqu’à voir la matière.",
+    "photos": [
+     {
+      "alt": "Visiteurs devant un grand portrait pop art sur un fond d’étiquettes de bière",
+      "src": "assets/img/vernissage/05.webp",
+      "w": 1179,
+      "h": 777,
+      "caption": "Des gens qui s’arrêtent et qui regardent vraiment. C’est exactement pour ça qu’on accroche des tableaux.",
+      "zoom": "Agrandir la photographie 5",
+      "mise": "--c:1/8;--r:1;--mt:0;--mc:1/7;--mmt:0;--ar:1179/777",
+      "sha1": "4552e718ef78",
+      "bytes": 100618
+     },
+     {
+      "alt": "Tableau d’une femme au chapeau rouge, de dos, devant la vitrine d’un bar",
+      "src": "assets/img/vernissage/06.webp",
+      "w": 1178,
+      "h": 932,
+      "caption": "Une femme au chapeau rouge, de dos, devant un bar. On a presque envie de savoir ce qu’elle va commander, non ?",
+      "zoom": "Agrandir la photographie 6",
+      "mise": "--c:8/13;--r:1;--mt:16vh;--mc:2/7;--mmt:0;--ar:1178/932",
+      "sha1": "b50a392f8202",
+      "bytes": 174862
+     },
+     {
+      "alt": "Détail d’un portrait aux cheveux dorés, sur un fond de collage de journaux",
+      "src": "assets/img/vernissage/07.webp",
+      "w": 1179,
+      "h": 767,
+      "caption": "Approchez-vous. Les cheveux dorés, les bouts de journaux : c’est dans les détails que le tableau commence vraiment.",
+      "zoom": "Agrandir la photographie 7",
+      "mise": "--c:3/13;--r:2;--mt:0;--mc:1/7;--mmt:0;--ar:1179/767",
+      "sha1": "c3f7488a847c",
+      "bytes": 93370
+     }
+    ]
+   },
+   {
+    "n": "03",
+    "label": "Chapitre 03",
+    "title": "Les rencontres",
+    "text": "Et puis il y a les gens, parce que c’est ça, un vernissage. Dans la ruelle, dans la salle, on se croise, on se parle, on se retrouve. Ce sont leurs sourires que je regarde le plus sur ces photos.",
+    "photos": [
+     {
+      "alt": "Foule de visiteurs sous l’auvent rouge, dans la ruelle",
+      "src": "assets/img/vernissage/08.webp",
+      "w": 1179,
+      "h": 769,
+      "caption": "Ça se bouscule un peu sous l’auvent rouge. On devine le brouhaha rien qu’en regardant cette photo.",
+      "zoom": "Agrandir la photographie 8",
+      "mise": "--c:1/9;--r:1;--mt:0;--mc:1/7;--mmt:0;--ar:1179/769",
+      "sha1": "58899df6a2f6",
+      "bytes": 102892
+     },
+     {
+      "alt": "Deux femmes enlacées, souriant à l’objectif",
+      "src": "assets/img/vernissage/09.webp",
+      "w": 1178,
+      "h": 769,
+      "caption": "Un câlin, deux sourires. Parfois une seule photo suffit à résumer toute une soirée.",
+      "zoom": "Agrandir la photographie 9",
+      "mise": "--c:9/13;--r:1;--mt:12vh;--mc:3/7;--mmt:0;--ar:1178/769",
+      "sha1": "c975213d37af",
+      "bytes": 58514
+     },
+     {
+      "alt": "Un homme et une femme souriants, un gobelet à la main",
+      "src": "assets/img/vernissage/10.webp",
+      "w": 1179,
+      "h": 774,
+      "caption": "Un gobelet à la main, un grand sourire : il n’en faut pas plus pour une belle photo.",
+      "zoom": "Agrandir la photographie 10",
+      "mise": "--c:2/7;--r:2;--mt:2vh;--mc:1/6;--mmt:0;--ar:1179/774",
+      "sha1": "d98090e0801e",
+      "bytes": 86448
+     },
+     {
+      "alt": "Deux enfants devant un tableau à pois colorés et une table d’ateliers",
+      "src": "assets/img/vernissage/11.webp",
+      "w": 1178,
+      "h": 767,
+      "caption": "Les enfants aussi ont eu leur moment devant les tableaux. J’aime leur concentration, et ce doigt qui montre ce qui leur plaît.",
+      "zoom": "Agrandir la photographie 11",
+      "mise": "--c:7/13;--r:2;--mt:10vh;--mc:2/7;--mmt:0;--ar:1178/767",
+      "sha1": "efba0a85a3c8",
+      "bytes": 109794
+     },
+     {
+      "alt": "Une femme en châle rouge écoute une visiteuse",
+      "src": "assets/img/vernissage/12.webp",
+      "w": 1179,
+      "h": 777,
+      "caption": "Une discussion, un regard attentif, au milieu de la foule. Ces conversations-là, c’est aussi ça, un vernissage.",
+      "zoom": "Agrandir la photographie 12",
+      "mise": "--c:1/6;--r:3;--mt:0;--mc:1/5;--mmt:0;--ar:1179/777",
+      "sha1": "bbb66614c5fe",
+      "bytes": 70358
+     },
+     {
+      "alt": "Visiteurs autour du buffet dans la ruelle éclairée",
+      "src": "assets/img/vernissage/13.webp",
+      "w": 1179,
+      "h": 761,
+      "caption": "Autour du buffet, on se retrouve, on se sert, on discute. La lumière chaude de la ruelle fait le reste.",
+      "zoom": "Agrandir la photographie 13",
+      "mise": "--c:6/13;--r:3;--mt:8vh;--mc:2/7;--mmt:0;--ar:1179/761",
+      "sha1": "f6ea0a85c890",
+      "bytes": 123090
+     },
+     {
+      "alt": "Un homme souriant à lunettes et cheveux bouclés, les deux mains levées devant un mur ocre",
+      "src": "assets/img/vernissage/14.webp",
+      "w": 1163,
+      "h": 775,
+      "caption": "Et lui, avec son grand sourire et ses deux mains levées devant le mur ocre : de la bonne humeur, tout simplement.",
+      "zoom": "Agrandir la photographie 14",
+      "mise": "--c:4/10;--r:4;--mt:2vh;--mc:1/6;--mmt:0;--ar:1163/775",
+      "sha1": "0d35e18027f9",
+      "bytes": 84352
+     }
+    ]
+   },
+   {
+    "n": "04",
+    "label": "Chapitre 04",
+    "title": "Les souvenirs",
+    "text": "Je termine avec cette image parce qu’elle résume bien cette soirée à mes yeux : l’auvent rouge, la ruelle allumée, les œuvres au fond, deux sourires. C’est comme ça que je la garde.",
+    "photos": [
+     {
+      "alt": "Deux femmes enlacées sous l’auvent rouge, dans la ruelle de la galerie",
+      "src": "assets/img/vernissage/15.webp",
+      "w": 1178,
+      "h": 770,
+      "caption": "Voilà. La ruelle allumée, l’auvent rouge, les œuvres au fond et deux sourires. Merci à celles et ceux qui ont poussé la porte.",
+      "zoom": "Agrandir la photographie 15",
+      "mise": "--c:1/13;--r:1;--mt:0;--mc:1/7;--mmt:0;--ar:1178/770",
+      "sha1": "e4f2c02aa946",
+      "bytes": 143722
+     }
+    ]
+   }
+  ],
+  "end": {
+   "sig": "Le vernissage",
+   "meta": "Vendredi 13 novembre 2026 · À la Gallery",
+   "sign": "Merci d’avoir feuilleté ce souvenir avec moi.",
+   "buttons": [
+    "Retour au site",
+    "Revoir depuis le début"
+   ]
+  }
+ },
+ "hiddenCollectif": " Section masquée en attendant le contenu (à remettre quand prête) :\n<section class=\"pano\" id=\"collectif\"><div class=\"pb\"><img alt=\"\" decoding=\"async\" loading=\"lazy\" src=\"IMAGE_A_FOURNIR\"/></div><div class=\"pt\"><span class=\"note\">Contenu en préparation</span><h2 class=\"d\">Le collectif</h2><p>Cet espace présentera le collectif : son identité, ses artistes et sa façon de créer ensemble.</p><div class=\"row\"><a class=\"cta out\" href=\"mailto:atelier.culotte06@gmail.com\" rel=\"noopener\" target=\"_blank\">Poser une question</a></div><p class=\"mfb\"><a href=\"mailto:atelier.culotte06@gmail.com\">atelier.culotte06@gmail.com</a> <button class=\"cp\" data-cp=\"atelier.culotte06@gmail.com\" type=\"button\">Copier</button></p></div></section>\n"
+}

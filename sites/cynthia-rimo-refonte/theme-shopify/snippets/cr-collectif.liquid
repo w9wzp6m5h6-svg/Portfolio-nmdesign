@@ -1,0 +1,25 @@
+{%- comment -%}
+  Contenus du Collectif Culotté saisis dans Shopify : Contenu → Métaobjets.
+  - « Collectif — présentation » (une entrée) : vision, identité, actions, mot de la présidente
+  - « Collectif — projet », « Collectif — événement », « Collectif — artiste » : une entrée par élément
+  Une rubrique sans contenu garde son encadré « À compléter » (assets/app.js → COL).
+{%- endcomment -%}
+{%- assign col_p = metaobjects.collectif_presentation.values | first -%}
+window.CR_COLLECTIF = {
+  "presentation": {% if col_p %}{ "vision": {{ col_p.vision.value | default: '' | json }}, "identite": {{ col_p.identite.value | default: '' | json }}, "actions": {{ col_p.actions.value | default: '' | json }}, "mot": {{ col_p.mot_presidente.value | default: '' | json }} }{% else %}null{% endif %},
+  "projets": [
+    {%- for p in metaobjects.collectif_projet.values -%}
+    { "titre": {{ p.titre.value | default: '' | json }}, "texte": {{ p.texte.value | default: '' | json }}, "image": {% if p.image.value %}{{ p.image.value | image_url: width: 1400 | json }}{% else %}""{% endif %}, "lien": {{ p.lien.value | default: '' | json }}, "ordre": {{ p.ordre.value | default: 0 | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "evenements": [
+    {%- for e in metaobjects.collectif_evenement.values -%}
+    { "titre": {{ e.titre.value | default: '' | json }}, "date": {% if e.date.value %}{{ e.date.value | date: '%Y-%m-%d' | json }}{% else %}""{% endif %}, "lieu": {{ e.lieu.value | default: '' | json }}, "texte": {{ e.texte.value | default: '' | json }}, "image": {% if e.image.value %}{{ e.image.value | image_url: width: 1200 | json }}{% else %}""{% endif %}, "lien": {{ e.lien.value | default: '' | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "artistes": [
+    {%- for a in metaobjects.collectif_artiste.values -%}
+    { "nom": {{ a.nom.value | default: '' | json }}, "discipline": {{ a.discipline.value | default: '' | json }}, "univers": {{ a.univers.value | default: '' | json }}, "bio": {{ a.biographie.value | default: '' | json }}, "photo": {% if a.photo.value %}{{ a.photo.value | image_url: width: 1000 | json }}{% else %}""{% endif %}, "oeuvres": [{% for f in a.oeuvres.value %}{{ f | image_url: width: 900 | json }}{% unless forloop.last %},{% endunless %}{% endfor %}], "instagram": {{ a.instagram.value | default: '' | json }}, "site": {{ a.site.value | default: '' | json }}, "ordre": {{ a.ordre.value | default: 0 | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+};

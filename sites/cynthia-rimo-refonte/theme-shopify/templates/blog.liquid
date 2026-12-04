@@ -1,0 +1,13 @@
+<section class="page-shopify wrap">
+  <h1 class="h1" tabindex="-1">{{ blog.title }}</h1>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="page-shopify__articles">
+      {%- for article in blog.articles -%}
+        <li><a href="{{ article.url }}"><span class="label">{{ article.published_at | date: '%d/%m/%Y' }}</span><span class="h3">{{ article.title }}</span></a></li>
+      {%- else -%}
+        <li class="vide">Aucun article pour l’instant.</li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}<nav class="page-shopify__pages" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</section>
