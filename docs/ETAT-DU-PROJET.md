@@ -68,6 +68,7 @@
 | Azuréa : mouvement réduit, clavier, sans JavaScript | **10/10** |
 | Études de cas (`projects.mjs`, ordinateur + téléphone, nouvel ordre) | **17/17** chacun |
 | Responsive 19 formats × 9 pages (Azuréa comprise, 04/12) | 0 débordement, 0 élément hors écran, 0 erreur ; 2 cibles tactiles de 36 px (coloris du lab) |
+| **Déploiement du 04/12/2026** (Azuréa + Cynthia Rimo) | `nmdesignportfolio` : `6b133c82763601b049ac1ee3` (précédent `6b0c90916a7dc271953b2e4c`) · `nmdesignportfolioo` : `6b133d0fafd02fe22e497222` (précédent `6b0c9099c3694d386386e9f8`). Publication confirmée par l'API ; en ligne : page Azuréa 200, film lu (206, lecture partielle), études de cas et liens « View live project » présents. Réseau de l'environnement instable vers netlify.app pendant la vérification (coupures du relais, pas du site) |
 | Déploiement du 29/11/2026 | `nmdesignportfolio` : `6b0c8d229d961938d15bbc8a` (précédent `6b0c8565939ac8147ea9bef5`) · `nmdesignportfolioo` : `6b0c8d2a9e21cc785d5d46cb` (précédent `6b0ae446dd07289a86324b7c`) |
 
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.

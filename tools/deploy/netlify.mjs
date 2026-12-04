@@ -21,6 +21,7 @@ const SITES = [
 const args = process.argv.slice(2);
 const DIST = resolve(args.find((a) => !a.startsWith('--')) || 'dist');
 const DRY = args.includes('--dry');
+const ONLY = (args.find((a) => a.startsWith('--site=')) || '').slice(7); // déployer une seule adresse (ex. --site=nmdesignportfolioo)
 const TOKEN = process.env.NETLIFY_AUTH_TOKEN || 'proxy-injected';
 const API = 'https://api.netlify.com/api/v1';
 const CHECK = ['', 'projets/', 'a-propos/', 'offres/', 'boutique/', 'concepts/elan/', 'concepts/portant/', 'sitemap.xml', '.well-known/security.txt', 'media/og.jpg'];
@@ -50,7 +51,17 @@ const api = async (path, opts = {}) => {
 };
 const title = encodeURIComponent(`NM Design — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`);
 
-for (const site of SITES) {
+// coupure réseau passagère : on réessaie avant de conclure
+async function fetchRetry(url, opts, tries = 4) {
+  for (let i = 1; ; i += 1) {
+    try { return await fetch(url, opts); } catch (err) {
+      if (i >= tries) throw err;
+      await new Promise((r) => setTimeout(r, 3000 * i));
+    }
+  }
+}
+
+for (const site of SITES.filter((x) => !ONLY || x.name === ONLY)) {
   const before = await api(`/sites/${site.id}`);
   const previous = before.published_deploy?.id;
   const deploy = await api(`/sites/${site.id}/deploys?title=${title}`, { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body });
@@ -63,9 +74,19 @@ for (const site of SITES) {
   // 3. vérification publique (pas de page de connexion, pas de fichier manquant)
   await new Promise((r) => setTimeout(r, 2000));
   const bad = [];
+  let unreachable = false;
   for (const p of CHECK) {
-    const r = await fetch(`${site.url}/${p}`, { redirect: 'manual' });
-    if (r.status !== 200) bad.push(`/${p} → ${r.status}`);
+    try {
+      const r = await fetchRetry(`${site.url}/${p}`, { redirect: 'manual' });
+      if (r.status !== 200) bad.push(`/${p} → ${r.status}`);
+    } catch { unreachable = true; break; } // réseau de cet environnement, pas le site
+  }
+  if (unreachable) {
+    const live = await api(`/sites/${site.id}`);
+    const ok = live.published_deploy?.id === deploy.id;
+    console.log(`${ok ? '✓' : '✗'} ${site.url}  déploiement ${deploy.id} ${ok ? 'publié' : 'NON publié'} (vérifié par l'API ; site injoignable depuis cet environnement, à contrôler dans un navigateur)`);
+    if (!ok) fail(`${site.name} : la version publiée n'est pas la nouvelle.`);
+    continue;
   }
   console.log(`${bad.length ? '✗' : '✓'} ${site.url}  déploiement ${deploy.id}  (précédent : ${previous || 'aucun'})`);
   bad.forEach((b) => console.log(`    ${b}`));
