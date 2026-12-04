@@ -752,10 +752,148 @@ window.CR = {
    "texte": "À l’origine du Collectif Culotté, Cynthia Rimo en est la présidente et le visage. Artiste plasticienne, elle dirige aussi L’Empreinte – Art Gallery, à Valbonne.",
    "mot": ""
   },
-  "vision": "",
-  "identite": "",
-  "projets": [],
-  "evenements": [],
+  "vision": "L’art prend une autre dimension lorsqu’il se partage.\n\nCollectif Culotté est né de cette conviction : créer des rencontres, faire dialoguer les sensibilités et donner aux artistes l’espace nécessaire pour exprimer leur singularité.\n\nNé à Valbonne autour de l’initiative de Cynthia Rimo, le collectif s’est construit avec une ambition : sortir les artistes de leur isolement, favoriser les échanges et rapprocher la création contemporaine du public.\n\nIci, chaque personnalité conserve sa liberté, chaque univers possède sa propre expression et chaque rencontre devient une nouvelle occasion de faire vivre l’art.\n\nParce que créer demande du talent, mais oser montrer son travail demande aussi du culot.",
+  "identite": "Une identité plurielle, une liberté commune.\n\nCollectif Culotté rassemble des artistes aux expressions singulières, sans chercher à uniformiser leurs pratiques.\n\nPeinture, photographie, sculpture et créations contemporaines composent un paysage artistique ouvert, où les sensibilités se rencontrent et se répondent.\n\nLa diversité est une richesse. L’audace est une force. Le partage est un moteur.\n\nPlus qu’une signature esthétique, le Collectif Culotté défend une manière de créer, de se rencontrer et de faire découvrir l’art.",
+  "valeurs": [
+   "Liberté artistique",
+   "Audace",
+   "Créativité",
+   "Partage",
+   "Rencontre",
+   "Diversité",
+   "Ouverture culturelle"
+  ],
+  "visuels": {
+   "vision": {
+    "oeuvre": "la-saveur-de-la-liberte",
+    "photo": {
+     "src": "assets/img/vernissage/08.webp",
+     "l": 1179,
+     "h": 769,
+     "alt": "Foule de visiteurs sous l’auvent rouge, dans la ruelle",
+     "legende": "Un soir de vernissage à L’Empreinte – Art Gallery, Valbonne."
+    }
+   }
+  },
+  "projets": [
+   {
+    "id": "atelier",
+    "n": "01",
+    "nom": "De l’atelier au collectif",
+    "titre": "Une aventure qui devient collective.",
+    "visuel": "atelier",
+    "oeuvre": "hors-cadre",
+    "evolution": [
+     "Atelier Culotté",
+     "Collectif Culotté"
+    ],
+    "texte": "À l’origine, une initiative personnelle portée par Cynthia Rimo : l’Atelier Culotté.\n\nProgressivement, cette démarche évolue vers une aventure collective, avec la volonté de réunir des artistes, de créer des opportunités et de partager leurs univers avec le public.\n\nUne évolution qui marque la naissance d’une dynamique artistique commune."
+   },
+   {
+    "id": "valbonne",
+    "n": "02",
+    "nom": "Exposition à Valbonne",
+    "titre": "La rencontre des sensibilités.",
+    "visuel": "noms",
+    "lieu": "Valbonne",
+    "evenement": "valbonne",
+    "artistes": [
+     "Cynthia Rimo",
+     "Ghislaine Gateau",
+     "Éric Cambier",
+     "Claudio Fornasari"
+    ],
+    "texte": "Une exposition collective réunissant quatre artistes aux sensibilités différentes.\n\nPeinture, expression personnelle et diversité des regards composent une rencontre artistique au cœur de Valbonne.\n\nUn projet qui illustre l’esprit du collectif : faire dialoguer les univers sans effacer les singularités."
+   },
+   {
+    "id": "comeback",
+    "n": "03",
+    "nom": "L’art fait son comeback",
+    "titre": "Une inspiration, plusieurs expressions.",
+    "visuel": "affiche",
+    "affiche": "80",
+    "pratiques": [
+     "Peintures",
+     "Sculptures",
+     "Créations céramiques"
+    ],
+    "evenement": "comeback",
+    "artistes": [
+     "Joanna Aellion",
+     "Daniel Barré",
+     "Iris Davaine",
+     "Régine Deneux",
+     "Claudio Fornasari",
+     "Didier Gineste",
+     "Stéphanie Monsara",
+     "Julia Muller",
+     "Florence Pouard",
+     "Virginie Raimbault",
+     "Cynthia Rimo",
+     "Vinciane Vandenbulcke",
+     "Vinii"
+    ],
+    "artistesLabel": "Les artistes de la programmation",
+    "texte": "Inspiré par l’univers des années 80, ce projet réunit une trentaine d’œuvres autour d’une proposition artistique commune.\n\nPeintures, sculptures et créations céramiques se rencontrent dans une exposition qui célèbre la diversité des pratiques et des sensibilités."
+   },
+   {
+    "id": "mouvement",
+    "n": "04",
+    "nom": "Une aventure en mouvement",
+    "titre": "Construire de nouvelles rencontres.",
+    "visuel": "mouvement",
+    "etapes": [
+     "Nouveaux lieux",
+     "Nouvelles collaborations",
+     "Nouvelles rencontres"
+    ],
+    "texte": "Le collectif poursuit son développement en explorant de nouveaux lieux, de nouvelles collaborations et de nouvelles possibilités de rencontre avec le public.\n\nChaque projet devient une nouvelle étape dans cette aventure artistique commune."
+   }
+  ],
+  "evenements": [
+   {
+    "id": "valbonne",
+    "titre": "Exposition à Valbonne",
+    "lieu": "Valbonne",
+    "etat": "passe",
+    "projet": "valbonne",
+    "artistes": [
+     "Cynthia Rimo",
+     "Ghislaine Gateau",
+     "Éric Cambier",
+     "Claudio Fornasari"
+    ],
+    "texte": "Une exposition collective au cœur de Valbonne, et la rencontre de quatre artistes aux sensibilités différentes."
+   },
+   {
+    "id": "comeback",
+    "titre": "L’art fait son comeback",
+    "debut": "2026-01-22",
+    "fin": "2026-02-08",
+    "lieu": "Salle Saint-Esprit, Valbonne",
+    "projet": "comeback",
+    "texte": "Inspirée par l’univers des années 80, l’exposition réunit une trentaine d’œuvres : peintures, sculptures et créations céramiques, autour d’une proposition artistique commune."
+   },
+   {
+    "id": "nice",
+    "titre": "Exposition à Nice",
+    "debut": "2026-11-24",
+    "fin": "2026-12-12",
+    "lieu": "Galerie Lou Babazouk, Nice",
+    "artistes": [
+     "Al Sur",
+     "Julia Muller",
+     "Pa.g",
+     "Richard Brives",
+     "Stéphanie Monsara",
+     "Cynthia Rimo",
+     "Susie Trinidad",
+     "Didier Gineste",
+     "Gateli"
+    ],
+    "texte": "Neuf artistes réunis autour d’une exposition ouverte, sans thématique imposée.\n\nPeinture, photographie et créations contemporaines se rencontrent dans une proposition qui laisse toute sa place à la liberté artistique et à la singularité de chacun."
+   }
+  ],
   "actions": "",
   "membres": [],
   "rejoindre": {

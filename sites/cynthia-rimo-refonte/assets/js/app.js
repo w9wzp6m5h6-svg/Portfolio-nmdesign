@@ -100,15 +100,21 @@
       const p = S.presentation || {};
       ["vision", "identite", "actions"].forEach(k => { if (p[k]) C[k] = p[k] });
       if (p.mot) C.figure.mot = p.mot;
-      if (S.projets && S.projets.length) C.projets = S.projets;
-      if (S.evenements && S.evenements.length) C.evenements = S.evenements;
+      // Projets et événements saisis dans Shopify : ils s’ajoutent à ceux déjà présentés (data.js)
+      if (S.projets && S.projets.length) C.projets = (C.projets || []).concat(S.projets);
+      if (S.evenements && S.evenements.length) C.evenements = (C.evenements || []).concat(S.evenements);
       if (S.artistes && S.artistes.length) C.membres = S.artistes;
     }
     const ordre = (a, b) => (+a.ordre || 0) - (+b.ordre || 0);
     // liens et images : seulement des adresses web (jamais javascript: ni autre schéma)
     const web = u => { u = String(u || "").trim(); return /^(https?:)?\/\//i.test(u) || /^(assets|\/)[\w\/.?=&%-]*$/.test(u) ? u : "" };
     C.projets = (C.projets || []).filter(p => p && p.titre).sort(ordre).map(p => Object.assign({}, p, { lien: web(p.lien), image: web(p.image) }));
-    C.evenements = (C.evenements || []).filter(e => e && e.titre).map(e => Object.assign({}, e, { lien: web(e.lien), image: web(e.image), date: /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") ? e.date : "" }));
+    // Événements : début et fin (AAAA-MM-JJ) ; « date » (Shopify) vaut début
+    const ISO = /^\d{4}-\d{2}-\d{2}$/;
+    C.evenements = (C.evenements || []).filter(e => e && e.titre).map(e => {
+      const debut = ISO.test(e.debut || "") ? e.debut : ISO.test(e.date || "") ? e.date : "", fin = debut && ISO.test(e.fin || "") && e.fin >= debut ? e.fin : "";
+      return Object.assign({}, e, { lien: web(e.lien), image: web(e.image), debut, fin, date: debut });
+    });
     C.membres = (C.membres || []).filter(m => m && m.nom).sort(ordre).map(m => Object.assign({}, m, { site: web(m.site), photo: web(m.photo), oeuvres: (m.oeuvres || []).map(web).filter(Boolean) }));
     return C;
   })();
@@ -363,17 +369,132 @@
       const lettres = (mot, d = 0) => [...mot].map((c, i) => `<span style="--i:${i + d}">${esc(c)}</span>`).join("");
       const vide = (texte, action = "") => `<div class="col-vide" data-rv><span class="col-vide__trait" aria-hidden="true"></span><p>${texte}</p><p class="label">À compléter par le collectif</p>${action}</div>`;
       const ecrire = '<a class="lien" href="#contact" data-sujet="collectif">Écrire au collectif</a>';
-      // Événements : à venir / passés, selon la date
-      const auj = new Date().toISOString().slice(0, 10), EV = C.evenements.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      const evAVenir = EV.filter(e => !e.date || e.date >= auj), evPasses = EV.filter(e => e.date && e.date < auj).reverse();
-      const dateEv = d => { if (!d) return ""; const x = new Date(d + "T12:00:00"); return `<time datetime="${esc(d)}"><b>${x.getDate()}</b>${x.toLocaleDateString("fr-FR", { month: "short", year: "numeric" })}</time>` };
-      const carteEv = e => `<li class="col-ev" data-rv>${dateEv(e.date)}<div>${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async">` : ""}<h3 class="h3">${esc(e.titre)}</h3>${e.lieu ? `<p class="label">${esc(e.lieu)}</p>` : ""}${e.texte ? paragraphes(e.texte) : ""}${e.lien ? `<a class="lien" href="${esc(e.lien)}" target="_blank" rel="noopener">En savoir plus</a>` : ""}</div></li>`;
-      const listeEv = (titre, l, sinon) => `<div class="col-ev-bloc"><p class="label label--accent">${titre}</p>${l.length ? `<ol class="col-ev-liste">${l.map(carteEv).join("")}</ol>` : `<p class="col-ev-aucun">${sinon}</p>`}</div>`;
+      /* Vision, identité, projets, événements : des compositions éditoriales tirées des textes (data.js ou Shopify).
+         Une image n’accompagne que ce qu’elle montre vraiment ; sans photographie, la composition est typographique. */
+      const NB = String.fromCharCode(160);
+      const blocs = t => String(t || "").split(/\r?\n\s*\r?\n|\r?\n/).map(s => s.trim()).filter(Boolean);
+      const legende = (titre, auteur) => `<figcaption class="col-legende"><span class="label">${esc(titre)}</span>${auteur ? `<span class="petit">${esc(auteur)}</span>` : ""}</figcaption>`;
+      const oeuvreFig = (o, cls) => o ? `<figure class="${cls}" data-rv><span class="col-cadre"><img src="${o.image.src}" alt="${esc(o.image.alt)}" width="${o.image.l}" height="${o.image.h}" loading="lazy" decoding="async"></span>${legende(o.titre, "Cynthia Rimo")}</figure>` : "";
+      const noms = (l, cls = "col-noms") => `<ul class="${cls}">${l.map((a, i) => `<li style="--i:${i}">${esc(a)}</li>`).join("")}</ul>`;
+      // Dates : le jour du visiteur décide de ce qui est en cours, à venir ou passé
+      const maint = new Date(), auj =`${maint.getFullYear()}-${pad(maint.getMonth() + 1)}-${pad(maint.getDate())}`;
+      const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], MOIS_C = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+      const dt = d => ({ j: +d.slice(8, 10), m: +d.slice(5, 7) - 1, a: d.slice(0, 4) });
+      const jourTxt = (d, an) => { const x = dt(d); return (x.j === 1 ? "1er" : x.j) + NB + MOIS[x.m] + (an ? " " + x.a : "") };
+      const periode = e => {
+        if (!e.debut) return "";
+        const t = (d, an) => `<time datetime="${esc(d)}">${jourTxt(d, an)}</time>`;
+        if (!e.fin || e.fin === e.debut) return "Le " + t(e.debut, 1);
+        return `Du ${t(e.debut, e.debut.slice(0, 4) !== e.fin.slice(0, 4))} au ${t(e.fin, 1)}`;
+      };
+      const etatEv = e => { if (!e.debut) return e.etat === "passe" ? "passe" : "avenir"; const f = e.fin || e.debut; return f < auj ? "passe" : e.debut <= auj ? "encours" : "avenir" };
+      const evParId = id => id && C.evenements.find(e => e.id === id);
+      const versEv = id => evParId(id) ? `<button class="lien col-lien" type="button" data-defiler="col-ev-${esc(id)}">Voir l’événement</button>` : "";
+
+      const vision = () => {
+        const p = blocs(C.vision);
+        if (!p.length) return vide("La philosophie, les ambitions et les valeurs du Collectif Culotté seront présentées ici.");
+        const V = (C.visuels || {}).vision || {}, o = V.oeuvre && parSlug.get(V.oeuvre), ph = V.photo && V.photo.src ? V.photo : null;
+        const chute = p.length > 2 ? p[p.length - 1] : "", corps = p.slice(1, chute ? -1 : p.length);
+        return `<div class="col-vision">
+          <p class="voix col-vision__intro" data-rv>${esc(p[0])}</p>
+          ${corps.length ? `<div class="col-vision__recit${o ? "" : " col-vision__recit--seul"}"><div class="col-vision__texte">${corps.slice(0, 2).map((t, i) => `<p class="${i ? "col-vision__p" : "lead col-vision__lead"}" data-rv>${esc(t)}</p>`).join("")}</div>${oeuvreFig(o, "col-vision__oeuvre")}</div>` : ""}
+          ${ph ? `<figure class="col-vision__photo" data-rv><span class="col-cadre"><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" width="${+ph.l || 1200}" height="${+ph.h || 800}" loading="lazy" decoding="async"></span>${ph.legende ? `<figcaption class="col-legende"><span class="petit">${esc(ph.legende)}</span></figcaption>` : ""}</figure>` : ""}
+          ${corps.slice(2).map(t => `<p class="lead col-vision__suite" data-rv>${esc(t)}</p>`).join("")}
+          ${chute ? `<p class="h3 col-vision__chute" data-rv-titre>${esc(chute).replace(/\bculot\b/i, m => `<em>${m}</em>`)}</p>` : ""}
+        </div>`;
+      };
+
+      const identite = () => {
+        const p = blocs(C.identite);
+        if (!p.length) return vide("L’univers artistique du collectif, son positionnement et ce qui le rend singulier seront présentés ici.");
+        // une devise : deux à quatre phrases très courtes (« La diversité est une richesse. L’audace est une force. … »)
+        const phrases = t => (t.match(/[^.!?]+[.!?]+/g) || [t]).map(s => s.trim()).filter(Boolean);
+        const estDevise = t => { const f = phrases(t); return f.length >= 2 && f.length <= 4 && f.every(s => s.split(/\s+/).length <= 6) };
+        const fin = p.length > 2 ? p[p.length - 1] : "", corps = p.slice(1, fin ? -1 : p.length);
+        const devise = corps.find(estDevise), textes = corps.filter(t => t !== devise);
+        const v = p[0].indexOf(","), a1 = v > 0 ? p[0].slice(0, v + 1) : p[0], a2 = v > 0 ? p[0].slice(v + 1).trim() : "";
+        const VAL = (C.valeurs || []).filter(Boolean), styles = ["plein", "voix", "creux"];
+        return `<div class="col-identite">
+          <p class="h2 col-identite__accroche" data-rv-titre><span>${esc(a1)}</span>${a2 ? ` <span class="col-identite__creux">${esc(a2)}</span>` : ""}</p>
+          ${textes.length ? `<div class="col-identite__texte">${textes.map((t, i) => `<p class="${i ? "col-identite__p" : "lead"}" data-rv>${esc(t)}</p>`).join("")}</div>` : ""}
+          ${devise ? `<ul class="col-devise">${phrases(devise).map((s, i) => { const m = s.match(/^((?:La|Le|Les|L’|L')\s*\S+)\s+(.+)$/); return `<li data-rv style="--i:${i}">${m ? `<span class="voix">${esc(m[1])}</span><span class="col-devise__suite">${esc(m[2])}</span>` : `<span class="voix">${esc(s)}</span>`}</li>` }).join("")}</ul>` : ""}
+          ${VAL.length ? `<div class="col-valeurs" data-theme="rose"><p class="label label--accent">Les valeurs du collectif</p><ul class="col-valeurs__liste">${VAL.map((x, i) => `<li class="col-valeur col-valeur--${styles[i % 3]}" data-rv style="--i:${i}">${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${fin ? `<p class="voix col-identite__fin" data-rv>${esc(fin)}</p>` : ""}
+        </div>`;
+      };
+
+      const projet = (p, i) => {
+        const n = p.n || pad(i + 1), id = p.id ? ` id="col-pj-${esc(p.id)}"` : "", art = (p.artistes || []).filter(Boolean);
+        const tete = `<header class="col-pj__tete"><p class="col-pj__kicker"><span class="col-pj__n">${esc(n)}</span>${p.nom ? `<span class="label label--accent">${esc(p.nom)}</span>` : ""}</p><h3 class="h3 col-pj__titre" data-rv-titre>${esc(p.titre)}</h3></header>`;
+        const texte = p.texte ? `<div class="prose col-pj__texte" data-rv>${paragraphes(p.texte)}</div>` : "";
+        if (p.visuel === "atelier") {
+          const [avant, apres] = p.evolution || [];
+          return `<article class="col-pj col-pj--atelier"${id}>${tete}${oeuvreFig(p.oeuvre && parSlug.get(p.oeuvre), "col-pj__oeuvre")}${texte}
+            ${avant && apres ? `<p class="col-morph" data-rv aria-hidden="true"><span class="col-morph__avant">${esc(avant)}</span><span class="col-morph__fleche"></span><span class="col-morph__apres">${esc(apres)}</span></p>` : ""}</article>`;
+        }
+        if (p.visuel === "noms") return `<article class="col-pj col-pj--noms"${id}>${tete}
+            <div class="col-planche" data-theme="rose" data-rv><p class="label">${esc([p.lieu, "Exposition collective"].filter(Boolean).join(" · "))}</p>${art.length ? `<p class="sr">${esc(p.artistesLabel || "Les artistes")}</p><ul class="col-quatuor">${art.map((a, k) => { const s = a.lastIndexOf(" "); return `<li data-rv style="--i:${k}">${s > 0 ? `<span class="voix">${esc(a.slice(0, s))}</span> <span>${esc(a.slice(s + 1))}</span>` : `<span>${esc(a)}</span>`}</li>` }).join("")}</ul>` : ""}</div>
+            ${texte}${versEv(p.evenement)}</article>`;
+        if (p.visuel === "affiche") {
+          const ev = evParId(p.evenement);
+          return `<article class="col-pj col-pj--affiche"${id}>${tete}
+            <div class="col-affiche" data-theme="cerise" data-rv>
+              ${p.affiche ? `<span class="col-affiche__fond" aria-hidden="true">${esc(p.affiche)}</span>` : ""}
+              <p class="col-affiche__titre">${esc(p.nom || p.titre)}</p>
+              ${ev ? `<p class="col-affiche__infos">${ev.lieu ? `<span>${esc(ev.lieu)}</span>` : ""}${ev.debut ? `<span>${periode(ev)}</span>` : ""}</p>` : ""}
+              ${(p.pratiques || []).length ? `<ul class="col-affiche__pratiques">${p.pratiques.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+              ${art.length ? `<div class="col-affiche__noms"><p class="label">${esc(p.artistesLabel || "Les artistes")}</p>${noms(art)}</div>` : ""}
+            </div>
+            ${texte}${versEv(p.evenement)}</article>`;
+        }
+        if (p.visuel === "mouvement") return `<article class="col-pj col-pj--mouvement"${id}>${tete}${texte}
+            ${(p.etapes || []).length ? `<div class="col-trace" data-rv><svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 126 C 170 126 250 34 430 50 S 700 146 830 90 S 950 30 996 28"/></svg><ol class="col-trace__etapes">${p.etapes.map((x, k) => `<li style="--i:${k}"><span>${esc(x)}</span></li>`).join("")}</ol></div>` : ""}
+            <div class="col-pj__actions" data-rv><button class="btn" type="button" data-defiler="rejoindre">Rejoindre le collectif</button>${ecrire}</div></article>`;
+        // projet ajouté dans Shopify (titre, texte, image, lien)
+        return `<article class="col-pj col-pj--libre"${id}>${tete}${p.image ? `<span class="col-cadre col-pj__img" data-rv><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>` : ""}${texte}${p.lien ? `<a class="lien" href="${esc(p.lien)}" target="_blank" rel="noopener">Découvrir le projet</a>` : ""}</article>`;
+      };
+
+      const blocDate = e => {
+        if (!e.debut) { const n = (e.artistes || []).filter(Boolean).length; return n ? `<div class="col-ev2__date col-ev2__date--n" aria-hidden="true"><b>${n}</b><span>artistes</span></div>` : "" }
+        const a = dt(e.debut), b = e.fin && e.fin !== e.debut ? dt(e.fin) : null, cel = x => `<span class="col-ev2__jour"><b>${x.j}</b><span>${MOIS_C[x.m]}</span></span>`;
+        return `<div class="col-ev2__date" aria-hidden="true"><span class="col-ev2__jours">${cel(a)}${b ? `<span class="col-ev2__vers"></span>${cel(b)}` : ""}</span><span class="col-ev2__an">${b && b.a !== a.a ? a.a + "–" + b.a : a.a}</span></div>`;
+      };
+      const carteEv = (e, etat) => {
+        const pj = e.projet && C.projets.find(p => p.id === e.projet), art = (e.artistes || []).filter(Boolean);
+        return `<li class="col-ev2 col-ev2--${etat}${e.debut || art.length ? "" : " col-ev2--sans-date"}"${e.id ? ` id="col-ev-${esc(e.id)}"` : ""} data-rv>
+          ${blocDate(e)}
+          <div class="col-ev2__corps">
+            ${etat === "encours" ? `<p class="col-ev2__badge"><i aria-hidden="true"></i>En cours${e.fin ? ` · jusqu’au ${jourTxt(e.fin)}` : ""}</p>` : ""}
+            <h4 class="h3 col-ev2__titre">${esc(e.titre)}</h4>
+            ${e.lieu ? `<p class="label col-ev2__lieu">${esc(e.lieu)}</p>` : ""}
+            ${e.debut ? `<p class="sr">${periode(e)}</p>` : ""}
+            ${e.image ? `<span class="col-cadre col-ev2__img"><img src="${esc(e.image)}" alt="" loading="lazy" decoding="async"></span>` : ""}
+            ${e.texte ? `<div class="prose col-ev2__texte">${paragraphes(e.texte)}</div>` : ""}
+            ${art.length ? `<div class="col-ev2__artistes"><p class="label">Les artistes</p>${noms(art, "col-noms col-noms--ligne")}</div>` : ""}
+            ${pj || e.lien ? `<p class="col-ev2__liens">${pj ? `<button class="lien col-lien" type="button" data-defiler="col-pj-${esc(pj.id)}">Lire le projet</button>` : ""}${e.lien ? `<a class="lien" href="${esc(e.lien)}" target="_blank" rel="noopener">En savoir plus</a>` : ""}</p>` : ""}
+          </div>
+        </li>`;
+      };
+      const evenements = () => {
+        if (!C.evenements.length) return vide("Les vernissages, expositions et rencontres organisés par le collectif seront annoncés ici, à venir comme passés.", ecrire);
+        const g = { encours: [], avenir: [], passe: [] }, parDebut = (a, b) => (a.debut || "9999").localeCompare(b.debut || "9999");
+        C.evenements.forEach(e => g[etatEv(e)].push(e));
+        g.encours.sort(parDebut); g.avenir.sort(parDebut);
+        g.passe.sort((a, b) => (b.fin || b.debut || "").localeCompare(a.fin || a.debut || ""));
+        const groupe = (cle, titre, l, sinon) => `<section class="col-evs__groupe col-evs__groupe--${cle}" aria-labelledby="col-evs-${cle}"><h3 class="label${cle === "encours" ? " label--accent" : ""} col-evs__titre" id="col-evs-${cle}">${titre}</h3>${l.length ? `<ol class="col-evs__liste">${l.map(e => carteEv(e, cle)).join("")}</ol>` : `<div class="col-evs__aucun" data-rv><p>${sinon}</p>${ecrire}</div>`}</section>`;
+        return `<div class="col-evs">
+          ${g.encours.length ? groupe("encours", "En ce moment", g.encours) : ""}
+          ${groupe("avenir", "Prochains rendez-vous", g.avenir, "Aucun rendez-vous n’est annoncé pour le moment. Les prochaines dates du collectif seront publiées ici.")}
+          ${g.passe.length ? groupe("passe", "Événements passés", g.passe) : ""}
+        </div>`;
+      };
+
       const RUB = [
-        { id: "vision", titre: "La vision", sous: "Philosophie, ambitions, valeurs", html: C.vision ? `<div class="prose col-texte" data-rv>${paragraphes(C.vision)}</div>` : vide("La philosophie, les ambitions et les valeurs du Collectif Culotté seront présentées ici.") },
-        { id: "identite", titre: "L’identité", sous: "Univers, positionnement, singularité", html: C.identite ? `<div class="prose col-texte" data-rv>${paragraphes(C.identite)}</div>` : vide("L’univers artistique du collectif, son positionnement et ce qui le rend singulier seront présentés ici.") },
-        { id: "projets", titre: "Les projets", sous: "Créations, collaborations, initiatives", html: C.projets.length ? `<ul class="col-projets">${C.projets.map(p => `<li class="col-projet" data-rv>${p.image ? `<span class="col-projet__img"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>` : ""}<h3 class="h3">${esc(p.titre)}</h3>${p.texte ? paragraphes(p.texte) : ""}${p.lien ? `<a class="lien" href="${esc(p.lien)}" target="_blank" rel="noopener">Découvrir le projet</a>` : ""}</li>`).join("")}</ul>` : vide("Les projets artistiques, les collaborations et les initiatives du collectif seront présentés ici.", ecrire) },
-        { id: "evenements", titre: "Les événements", sous: "Vernissages, expositions, rencontres", html: EV.length ? `<div class="col-ev-grille">${listeEv("À venir", evAVenir, "Aucun événement annoncé pour le moment.")}${listeEv("Passés", evPasses, "Les événements passés apparaîtront ici.")}</div>` : vide("Les vernissages, expositions et rencontres organisés par le collectif seront annoncés ici, à venir comme passés.", ecrire) },
+        { id: "vision", titre: "La vision", sous: "Philosophie, ambitions, valeurs", html: vision() },
+        { id: "identite", titre: "L’identité", sous: "Univers, positionnement, singularité", html: identite() },
+        { id: "projets", titre: "Les projets", sous: "Créations, collaborations, initiatives", html: C.projets.length ? `<div class="col-pjs">${C.projets.map(projet).join("")}</div>` : vide("Les projets artistiques, les collaborations et les initiatives du collectif seront présentés ici.", ecrire) },
+        { id: "evenements", titre: "Les événements", sous: "Vernissages, expositions, rencontres", html: evenements() },
         { id: "actions", titre: "Les actions", sous: "Valoriser, rendre visible, accompagner", html: C.actions ? `<div class="prose col-texte" data-rv>${paragraphes(C.actions)}</div>` : vide("Les initiatives de valorisation, de visibilité et d’accompagnement des artistes seront présentées ici.") },
         { id: "artistes", titre: "Les artistes", sous: "Celles et ceux qui font le collectif", html: `<ul class="col-artistes">
             <li class="col-carte col-carte--presidente" data-rv><button type="button" data-defiler="presidente"><span class="col-carte__img"><img src="${A.portrait.vignette}" alt="" loading="lazy" decoding="async"></span><span class="label label--accent">Présidente</span><span class="h3">${esc(A.nom)}</span><span class="petit">${esc(A.roles[0])}</span></button></li>

@@ -73,13 +73,21 @@ Ce qui est en place, sans rien inventer :
 - Cynthia Rimo, **présidente et visage du collectif**, à l’origine de son impulsion : portrait, citation et biographie déjà publiées sur le site.
 - La phrase d’origine (« Un espace de rencontres, de création et de partage ») et le texte « Rejoindre le collectif ».
 - Le collectif est présenté comme ouvert : aucune mention d’« artistes permanents ».
+- **Vision, identité, projets, événements** (décembre 2026), dans `collectif`, dans `data.js` :
+  - `vision`, `identite` : les textes validés, un paragraphe par ligne vide. Le premier paragraphe sert d’ouverture, le dernier de conclusion.
+  - `valeurs` : les sept valeurs du collectif.
+  - `visuels.vision` : l’œuvre et la photo de vernissage qui accompagnent la vision.
+  - `projets` : quatre projets. Chacun a sa composition (`visuel` : `atelier`, `noms`, `affiche`, `mouvement`). Seuls les artistes ayant réellement participé y figurent.
+  - `evenements` : `debut` et `fin` au format AAAA-MM-JJ. Le site range chaque événement en « En ce moment », « Prochains rendez-vous » ou « Événements passés » d’après la date du jour du visiteur. Un événement sans date confirmée porte `etat: "passe"` et n’affiche aucune date.
+  - Un projet et son événement se répondent (`evenement` / `projet`) : « Voir l’événement », « Lire le projet ».
 
 À fournir — chaque rubrique vide affiche un encadré en pointillés « À compléter par le collectif », jamais un faux contenu :
 
-- vision, identité, actions ;
+- actions ;
 - le mot de la présidente (à rédiger ou valider par elle) ;
-- projets, événements (rangés automatiquement en « À venir » ou « Passés » selon leur date) ;
 - artistes : nom, discipline, univers, biographie, photo, œuvres, Instagram, site.
+
+À faire valider par Cynthia Rimo : la date et le titre exacts de l’exposition à quatre artistes de Valbonne (aucune date n’est affichée), le choix des images de la vision et du projet 01.
 
 **Sur la boutique Shopify**, ces contenus se saisissent sans toucher au code : *Contenu → Métaobjets* (voir « Collectif Culotté : contenus et candidatures », plus bas). Sur le site seul, ils se renseignent dans `collectif`, dans `data.js`.
 
@@ -126,6 +134,8 @@ Ce qui est en place, sans rien inventer :
 | Collectif — artiste | une par artiste | Nom, Discipline, Univers, Biographie, Photo, Œuvres, Instagram, Site, Ordre d’affichage |
 
 - Une entrée n’apparaît sur le site que si son statut est **Actif** ; un brouillon reste invisible.
+- Une *présentation* saisie dans Shopify remplace le texte correspondant de `data.js` (vision, identité, actions, mot de la présidente).
+- Les *projets* et *événements* saisis dans Shopify s’ajoutent à ceux déjà présentés : ils ne les remplacent pas. Un événement prend sa place selon sa date.
 - Dans les textes, chaque retour à la ligne crée un nouveau paragraphe.
 - Le lien entre ces contenus et le site est fait par `snippets/cr-collectif.liquid`.
 
