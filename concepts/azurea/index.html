@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AZURÉA Yachting — The Art of Escaping · concept NM Design</title>
+  <meta name="description" content="AZURÉA Yachting, a fictional luxury yacht charter from Monaco imagined by NM Design: a drone film over the Mediterranean, a fleet of three yachts, Riviera experiences and a booking estimate." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#071b2b" />
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="{{root}}media/works/azurea/az_poster-1400.webp" imagesrcset="{{root}}media/works/azurea/az_poster_m-720.webp 720w, {{root}}media/works/azurea/az_poster-1400.webp 1400w, {{root}}media/works/azurea/az_poster-1920.webp 1920w" imagesizes="100vw" />
+  <script type="module" src="/src/concepts/azurea/main.js"></script>
+</head>
+<body class="azurea" data-concept="azurea">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="concept-bar" lang="fr">
+    <p><span class="concept-bar__tag">Concept fictif</span> Agence imaginée par <a href="{{href:home}}">Noah Milsztajn — NM Design</a>. Film et photographies sous licence Pexels ; aucune réservation n'est envoyée.</p>
+    <a class="concept-bar__case" href="{{href:home}}#/work/azurea">Étude de cas <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- Ouverture : écran sombre, la marque apparaît, puis le film -->
+  <div class="az-intro" aria-hidden="true">
+    <p class="az-intro__mark"><span class="az-intro__word">AZURÉA</span><span class="az-intro__sub">Yachting · Monaco</span></p>
+  </div>
+
+  <header class="az-nav" data-az-nav>
+    <a class="az-nav__brand" href="#top" aria-label="AZURÉA Yachting, back to top"><span class="az-logo">AZURÉA</span><span class="az-logo__sub">Yachting</span></a>
+    <nav class="az-nav__links" aria-label="Main">
+      <a href="#fleet">The Fleet</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="az-btn az-btn--glass az-nav__book" href="#book">Book your yacht</a>
+    <button class="az-nav__menu" type="button" aria-expanded="false" aria-controls="az-menu"><span class="az-nav__menu-label">Menu</span><span class="az-nav__menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+
+  <div class="az-menu" id="az-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <nav class="az-menu__nav" aria-label="Menu">
+      <a href="#fleet"><span>01</span>The Fleet</a>
+      <a href="#experiences"><span>02</span>Experiences</a>
+      <a href="#about"><span>03</span>About</a>
+      <a href="#contact"><span>04</span>Contact</a>
+    </nav>
+    <a class="az-btn az-btn--solid az-menu__book" href="#book">Book your yacht<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+    <p class="az-menu__foot">Port Hercule · Monaco</p>
+  </div>
+
+  <main id="main">
+    <!-- HERO : film drone plein écran ---------------------------------------- -->
+    <section class="az-hero" id="top" aria-label="AZURÉA Yachting">
+      <div class="az-hero__film">
+        <picture>
+          <source media="(orientation: portrait) and (max-width: 900px)" srcset="{{root}}media/works/azurea/az_poster_m-720.webp" />
+          <img class="az-hero__poster" src="{{root}}media/works/azurea/az_poster-1400.webp" srcset="{{root}}media/works/azurea/az_poster-800.webp 800w, {{root}}media/works/azurea/az_poster-1400.webp 1400w, {{root}}media/works/azurea/az_poster-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" />
+        </picture>
+        <video class="az-hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+          data-src-wide="{{root}}media/works/azurea/film/azurea-film-1080.mp4" data-src-portrait="{{root}}media/works/azurea/film/azurea-film-portrait.mp4"
+          data-webm-wide="{{root}}media/works/azurea/film/azurea-film-720.webm" data-webm-portrait="{{root}}media/works/azurea/film/azurea-film-portrait.webm"></video>
+        <div class="az-hero__shade" aria-hidden="true"></div>
+      </div>
+      <div class="az-hero__content">
+        <h1 class="az-hero__title"><span class="az-hero__line"><span>AZURÉA</span></span><span class="az-hero__line az-hero__line--2"><span>Yachting</span></span></h1>
+        <p class="az-hero__tagline">The art of escaping.</p>
+        <a class="az-hero__cta" href="#fleet">Discover our collection <span class="az-hero__arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <button class="az-hero__toggle" type="button" data-film-toggle hidden aria-pressed="false"><span data-film-label>Pause film</span></button>
+      <p class="az-hero__credit" aria-hidden="true">Drone film · Mediterranean</p>
+    </section>
+
+    <!-- ABOUT ------------------------------------------------------------------- -->
+    <section class="az-about" id="about" aria-labelledby="about-title">
+      <div class="az-about__head" data-c-reveal>
+        <p class="az-kicker">Monaco · French Riviera</p>
+        <h2 class="az-h2" id="about-title">Luxury, <em>quietly.</em></h2>
+      </div>
+      <p class="az-about__text" data-c-reveal>AZURÉA is a private charter house on Port Hercule. Three yachts, hand-picked crews and itineraries drawn from a lifetime on this coast. No logos on the deck, no queue at the quay: simply the Mediterranean, the way it should be discovered.</p>
+      <ul class="az-pillars" data-c-reveal>
+        <li><h3>Private crews</h3><p>A captain and crew who stay with you from the first coffee to the last mooring.</p></li>
+        <li><h3>Riviera itineraries</h3><p>From Monaco to Saint-Tropez, routes designed around the light, the wind and your pace.</p></li>
+        <li><h3>Discreet service</h3><p>One concierge, one conversation. Everything else is taken care of before you arrive.</p></li>
+      </ul>
+    </section>
+
+    <!-- THE FLEET --------------------------------------------------------------- -->
+    <section class="az-fleet" id="fleet" aria-labelledby="fleet-title">
+      <header class="az-section-head" data-c-reveal>
+        <p class="az-kicker">The collection</p>
+        <h2 class="az-h2" id="fleet-title">The <em>Fleet.</em></h2>
+        <p class="az-section-head__text">Three yachts, three ways of being at sea. Each one comes with its captain and crew.</p>
+      </header>
+      <ol class="az-fleet__list">
+        <li class="az-yacht" data-yacht="azurea-48" data-c-reveal>
+          <a class="az-yacht__media" href="#azurea-48" data-open-yacht="azurea-48" aria-label="Explore Azuréa 48">
+            <img class="az-yacht__img" src="{{root}}media/works/azurea/az_yacht48-1400.webp" srcset="{{root}}media/works/azurea/az_yacht48-800.webp 800w, {{root}}media/works/azurea/az_yacht48-1400.webp 1400w, {{root}}media/works/azurea/az_yacht48-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 62vw" alt="Azuréa 48 seen from above, a white motor yacht on dark green water" width="2200" height="1650" loading="lazy" decoding="async" />
+          </a>
+          <div class="az-yacht__body">
+            <p class="az-kicker"><span>01</span> Monaco</p>
+            <h3 class="az-yacht__name">Azuréa 48</h3>
+            <p class="az-yacht__line">The private tender to the Riviera’s hidden coves.</p>
+            <dl class="az-specs">
+              <div><dt>Guests</dt><dd>8</dd></div>
+              <div><dt>Length</dt><dd>14.6 m · 48 ft</dd></div>
+              <div><dt>From</dt><dd>€3,900 <small>/ day</small></dd></div>
+            </dl>
+            <a class="az-btn az-btn--line" href="#azurea-48" data-open-yacht="azurea-48">Explore yacht<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="az-yacht" data-yacht="azurea-62" data-c-reveal>
+          <a class="az-yacht__media" href="#azurea-62" data-open-yacht="azurea-62" aria-label="Explore Azuréa 62">
+            <img class="az-yacht__img" src="{{root}}media/works/azurea/az_yacht62-1400.webp" srcset="{{root}}media/works/azurea/az_yacht62-800.webp 800w, {{root}}media/works/azurea/az_yacht62-1400.webp 1400w, {{root}}media/works/azurea/az_yacht62-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 62vw" alt="Azuréa 62 at anchor on turquoise water, its tender trailing behind" width="2200" height="1237" loading="lazy" decoding="async" />
+          </a>
+          <div class="az-yacht__body">
+            <p class="az-kicker"><span>02</span> Cannes</p>
+            <h3 class="az-yacht__name">Azuréa 62</h3>
+            <p class="az-yacht__line">A flybridge cruiser made for long Mediterranean days.</p>
+            <dl class="az-specs">
+              <div><dt>Guests</dt><dd>10</dd></div>
+              <div><dt>Length</dt><dd>18.9 m · 62 ft</dd></div>
+              <div><dt>From</dt><dd>€6,500 <small>/ day</small></dd></div>
+            </dl>
+            <a class="az-btn az-btn--line" href="#azurea-62" data-open-yacht="azurea-62">Explore yacht<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="az-yacht" data-yacht="azurea-85" data-c-reveal>
+          <a class="az-yacht__media" href="#azurea-85" data-open-yacht="azurea-85" aria-label="Explore Azuréa 85">
+            <img class="az-yacht__img" src="{{root}}media/works/azurea/az_yacht85-1400.webp" srcset="{{root}}media/works/azurea/az_yacht85-800.webp 800w, {{root}}media/works/azurea/az_yacht85-1400.webp 1400w, {{root}}media/works/azurea/az_yacht85-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 62vw" alt="Azuréa 85, a large white yacht seen from directly above on midnight-blue sea" width="2200" height="1650" loading="lazy" decoding="async" />
+          </a>
+          <div class="az-yacht__body">
+            <p class="az-kicker"><span>03</span> Monaco</p>
+            <h3 class="az-yacht__name">Azuréa 85</h3>
+            <p class="az-yacht__line">Our flagship. A residence on the water.</p>
+            <dl class="az-specs">
+              <div><dt>Guests</dt><dd>12</dd></div>
+              <div><dt>Length</dt><dd>25.9 m · 85 ft</dd></div>
+              <div><dt>From</dt><dd>€12,000 <small>/ day</small></dd></div>
+            </dl>
+            <a class="az-btn az-btn--line" href="#azurea-85" data-open-yacht="azurea-85">Explore yacht<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Transition : sillage vu du ciel -->
+    <section class="az-wake" aria-label="The art of escaping">
+      <img class="az-wake__img" src="{{root}}media/works/azurea/az_wake-1400.webp" srcset="{{root}}media/works/azurea/az_wake-800.webp 800w, {{root}}media/works/azurea/az_wake-1400.webp 1400w, {{root}}media/works/azurea/az_wake-2200.webp 2200w" sizes="100vw" alt="A yacht and its wake on dark water, seen from directly above" width="2200" height="1467" loading="lazy" decoding="async" />
+      <p class="az-wake__quote" data-c-reveal>“The sea does not hurry,<br /> and neither should you.”</p>
+    </section>
+
+    <!-- EXPERIENCES ------------------------------------------------------------- -->
+    <section class="az-experiences" id="experiences" aria-labelledby="exp-title">
+      <header class="az-section-head" data-c-reveal>
+        <p class="az-kicker">Experiences</p>
+        <h2 class="az-h2" id="exp-title">Three ways <em>to escape.</em></h2>
+      </header>
+        <article class="az-exp az-exp--1" data-c-reveal>
+          <div class="az-exp__media"><img class="az-exp__img" src="{{root}}media/works/azurea/az_cove-1400.webp" srcset="{{root}}media/works/azurea/az_cove-800.webp 800w, {{root}}media/works/azurea/az_cove-1400.webp 1400w, {{root}}media/works/azurea/az_cove-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 70vw" alt="A white yacht anchored in a turquoise cove, seen from above" width="2200" height="1466" loading="lazy" decoding="async" /></div>
+          <div class="az-exp__body">
+            <p class="az-kicker"><span>01</span> A cove of your own</p>
+            <h3 class="az-exp__title">Private Escape</h3>
+            <p class="az-exp__text">Anchor off the Lérins islands or Cap-Ferrat, far from the harbour crowds. Swim, lunch on deck, and let the afternoon decide itself.</p>
+            <a class="az-btn az-btn--line" href="#book" data-book-exp="Private Escape">Plan this experience<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="az-exp az-exp--2" data-c-reveal>
+          <div class="az-exp__media"><img class="az-exp__img" src="{{root}}media/works/azurea/az_sunsetdeck-1400.webp" srcset="{{root}}media/works/azurea/az_sunsetdeck-800.webp 800w, {{root}}media/works/azurea/az_sunsetdeck-1400.webp 1400w, {{root}}media/works/azurea/az_sunsetdeck-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 70vw" alt="The side deck of a yacht at sunset, golden light on the rails" width="2200" height="1466" loading="lazy" decoding="async" /></div>
+          <div class="az-exp__body">
+            <p class="az-kicker"><span>02</span> The golden hour, at sea</p>
+            <h3 class="az-exp__title">Sunset Experience</h3>
+            <p class="az-exp__text">Leave Monaco as the light turns amber. Champagne on the side deck, the coastline glowing, and back to port under the first lights.</p>
+            <a class="az-btn az-btn--line" href="#book" data-book-exp="Sunset Experience">Plan this experience<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="az-exp az-exp--3" data-c-reveal>
+          <div class="az-exp__media"><img class="az-exp__img" src="{{root}}media/works/azurea/az_monaco-1400.webp" srcset="{{root}}media/works/azurea/az_monaco-800.webp 800w, {{root}}media/works/azurea/az_monaco-1400.webp 1400w, {{root}}media/works/azurea/az_monaco-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 70vw" alt="Port Hercule in Monaco from above, yachts moored below the mountains" width="2200" height="1238" loading="lazy" decoding="async" /></div>
+          <div class="az-exp__body">
+            <p class="az-kicker"><span>03</span> Monaco to Saint-Tropez</p>
+            <h3 class="az-exp__title">Riviera Discovery</h3>
+            <p class="az-exp__text">Port Hercule, Villefranche, Cannes, Saint-Tropez: the Riviera from the water, with a captain who knows every mooring.</p>
+            <a class="az-btn az-btn--line" href="#book" data-book-exp="Riviera Discovery">Plan this experience<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+    </section>
+
+    <!-- RÉSERVATION -------------------------------------------------------------- -->
+    <section class="az-book" id="book" aria-labelledby="book-title">
+      <div class="az-book__intro" data-c-reveal>
+        <p class="az-kicker">Reservation</p>
+        <h2 class="az-h2" id="book-title">Book your <em>yacht.</em></h2>
+        <p class="az-book__text">Choose a yacht, a date and the length of your escape. You will see an estimate straight away; your charter manager confirms the final quote.</p>
+      </div>
+      <form class="az-form" data-book-form novalidate>
+        <fieldset class="az-form__yachts">
+          <legend class="az-form__label">Yacht</legend>
+          <div class="az-form__choices" data-yacht-choices></div>
+        </fieldset>
+        <div class="az-form__row">
+          <div class="az-field">
+            <label class="az-form__label" for="az-date">Date</label>
+            <input class="az-input" id="az-date" name="date" type="date" required />
+          </div>
+          <div class="az-field">
+            <label class="az-form__label" for="az-duration">Duration</label>
+            <select class="az-input" id="az-duration" name="duration" data-duration></select>
+          </div>
+          <div class="az-field">
+            <span class="az-form__label" id="az-guests-label">Guests</span>
+            <div class="az-stepper" role="group" aria-labelledby="az-guests-label">
+              <button type="button" class="az-stepper__btn" data-guests="-1" aria-label="Fewer guests">−</button>
+              <output class="az-stepper__value" data-guests-value aria-live="polite">4</output>
+              <button type="button" class="az-stepper__btn" data-guests="1" aria-label="More guests">+</button>
+            </div>
+            <p class="az-field__hint" data-guests-hint></p>
+          </div>
+        </div>
+        <div class="az-estimate" aria-live="polite">
+          <p class="az-form__label">Estimated charter fee</p>
+          <p class="az-estimate__total" data-estimate>—</p>
+          <p class="az-estimate__detail" data-estimate-detail></p>
+          <p class="az-estimate__note">Excludes fuel, provisioning (APA) and VAT. Indicative concept pricing.</p>
+        </div>
+        <p class="az-form__error" role="alert" data-book-error></p>
+        <button class="az-btn az-btn--solid az-form__submit" type="submit">Request this booking<span class="az-btn__arrow" aria-hidden="true">→</span></button>
+      </form>
+      <div class="az-confirm" data-book-confirm hidden tabindex="-1">
+        <p class="az-kicker">Request prepared</p>
+        <h3 class="az-confirm__title">Your escape, <em>in outline.</em></h3>
+        <dl class="az-confirm__list" data-confirm-list></dl>
+        <p class="az-confirm__note" lang="fr">Concept NM Design : AZURÉA est une marque fictive, aucune demande n'est envoyée ni enregistrée.</p>
+        <button class="az-btn az-btn--line" type="button" data-book-again>Change the request<span class="az-btn__arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- CONTACT ------------------------------------------------------------------ -->
+    <section class="az-contact" id="contact" aria-labelledby="contact-title">
+      <img class="az-contact__img" src="{{root}}media/works/azurea/az_dusk-1400.webp" srcset="{{root}}media/works/azurea/az_dusk-800.webp 800w, {{root}}media/works/azurea/az_dusk-1400.webp 1400w, {{root}}media/works/azurea/az_dusk-2200.webp 2200w" sizes="100vw" alt="" width="2200" height="1466" loading="lazy" decoding="async" />
+      <div class="az-contact__body" data-c-reveal>
+        <p class="az-kicker">Private concierge</p>
+        <h2 class="az-h2" id="contact-title">Port Hercule, <em>Monaco.</em></h2>
+        <p class="az-contact__text">Our concierge plans every charter in one conversation: the yacht, the route, the table for dinner ashore.</p>
+        <a class="az-btn az-btn--glass" href="#book">Start a booking<span class="az-btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="az-footer">
+    <p class="az-footer__brand"><span class="az-logo">AZURÉA</span><span class="az-logo__sub">Yachting · The art of escaping</span></p>
+    <nav class="az-footer__nav" aria-label="Footer">
+      <a href="#fleet">The Fleet</a><a href="#experiences">Experiences</a><a href="#about">About</a><a href="#book">Book</a>
+    </nav>
+    <p class="az-footer__credits" lang="fr">Concept de Noah Milsztajn — <a href="{{href:home}}">NM Design</a>. Film drone et photographies : Pexels (licence Pexels). Marque, flotte et tarifs fictifs.</p>
+  </footer>
+
+  <!-- Fiche yacht : remplie par le script, ouverte en transition depuis la flotte -->
+  <div class="az-detail" data-detail role="dialog" aria-modal="true" aria-labelledby="az-detail-title" hidden>
+    <div class="az-detail__scroll" data-detail-scroll></div>
+  </div>
+</body>
+</html>

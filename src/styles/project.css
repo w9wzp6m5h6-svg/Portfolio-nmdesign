@@ -351,3 +351,23 @@
 .p-concept .btn { background: var(--p-bg); color: var(--p-fg); margin-top: 8px; }
 .p-concept .btn__arrow { background: var(--p-fg); color: var(--p-bg); }
 @media (hover: hover) { .p-concept:hover { transform: translateY(-4px); } .p-concept:hover .btn__arrow { transform: translate(3px, -3px) scale(1.08); } }
+
+/* Azuréa : titre en serif éditoriale, comme la marque */
+.p-title[data-style='yacht'] {
+  font-family: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: clamp(3rem, 1rem + 6.8vw, 9rem); line-height: 0.9;
+}
+
+/* Lien vers le vrai site en ligne */
+.p-concept__url { opacity: 0.66; overflow-wrap: anywhere; }
+
+/* Film d'une étude de cas */
+.p-film__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #071b2b; margin: 0 var(--margin); border-radius: var(--radius-lg); }
+.p-film__poster, .p-film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-film__video { opacity: 0; transition: opacity 1.4s var(--ease-out); }
+.p-film.is-playing .p-film__video { opacity: 1; }
+.p-film__toggle {
+  position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 0 16px; border-radius: var(--radius);
+  background: rgb(7 27 43 / 0.55); color: #f5f2eb; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer;
+}
+@media (max-width: 700px) { .p-film__frame { margin: 0; border-radius: 0; } }

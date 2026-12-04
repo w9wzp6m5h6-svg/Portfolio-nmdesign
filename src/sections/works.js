@@ -1,7 +1,7 @@
 /**
  * Showcase des projets — le cœur du portfolio, sur l'ivoire.
  * Chaque projet est une scène avec sa propre mise en scène (data showcase.layout) :
- *   live    → le vrai site (L'Empreinte), explorable en direct dans la scène
+ *   live    → le vrai site (Cynthia Rimo) : lien vers le site en ligne + version HTML explorable dans la scène
  *   object  → l'objet en grand, l'écran du site flotte devant (Stride)
  *   cinema  → format cinéma 21:9, pellicule de vues (PORTANT, Vanta)
  *   space   → portrait vertical, l'interface en surimpression (ÉLAN)
@@ -41,14 +41,14 @@ function caseHTML(p, i) {
         ${sc.layout === 'signal' ? '<canvas class="case__signal" aria-hidden="true"></canvas>' : ''}
       </a>
       ${p.site ? `<div class="case__site-frame" data-site-frame></div>
-      <button class="case__site-go btn" type="button" data-site-launch="${asset(p.site)}" data-site-title="Site de Cynthia Rimo — L’Empreinte, aperçu interactif">Explorer le site en direct<span class="btn__arrow" aria-hidden="true">→</span></button>` : ''}
+      <button class="case__site-go btn" type="button" data-site-launch="${asset(p.site)}" data-site-title="Site de Cynthia Rimo, version HTML, aperçu interactif">Aperçu interactif<span class="btn__arrow" aria-hidden="true">→</span></button>` : ''}
       ${views.length > 1 ? `<div class="case__views" role="group" aria-label="Vues du projet ${esc(p.title)}">${views.map((v, k) => `<button class="case__thumb" type="button" data-view="${k}" aria-pressed="${k === 0}" aria-label="Vue ${k + 1} sur ${views.length}"><img src="${v.src}" srcset="${v.srcset}" sizes="96px" alt="" loading="lazy" decoding="async" /></button>`).join('')}</div>` : ''}
     </div>
     <div class="case__info">
       <p class="case__meta label"><span class="case__num">${esc(p.num)}</span><span class="case__badge${p.real ? ' is-real' : ''}">${p.real ? 'Projet réel' : 'Concept'}</span><span>${esc(p.category)}</span></p>
       <h3 class="case__title p-title" data-style="${esc(t.title)}">${esc(p.title)}</h3>
       <p class="case__summary">${esc(p.subtitle)}</p>
-      <p class="case__actions"><a class="case__cta link-arrow" href="#/work/${esc(p.slug)}" data-project="${esc(p.slug)}">Explorer le projet <span aria-hidden="true">→</span></a>${p.site ? '<button class="link-arrow" type="button" data-site-full hidden>Site en plein écran <span aria-hidden="true">↗</span></button>' : ''}</p>
+      <p class="case__actions"><a class="case__cta link-arrow" href="#/work/${esc(p.slug)}" data-project="${esc(p.slug)}">Explorer le projet <span aria-hidden="true">→</span></a>${p.liveUrl ? `<a class="link-arrow" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">View live project <span aria-hidden="true">↗</span></a>` : ''}${p.site ? '<button class="link-arrow" type="button" data-site-full hidden>Site en plein écran <span aria-hidden="true">↗</span></button>' : ''}</p>
     </div>
   </article>`;
 }

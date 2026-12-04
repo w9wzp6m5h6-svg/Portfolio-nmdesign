@@ -163,15 +163,27 @@ const renderers = {
       <div class="p-rack__xp" data-rack-root data-rack-compact></div>
     </section>`,
 
-  /** Lien vers le site complet du concept (page du portfolio) */
+  /** Lien vers le site complet : page du concept (href) ou vrai site en ligne (url, nouvel onglet) */
   concept: (b) => `
     <section class="p-block">
-      <a class="p-concept" href="${pageUrl(b.href)}" data-reveal>
+      <a class="p-concept${b.url ? ' p-concept--live' : ''}" href="${b.url ? esc(b.url) : pageUrl(b.href)}"${b.url ? ' target="_blank" rel="noopener"' : ''} data-reveal>
         <span class="p-concept__k label">${esc(b.kicker || 'Le site de la marque')}</span>
         <span class="p-concept__title">${esc(b.title)}</span>
         <span class="p-concept__text">${esc(b.text)}</span>
-        <span class="btn">Ouvrir le site<span class="btn__arrow" aria-hidden="true">↗</span></span>
+        <span class="btn">${esc(b.cta || 'Ouvrir le site')}<span class="btn__arrow" aria-hidden="true">↗</span></span>
+        ${b.url ? `<span class="p-concept__url label label--plain">${esc(b.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span>` : ''}
       </a>
+    </section>`,
+
+  /** Film (vraie vidéo) : chargé à l'écran, en pause hors écran, bouton lecture/pause (src/project/live/film.js) */
+  film: (b) => `
+    <section class="p-block p-film" data-live="film">
+      <div class="p-film__frame" data-reveal>
+        <img class="p-film__poster" src="${b.poster.src}" srcset="${b.poster.srcset}" sizes="100vw" alt="${esc(b.poster.alt)}" loading="lazy" decoding="async" />
+        <video class="p-film__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="${asset(b.mp4)}" data-webm="${asset(b.webm)}"></video>
+        <button class="p-film__toggle label" type="button" data-film-toggle aria-pressed="false">Lire le film</button>
+      </div>
+      ${caption(b.caption)}
     </section>`,
 
   captures: (b) => (b.items?.length
@@ -222,7 +234,7 @@ export function renderProject(p, next) {
           <span class="p-next__title">${esc(next.title)}</span>
           <span class="p-next__thumb"><img src="${next.cover.src.replace(/-\d+\.webp$/, '-800.webp')}" alt="" loading="lazy" decoding="async" /></span>
         </a>
-        <p class="p-next__credits label label--plain">${p.real ? 'Projet réel, réalisé pour L’Empreinte — Art Gallery (Cynthia Rimo), à Valbonne.' : `${esc(p.status)}. Concept personnel de Noah Milsztajn, pas une commande client.`}${USES_3D_ASSETS.includes(p.slug) ? ' Modèles 3D : Khronos glTF Sample Assets (licences en pied de page).' : ''}</p>
+        <p class="p-next__credits label label--plain">${p.real ? 'Projet réel, réalisé pour Cynthia Rimo — L’Empreinte Art Gallery, Valbonne.' : `${esc(p.status)}. Concept personnel de Noah Milsztajn, pas une commande client.`}${p.credits ? ` ${esc(p.credits)}` : ''}${USES_3D_ASSETS.includes(p.slug) ? ' Modèles 3D : Khronos glTF Sample Assets (licences en pied de page).' : ''}</p>
       </footer>
     </article>`;
 }

@@ -2,6 +2,8 @@
    Fichiers auto-hébergés (Fontsource) : aucune requête vers un service tiers. */
 @import '@fontsource-variable/space-grotesk/wght.css';
 @import '@fontsource-variable/inter/opsz.css';
+/* serif du concept Azuréa (titre et planche typographique de son étude de cas ; chargée seulement si affichée) */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
 
 @import './tokens.css';
 @import './base.css';

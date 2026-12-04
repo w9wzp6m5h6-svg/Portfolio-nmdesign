@@ -1,15 +1,35 @@
 # Credits
 
-Except **L’Empreinte — Art Gallery** (a real project for Cynthia Rimo’s gallery in Valbonne), all projects on this site are **self-initiated concepts or personal explorations** by Noah Milsztajn. None of the concepts is presented as commissioned client work.
+Except **Cynthia Rimo** (a real project: the site and Shopify shop of the artist and of L’Empreinte Art Gallery, Valbonne), all projects on this site are **self-initiated concepts or personal explorations** by Noah Milsztajn. None of the concepts is presented as commissioned client work.
 
-## L’Empreinte — Art Gallery
+## Cynthia Rimo — L’Empreinte Art Gallery
 
-The site shown in the case study (`public/lempreinte/index.html`, screenshots in `public/media/works/rimo/`) is the site delivered for Cynthia Rimo, permanent artist at L’Empreinte Art Gallery, Valbonne. **The artworks it displays are by Cynthia Rimo** and remain her property; they appear here only as part of the project. The site loads Archivo and Bodoni Moda from Google Fonts (SIL Open Font License 1.1) when the live preview is opened.
+The live site is https://cynthirimo.myshopify.com/ (custom Shopify theme). Screenshots `rimo_live_*` in `public/media/works/rimo/` were taken from that public site on 4 December 2026 (browsing only: nothing added to its cart). The standalone HTML version shown in the case study (`public/lempreinte/index.html`, screenshots `rimo_*`) is the file delivered for Cynthia Rimo, artist and director of L’Empreinte Art Gallery, Valbonne. **The artworks it displays are by Cynthia Rimo** and remain her property; they appear here only as part of the project. The site loads Archivo and Bodoni Moda from Google Fonts (SIL Open Font License 1.1) when the live preview is opened.
 
 ## Original work in the concepts
 
 - **ÉLAN** (fictional energy-drink brand): the can is built procedurally with three.js (no third-party model); label artwork drawn in code. All renders come from the same scene.
 - **PORTANT** (fictional clothing shop): the garments are parametric SVG illustrations drawn in code (`tools/garments`), not photographs.
+
+## AZURÉA Yachting (fictional brand) — film and photographs
+
+Licensed under the [Pexels License](https://www.pexels.com/license/) (free for commercial use, modification allowed, no attribution required; credited here as good practice). Originals are kept outside the repository; the site uses graded, slowed or rotated derivatives.
+
+| File(s) | Pexels ID | Content |
+| --- | --- | --- |
+| `azurea/film/azurea-film-*`, `az_poster*` | video 13525313 | Drone shot, motor yacht under way (graded to midnight blue, 2× slow motion, crossfaded loop, vertical crop for phones) |
+| `az_yacht48` | 10514509 | White motor yacht from above |
+| `az_yacht62` | 39137856 | Motor yacht with tender, from above (rotated 90°) |
+| `az_yacht62b` | 7101637 | Yacht under way on deep blue water |
+| `az_yacht85` | 13385972 | Large yacht from above (rotated 90°) |
+| `az_salon`, `az_cabin` | 6510311, 6510302 | Yacht salon, guest cabin |
+| `az_deck`, `az_foredeck`, `az_helm` | 6752176, 31977873, 8356420 | Aft deck, teak foredeck, helm |
+| `az_sunsetdeck`, `az_sunsetbow` | 19926784, 14739909 | Side deck and bow at sunset |
+| `az_cove` | 10574987 | Yacht anchored in a cove |
+| `az_monaco`, `az_monacorock`, `az_dusk` | 32992932, 31292749, 28193003 | Port Hercule, the Rock of Monaco, Monaco at dusk |
+| `az_wake` | 4628208 | Boat and wake from above (rotated 90°) |
+
+The references in the moodboard PDF (YachtWorld, Tengri, Drettmann, Camper & Nicholsons…) were used for art direction only; none of their images is used. Brand, fleet, specifications and prices are fictional; no booking is sent.
 
 ## 3D assets
 
@@ -26,8 +46,9 @@ Changes made: textures recompressed to WebP and resized, geometry quantised (mes
 
 - Space Grotesk: Florian Karsten
 - Inter: Rasmus Andersson
+- Cormorant Garamond: Christian Thalmann (AZURÉA titles only)
 
-These are the only two typefaces of the portfolio and of the two concept sites. (Archivo, Instrument Serif, Inter Tight and Geist Mono remain as development dependencies, used only by the offline tools that produced older concept visuals.)
+Space Grotesk and Inter are the typefaces of the portfolio and of the ÉLAN and PORTANT sites; AZURÉA adds Cormorant Garamond for its editorial titles. (Archivo, Instrument Serif, Inter Tight and Geist Mono remain as development dependencies, used only by the offline tools that produced older concept visuals.)
 
 ## Libraries (MIT)
 

@@ -28,9 +28,11 @@ NETLIFY_AUTH_TOKEN=proxy-injected NODE_USE_ENV_PROXY=1 node tools/deploy/netlify
 ```
 
 ## Structure
-- Pages : `index.html`, `projets/`, `a-propos/`, `offres/`, `boutique/`, `boutique/produit/`, `concepts/elan/`, `concepts/portant/` (liste dans `vite.config.js` → `PAGES`).
+- Pages : `index.html`, `projets/`, `a-propos/`, `offres/`, `boutique/`, `boutique/produit/`, `concepts/elan/`, `concepts/portant/`, `concepts/azurea/` (liste dans `vite.config.js` → `PAGES`).
 - Gabarits partagés : `src/partials/*.html` (`<!-- include:x -->`, `{{href:page}}`, blocs `<!-- if:shop -->` / `<!-- if:noshop -->`).
 - Données : `src/data/site.js` (contact, légal), `src/data/projects.js` (études de cas), `src/data/shop.js` (boutique).
 - Boutique Shopify : `src/shop/` (client Storefront, panier, catalogue, fiche, offres) + `src/styles/shop.css`.
 - Sécurité : CSP en `<meta>` générée au build, en-têtes depuis `vercel.json` → `_headers` (Netlify).
+- Concept AZURÉA (yachting) : `concepts/azurea/index.html`, `src/concepts/azurea/` ; film et photos Pexels dans `public/media/works/azurea/` (crédits dans `CREDITS.md`).
+- Médias : `tools/media/variants.mjs` (déclinaisons WebP), `tools/capture/case-studies.mjs` (captures Azuréa + vrai site Cynthia Rimo).
 - Tests : `tools/qa/*.mjs` (Playwright, déjà installé dans l'environnement cloud).

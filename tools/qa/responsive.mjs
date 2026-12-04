@@ -24,7 +24,7 @@ const ALL = [
 ];
 // ONLY=touch : formats tactiles seulement (vérification rapide)
 const FORMATS = process.env.ONLY === 'touch' ? ALL.filter((f) => f.touch) : ALL;
-const PAGES = ['', 'projets/', 'a-propos/', 'offres/', 'boutique/', `boutique/produit/?p=${PRODUCT}`, 'concepts/elan/', 'concepts/portant/'];
+const PAGES = ['', 'projets/', 'a-propos/', 'offres/', 'boutique/', `boutique/produit/?p=${PRODUCT}`, 'concepts/elan/', 'concepts/portant/', 'concepts/azurea/'];
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
 const browser = await chromium.launch(proxy ? { proxy } : {});

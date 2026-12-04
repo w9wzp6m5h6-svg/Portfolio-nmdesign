@@ -16,6 +16,7 @@ const PAGES = {
   // sites des concepts (marques fictives) : hors sitemap, non indexés
   elan: { file: 'concepts/elan/index.html', url: 'concepts/elan/', concept: true },
   portant: { file: 'concepts/portant/index.html', url: 'concepts/portant/', concept: true },
+  azurea: { file: 'concepts/azurea/index.html', url: 'concepts/azurea/', concept: true },
   // boutique Shopify : dans le sitemap seulement quand une boutique est branchée (src/data/shop.js)
   shop: { file: 'boutique/index.html', url: 'boutique/', shop: true },
   // fiche produit : contenu chargé depuis Shopify (?p=identifiant), hors sitemap

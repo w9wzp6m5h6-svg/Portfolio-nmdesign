@@ -73,6 +73,7 @@ export function initProjectView() {
       const { mountRack } = await import('../concepts/portant/rack.js');
       return (block) => mountRack(block.querySelector('[data-rack-root]'), { compact: true });
     },
+    film: async () => (await import('./live/film.js')).mountFilm,
   };
 
   async function mountLive(block) {

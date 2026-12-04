@@ -1,7 +1,7 @@
 # NM Design — état du projet
 
 > Document de continuité : à lire en début de session, à mettre à jour en fin de session.
-> Dernière mise à jour : **29/11/2026**.
+> Dernière mise à jour : **04/12/2026**.
 
 ## 1. En bref
 
@@ -9,6 +9,8 @@
 | --- | --- |
 | Site public | **En ligne** : https://nmdesignportfolio.netlify.app (canonique) et https://nmdesignportfolioo.netlify.app — même version |
 | Boutique Shopify | **Reliée à la vraie boutique** « Ma boutique 2 » (`bsr16y-0d.myshopify.com`, Basic, EUR). Fermée pour l'instant (mot de passe actif, 0 produit) : le site masque la boutique et l'affichera **automatiquement** dès qu'elle sera ouverte avec au moins un produit |
+| Projet réel Cynthia Rimo | Étude de cas « Art & Digital Experience » avec **View live project ↗** vers https://cynthirimo.myshopify.com/ (thème Shopify sur mesure, 16 œuvres en vente, vérifié le 04/12/2026) |
+| Concept AZURÉA Yachting | Site complet `concepts/azurea/` (film drone, flotte, fiches, expériences, réservation avec estimation) + étude de cas n° 02 |
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
@@ -40,6 +42,13 @@
 - **Corrections** : en-tête qui disparaissait après un lien du menu mobile (défilement automatique) ; `security.txt` introuvable sur Netlify (réécriture `_redirects`) ; zones tactiles portées à 44 px (pied de page, navigation tablette, liens « → », sélecteurs du lab, outils ÉLAN, liens PORTANT, index du showcase, fil d'Ariane) ; « Sac » du concept PORTANT renommé « Sac démo » ; faux positif de l'audit (balise canonical).
 - **Outils** : `tools/qa/shop.mjs` (parcours d'achat), `tools/qa/responsive.mjs` (19 formats × 8 pages), `tools/deploy/netlify.mjs` (déploiement vérifié).
 
+## 4 bis. Fait pendant la session du 04/12/2026
+
+- **AZURÉA Yachting** (concept luxe, Monaco) : film drone réel (Pexels 13525313) étalonné bleu nuit, ralenti 2×, boucle fondue, version verticale pour téléphone, MP4 + WebM ; ouverture en 4 temps (0–2 s marque, 2–5 s film, 5–8 s titre, 8 s invitation), écourtée à la seconde visite ; navigation transparente → bleu nuit ; flotte de 3 yachts avec transition image → fiche plein écran (lien direct `#azurea-62`, retour navigateur) ; 3 expériences ; réservation (yacht, date, durée, passagers limités, estimation immédiate, rien n'est envoyé) ; menu mobile, focus, Échap, mouvement réduit, fonctionne sans JavaScript. Serif Cormorant Garamond auto-hébergée.
+- **Étude de cas Azuréa** (n° 02, sélection de l'accueil) : bloc « film » (nouveau, `src/project/live/film.js`), captures desktop/mobile, palette, typographie, lien vers le site.
+- **Cynthia Rimo** : titre et catégorie « Art & Digital Experience », couverture et captures du **vrai site en ligne** (Shopify), lien **View live project ↗** (étude de cas + accueil), section e-commerce, fonctionnalités marquées « en ligne » (vues sur le site) ou « intégré » (version HTML), version HTML toujours explorable (« Aperçu interactif »).
+- Numérotation des projets décalée (Azuréa 02 → Oscillo 08) ; test `projects.mjs` mis à jour.
+
 ## 5. Tests (29/11/2026)
 
 | Test | Résultat |
@@ -55,11 +64,18 @@
 | Sécurité (`check-security.mjs`) et audit des fichiers publiés (`audit-dist.mjs`) | Tout passe |
 | Bouton « Commander en ligne » de la page Offres (carte reliée à un produit de démo) | Prix réel Shopify, lien fiche, aucune erreur |
 | **Site en ligne** (2 adresses × ordinateur, iPhone, identité Instagram iOS émulée × 6 pages) | 200 partout, aucune page de connexion, aucun débordement ; seuls messages : badge Netlify bloqué (voir § 6) |
+| Azuréa : ouverture, film, fiche, réservation (ordinateur + iPhone) | Film lu (MP4 / vertical sur téléphone), fiche + Échap + retour, estimation exacte, 0 débordement, 0 erreur |
+| Azuréa : mouvement réduit, clavier, sans JavaScript | **10/10** |
+| Études de cas (`projects.mjs`, ordinateur + téléphone, nouvel ordre) | **17/17** chacun |
+| Responsive 19 formats × 9 pages (Azuréa comprise, 04/12) | 0 débordement, 0 élément hors écran, 0 erreur ; 2 cibles tactiles de 36 px (coloris du lab) |
 | Déploiement du 29/11/2026 | `nmdesignportfolio` : `6b0c8d229d961938d15bbc8a` (précédent `6b0c8565939ac8147ea9bef5`) · `nmdesignportfolioo` : `6b0c8d2a9e21cc785d5d46cb` (précédent `6b0ae446dd07289a86324b7c`) |
 
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.
 
 ## 6. Problèmes connus / à surveiller
+
+- **Film Azuréa** : vraie séquence drone libre de droits, mais en suivi vertical, pas en orbite autour du yacht (aucune orbite trouvée sous licence libre). Pour une orbite : acheter une prise sous licence (Adobe Stock, Pond5) et remplacer `public/media/works/azurea/film/*` (mêmes noms) + `az_poster*`.
+- Poids : film 5,4 Mo (ordinateur) / 2,3 Mo (téléphone), chargé seulement sur la page Azuréa et dans son étude de cas quand le bloc est visible.
 
 - **Messages dans la console du navigateur en ligne** : Netlify ajoute à chaque page un script de badge (« Built with Netlify », réglage `built_with_badge_enabled` des sites gratuits). La CSP du site bloque ses morceaux en ligne : aucun effet visible, ce n'est pas une erreur du site. Désactivable dans les réglages Netlify si l'offre le permet.
 
