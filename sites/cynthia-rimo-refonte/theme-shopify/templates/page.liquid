@@ -1,4 +1,8 @@
+{%- if page.handle == 'candidature' -%}
+{% render 'cr-candidature', page: page %}
+{%- else -%}
 <article class="page-shopify wrap">
   <h1 class="h1" tabindex="-1">{{ page.title }}</h1>
   <div class="page-shopify__texte prose">{{ page.content }}</div>
 </article>
+{%- endif -%}

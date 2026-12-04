@@ -3,7 +3,7 @@
 window.CR = {
  "meta": {
   "title": "Cynthia Rimo – L’Empreinte Art Gallery, Valbonne",
-  "description": "Cynthia Rimo, artiste permanente de L’Empreinte – Art Gallery, Valbonne."
+  "description": "Cynthia Rimo, artiste plasticienne, présidente du Collectif Culotté et directrice de L’Empreinte – Art Gallery, Valbonne."
  },
  "artiste": {
   "nom": "Cynthia Rimo",
@@ -12,8 +12,8 @@ window.CR = {
    "Présidente du Collectif Culotté",
    "Directrice de L’Empreinte – Art Gallery, Valbonne"
   ],
-  "statut": "Artiste permanente",
-  "sousTitre": "Artiste permanente · L’Empreinte Art Gallery, Valbonne",
+  "statut": "Artiste plasticienne",
+  "sousTitre": "Artiste plasticienne · Directrice de L’Empreinte Art Gallery, Valbonne",
   "accroche": "Un univers pop et féminin comme une ode à la liberté.",
   "bio": [
    "Cynthia Rimo explore la féminité, la sensualité et la culture populaire à travers des collages, des images vintage, des timbres, des BD, des journaux, des matières variées et aussi le carton, qu’elle détourne pour lui donner une seconde vie.",
@@ -739,21 +739,31 @@ window.CR = {
   "artistes": [
    {
     "nom": "Cynthia Rimo",
-    "role": "Artiste permanente"
+    "role": "Artiste plasticienne · Directrice de la galerie"
    }
   ]
  },
  "collectif": {
   "nom": "Collectif Culotté",
   "presidente": "Cynthia Rimo",
-  "presentation": "Cet espace présentera le collectif : son identité, ses artistes et sa façon de créer ensemble.",
+  "accroche": "Un espace de rencontres, de création et de partage.",
+  "figure": {
+   "label": "Présidente · À l’origine du collectif",
+   "texte": "À l’origine du Collectif Culotté, Cynthia Rimo en est la présidente et le visage. Artiste plasticienne, elle dirige aussi L’Empreinte – Art Gallery, à Valbonne.",
+   "mot": ""
+  },
   "vision": "",
   "identite": "",
   "projets": [],
   "evenements": [],
-  "actions": [],
+  "actions": "",
   "membres": [],
-  "image": null
+  "rejoindre": {
+   "titre": "Et si votre univers rencontrait le nôtre ?",
+   "texte": "Le Collectif Culotté est un espace de rencontres, de création et de partage. Vous êtes artiste, créateur ou porteur d’un projet artistique ? Faites-nous découvrir votre univers et présentez-nous votre démarche.",
+   "bouton": "Déposer ma candidature"
+  },
+  "confidentialite": "Les informations de ce formulaire sont transmises à l’équipe du Collectif Culotté, uniquement pour étudier votre candidature. Elles ne sont ni publiées ni transmises à des tiers. Vous pouvez demander à les consulter, les corriger ou les supprimer à tout moment en écrivant à atelier.culotte06@gmail.com."
  },
  "contact": {
   "telephone": {

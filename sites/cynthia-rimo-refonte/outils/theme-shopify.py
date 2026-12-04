@@ -1,7 +1,7 @@
 """Assemble le thème Shopify à partir du site : python3 outils/theme-shopify.py
    → theme-shopify/ (le thème) et shopify/theme-cynthia-rimo.zip (à importer dans Shopify).
 
-   Le site reste la seule source : site.css, app.js, salle.js, data.js et les images sont recopiés
+   Le site reste la seule source : site.css, app.js, salle.js, traversee.js, data.js et les images sont recopiés
    tels quels dans theme-shopify/assets (Shopify n’accepte pas de sous-dossier : les images y sont à plat),
    et le corps de index.html est recopié dans layout/theme.liquid entre DEBUT_CORPS et FIN_CORPS.
    Fichiers propres au thème, écrits à la main : layout/, templates/, config/, locales/,
@@ -14,7 +14,7 @@ THEME = ICI / "theme-shopify"
 A = THEME / "assets"
 
 # 1. Fichiers partagés avec le site
-for src in ["assets/css/site.css", "assets/js/app.js", "assets/js/salle.js", "assets/js/data.js"]:
+for src in ["assets/css/site.css", "assets/js/app.js", "assets/js/salle.js", "assets/js/traversee.js", "assets/js/data.js"]:
     shutil.copy2(ICI / src, A / pathlib.Path(src).name)
 noms = {}
 images_site = {p.name for p in (ICI / "assets/img").rglob("*") if p.is_file()}

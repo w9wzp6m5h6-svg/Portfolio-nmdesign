@@ -11,7 +11,8 @@ Site statique sans dépendance : HTML, CSS et JavaScript, sans framework ni éta
 | `#accueil` | Accueil | Le nom en couverture de magazine autour de la toile, ses trois rôles, la biographie, les trois univers, des œuvres à découvrir, le manifeste, la visite du jour |
 | `#oeuvres` | Galerie & boutique | Collections en onglets, salle d’exposition 3D, filtres (prix, technique, format), grille de timbres, catalogue |
 | `#oeuvre-<slug>` | Fiche œuvre | Image haute définition, exploration au zoom, informations, disponibilité, acquisition, renseignements, création personnalisée, « Voir chez moi », sélection, œuvres voisines |
-| `#collectif` | Collectif Culotté | Présentation, vision, identité, projets, événements, actions, artistes, contact |
+| `#collectif` | Collectif Culotté | Entrée en 3D (« la traversée »), Cynthia Rimo présidente et figure centrale, six rubriques (vision, identité, projets, événements, actions, artistes), « Rejoindre le collectif » |
+| `#candidature` | Déposer ma candidature | Formulaire de candidature au collectif. Sur la boutique Shopify : page `/pages/candidature`, envoyée à l’adresse e-mail de la boutique |
 | `#lempreinte` | L’Empreinte | Carnet de vernissage : couverture, manifeste, reportage (3 chapitres, 12 photos en compositions éditoriales), artistes exposés, expositions, visite et horaires |
 | `#contact` | Contact | 7 sujets, message prêt à envoyer par WhatsApp ou par e-mail, coordonnées |
 
@@ -36,9 +37,11 @@ Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `
   - entrée du nom et de la toile ;
   - montée masquée des titres ;
   - transition fluide entre les pages, l’œuvre glissant de la grille à sa fiche ;
-  - glissement de la salle 3D.
+  - glissement de la salle 3D ;
+  - la traversée du Collectif Culotté (`assets/js/traversee.js`) : en défilant, on avance dans une salle rouge entre des œuvres suspendues à différentes profondeurs, puis le titre se lève lettre par lettre. Le bouton « Passer l’entrée » mène directement à la présidente ;
+  - « Rejoindre le collectif » : le titre se compose mot à mot, l’œuvre prend de la profondeur.
 
-  Le mode « mouvement réduit » est respecté.
+  Le mode « mouvement réduit » est respecté : la traversée est alors remplacée par le titre affiché d’emblée, sans charger les images.
 
 Les couleurs, tailles, marges et courbes sont réglées dans `:root`, en tête de `assets/css/site.css`.
 
@@ -65,11 +68,24 @@ Aucune collection n’existe dans les fichiers d’origine. Une **proposition** 
 
 ### 2. Collectif Culotté
 
-La seule phrase existante sur le collectif (section masquée du site d’origine) est reprise telle quelle. À fournir, dans `collectif` : vision, identité, projets, événements, actions, membres, une photo. En attendant, chaque bloc affiche « Contenu à venir ». Rien n’a été inventé.
+Ce qui est en place, sans rien inventer :
+
+- Cynthia Rimo, **présidente et visage du collectif**, à l’origine de son impulsion : portrait, citation et biographie déjà publiées sur le site.
+- La phrase d’origine (« Un espace de rencontres, de création et de partage ») et le texte « Rejoindre le collectif ».
+- Le collectif est présenté comme ouvert : aucune mention d’« artistes permanents ».
+
+À fournir — chaque rubrique vide affiche un encadré en pointillés « À compléter par le collectif », jamais un faux contenu :
+
+- vision, identité, actions ;
+- le mot de la présidente (à rédiger ou valider par elle) ;
+- projets, événements (rangés automatiquement en « À venir » ou « Passés » selon leur date) ;
+- artistes : nom, discipline, univers, biographie, photo, œuvres, Instagram, site.
+
+**Sur la boutique Shopify**, ces contenus se saisissent sans toucher au code : *Contenu → Métaobjets* (voir « Collectif Culotté : contenus et candidatures », plus bas). Sur le site seul, ils se renseignent dans `collectif`, dans `data.js`.
 
 ### 3. L’Empreinte
 
-À fournir : artistes invités, prochaines expositions et dates de vernissage, photos de la galerie en journée. Aujourd’hui : Cynthia Rimo (artiste permanente), le reportage du vernissage du 13 novembre 2026, adresse, horaires et réseaux.
+À fournir : artistes invités, prochaines expositions et dates de vernissage, photos de la galerie en journée. Aujourd’hui : Cynthia Rimo, le reportage du vernissage du 13 novembre 2026, adresse, horaires et réseaux.
 
 ### 4. Shopify (vente en ligne)
 
@@ -86,7 +102,8 @@ La seule phrase existante sur le collectif (section masquée du site d’origine
 
 - **Shopify** (modifiable dans l’admin) : prix, stock, œuvre vendue, panier, paiement, commandes, pages légales (affichées en bas de page), pages et recherche.
   - Une œuvre dont le stock tombe à 0 passe automatiquement en « Vendu » : tampon, bouton d’achat retiré.
-- **Le site** (`assets/js/data.js`) : textes, photos, descriptions, collections, galerie, collectif.
+- **Le site** (`assets/js/data.js`) : textes, photos, descriptions, collections, galerie, base du collectif.
+- **Shopify, pour le collectif** : vision, identité, actions, mot de la présidente, projets, événements, artistes (*Contenu → Métaobjets*). Les candidatures arrivent par e-mail.
   - Une nouvelle œuvre créée dans Shopify doit aussi être ajoutée à `data.js`, avec le même identifiant (*handle*), pour avoir sa fiche sur le site.
 
 #### Adresses de la boutique
@@ -94,7 +111,32 @@ La seule phrase existante sur le collectif (section masquée du site d’origine
 - `/products/<identifiant>` ouvre la fiche de l’œuvre.
 - `/collections/...` ouvre la galerie.
 - `/cart` ouvre la galerie, panier ouvert.
+- `/pages/candidature` : le formulaire « Déposer ma candidature ». Les adresses `#candidature` y mènent.
 - Les pages propres à Shopify (mentions légales, CGV, recherche, 404, pages, blog) gardent l’habillage du site.
+
+#### Collectif Culotté : contenus et candidatures
+
+**Contenus** (*Contenu → Métaobjets* dans l’admin) — quatre types, créés vides :
+
+| Type | Entrées | Champs |
+| --- | --- | --- |
+| Collectif — présentation | une seule | Vision, Identité, Actions, Mot de la présidente |
+| Collectif — projet | une par projet | Titre, Texte, Image, Lien, Ordre d’affichage |
+| Collectif — événement | une par événement | Titre, Date, Lieu, Texte, Image, Lien |
+| Collectif — artiste | une par artiste | Nom, Discipline, Univers, Biographie, Photo, Œuvres, Instagram, Site, Ordre d’affichage |
+
+- Une entrée n’apparaît sur le site que si son statut est **Actif** ; un brouillon reste invisible.
+- Dans les textes, chaque retour à la ligne crée un nouveau paragraphe.
+- Le lien entre ces contenus et le site est fait par `snippets/cr-collectif.liquid`.
+
+**Candidatures** (`snippets/cr-candidature.liquid`) :
+
+- Le formulaire utilise le formulaire de contact de Shopify. Chaque candidature arrive **par e-mail à l’adresse de la boutique** (*Paramètres → Coordonnées de la boutique*), avec tous les champs. Rien n’est publié sur le site.
+- Protections : l’anti-spam de Shopify (hCaptcha, invisible), un champ piège pour les robots, la vérification de chaque champ avant l’envoi.
+  - Un envoi refusé par la vérification n’est jamais transmis.
+  - Un robot qui remplit le champ piège voit un faux message de remerciement ; rien n’est envoyé.
+- Le dossier artistique se transmet par un lien (Google Drive, WeTransfer, Dropbox…) : le formulaire de contact de Shopify n’accepte pas de fichiers. Pour recevoir des fichiers et suivre les candidatures dans un tableau, il faut une application de formulaires de l’App Store Shopify.
+- Les deux formulaires (site seul et Shopify) ont les mêmes champs : `CHAMPS_CAND` dans `assets/js/app.js`. Sur le site seul, la candidature est préparée dans la messagerie du candidat, adressée à atelier.culotte06@gmail.com.
 
 #### Mettre à jour le thème
 
@@ -105,7 +147,7 @@ Après une modification du site, lancer `python3 outils/theme-shopify.py`.
 
 Fichiers propres au thème :
 
-- `theme-shopify/layout/`, `templates/`, `config/`, `locales/` ;
+- `theme-shopify/layout/`, `templates/`, `config/`, `locales/`, `snippets/` (dont `cr-collectif.liquid` et `cr-candidature.liquid`) ;
 - `assets/shop-theme.js` : le panier, par l’API panier de Shopify ;
 - `assets/theme-donnees.js` : les adresses des images ;
 - `assets/pages-shopify.css`.

@@ -91,6 +91,126 @@
   const coord = (label, valeur, extra = "") => `<div class="coord"><span class="label">${label}</span><strong>${valeur}</strong>${extra}</div>`;
   const railTete = (label, titre, lien) => `<div class="wrap section-tete"><div><p class="label" data-rv>${label}</p><h2 class="h2" data-rv-titre>${titre}</h2></div><div class="rail-nav">${lien || ""}<button class="rond" type="button" data-rail="-1" aria-label="Défiler vers la gauche">←</button><button class="rond" type="button" data-rail="1" aria-label="Défiler vers la droite">→</button></div></div>`;
 
+  /* ---------- Collectif Culotté : contenus ----------
+     data.js fournit la base ; sur la boutique, les contenus saisis dans Shopify (métaobjets
+     « Collectif — présentation / projet / événement / artiste », voir layout/theme.liquid) la complètent. */
+  const COL = (() => {
+    const C = JSON.parse(JSON.stringify(D.collectif)), S = window.CR_COLLECTIF;
+    if (S) {
+      const p = S.presentation || {};
+      ["vision", "identite", "actions"].forEach(k => { if (p[k]) C[k] = p[k] });
+      if (p.mot) C.figure.mot = p.mot;
+      if (S.projets && S.projets.length) C.projets = S.projets;
+      if (S.evenements && S.evenements.length) C.evenements = S.evenements;
+      if (S.artistes && S.artistes.length) C.membres = S.artistes;
+    }
+    const ordre = (a, b) => (+a.ordre || 0) - (+b.ordre || 0);
+    // liens et images : seulement des adresses web (jamais javascript: ni autre schéma)
+    const web = u => { u = String(u || "").trim(); return /^(https?:)?\/\//i.test(u) || /^(assets|\/)[\w\/.?=&%-]*$/.test(u) ? u : "" };
+    C.projets = (C.projets || []).filter(p => p && p.titre).sort(ordre).map(p => Object.assign({}, p, { lien: web(p.lien), image: web(p.image) }));
+    C.evenements = (C.evenements || []).filter(e => e && e.titre).map(e => Object.assign({}, e, { lien: web(e.lien), image: web(e.image), date: /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") ? e.date : "" }));
+    C.membres = (C.membres || []).filter(m => m && m.nom).sort(ordre).map(m => Object.assign({}, m, { site: web(m.site), photo: web(m.photo), oeuvres: (m.oeuvres || []).map(web).filter(Boolean) }));
+    return C;
+  })();
+  const urlCandidature = () => window.CR_BOUTIQUE ? (window.CR_RACINE || "/") + "pages/candidature" : "#candidature";
+  const paragraphes = t => String(t || "").split(/\r?\n\s*\r?\n|\r?\n/).map(s => s.trim()).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join("");
+  const lienInstagram = v => { v = String(v || "").trim(); if (!v) return ""; return /^https?:\/\//i.test(v) ? v : "https://www.instagram.com/" + v.replace(/^@/, "").replace(/\/+$/, "") + "/" };
+  function ficheArtiste(m, dlg) {
+    if (!m || !dlg) return;
+    const insta = lienInstagram(m.instagram), oeuvres = (m.oeuvres || []).filter(Boolean);
+    $(".col-dialogue__corps", dlg).innerHTML = `
+      <div class="col-fiche">
+        ${m.photo ? `<span class="col-fiche__photo"><img src="${esc(m.photo)}" alt="${esc(m.nom)}"></span>` : ""}
+        <div class="col-fiche__texte">
+          ${m.discipline ? `<p class="label label--accent">${esc(m.discipline)}</p>` : ""}
+          <h2 class="h2" id="col-artiste-nom">${esc(m.nom)}</h2>
+          ${m.univers ? `<p class="voix col-fiche__univers">${esc(m.univers)}</p>` : ""}
+          ${m.bio ? `<div class="prose">${paragraphes(m.bio)}</div>` : ""}
+          ${insta || m.site ? `<div class="reseaux">${insta ? `<a class="btn btn--ligne" href="${esc(insta)}" target="_blank" rel="noopener">Instagram</a>` : ""}${m.site ? `<a class="btn btn--ligne" href="${esc(m.site)}" target="_blank" rel="noopener">Site</a>` : ""}</div>` : ""}
+        </div>
+      </div>
+      ${oeuvres.length ? `<p class="label col-fiche__titre-oeuvres">Œuvres</p><ul class="col-fiche__oeuvres">${oeuvres.map(src => `<li><img src="${esc(src)}" alt="Œuvre de ${esc(m.nom)}" loading="lazy" decoding="async"></li>`).join("")}</ul>` : ""}`;
+    dlg.showModal();
+  }
+
+  /* ---------- Candidature : les champs ----------
+     Sur la boutique, ils sont envoyés par le formulaire de contact de Shopify (contact[…]) à l’adresse
+     e-mail de la boutique ; hors Shopify, ils composent un e-mail prêt à envoyer. */
+  const CHAMPS_CAND = [
+    ["Vous", [
+      { n: "Nom et prénom", id: "cand-nom", type: "text", requis: 1, auto: "name", max: 120 },
+      { n: "email", label: "Adresse e-mail", id: "cand-email", type: "email", requis: 1, auto: "email", max: 160 },
+      { n: "Discipline artistique", id: "cand-discipline", type: "text", requis: 1, max: 120, aide: "Par exemple : peinture, photographie, sculpture, illustration…" }]],
+    ["Votre travail en ligne", [
+      { n: "Instagram", id: "cand-instagram", type: "text", max: 120, aide: "@votrecompte ou l’adresse de votre profil" },
+      { n: "Site ou portfolio", id: "cand-site", type: "url", max: 300, aide: "Adresse complète, commençant par https://" },
+      { n: "Dossier artistique", id: "cand-dossier", type: "url", max: 300, aide: "Lien vers votre dossier ou vos photographies (Google Drive, WeTransfer, Dropbox…)" }]],
+    ["Votre univers", [
+      { n: "Présentation personnelle", id: "cand-presentation", type: "textarea", requis: 1, min: 30, max: 2000 },
+      { n: "Démarche artistique", id: "cand-demarche", type: "textarea", requis: 1, min: 30, max: 2000 },
+      { n: "Motivation pour rejoindre le collectif", id: "cand-motivation", type: "textarea", requis: 1, min: 30, max: 2000 }]],
+  ];
+  function formulaireHTML() {
+    const champ = c => {
+      const lab = c.label || c.n, attrs = `id="${c.id}" name="${esc(c.n)}" data-valider data-nom="${esc(lab)}"${c.requis ? " required" : ""}${c.min ? ` data-min="${c.min}"` : ""} maxlength="${c.max}" aria-describedby="${c.id}-erreur${c.aide ? ` ${c.id}-aide` : ""}"`;
+      const entree = c.type === "textarea" ? `<textarea ${attrs} rows="5"></textarea>` : `<input type="${c.type}" ${attrs}${c.auto ? ` autocomplete="${c.auto}"` : ""}${c.type === "url" ? ' inputmode="url" placeholder="https://"' : ""}>`;
+      return `<div class="champ"><label class="label" for="${c.id}">${esc(lab)}${c.requis ? ' <abbr title="obligatoire">*</abbr>' : ""}</label>${c.aide ? `<p class="petit cand__aide" id="${c.id}-aide">${esc(c.aide)}</p>` : ""}${entree}<p class="cand__erreur" id="${c.id}-erreur" role="alert"></p></div>`;
+    };
+    return `<form class="cand__form" id="candidature-form" data-mode="courriel" novalidate>
+      ${CHAMPS_CAND.map(([g, l]) => `<fieldset><legend class="h3">${g}</legend>${l.map(champ).join("")}</fieldset>`).join("")}
+      <div class="cand__piege" aria-hidden="true"><label>Ne pas remplir ce champ<input type="text" name="cand_site_confirmation" tabindex="-1" autocomplete="off"></label></div>
+      <div class="cand__accord"><input type="checkbox" id="cand-accord" name="Consentement" value="Oui" required data-valider data-nom="Consentement" aria-describedby="cand-accord-erreur"><label for="cand-accord">J’accepte que ces informations soient transmises au Collectif Culotté pour étudier ma candidature.</label><p class="cand__erreur" id="cand-accord-erreur" role="alert"></p></div>
+      <div class="cand__envoi"><button class="btn btn--achat" type="submit"><span>Envoyer ma candidature</span></button><p class="petit">* Champs obligatoires</p></div>
+    </form>
+    <div class="cand__merci" hidden tabindex="-1"><p class="label label--accent">Merci</p><h2 class="h2">Votre candidature est prête</h2><p class="lead">Votre messagerie s’est ouverte avec votre candidature, adressée à l’équipe du collectif : il ne vous reste qu’à l’envoyer.</p><p class="petit">Si rien ne s’est ouvert, écrivez à <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p><a class="lien lien--retour" href="#collectif">Retour au collectif</a></div>`;
+  }
+  // Validation, protection anti-robot, envoi : partagé par la page du site et la page Shopify
+  function formulaireCandidature(form) {
+    if (!form || form.dataset.pret) return; form.dataset.pret = "1";
+    const champs = [...form.querySelectorAll("[data-valider]")];
+    const dire = (el, t) => { const m = form.querySelector("#" + el.id + "-erreur"); if (m) m.textContent = t; el.setAttribute("aria-invalid", t ? "true" : "false") };
+    const verifier = el => {
+      const v = (el.value || "").trim();
+      if (el.type === "checkbox") return el.required && !el.checked ? "Merci de cocher cette case pour envoyer votre candidature." : "";
+      if (el.required && !v) return "Ce champ est nécessaire.";
+      if (!v) return "";
+      if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Cette adresse e-mail ne semble pas valide.";
+      if (el.type === "url" && !/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(v)) return "Indiquez une adresse complète, commençant par https://";
+      if (el.dataset.min && v.length < +el.dataset.min) return `Quelques mots de plus, s’il vous plaît (${el.dataset.min} caractères au minimum).`;
+      return "";
+    };
+    champs.forEach(el => {
+      el.addEventListener("blur", () => { if (el.type === "url" && el.value.trim() && !/^https?:\/\//i.test(el.value.trim()) && /\.[a-z]{2,}/i.test(el.value)) el.value = "https://" + el.value.trim(); dire(el, verifier(el)) });
+      el.addEventListener(el.type === "checkbox" ? "change" : "input", () => { if (el.getAttribute("aria-invalid") === "true") dire(el, verifier(el)) });
+    });
+    // Un envoi refusé ici ne doit atteindre aucun autre script : l’anti-spam de Shopify (hCaptcha)
+    // écoute aussi l’envoi et soumettrait sinon le formulaire malgré tout. D’où l’écoute en phase de capture.
+    const bloquer = e => { e.preventDefault(); e.stopImmediatePropagation() };
+    form.addEventListener("submit", e => {
+      let premier = null;
+      champs.forEach(el => { const t = verifier(el); dire(el, t); if (t && !premier) premier = el });
+      if (premier) { bloquer(e); premier.focus(); return }
+      const piege = form.querySelector(".cand__piege input");
+      const merci = () => { const m = form.parentElement.querySelector(".cand__merci"); form.hidden = true; if (m) { m.hidden = false; m.focus({ preventScroll: true }); m.scrollIntoView({ block: "center", behavior: reduit ? "auto" : "smooth" }) } };
+      if (piege && piege.value) { bloquer(e); merci(); return } // robot : rien n’est envoyé
+      const bouton = form.querySelector("[type=submit]");
+      if (form.dataset.mode === "courriel") {
+        e.preventDefault();
+        const val = id => (form.querySelector("#" + id) || {}).value || "";
+        const lignes = CHAMPS_CAND.flatMap(([, l]) => l.map(c => `${c.label || c.n} : ${val(c.id).trim() || "—"}`));
+        location.href = mail("Candidature au Collectif Culotté – " + val("cand-nom").trim(), "Bonjour,\n\nVoici ma candidature au Collectif Culotté.\n\n" + lignes.join("\n\n") + "\n\nJ’accepte que ces informations soient transmises au Collectif Culotté pour étudier ma candidature.");
+        merci(); return;
+      }
+      // Boutique : envoi par le formulaire de contact de Shopify (protégé contre le spam par Shopify)
+      if (bouton) {
+        const s = bouton.querySelector("span"), texte = s && s.textContent;
+        bouton.setAttribute("aria-disabled", "true"); if (s) s.textContent = "Envoi en cours…";
+        // si la vérification anti-spam est abandonnée, le bouton redevient utilisable
+        setTimeout(() => { if (bouton.isConnected) { bouton.removeAttribute("aria-disabled"); if (s) s.textContent = texte } }, 10000);
+      }
+    }, true);
+  }
+
   /* ---------- VUES ---------- */
   const VUES = {
     accueil() {
@@ -232,27 +352,108 @@
     },
 
     collectif() {
-      const C = D.collectif;
-      const bloc = (titre, contenu) => `<div class="sommaire__item" data-rv><h3 class="h3">${titre}</h3>${contenu ? `<p>${esc(contenu)}</p>` : '<span class="a-venir">Contenu à venir</span>'}</div>`;
-      const listeBloc = (titre, items) => bloc(titre, items && items.length ? items.join(" · ") : "");
+      // Le Collectif Culotté : la traversée (entrée 3D), la figure centrale, six rubriques, rejoindre.
+      // Rien n’est inventé : une rubrique sans contenu affiche « à compléter » (données : data.js ou Shopify).
+      const C = COL, A = D.artiste, F = C.figure, R = C.rejoindre;
+      const mobile = matchMedia("(max-width:800px)").matches;
+      // Les œuvres qui flottent dans la salle : alternance gauche / droite, de plus en plus loin
+      const FLOT = ["culottee", "pin-up", "wonder-minnie", "l-eau-a-la-bouche", "universal-heart", "marilyn", "cigarette-after-sex", "blanche-neige", "rouge-liberte", "hors-cadre"].map(s => parSlug.get(s)).filter(Boolean).slice(0, mobile ? 7 : 10);
+      const POS = [[-34, -10], [31, 14], [-29, 18], [37, -15], [-40, -3], [28, 8], [-26, -19], [39, 16], [-34, 11], [30, -9]];
+      const flottants = FLOT.map((o, i) => { const [x, y] = POS[i], z = -600 - i * (mobile ? 380 : 260); return `<figure class="col-flot" style="--x:${mobile ? x * .8 : x}vw;--y:${mobile ? y * 1.25 : y}vh;--z:${z}px;--r:${x < 0 ? 16 : -16}deg" aria-hidden="true"><img data-src="${o.image.vignette}" alt="" width="${o.image.l}" height="${o.image.h}" decoding="async"></figure>` }).join("");
+      const lettres = (mot, d = 0) => [...mot].map((c, i) => `<span style="--i:${i + d}">${esc(c)}</span>`).join("");
+      const vide = (texte, action = "") => `<div class="col-vide" data-rv><span class="col-vide__trait" aria-hidden="true"></span><p>${texte}</p><p class="label">À compléter par le collectif</p>${action}</div>`;
+      const ecrire = '<a class="lien" href="#contact" data-sujet="collectif">Écrire au collectif</a>';
+      // Événements : à venir / passés, selon la date
+      const auj = new Date().toISOString().slice(0, 10), EV = C.evenements.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const evAVenir = EV.filter(e => !e.date || e.date >= auj), evPasses = EV.filter(e => e.date && e.date < auj).reverse();
+      const dateEv = d => { if (!d) return ""; const x = new Date(d + "T12:00:00"); return `<time datetime="${esc(d)}"><b>${x.getDate()}</b>${x.toLocaleDateString("fr-FR", { month: "short", year: "numeric" })}</time>` };
+      const carteEv = e => `<li class="col-ev" data-rv>${dateEv(e.date)}<div>${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async">` : ""}<h3 class="h3">${esc(e.titre)}</h3>${e.lieu ? `<p class="label">${esc(e.lieu)}</p>` : ""}${e.texte ? paragraphes(e.texte) : ""}${e.lien ? `<a class="lien" href="${esc(e.lien)}" target="_blank" rel="noopener">En savoir plus</a>` : ""}</div></li>`;
+      const listeEv = (titre, l, sinon) => `<div class="col-ev-bloc"><p class="label label--accent">${titre}</p>${l.length ? `<ol class="col-ev-liste">${l.map(carteEv).join("")}</ol>` : `<p class="col-ev-aucun">${sinon}</p>`}</div>`;
+      const RUB = [
+        { id: "vision", titre: "La vision", sous: "Philosophie, ambitions, valeurs", html: C.vision ? `<div class="prose col-texte" data-rv>${paragraphes(C.vision)}</div>` : vide("La philosophie, les ambitions et les valeurs du Collectif Culotté seront présentées ici.") },
+        { id: "identite", titre: "L’identité", sous: "Univers, positionnement, singularité", html: C.identite ? `<div class="prose col-texte" data-rv>${paragraphes(C.identite)}</div>` : vide("L’univers artistique du collectif, son positionnement et ce qui le rend singulier seront présentés ici.") },
+        { id: "projets", titre: "Les projets", sous: "Créations, collaborations, initiatives", html: C.projets.length ? `<ul class="col-projets">${C.projets.map(p => `<li class="col-projet" data-rv>${p.image ? `<span class="col-projet__img"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>` : ""}<h3 class="h3">${esc(p.titre)}</h3>${p.texte ? paragraphes(p.texte) : ""}${p.lien ? `<a class="lien" href="${esc(p.lien)}" target="_blank" rel="noopener">Découvrir le projet</a>` : ""}</li>`).join("")}</ul>` : vide("Les projets artistiques, les collaborations et les initiatives du collectif seront présentés ici.", ecrire) },
+        { id: "evenements", titre: "Les événements", sous: "Vernissages, expositions, rencontres", html: EV.length ? `<div class="col-ev-grille">${listeEv("À venir", evAVenir, "Aucun événement annoncé pour le moment.")}${listeEv("Passés", evPasses, "Les événements passés apparaîtront ici.")}</div>` : vide("Les vernissages, expositions et rencontres organisés par le collectif seront annoncés ici, à venir comme passés.", ecrire) },
+        { id: "actions", titre: "Les actions", sous: "Valoriser, rendre visible, accompagner", html: C.actions ? `<div class="prose col-texte" data-rv>${paragraphes(C.actions)}</div>` : vide("Les initiatives de valorisation, de visibilité et d’accompagnement des artistes seront présentées ici.") },
+        { id: "artistes", titre: "Les artistes", sous: "Celles et ceux qui font le collectif", html: `<ul class="col-artistes">
+            <li class="col-carte col-carte--presidente" data-rv><button type="button" data-defiler="presidente"><span class="col-carte__img"><img src="${A.portrait.vignette}" alt="" loading="lazy" decoding="async"></span><span class="label label--accent">Présidente</span><span class="h3">${esc(A.nom)}</span><span class="petit">${esc(A.roles[0])}</span></button></li>
+            ${C.membres.map((m, i) => `<li class="col-carte" data-rv><button type="button" data-artiste="${i}">${m.photo ? `<span class="col-carte__img"><img src="${esc(m.photo)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="col-carte__img col-carte__img--vide" aria-hidden="true">${esc((m.nom || "?").trim().charAt(0))}</span>`}${m.discipline ? `<span class="label">${esc(m.discipline)}</span>` : ""}<span class="h3">${esc(m.nom)}</span>${m.univers ? `<span class="petit">${esc(m.univers)}</span>` : ""}</button></li>`).join("")}
+            ${C.membres.length ? "" : `<li class="col-carte col-carte--attente" data-rv><div><span class="col-vide__trait" aria-hidden="true"></span><p>Les artistes du collectif seront présentés ici, chacun avec son univers, sa biographie, ses œuvres et ses liens.</p><button class="lien" type="button" data-defiler="rejoindre">Rejoindre le collectif</button></div></li>`}
+          </ul>` },
+      ];
+      const romain = ["I", "II", "III", "IV", "V", "VI"];
       return `
-      <section class="collectif-hero wrap" data-theme="cerise">
-        <p class="label">Le collectif · Présidente : ${esc(C.presidente)}</p>
-        <h1 class="geant" tabindex="-1"><span>Collectif</span><span>Culotté</span></h1>
-        <div class="collectif-hero__pied">
-          <p class="lead">${esc(C.presentation)}</p>
-          <div class="accueil-hero__actions"><a class="btn" href="#contact" data-sujet="collectif">Écrire au collectif</a><a class="lien" href="#oeuvres">Les œuvres de sa présidente</a></div>
+      <section class="col-entree" data-theme="cerise" data-profondeur="${mobile ? 3500 : 3600}" aria-labelledby="col-titre">
+        <div class="col-entree__scene">
+          <div class="col-entree__camera"><div class="col-entree__monde">${flottants}</div></div>
+          <p class="label col-entree__sur">${esc(C.nom)} · Présidé par ${esc(C.presidente)}</p>
+          <div class="col-entree__texte">
+            <h1 class="geant col-entree__titre" id="col-titre" tabindex="-1" aria-label="${esc(C.nom)}"><span class="col-mot" aria-hidden="true">${lettres("Collectif")}</span><span class="col-mot" aria-hidden="true">${lettres("Culotté", 9)}</span></h1>
+            <p class="voix col-entree__accroche">${esc(C.accroche)}</p>
+          </div>
+          <p class="col-entree__indice" aria-hidden="true"><span>Défilez pour entrer</span><i></i></p>
+          <button class="col-entree__passer" type="button" data-defiler="presidente">Passer l’entrée</button>
+          <div class="col-entree__progres" aria-hidden="true"><i></i></div>
         </div>
       </section>
-      <section class="section wrap" data-theme="rose">
-        <div class="section-tete"><div><p class="label" data-rv>Le collectif</p><h2 class="h2" data-rv-titre>Vision, projets, actions</h2></div></div>
-        <div class="sommaire">
-          ${bloc("La vision", C.vision)}${bloc("L’identité", C.identite)}${listeBloc("Les projets", C.projets)}${listeBloc("Les événements", C.evenements)}${listeBloc("Les actions", C.actions)}${listeBloc("Les artistes", C.membres)}
+      <section class="col-figure" data-theme="rose" id="presidente">
+        <div class="col-figure__grille wrap">
+          <figure class="col-figure__portrait" data-rv>
+            <span class="col-figure__cadre"><img src="${A.portrait.src}" alt="${esc(A.portrait.alt)}" width="1232" height="1600" loading="lazy" decoding="async"></span>
+            <figcaption class="petit">${esc(A.nom)}, présidente du ${esc(C.nom)}</figcaption>
+          </figure>
+          <div class="col-figure__texte">
+            <p class="label label--accent" data-rv>${esc(F.label)}</p>
+            <h2 class="geant col-figure__nom" data-rv-titre>Cynthia<br>Rimo</h2>
+            <blockquote class="col-figure__citation" data-rv><p class="voix">« ${esc(A.accroche)} »</p><cite class="label">Cynthia Rimo</cite></blockquote>
+            <p class="lead col-figure__role" data-rv>${esc(F.texte)}</p>
+            <div class="prose" data-rv>${A.bio.map(t => `<p>${esc(t)}</p>`).join("")}</div>
+            ${F.mot ? `<div class="col-figure__mot" data-rv><p class="label label--accent">Le mot de la présidente</p><div class="voix">${paragraphes(F.mot)}</div></div>` : `<div class="col-vide col-vide--mot" data-rv><span class="col-vide__trait" aria-hidden="true"></span><p class="label">Le mot de la présidente</p><p>Sa vision et son engagement pour le collectif, dans ses mots.</p><p class="label">À compléter</p></div>`}
+            <div class="accueil-hero__actions" data-rv><a class="btn" href="#oeuvres">Découvrir ses œuvres</a><a class="lien" href="#lempreinte">L’Empreinte, la galerie qu’elle dirige</a></div>
+          </div>
         </div>
       </section>
-      <section class="section wrap" data-theme="cerise">
-        <div class="section-tete" style="margin:0"><div><p class="label" data-rv>Rejoindre, proposer, collaborer</p><h2 class="h2" data-rv-titre>Écrire au collectif</h2></div>
-          <div class="accueil-hero__actions" data-rv><a class="btn" href="#contact" data-sujet="collectif">Contacter le collectif</a><a class="btn btn--ligne" href="#contact" data-sujet="projet">Proposer un projet</a></div></div>
+      <section class="col-rubriques" data-theme="mur" id="rubriques">
+        <div class="col-rubriques__grille wrap">
+          <nav class="col-index" aria-label="Rubriques du collectif"><p class="label">Le collectif en six rubriques</p><ol>${RUB.map((r, i) => `<li><button type="button" data-defiler="col-${r.id}" data-col-index="${r.id}"><span>${romain[i]}</span>${esc(r.titre)}</button></li>`).join("")}</ol></nav>
+          <div class="col-rubriques__corps">${RUB.map((r, i) => `
+            <article class="col-rub" id="col-${r.id}" data-rubrique="${r.id}">
+              <header class="col-rub__tete"><span class="col-rub__n" aria-hidden="true">${romain[i]}</span><p class="label label--accent" data-rv>${esc(r.sous)}</p><h2 class="h2" data-rv-titre>${esc(r.titre)}</h2></header>
+              ${r.html}
+            </article>`).join("")}
+          </div>
+        </div>
+      </section>
+      <section class="col-rejoindre" data-theme="cerise" id="rejoindre">
+        <div class="col-rejoindre__grille wrap">
+          <div class="col-rejoindre__visuel" aria-hidden="true"><div class="col-rejoindre__plan"><img src="${parSlug.get("culottee").image.src}" alt="" width="824" height="1100" loading="lazy" decoding="async"></div></div>
+          <div class="col-rejoindre__texte">
+            <p class="label col-rejoindre__sur">Rejoindre le collectif</p>
+            <h2 class="h1 col-rejoindre__titre">${esc(R.titre.replace(/\s+([?!:;»])/g, "\u00a0$1")).split(" ").map((m, i) => `<span class="col-rejoindre__mot" style="--i:${i}"><span>${m}</span></span>`).join(" ")}</h2>
+            <p class="lead col-rejoindre__lead">${esc(R.texte)}</p>
+            <div class="col-rejoindre__action"><a class="btn col-rejoindre__bouton" href="${urlCandidature()}">${esc(R.bouton)}<span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+      </section>
+      <dialog class="col-dialogue" id="col-artiste" data-theme="mur" aria-labelledby="col-artiste-nom"><button class="rond" type="button" data-fermer-artiste aria-label="Fermer">×</button><div class="col-dialogue__corps"></div></dialog>`;
+    },
+
+    candidature() {
+      // Candidature (site indépendant) : le message est préparé pour la messagerie de l’artiste.
+      // Sur la boutique Shopify, la page /pages/candidature (templates/page.candidature.liquid) envoie le formulaire à la boutique.
+      const C = COL, R = C.rejoindre;
+      return `
+      <section class="cand" data-theme="rose">
+        <div class="cand__grille wrap">
+          <div class="cand__tete">
+            <a class="lien lien--retour" href="#collectif">Le Collectif Culotté</a>
+            <p class="label label--accent">Rejoindre le collectif</p>
+            <h1 class="h1" tabindex="-1">${esc(R.bouton)}</h1>
+            <p class="lead">${esc(R.texte)}</p>
+            <p class="petit cand__note">${esc(C.confidentialite)}</p>
+          </div>
+          ${formulaireHTML()}
+        </div>
       </section>`;
     },
 
@@ -320,7 +521,7 @@
       <section class="section wrap emp-bande" data-theme="empreinte">
         <div class="visite">
           <div><p class="label label--accent" data-rv>Artistes exposés</p>
-            <ul class="liste-artistes">${G.artistes.map(a => `<li data-rv><span class="h3">${esc(a.nom)}</span><a class="lien" href="#oeuvres">${esc(a.role)}</a></li>`).join("")}</ul>
+            <ul class="liste-artistes">${G.artistes.map(a => `<li data-rv><div><span class="h3">${esc(a.nom)}</span><span class="petit">${esc(a.role)}</span></div><a class="lien" href="#oeuvres">Ses œuvres</a></li>`).join("")}</ul>
             <p class="a-venir">Artistes invités : à venir</p></div>
           <div><p class="label label--accent" data-rv>${esc(G.evenements.note)}</p><h2 class="h2" data-rv-titre>${esc(G.evenements.title)}</h2><p class="lead" data-rv>${esc(G.evenements.text)}</p>
             <div class="reseaux" data-rv>${G.evenements.ctas.map(c => `<a class="btn btn--ligne" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("")}</div></div>
@@ -419,6 +620,46 @@
       addEventListener("resize", maj, { signal: sig });
       maj();
     },
+    collectif(sig) {
+      // L’entrée en 3D (assets/js/traversee.js) ; sans ce script, le titre reste simplement affiché
+      const entree = $(".col-entree", vue);
+      if (entree && window.Traversee) { const tr = window.Traversee(entree, { reduit }); sig.addEventListener("abort", () => tr.detruire()) }
+      else if (entree) entree.classList.add("col-entree--fixe");
+      // L’index des rubriques suit la lecture
+      const liens = $$("[data-col-index]", vue), rubs = $$("[data-rubrique]", vue), lues = new Set();
+      if (rubs.length && "IntersectionObserver" in window) {
+        const io2 = new IntersectionObserver(es => {
+          es.forEach(e => e.isIntersecting ? lues.add(e.target.dataset.rubrique) : lues.delete(e.target.dataset.rubrique));
+          const ici = rubs.find(r => lues.has(r.dataset.rubrique));
+          if (!ici) return;
+          liens.forEach(b => b.dataset.colIndex === ici.dataset.rubrique ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+          // Mobile : l’index défile de lui-même pour garder la rubrique lue en vue
+          const b = liens.find(x => x.dataset.colIndex === ici.dataset.rubrique), ol = b && b.closest("ol");
+          if (ol && ol.scrollWidth > ol.clientWidth + 1) ol.scrollTo({ left: b.getBoundingClientRect().left - ol.getBoundingClientRect().left + ol.scrollLeft - (ol.clientWidth - b.offsetWidth) / 2, behavior: reduit ? "auto" : "smooth" });
+        }, { rootMargin: "-40% 0px -59% 0px" }); // une ligne de lecture, aux deux cinquièmes de l’écran
+        rubs.forEach(r => io2.observe(r)); sig.addEventListener("abort", () => io2.disconnect());
+      }
+      // Rejoindre : le titre se compose, l’image prend de la profondeur, le bouton arrive
+      const rj = $(".col-rejoindre", vue), plan = rj && $(".col-rejoindre__plan", rj);
+      if (rj && !reduit && "IntersectionObserver" in window) {
+        rj.classList.add("col-rejoindre--attente");
+        const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) { rj.classList.add("vu"); io3.disconnect() } }, { threshold: .3 });
+        io3.observe(rj); sig.addEventListener("abort", () => io3.disconnect());
+        if (fin && plan) {
+          rj.addEventListener("pointermove", e => { const r = rj.getBoundingClientRect(); plan.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 16 - 8).toFixed(2) + "deg"); plan.style.setProperty("--rx", (((e.clientY - r.top) / r.height - .5) * -10 + 3).toFixed(2) + "deg") }, { signal: sig });
+          rj.addEventListener("pointerleave", () => { plan.style.removeProperty("--rx"); plan.style.removeProperty("--ry") }, { signal: sig });
+        }
+      }
+      // Fiches des artistes (dialogue)
+      const dlgA = $("#col-artiste", vue); let ouvreur = null;
+      if (dlgA) {
+        vue.addEventListener("click", e => { const b = e.target.closest("[data-artiste]"); if (!b) return; ouvreur = b; ficheArtiste(COL.membres[+b.dataset.artiste], dlgA); document.documentElement.style.overflow = "hidden" }, { signal: sig });
+        dlgA.addEventListener("click", e => { if (e.target === dlgA || e.target.closest("[data-fermer-artiste]")) dlgA.close() });
+        dlgA.addEventListener("close", () => { document.documentElement.style.overflow = ""; if (ouvreur && ouvreur.isConnected) ouvreur.focus({ preventScroll: true }) });
+        sig.addEventListener("abort", () => { if (dlgA.open) dlgA.close() });
+      }
+    },
+    candidature() { formulaireCandidature($(".cand__form", vue)) },
   };
 
   function majCollection(anime) {
@@ -489,7 +730,8 @@
     return court({
       accueil: META_ACCUEIL,
       oeuvres: `Les ${OEUVRES.length} œuvres originales de Cynthia Rimo : collections, salle d’exposition, prix, techniques, formats et disponibilités.`,
-      collectif: `Collectif Culotté, présidé par ${D.collectif.presidente}. ${D.collectif.presentation}`,
+      collectif: `Collectif Culotté, présidé par ${COL.presidente} : un espace de rencontres, de création et de partage. Vision, projets, événements, artistes, et candidatures ouvertes aux artistes et créateurs.`,
+      candidature: "Déposer sa candidature au Collectif Culotté : artistes, créateurs et porteurs de projets artistiques, présentez votre univers et votre démarche.",
       lempreinte: `L’Empreinte – Art Gallery, ${D.galerie.adresse.join(", ")} : manifeste, reportage du vernissage, artistes exposés, horaires et visite.`,
       contact: "Contacter Cynthia Rimo et L’Empreinte – Art Gallery à Valbonne : téléphone, e-mail, WhatsApp, Instagram, adresse et horaires.",
     }[r.name] || META_ACCUEIL);
@@ -506,8 +748,8 @@
 
   /* ---------- Routeur ---------- */
   const ANCIENNES = { manifeste: ["lempreinte", "manifeste"], artiste: ["accueil", "artiste"], portfolio: ["oeuvres", "boutique"], trouver: ["oeuvres", "boutique"], galerie: ["oeuvres"], visiter: ["lempreinte", "visite"], evenements: ["lempreinte", "vernissage"], vernissages: ["lempreinte", "vernissage"] };
-  const THEMES = { accueil: "mur", oeuvres: "mur", oeuvre: "mur", collectif: "cerise", lempreinte: "empreinte", contact: "mur" };
-  const COULEURS = { mur: "#f6f5f1", cerise: "#d3182a", nuit: "#0e0c0b", empreinte: "#f6f0e6" };
+  const THEMES = { accueil: "mur", oeuvres: "mur", oeuvre: "mur", collectif: "cerise", candidature: "rose", lempreinte: "empreinte", contact: "mur" };
+  const COULEURS = { mur: "#f6f5f1", cerise: "#d3182a", rose: "#f7dcd6", nuit: "#0e0c0b", empreinte: "#f6f0e6" };
   function lireRoute() {
     const h = decodeURIComponent(location.hash.slice(1)) || window.CR_ROUTE || "";
     if (!h || h === "accueil") return { name: "accueil" };
@@ -519,7 +761,7 @@
   }
   function titre(r) {
     if (r.name === "oeuvre") { const o = parSlug.get(r.slug); return o.titre + " · Cynthia Rimo" }
-    return { accueil: "Cynthia Rimo", oeuvres: "Les œuvres · Cynthia Rimo", collectif: "Collectif Culotté · Cynthia Rimo", lempreinte: "L’Empreinte – Art Gallery, Valbonne", contact: "Contact · Cynthia Rimo" }[r.name];
+    return { accueil: "Cynthia Rimo", oeuvres: "Les œuvres · Cynthia Rimo", collectif: "Collectif Culotté · Cynthia Rimo", candidature: "Déposer ma candidature · Collectif Culotté", lempreinte: "L’Empreinte – Art Gallery, Valbonne", contact: "Contact · Cynthia Rimo" }[r.name];
   }
   let actuelle = null, ici = location.hash, avant = null;
   function afficher(r, premiere) {
@@ -530,7 +772,7 @@
       const th = THEMES[r.name]; document.body.dataset.theme = th; $('meta[name="theme-color"]').content = COULEURS[th];
       vue.innerHTML = VUES[r.name](r);
       document.title = titre(r); META.content = description(r);
-      $$(".nav a").forEach(a => { if (a.dataset.route === (r.name === "oeuvre" ? "oeuvres" : r.name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current") });
+      $$(".nav a").forEach(a => { if (a.dataset.route === ({ oeuvre: "oeuvres", candidature: "collectif" }[r.name] || r.name)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current") });
       (INIT[r.name] || (() => {}))(vueAC.signal);
       if (r.name !== "oeuvres") etat.retour = r.name === "oeuvre" ? r.slug : null;
       $$("[data-rail-liste]", vue).forEach(rail);
@@ -550,7 +792,7 @@
     } else changer();
     actuelle = r;
   }
-  function naviguer() { if (SANS_SPA) return; const r = lireRoute(); if (!r) return; avant = ici; ici = location.hash; afficher(r, !actuelle) }
+  function naviguer() { if (SANS_SPA) return; const r = lireRoute(); if (!r) return; if (r.name === "candidature" && window.CR_BOUTIQUE) { location.replace(urlCandidature()); return } avant = ici; ici = location.hash; afficher(r, !actuelle) }
   addEventListener("hashchange", () => { clearTimeout(tMem); naviguer() });
 
   /* ---------- Rails (glisser à la souris, flèches) ---------- */
@@ -696,7 +938,14 @@
   B.surChangement(majPanier);
   naviguer();
   if (!actuelle && !SANS_SPA) afficher({ name: "accueil" }, true);
-  if (SANS_SPA) { reveler(); ajuster() }
+  if (SANS_SPA) {
+    // Page Shopify de candidature : même habillage que le collectif, validation et protection du formulaire
+    const cand = $(".cand__form");
+    if (cand) { document.body.dataset.theme = "rose"; $('meta[name="theme-color"]').content = COULEURS.rose; $$('.nav a[data-route="collectif"]').forEach(a => a.setAttribute("aria-current", "page")); formulaireCandidature(cand); const ok = $(".cand__form .cand__merci");
+      // après l’envoi, Shopify revient sur #contact_form : l’ancre retire le focus au chargement, on le pose ensuite
+      if (ok) { const poser = () => setTimeout(() => ok.focus({ preventScroll: true }), 60); document.readyState === "complete" ? poser() : addEventListener("load", poser, { once: true }) } }
+    reveler(); ajuster();
+  }
   // Shopify : une fois prix et disponibilités lus, la vue courante est redessinée
   // (le thème Shopify les fournit dès le chargement : synchroniser() répond false, rien à redessiner)
   B.active && B.synchroniser().then(change => { if (change !== false && actuelle && scrollY < 40) afficher(actuelle, true) });
