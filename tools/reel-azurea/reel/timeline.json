@@ -1,0 +1,175 @@
+{
+ "FPS": 30,
+ "W": 1080,
+ "H": 1920,
+ "DURATION": 38,
+ "BAR": 2.5,
+ "SHOTS": [
+  {
+   "id": "p1-monaco",
+   "t0": 0,
+   "t1": 5,
+   "src": "pexels-12890562-monaco-baie.mp4",
+   "in": 12.5,
+   "speed": 1,
+   "cx": 0.58
+  },
+  {
+   "id": "p2-approche",
+   "t0": 5,
+   "t1": 8.75,
+   "src": "pexels-12084777-voilier-orbite.mp4",
+   "in": 0.8,
+   "speed": 1,
+   "cx": 0.71
+  },
+  {
+   "id": "p3-yacht",
+   "t0": 8.75,
+   "t1": 12.5,
+   "src": "pexels-13525313-yacht-moteur.mp4",
+   "in": 2,
+   "speed": 0.5,
+   "cx": 0.52
+  },
+  {
+   "id": "p4-orbite",
+   "t0": 12.5,
+   "t1": 16.25,
+   "src": "pexels-12084777-voilier-orbite.mp4",
+   "in": 5.8,
+   "speed": 1,
+   "cx": 0.69
+  },
+  {
+   "id": "p5-reflets",
+   "t0": 16.25,
+   "t1": 20,
+   "src": "pexels-12084777-voilier-orbite.mp4",
+   "in": 10.2,
+   "speed": 1,
+   "cx": 0.57
+  },
+  {
+   "id": "p6-vers-site",
+   "t0": 20,
+   "t1": 22.5,
+   "src": "pexels-13525313-yacht-moteur.mp4",
+   "in": 5,
+   "speed": 0.5,
+   "cx": 0.52,
+   "grade": "azurea"
+  },
+  {
+   "id": "p7-site",
+   "t0": 22.5,
+   "t1": 32.5,
+   "src": "site"
+  },
+  {
+   "id": "p8-horizon",
+   "t0": 32.5,
+   "t1": 35,
+   "src": "pexels-15749384-coucher-soleil.mp4",
+   "in": 1,
+   "speed": 1,
+   "cx": 0.5
+  },
+  {
+   "id": "p9-signature",
+   "t0": 35,
+   "t1": 38,
+   "src": "logo"
+  }
+ ],
+ "TEXTS": [
+  {
+   "t0": 1.2,
+   "t1": 4.4,
+   "kicker": "Monaco",
+   "text": "French Riviera"
+  },
+  {
+   "t0": 13.1,
+   "t1": 16.05,
+   "kicker": "Azuréa",
+   "text": "Yacht charter experience"
+  },
+  {
+   "t0": 23.1,
+   "t1": 32.1,
+   "label": "Azuréa Yachting — concept NM Design"
+  },
+  {
+   "t0": 33,
+   "t1": 34.8,
+   "text": "Beyond the horizon"
+  }
+ ],
+ "VO": [
+  {
+   "bloc": 1,
+   "at": 1,
+   "end": 3.8,
+   "text": "Le luxe ne se raconte pas…"
+  },
+  {
+   "bloc": 1,
+   "at": 6.2,
+   "end": 11.6,
+   "text": "Il se découvre, au fil de l’eau, là où la Méditerranée rencontre l’exceptionnel."
+  },
+  {
+   "bloc": 2,
+   "at": 13.6,
+   "end": 21.2,
+   "text": "J’ai imaginé une expérience dédiée à la location de yachts de prestige, inspirée par l’élégance de la Riviera."
+  },
+  {
+   "bloc": 2,
+   "at": 23.8,
+   "end": 31,
+   "text": "Un univers digital où chaque embarcation possède son histoire, où chaque détail invite au voyage."
+  },
+  {
+   "bloc": 3,
+   "at": 34,
+   "end": 37.4,
+   "text": "NM Design. L’expérience commence bien avant le départ."
+  }
+ ],
+ "ev": {
+  "bassIn": 5,
+  "kickIn": 12.5,
+  "hatsIn": 17.5,
+  "riser": [
+   18.75,
+   22.5
+  ],
+  "siteDrop": 22.5,
+  "drumsOut": 32.5,
+  "logo": 35
+ },
+ "S": {
+  "introduction": [
+   0,
+   5
+  ],
+  "experience": [
+   5,
+   12.5
+  ],
+  "vision": [
+   12.5,
+   22.5
+  ],
+  "digital": [
+   22.5,
+   32.5
+  ],
+  "signature": [
+   32.5,
+   38
+  ]
+ }
+}

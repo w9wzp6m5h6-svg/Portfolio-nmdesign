@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Reel Azuréa — compositeur</title>
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; }
+  @font-face { font-family: 'Inter'; src: url(fonts/inter-latin-opsz-normal.woff2) format('woff2'); font-weight: 100 900; }
+  :root { --ink: #0d0d0e; --ivory: #f2f1ed; --navy: #071b2b; --ocean: #0c2638; --champagne: #c8b99d; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  .stage { position: absolute; inset: 0; overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* scène « digital » */
+  .digital { background: radial-gradient(120% 80% at 50% 42%, #10304a 0%, var(--navy) 55%, #04111c 100%); }
+  .glow { position: absolute; left: 50%; top: 44%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(200 185 157 / 0.16), rgb(200 185 157 / 0) 70%); }
+  .phone-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .phone { position: absolute; transform-style: preserve-3d; border-radius: 74px; background: #0b0b0c;
+    box-shadow: 0 0 0 2px #2a2a2c inset, 0 70px 140px -30px rgb(0 0 0 / 0.75), 0 30px 60px -20px rgb(0 0 0 / 0.55); }
+  .phone::after { content: ''; position: absolute; left: 50%; top: 22px; width: 112px; height: 32px; margin-left: -56px; border-radius: 20px; background: #050505; }
+  .screen { position: absolute; overflow: hidden; background: #000; }
+  .screen img, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0) 38%); mix-blend-mode: screen; }
+  .tap { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid rgb(255 255 255 / 0.9); background: rgb(255 255 255 / 0.18); }
+  /* textes */
+  .title { position: absolute; left: 0; right: 0; text-align: center; color: var(--ivory); text-shadow: 0 2px 22px rgb(0 0 0 / 0.55), 0 0 2px rgb(0 0 0 / 0.35); }
+  .kicker { font: 500 24px/1 'Inter'; letter-spacing: 0.46em; text-transform: uppercase; margin-right: -0.46em; opacity: 0.85; }
+  .text { font: 400 46px/1.1 'Space Grotesk'; letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; margin-top: 20px; }
+  .label { font: 500 21px/1 'Inter'; letter-spacing: 0.32em; text-transform: uppercase; color: rgb(242 241 237 / 0.72); }
+  .subs { position: absolute; left: 90px; right: 90px; bottom: 430px; text-align: center; color: var(--ivory);
+    font: 500 38px/1.32 'Inter'; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgb(0 0 0 / 0.65), 0 2px 18px rgb(0 0 0 / 0.75); }
+  /* voile très doux sous le texte : lisible sur les coques blanches et le port de Monaco */
+  .subscrim { position: absolute; left: 0; right: 0; top: 1240px; height: 400px; opacity: 0;
+    background: radial-gradient(ellipse 64% 50% at 50% 50%, rgb(3 10 18 / 0.62), rgb(3 10 18 / 0.32) 55%, rgb(3 10 18 / 0) 80%); }
+  /* signature */
+  .ink { background: var(--ink); }
+  .logo { position: absolute; left: 0; right: 0; top: 700px; display: grid; justify-items: center; color: var(--ivory); }
+  .logo svg { width: 190px; overflow: visible; }
+  .logo polyline { fill: none; stroke: var(--ivory); stroke-width: 9; stroke-linejoin: miter; stroke-linecap: square; }
+  .logo .name { font: 600 76px/1 'Space Grotesk'; letter-spacing: -0.02em; margin-top: 64px; }
+  .logo .tag { font: 400 30px/1.3 'Inter'; color: rgb(242 241 237 / 0.72); margin-top: 22px; letter-spacing: 0.01em; }
+  .logo .url { font: 500 22px/1 'Inter'; letter-spacing: 0.24em; text-transform: uppercase; color: var(--champagne); margin-top: 54px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="layer" id="footA"><video id="vA" src="plans/sequence-a.mp4" muted preload="auto"></video></div>
+  <div class="layer digital" id="digital" style="opacity:0">
+    <div class="glow"></div>
+    <div class="label title" id="dlabel" style="top:228px">Azuréa Yachting — concept NM Design</div>
+  </div>
+  <div class="phone-wrap"><div class="phone" id="phone" style="opacity:0"></div></div>
+  <div class="screen" id="screen">
+    <video id="vT" src="plans/sequence-a.mp4" muted preload="auto"></video>
+    <img id="s1" alt="" /><img id="s2" alt="" />
+    <div class="gloss" id="gloss"></div>
+    <div class="tap" id="tap" style="opacity:0"></div>
+  </div>
+  <div class="layer" id="footB" style="opacity:0"><video id="vB" src="plans/sequence-b.mp4" muted preload="auto"></video></div>
+  <div class="layer ink" id="ink" style="opacity:0"></div>
+  <div class="logo" id="logo">
+    <svg viewBox="-6 -6 132 112" aria-hidden="true"><polyline id="mark" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" /></svg>
+    <div class="name" id="lname">NM Design</div>
+    <div class="tag" id="ltag">Design digital &amp; expériences créatives</div>
+    <div class="url" id="lurl">nmdesignportfolio.netlify.app</div>
+  </div>
+  <div id="titles"></div>
+  <div class="subscrim" id="subscrim"></div>
+  <div class="subs" id="subs"></div>
+</div>
+<script>
+(async () => {
+  const TL = await (await fetch('timeline.json')).json();
+  const PLAN = await (await fetch('site/plan.json')).json();
+  const SUBS = new URLSearchParams(location.search).get('subs') === '1';
+  const CLEAN = new URLSearchParams(location.search).get('clean') === '1'; // segments sans titres pour un logiciel de montage
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const ramp = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+  const fadeInOut = (t, t0, t1, fi = 0.9, fo = 0.7) => Math.min(ramp(t, t0, t0 + fi), 1 - ramp(t, t1 - fo, t1));
+  const SITE0 = TL.SHOTS.find((s) => s.id === 'p7-site').t0;   // 22,5 s
+  const HORIZON = TL.SHOTS.find((s) => s.id === 'p8-horizon').t0; // 32,5 s
+  const LOGO = TL.ev.logo;                                        // 35 s
+  // téléphone : écran 480 × 1039 (390 × 844 css), centré
+  const SW = 480, SH = Math.round(480 * 844 / 390), CX = 540, CY = 850, BEZ = 16;
+  const sx = SW / PLAN.css.w;
+
+  // titres
+  $('titles').innerHTML = TL.TEXTS.filter((x) => !x.label).map((x, i) => `<div class="title" data-i="${i}" style="top:${[330, 780, 860][i] ?? 800}px">${x.kicker ? `<div class="kicker">${x.kicker}</div>` : ''}<div class="text">${x.text}</div></div>`).join('');
+  const titleEls = [...document.querySelectorAll('#titles .title')];
+  if (CLEAN) $('titles').hidden = true;
+  const titles = TL.TEXTS.filter((x) => !x.label);
+  const label = TL.TEXTS.find((x) => x.label);
+
+  const seek = (v, t) => new Promise((res) => {
+    const k = Math.max(0, Math.round(t * 30));
+    const target = (k + 0.3) / 30;
+    if (Math.abs(v.currentTime - target) < 1e-4 && v.readyState >= 2) return res();
+    v.addEventListener('seeked', () => res(), { once: true });
+    v.currentTime = Math.min(target, v.duration - 0.01);
+  });
+  const frameFor = (u) => { let best = PLAN.frames[0]; for (const f of PLAN.frames) { if (f.u <= u + 1e-6) best = f; else break; } return best; };
+  const setImg = async (img, f) => { const src = `site/f_${String(f.i).padStart(4, '0')}.jpg`; if (img.getAttribute('src') !== src) { img.src = src; await img.decode(); } };
+  await Promise.all(['vA', 'vT', 'vB'].map((id) => new Promise((r) => { const v = $(id); if (v.readyState >= 2) r(); else v.addEventListener('loadeddata', r, { once: true }); })));
+  await document.fonts.ready;
+
+  window.renderAt = async (t) => {
+    const jobs = [];
+    // --- séquence A plein écran (0 → 22,5) ---
+    const aOn = t < SITE0 + 0.05;
+    $('footA').style.opacity = aOn && t < 21.0 + 0.001 ? 1 : 0;
+    if (aOn) jobs.push(seek($('vA'), t));
+    jobs.push(seek($('vT'), Math.min(t, SITE0 - 0.02)));
+    // fondu d'ouverture depuis le noir
+    $('footA').style.filter = `brightness(${lerp(0, 1, easeOut(ramp(t, 0, 1.1)))})`;
+
+    // --- passage vers le téléphone : 21,0 → 22,5 ---
+    const k = ease(ramp(t, 21.0, 22.45));          // le film plein écran se replie dans l'écran
+    const inDigital = t >= 21.0 && t < HORIZON + 0.35;
+    $('digital').style.opacity = inDigital ? 1 : 0;
+    const drift = ease(ramp(t, SITE0, HORIZON));    // lent mouvement de caméra autour du téléphone
+    const ry = t < SITE0 ? lerp(0, -7, k) : lerp(-7, 6, drift);
+    const rx = t < SITE0 ? lerp(0, 3, k) : lerp(3, 1, drift);
+    const sc = t < SITE0 ? 1 : lerp(1, 1.03, drift);
+    const ty = t < SITE0 ? 0 : lerp(8, -12, drift);
+    const w = lerp(1080, SW, k), h = lerp(1920, SH, k);
+    const left = lerp(0, CX - SW / 2, k), top = lerp(0, CY - SH / 2, k);
+    const scr = $('screen');
+    const showScreen = t >= 21.0 && t < HORIZON + 0.35;
+    scr.style.display = showScreen ? 'block' : 'none';
+    const tf = `perspective(2600px) translateY(${ty}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc})`;
+    Object.assign(scr.style, { left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${lerp(0, 58, k)}px`, transform: tf, transformOrigin: `${CX - left}px ${CY - top}px` });
+    const ph = $('phone');
+    ph.style.opacity = showScreen ? easeOut(ramp(t, 21.8, 22.5)) : 0;
+    Object.assign(ph.style, { left: `${CX - SW / 2 - BEZ}px`, top: `${CY - SH / 2 - BEZ}px`, width: `${SW + BEZ * 2}px`, height: `${SH + BEZ * 2}px`, transform: tf, transformOrigin: '50% 50%' });
+    $('gloss').style.opacity = ease(ramp(t, 22.0, 22.6)) * 0.9;
+    $('dlabel').style.opacity = label ? fadeInOut(t, label.t0, label.t1, 0.9, 0.5) : 0;
+
+    // --- contenu de l'écran : le film, puis le vrai site image par image ---
+    const u = t - SITE0;
+    const s1 = $('s1'), s2 = $('s2'), vT = $('vT');
+    vT.style.opacity = t < SITE0 ? 1 : 0;
+    if (t >= 21.9) {
+      const hero = u < 0 ? PLAN.frames[0] : null;
+      let a = hero || frameFor(u), b = null, mix = 0, zoom = 1;
+      // carte → fiche (4,8 → 5,3) ; fiche → réservation (7,3 → 7,7)
+      let slide = 0;
+      if (u >= 4.8 && u < 5.2) { a = frameFor(4.78); b = frameFor(u); mix = ease(ramp(u, 4.8, 5.2)); zoom = lerp(1.05, 1, easeOut(ramp(u, 4.8, 5.2))); }
+      if (u >= 7.3 && u < 7.75) { a = frameFor(7.28); b = frameFor(u); mix = 1; slide = ease(ramp(u, 7.3, 7.75)); }
+      jobs.push(setImg(s1, a));
+      if (b) jobs.push(setImg(s2, b));
+      s1.style.opacity = t < SITE0 ? ease(ramp(t, 21.9, 22.5)) : 1;
+      s2.style.opacity = b ? mix : 0;
+      // fiche → réservation : la page suivante monte, comme au défilement
+      s1.style.transform = slide ? `translateY(${-slide * 100}%)` : 'none';
+      s2.style.transform = slide ? `translateY(${(1 - slide) * 100}%)` : `scale(${zoom})`;
+    } else { s1.style.opacity = 0; s2.style.opacity = 0; }
+    // gestes « toucher »
+    const tap = PLAN.taps.find((p) => u >= p.u - 0.05 && u < p.u + 0.6);
+    if (tap) {
+      const p = ramp(u, tap.u - 0.05, tap.u + 0.6);
+      Object.assign($('tap').style, { left: `${tap.x * sx}px`, top: `${tap.y * sx}px`, opacity: (1 - p) * 0.95, transform: `scale(${lerp(0.4, 1.25, easeOut(p))})` });
+    } else $('tap').style.opacity = 0;
+
+    // --- horizon (32,5 → 35,6) puis fond sobre et logo ---
+    const bOn = t >= HORIZON - 0.2 && t < LOGO + 0.7;
+    $('footB').style.opacity = bOn ? ease(ramp(t, HORIZON - 0.2, HORIZON + 0.2)) : 0;
+    if (bOn) jobs.push(seek($('vB'), Math.max(0, t - HORIZON)));
+    $('ink').style.opacity = ease(ramp(t, LOGO, LOGO + 0.6));
+    const draw = ease(ramp(t, LOGO + 0.4, LOGO + 1.6));
+    const mark = $('mark'), len = mark.getTotalLength();
+    Object.assign(mark.style, { strokeDasharray: len, strokeDashoffset: len * (1 - draw) });
+    $('logo').style.opacity = t >= LOGO + 0.35 ? 1 : 0;
+    const up = (el, t0) => { const p = easeOut(ramp(t, t0, t0 + 0.8)); el.style.opacity = p; el.style.transform = `translateY(${lerp(18, 0, p)}px)`; };
+    up($('lname'), LOGO + 1.0); up($('ltag'), LOGO + 1.35); up($('lurl'), LOGO + 1.7);
+
+    // --- titres ---
+    titles.forEach((x, i) => {
+      const o = fadeInOut(t, x.t0, x.t1);
+      const el = titleEls[i];
+      el.style.opacity = o;
+      el.style.transform = `translateY(${lerp(14, 0, easeOut(ramp(t, x.t0, x.t0 + 1.2)))}px)`;
+      el.querySelector('.text').style.letterSpacing = `${lerp(0.3, 0.22, easeOut(ramp(t, x.t0, x.t0 + 1.6)))}em`;
+    });
+
+    // --- sous-titres de la voix off (version sous-titrée) ---
+    const line = SUBS && TL.VO.find((v) => t >= v.at && t < v.end);
+    const sub = $('subs');
+    sub.textContent = line ? line.text : '';
+    sub.style.opacity = line ? Math.min(ramp(t, line.at, line.at + 0.25), 1 - ramp(t, line.end - 0.25, line.end)) : 0;
+    $('subscrim').style.opacity = sub.style.opacity;
+
+    await Promise.all(jobs);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  };
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

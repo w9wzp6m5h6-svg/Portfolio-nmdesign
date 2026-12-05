@@ -11,3 +11,8 @@ tools/source-photos
 .env
 .env.*
 !.env.example
+tools/reel-azurea/reel/plans
+tools/reel-azurea/reel/site
+tools/reel-azurea/reel/out
+tools/reel-azurea/reel/fonts
+tools/reel-azurea/musique/out

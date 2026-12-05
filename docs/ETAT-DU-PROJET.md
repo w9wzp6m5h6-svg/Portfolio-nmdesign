@@ -1,7 +1,7 @@
 # NM Design — état du projet
 
 > Document de continuité : à lire en début de session, à mettre à jour en fin de session.
-> Dernière mise à jour : **04/12/2026**.
+> Dernière mise à jour : **05/12/2026**.
 
 ## 1. En bref
 
@@ -13,6 +13,7 @@
 | Concept AZURÉA Yachting | Site complet `concepts/azurea/` (film drone, flotte, fiches, expériences, réservation avec estimation) + étude de cas n° 02 |
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
+| Reel Instagram AZURÉA | **Livré le 05/12/2026** (concept fictif) : 38 s 9:16, musique originale, version texte à l'écran, audio séparé, kit voix off (voix **non enregistrée**), EDL. Fabrication dans `tools/reel-azurea/` |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -34,6 +35,9 @@
 | 29/11/2026 | `dist/` reste suivi par Git | Les lanceurs de démo (Mac/Windows) servent `dist/` après téléchargement du dépôt |
 | 29/11/2026 | Aucun produit créé, aucun prix fixé par Claude | Décision commerciale de Noah (grille 149–550 € affichée / 390–990 € provisoire) |
 | 29/11/2026 | Site relié à `bsr16y-0d.myshopify.com` avec **ouverture automatique** (`src/shop/status.js`) | La boutique apparaît seule dès qu'elle est ouverte et non vide : aucune intervention dans le code pour la lancer |
+| 05/12/2026 | Reel Azuréa : musique **synthétisée** (pas de bibliothèque musicale) | Licences Mixkit illisibles depuis l'environnement ; une création originale évite tout morceau tiers et toute revendication de droits |
+| 05/12/2026 | Reel : un seul minutage (`musique/score.js`) lu par la musique et par le montage | Coupes sur la mesure (96 BPM, 2,5 s), aucun décalage possible entre son et image |
+| 05/12/2026 | Voix off : emplacements, texte, sous-titres et script de mixage seulement | Brief : « sans inventer d'enregistrement ». Aucune voix de synthèse |
 
 ## 4. Fait pendant la session du 29/11/2026
 
@@ -48,6 +52,23 @@
 - **Étude de cas Azuréa** (n° 02, sélection de l'accueil) : bloc « film » (nouveau, `src/project/live/film.js`), captures desktop/mobile, palette, typographie, lien vers le site.
 - **Cynthia Rimo** : titre et catégorie « Art & Digital Experience », couverture et captures du **vrai site en ligne** (Shopify), lien **View live project ↗** (étude de cas + accueil), section e-commerce, fonctionnalités marquées « en ligne » (vues sur le site) ou « intégré » (version HTML), version HTML toujours explorable (« Aperçu interactif »).
 - Numérotation des projets décalée (Azuréa 02 → Oscillo 08) ; test `projects.mjs` mis à jour.
+
+## 4 ter. Fait pendant la session du 05/12/2026 — Reel Instagram AZURÉA
+
+- **Format** : 38 s, 9:16, 1080 × 1920, 30 i/s, H.264 High 4.1 + AAC 48 kHz, −14 LUFS. Neuf plans calés sur la musique : Monaco, approche du voilier, yacht vu du dessus (ralenti), orbite, reflets, repli du film dans un téléphone, vrai site Azuréa capturé image par image (accueil, flotte, fiche, réservation), coucher de soleil, logo NM Design tracé.
+- **Rushes** : Pexels 12890562, 12084777, 13525313 et 15749384 (originaux intacts). Étalonnage bleus méditerranéens, blancs réchauffés, noirs propres.
+- **Titres** : MONACO / FRENCH RIVIERA, AZURÉA / YACHT CHARTER EXPERIENCE, BEYOND THE HORIZON. Le bandeau « Azuréa Yachting — concept NM Design » est permanent pendant la séquence du site.
+- **Musique** : originale, ambient électronique, sonie par séquence −21,4 → −18,3 → −16,0 → −15,4 → −16,1 LUFS. **Vérifiée par mesure, pas par écoute.**
+- **Livrables** (remis à Noah, hors dépôt) :
+  - le Reel sans voix off, à publier ;
+  - une version avec le texte de la voix off à l'écran (voile doux sous le texte pour la lisibilité) ;
+  - une couverture ;
+  - le mix et cinq pistes audio ;
+  - le kit voix off (script, SRT, `mixer-voix-off.sh`, testé avec des prises factices puis supprimées : la musique baisse de 5,2 dB sous la voix) ;
+  - un EDL validé avec OpenTimelineIO ;
+  - les rushes préparés (SSIM 0,993) ;
+  - les fichiers de fabrication.
+- **Écarts signalés** : orbite sur un voilier (pas de yacht à moteur en orbite sous licence libre) ; Monaco de jour, ciel voilé.
 
 ## 5. Tests (29/11/2026)
 
@@ -88,6 +109,8 @@
 - Durée de conservation des données (3 ans) dans la politique de confidentialité : à valider.
 
 ## 7. Prochaine étape
+
+0. **Toi** : écouter la musique du Reel (casque + téléphone) ; enregistrer la voix off (`SCRIPT-VOIX-OFF.md`) puis lancer `mixer-voix-off.sh`.
 
 1. **Toi** : décider les produits et les prix (ou valider que Claude les crée — voir proposition dans le compte rendu), activer les paiements, ajouter CGV et politique de remboursement, puis **retirer le mot de passe** de la boutique — voir `SHOPIFY.md` § 3.
 2. **Toi** : fournir statut, SIRET, adresse (mentions légales).
