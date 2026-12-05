@@ -8,7 +8,7 @@
  */
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const { chromium } = createRequire('/home/user/Portfolio-nmdesign/package.json')('playwright');
+const { chromium } = createRequire(process.env.PORTFOLIO_DIR ? `${process.env.PORTFOLIO_DIR}/package.json` : new URL('../../../package.json', import.meta.url).pathname)('playwright') // Playwright du portfolio;
 const PAGE = process.argv[2] || 'http://localhost:4173/concepts/azurea/';
 const OUT = new URL(`./${process.env.SITE || 'site'}/`, import.meta.url).pathname;
 const DPR = Number(process.env.DPR || 2);

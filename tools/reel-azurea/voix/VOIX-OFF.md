@@ -24,7 +24,7 @@ La prise suit déjà le film, environ 0,3 s en avance. Chaque phrase est replac�
 | « Le luxe ne se raconte pas… » | 0,72 → 2,00 s | 1,25 s | Monaco vu du ciel, juste après le fondu d'ouverture |
 | « Il se découvre… l'exceptionnel. » | 5,79 → 9,34 s | 6,00 s | « l'exceptionnel » tombe sur la coupe franche vers le yacht vu du dessus (8,75 s) |
 | « J'ai imaginé… de la Riviera. » | 13,38 → 18,79 s | 13,25 s | « inspirée » tombe sur le contre-jour et les reflets (16,25 s) |
-| « Un univers digital… invite au voyage. » | 23,59 → 29,41 s | 23,60 s | le site dans le téléphone ; « chaque détail » arrive sur la fiche détaillée (27,3 s) |
+| « Un univers digital… invite au voyage. » | 23,59 → 29,41 s | 23,60 s | le site dans le téléphone ; « chaque détail » arrive au moment où la fiche du yacht s'ouvre (27,3 → 27,7 s) |
 | « NM Design. » | 33,74 → 34,58 s | 34,30 s | le coucher de soleil, juste avant le logo |
 | « L'expérience commence bien avant le départ. » | 34,72 → 36,71 s | 35,55 s | le monogramme se trace (35,4 s), la phrase finit sous « NM Design » |
 

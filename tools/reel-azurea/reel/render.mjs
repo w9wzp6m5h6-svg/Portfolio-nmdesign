@@ -11,7 +11,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-const { chromium } = createRequire('/home/user/Portfolio-nmdesign/package.json')('playwright');
+const { chromium } = createRequire(process.env.PORTFOLIO_DIR ? `${process.env.PORTFOLIO_DIR}/package.json` : new URL('../../../package.json', import.meta.url).pathname)('playwright') // Playwright du portfolio;
 const ROOT = new globalThis.URL('.', import.meta.url).pathname;
 const args = process.argv.slice(2);
 const out = args.find((a) => !a.startsWith('--')) || 'out/video.mp4';

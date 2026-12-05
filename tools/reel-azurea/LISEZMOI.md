@@ -25,6 +25,7 @@ Ce dossier contient tout ce qui produit le Reel (38 s, 9:16, 30 i/s), sans aucun
 | `reel/compositor.html` | Montage final : téléphone, mouvement de caméra, titres, texte de la voix off, logo (`?plans=…&site=…` pour les sources 4K) |
 | `reel/render.mjs` | Rendu image par image vers FFmpeg (`--subs`, `--clean`, `--scale=2` pour la 4K, `--from/--to` pour un segment) |
 | `reel/rendu-4k.sh` | Master 4K en quatre segments parallèles, assemblés sans réencodage |
+| `reel/exports.sh` | Exports livrés : master 4K, Instagram 1080 réduit depuis le 4K, sans voix, sous-titres, couverture (image de 14,6 s) |
 | `reel/fabrique-edl.mjs` | Montage au format EDL (CMX 3600) pour DaVinci Resolve et Premiere Pro |
 | `voix-off.srt` | Sous-titres calés sur la voix enregistrée, coupés à ses respirations |
 
@@ -40,13 +41,11 @@ for f in /tmp/fontsource-variable-*.tgz; do tar -xzf "$f" -C /tmp; cp /tmp/packa
 # 4. plans 4K depuis les originaux Pexels 12890562, 12084777, 13525313, 15749384 (noms dans le LISEZMOI de livraison v1)
 RES=2160 PLANS=plans4k node prepare-plans.mjs /chemin/vers/originaux
 # 5. le site concept, capturé en triple densité avec la typographie luxe
-(cd ../../.. && npm run build && npx vite preview --port 4173) &
+(cd ../../.. && npm run build && npx vite preview --port 4173) &   # Playwright vient du portfolio (sinon PORTFOLIO_DIR=/chemin/du/portfolio)
 DPR=3 SITE=site4k POLICE=luxe node capture-site.mjs http://localhost:4173/concepts/azurea/
-# 6. master 4K (images), puis le son, puis la version Instagram 1080 réduite depuis le 4K
+# 6. master 4K (images) et version sous-titrée (1080, sources 4K), puis les exports avec le son
 ./rendu-4k.sh out/video-4k.mp4
-ffmpeg -i out/video-4k.mp4 -i ../musique/out/mix-voix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -profile:v high -level 5.1 \
-  -pix_fmt yuv420p -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart reel-4k.mp4
-ffmpeg -i out/video-4k.mp4 -i ../musique/out/mix-voix.wav -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 17 \
-  -maxrate 16M -bufsize 32M -profile:v high -level 4.1 -g 60 -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart reel-1080.mp4
+node render.mjs out/video-st-1080.mp4 --subs --plans=plans4k --site=site4k
+./exports.sh /chemin/livraison/01_exports
 ```
 La version 1 (1080 × 1920, sans voix) se reconstruit toujours sans aucune option : `node prepare-plans.mjs …`, `node capture-site.mjs …`, `node render.mjs`.
