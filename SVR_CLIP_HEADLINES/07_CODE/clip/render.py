@@ -260,11 +260,17 @@ def run_pipe(W, H, master, n, cmd, workers, edit_path):
     with mp.Pool(workers, initializer=init, initargs=(W, H, master, edit_path)) as pool:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         t0 = time.time()
-        for i, buf in enumerate(pool.imap(frame_bytes, range(n), chunksize=2)):
-            proc.stdin.write(buf)
-            if i % max(1, n // 20) == 0:
-                el = time.time() - t0
-                print('frame %d/%d  %.1f fps  eta %.0f s' % (i, n, (i + 1) / el, (n - i) / ((i + 1) / el)), flush=True)
+        # bounded window: the encoder can be slower than the renderers; never hold more than
+        # `window` frames in memory (a 4K RGB frame is 25 MB)
+        window = workers * 3
+        i = 0
+        for start in range(0, n, window):
+            for buf in pool.imap(frame_bytes, range(start, min(n, start + window))):
+                proc.stdin.write(buf)
+                if i % max(1, n // 20) == 0:
+                    el = time.time() - t0
+                    print('frame %d/%d  %.1f fps  eta %.0f s' % (i, n, (i + 1) / el, (n - i) / ((i + 1) / el)), flush=True)
+                i += 1
         proc.stdin.close()
         proc.wait()
         if proc.returncode:
@@ -322,7 +328,7 @@ def main(argv):
         cmd = ['ffmpeg', '-y', '-v', 'error', '-stats', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', '24',
                '-i', '-', '-i', os.path.join(stems, 'MIX_temp_music_plus_sfx.wav'), '-i', os.path.join(stems, 'MIX_sfx_only.wav'),
                '-filter_complex', fc,
-               '-map', '[vm]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-profile:v', 'high',
+               '-map', '[vm]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-profile:v', 'high',
                '-x264-params', 'keyint=48:min-keyint=24'] + TAGS + ['-c:a', 'pcm_s24le', '-r', '24', o_m,
                '-map', '[vi]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '18M', '-bufsize', '36M',
                '-profile:v', 'high'] + TAGS + ['-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-r', '24', '-movflags', '+faststart', o_ig,
