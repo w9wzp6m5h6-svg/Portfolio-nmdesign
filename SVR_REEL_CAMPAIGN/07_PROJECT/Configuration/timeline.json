@@ -1,0 +1,23 @@
+{
+  "project": "SVR — BEYOND THE CANVAS",
+  "client": "SVR ART",
+  "studio": "NM DESIGN",
+  "_bpm": "Edit grid. Every cut, move and sound is placed in beats: set the BPM of the track you will use (and the second of the track where the reel starts) and re-render. 96 BPM gives 38.1 s.",
+  "bpm": 96,
+  "beats_per_bar": 4,
+  "music_start_in_track_seconds": 0.0,
+  "fps_master": 120,
+  "resolution_master": [2160, 3840],
+  "resolution_preview": [540, 960],
+  "fps_preview": 30,
+  "scenes": [
+    {"id": "S01", "name": "THE INTRO", "beats": 8},
+    {"id": "S02", "name": "THE FACE", "beats": 10},
+    {"id": "S03", "name": "THE PROCESS", "beats": 10},
+    {"id": "S04", "name": "THE OBJECT", "beats": 10},
+    {"id": "S05", "name": "THE EXHIBITION", "beats": 10},
+    {"id": "S06", "name": "THE SIGNATURE", "beats": 13}
+  ],
+  "use_heygen_intro": false,
+  "_use_heygen_intro": "Set true only with a watermark-free export of the HeyGen intro placed at 01_SOURCES/Videos/HeyGen_intro_SVR_clean.mp4 — it then replaces S01 (upscaled, shown at its native 24 fps cadence, never interpolated)."
+}

@@ -1,0 +1,141 @@
+TITLE: SVR_BeyondTheCanvas_markers_30fps
+FCM: NON-DROP FRAME
+
+001  001      V     C        00:00:00:00 00:00:00:01 00:00:00:00 00:00:00:01  
+ |C:ResolveColorRed |M:S01 THE INTRO |D:1
+
+002  001      V     C        00:00:00:00 00:00:00:01 00:00:00:00 00:00:00:01  
+ |C:ResolveColorBlue |M:S01 · Black, smoke, REC — red line reveals SVR |D:1
+
+003  001      V     C        00:00:05:00 00:00:05:01 00:00:05:00 00:00:05:01  
+ |C:ResolveColorRed |M:S02 THE FACE |D:1
+
+004  001      V     C        00:00:05:00 00:00:05:01 00:00:05:00 00:00:05:01  
+ |C:ResolveColorBlue |M:S02 · Wide on the work → dolly to the face |D:1
+
+005  001      V     C        00:00:06:26 00:00:06:27 00:00:06:26 00:00:06:27  
+ |C:ResolveColorBlue |M:S02 · Close: the face, eyes closed |D:1
+
+006  001      V     C        00:00:07:24 00:00:07:25 00:00:07:24 00:00:07:25  
+ |C:ResolveColorBlue |M:S02 · Fists, cigarette, smoke |D:1
+
+007  001      V     C        00:00:08:13 00:00:08:14 00:00:08:13 00:00:08:14  
+ |C:ResolveColorBlue |M:S02 · Jewellery: the watch |D:1
+
+008  001      V     C        00:00:08:22 00:00:08:24 00:00:08:22 00:00:08:24  
+ |C:ResolveColorBlue |M:S02 · Jewellery: chain and cross |D:1
+
+009  001      V     C        00:00:09:02 00:00:09:03 00:00:09:02 00:00:09:03  
+ |C:ResolveColorBlue |M:S02 · Smoke at the lips |D:1
+
+010  001      V     C        00:00:10:00 00:00:10:01 00:00:10:00 00:00:10:01  
+ |C:ResolveColorBlue |M:S02 · The old score: ARPÈGES (rack focus) |D:1
+
+011  001      V     C        00:00:11:08 00:00:11:08 00:00:11:08 00:00:11:08  
+ |C:ResolveColorRed |M:S03 THE PROCESS |D:1
+
+012  001      V     C        00:00:11:08 00:00:11:08 00:00:11:08 00:00:11:08  
+ |C:ResolveColorBlue |M:S03 · Studio: the designs on the MacBook |D:1
+
+013  001      V     C        00:00:12:24 00:00:12:25 00:00:12:24 00:00:12:25  
+ |C:ResolveColorBlue |M:S03 · Push into the screen, camera levels the deck |D:1
+
+014  001      V     C        00:00:14:02 00:00:14:03 00:00:14:02 00:00:14:03  
+ |C:ResolveColorBlue |M:S03 · Screen → wood: the painted board replaces the design |D:1
+
+015  001      V     C        00:00:14:25 00:00:14:26 00:00:14:25 00:00:14:26  
+ |C:ResolveColorBlue |M:S03 · Keyboard (digital side) |D:1
+
+016  001      V     C        00:00:15:05 00:00:15:06 00:00:15:05 00:00:15:06  
+ |C:ResolveColorBlue |M:S03 · Painted lips + cigarette (the other design) |D:1
+
+017  001      V     C        00:00:15:19 00:00:15:20 00:00:15:19 00:00:15:20  
+ |C:ResolveColorBlue |M:S03 · Raw wood and brushwork, raking light |D:1
+
+018  001      V     C        00:00:16:22 00:00:16:23 00:00:16:22 00:00:16:23  
+ |C:ResolveColorBlue |M:S03 · The board becomes an object |D:1
+
+019  001      V     C        00:00:17:15 00:00:17:16 00:00:17:15 00:00:17:16  
+ |C:ResolveColorRed |M:S04 THE OBJECT |D:1
+
+020  001      V     C        00:00:17:15 00:00:17:16 00:00:17:15 00:00:17:16  
+ |C:ResolveColorBlue |M:S04 · Orbit around the board |D:1
+
+021  001      V     C        00:00:20:00 00:00:20:01 00:00:20:00 00:00:20:01  
+ |C:ResolveColorBlue |M:S04 · Macro: the gold grills |D:1
+
+022  001      V     C        00:00:20:19 00:00:20:20 00:00:20:19 00:00:20:20  
+ |C:ResolveColorBlue |M:S04 · Macro: gold tooth |D:1
+
+023  001      V     C        00:00:20:28 00:00:20:29 00:00:20:28 00:00:20:29  
+ |C:ResolveColorBlue |M:S04 · Rack: board 03 slides in |D:1
+
+024  001      V     C        00:00:21:26 00:00:21:27 00:00:21:26 00:00:21:27  
+ |C:ResolveColorBlue |M:S04 · Rack: board 04 |D:1
+
+025  001      V     C        00:00:22:24 00:00:22:25 00:00:22:24 00:00:22:25  
+ |C:ResolveColorBlue |M:S04 · Rack: board 05 — light goes out |D:1
+
+026  001      V     C        00:00:23:22 00:00:23:24 00:00:23:22 00:00:23:24  
+ |C:ResolveColorRed |M:S05 THE EXHIBITION |D:1
+
+027  001      V     C        00:00:23:22 00:00:23:24 00:00:23:22 00:00:23:24  
+ |C:ResolveColorBlue |M:S05 · Black → the spotlights come on |D:1
+
+028  001      V     C        00:00:24:15 00:00:24:16 00:00:24:15 00:00:24:16  
+ |C:ResolveColorBlue |M:S05 · Lateral travelling along the black walls |D:1
+
+029  001      V     C        00:00:26:26 00:00:26:27 00:00:26:26 00:00:26:27  
+ |C:ResolveColorBlue |M:S05 · Approach: the big canvas on sheet music |D:1
+
+030  001      V     C        00:00:28:04 00:00:28:05 00:00:28:04 00:00:28:05  
+ |C:ResolveColorBlue |M:S05 · The boards on the wall (= the designs on the screen) |D:1
+
+031  001      V     C        00:00:29:02 00:00:29:03 00:00:29:02 00:00:29:03  
+ |C:ResolveColorBlue |M:S05 · Portrait on the wall |D:1
+
+032  001      V     C        00:00:30:00 00:00:30:01 00:00:30:00 00:00:30:01  
+ |C:ResolveColorRed |M:S06 THE SIGNATURE |D:1
+
+033  001      V     C        00:00:30:00 00:00:30:01 00:00:30:00 00:00:30:01  
+ |C:ResolveColorBlue |M:S06 · Smoke at the lips (painting) |D:1
+
+034  001      V     C        00:00:30:14 00:00:30:15 00:00:30:14 00:00:30:15  
+ |C:ResolveColorBlue |M:S06 · Type: BEYOND on signal red |D:1
+
+035  001      V     C        00:00:30:28 00:00:30:29 00:00:30:28 00:00:30:29  
+ |C:ResolveColorBlue |M:S06 · Gold grills (board) |D:1
+
+036  001      V     C        00:00:31:12 00:00:31:13 00:00:31:12 00:00:31:13  
+ |C:ResolveColorBlue |M:S06 · Type: THE on paper |D:1
+
+037  001      V     C        00:00:31:26 00:00:31:27 00:00:31:26 00:00:31:27  
+ |C:ResolveColorBlue |M:S06 · Designs on screen |D:1
+
+038  001      V     C        00:00:32:01 00:00:32:02 00:00:32:01 00:00:32:02  
+ |C:ResolveColorBlue |M:S06 · Lips, cigarette (board) |D:1
+
+039  001      V     C        00:00:32:06 00:00:32:07 00:00:32:06 00:00:32:07  
+ |C:ResolveColorBlue |M:S06 · Exhibition, big canvas |D:1
+
+040  001      V     C        00:00:32:10 00:00:32:11 00:00:32:10 00:00:32:11  
+ |C:ResolveColorBlue |M:S06 · Tongue (board) |D:1
+
+041  001      V     C        00:00:32:15 00:00:32:16 00:00:32:15 00:00:32:16  
+ |C:ResolveColorBlue |M:S06 · Fists, cigarette (painting) |D:1
+
+042  001      V     C        00:00:32:20 00:00:32:21 00:00:32:20 00:00:32:21  
+ |C:ResolveColorBlue |M:S06 · Profile, cigarette (board) |D:1
+
+043  001      V     C        00:00:32:24 00:00:32:25 00:00:32:24 00:00:32:25  
+ |C:ResolveColorBlue |M:S06 · Type: CANVAS. red mis-registration |D:1
+
+044  001      V     C        00:00:32:29 00:00:33:00 00:00:32:29 00:00:33:00  
+ |C:ResolveColorBlue |M:S06 · The painting, whole |D:1
+
+045  001      V     C        00:00:33:04 00:00:33:05 00:00:33:04 00:00:33:05  
+ |C:ResolveColorBlue |M:S06 · End card — logo, ART — FR, NM DESIGN × SVR |D:1
+
+046  001      V     C        00:00:38:04 00:00:38:05 00:00:38:04 00:00:38:05  
+ |C:ResolveColorYellow |M:END — last frame |D:1
+
