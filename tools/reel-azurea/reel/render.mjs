@@ -55,7 +55,7 @@ if (stills) {
   for (const t of stills) { await page.evaluate((t) => window.renderAt(t), t); await page.screenshot({ path: join(ROOT, `out/still-${t.toFixed(2)}.jpg`), type: 'jpeg', quality: 80 }); }
   console.log(`${stills.length} images fixes`);
 } else {
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', opt('preset', 'slow'), '-crf', opt('crf', '15'), '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', join(ROOT, out)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-preset', opt('preset', 'slow'), '-crf', opt('crf', '15'), '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', join(ROOT, out)], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(from * FPS), n1 = Math.round(to * FPS);
   const t0 = Date.now();
   for (let k = n0; k < n1; k += 1) {
