@@ -1,17 +1,20 @@
 /**
  * Prépare les plans du Reel depuis les rushes originaux (jamais modifiés) :
  * recadrage 9:16, vitesse, étalonnage, poignées pour les fondus, puis assemblage.
- *   node prepare-plans.mjs <dossier-des-originaux>
- * Sortie : plans/<id>.mp4 (1080×1920, 30 i/s) ; plans/sequence-a.mp4 (0–22,5 s) ; plans/sequence-b.mp4 (horizon)
+ *   node prepare-plans.mjs <dossier-des-originaux>                 → plans/   (1080 × 1920)
+ *   RES=2160 PLANS=plans4k node prepare-plans.mjs <originaux>       → plans4k/ (2160 × 3840, master 4K)
+ * Sortie : <id>.mp4 (30 i/s) ; sequence-a.mp4 (0–22,5 s) ; sequence-b.mp4 (horizon)
+ * Mêmes recadrages, vitesses, étalonnage et fondus quelle que soit la résolution : seul le nombre de pixels change.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SRC = process.argv[2];
 const TL = JSON.parse(readFileSync(new URL('./timeline.json', import.meta.url)));
-const OUT = new URL('./plans/', import.meta.url).pathname;
-const W = 1080, H = 1920, FPS = TL.FPS;
+const OUT = new URL(`./${process.env.PLANS || 'plans'}/`, import.meta.url).pathname;
+mkdirSync(OUT, { recursive: true });
+const W = Number(process.env.RES || 1080), H = Math.round((W * 16) / 9), FPS = TL.FPS;
 
 // Étalonnage : bleus méditerranéens profonds, blancs légèrement chauds, dorés subtils, noirs propres.
 const GRADE = {
@@ -43,7 +46,7 @@ for (const s of shots) {
   } else crop = '';
   const vf = `setpts=(PTS-STARTPTS)/${s.speed},fps=${FPS},${crop}scale=${W}:${H}:flags=lanczos,${GRADE[gradeOf[s.id]]},vignette=angle=PI/6,trim=duration=${dur.toFixed(3)},setpts=PTS-STARTPTS,format=yuv420p`;
   ff(['-ss', String(s.in), '-t', String((dur * s.speed + 0.5).toFixed(3)), '-i', file, '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-g', '15', join(OUT, `${s.id}.mp4`)]);
-  console.log(`✓ ${s.id}  ${width}×${height} → 1080×1920  ${dur.toFixed(2)} s  (vitesse ${s.speed}, étalonnage ${gradeOf[s.id]})`);
+  console.log(`✓ ${s.id}  ${width}×${height} → ${W}×${H}  ${dur.toFixed(2)} s  (vitesse ${s.speed}, étalonnage ${gradeOf[s.id]})`);
 }
 
 // séquence A : du plan 1 au plan 6, fondus aux bons temps du minutage

@@ -16,3 +16,10 @@ tools/reel-azurea/reel/site
 tools/reel-azurea/reel/out
 tools/reel-azurea/reel/fonts
 tools/reel-azurea/musique/out
+tools/reel-azurea/reel/plans4k
+tools/reel-azurea/reel/site4k
+tools/reel-azurea/voix/*.wav
+tools/reel-azurea/voix/*.m4a
+tools/reel-azurea/voix/*.f32
+tools/reel-azurea/voix/mots.json
+tools/reel-azurea/voix/phrases.json

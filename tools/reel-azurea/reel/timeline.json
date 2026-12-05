@@ -109,33 +109,107 @@
  "VO": [
   {
    "bloc": 1,
-   "at": 1,
-   "end": 3.8,
+   "at": 1.15,
+   "end": 3.6,
    "text": "Le luxe ne se raconte pas…"
   },
   {
    "bloc": 1,
-   "at": 6.2,
-   "end": 11.6,
-   "text": "Il se découvre, au fil de l’eau, là où la Méditerranée rencontre l’exceptionnel."
+   "at": 5.9,
+   "end": 7.3,
+   "text": "Il se découvre, au fil de l’eau,"
+  },
+  {
+   "bloc": 1,
+   "at": 7.32,
+   "end": 10,
+   "text": "là où la Méditerranée rencontre l’exceptionnel."
   },
   {
    "bloc": 2,
-   "at": 13.6,
-   "end": 21.2,
-   "text": "J’ai imaginé une expérience dédiée à la location de yachts de prestige, inspirée par l’élégance de la Riviera."
+   "at": 13.15,
+   "end": 16.12,
+   "text": "J’ai imaginé une expérience dédiée à la location de yachts de prestige,"
   },
   {
    "bloc": 2,
-   "at": 23.8,
-   "end": 31,
-   "text": "Un univers digital où chaque embarcation possède son histoire, où chaque détail invite au voyage."
+   "at": 16.14,
+   "end": 19.1,
+   "text": "inspirée par l’élégance de la Riviera."
+  },
+  {
+   "bloc": 2,
+   "at": 23.5,
+   "end": 27.25,
+   "text": "Un univers digital où chaque embarcation possède son histoire,"
+  },
+  {
+   "bloc": 2,
+   "at": 27.27,
+   "end": 29.9,
+   "text": "où chaque détail invite au voyage."
   },
   {
    "bloc": 3,
-   "at": 34,
-   "end": 37.4,
-   "text": "NM Design. L’expérience commence bien avant le départ."
+   "at": 34.2,
+   "end": 35.35,
+   "text": "NM Design."
+  },
+  {
+   "bloc": 3,
+   "at": 35.45,
+   "end": 37.9,
+   "text": "L’expérience commence bien avant le départ."
+  }
+ ],
+ "VO_TAKES": [
+  {
+   "id": "p1",
+   "src": [
+    0.72,
+    2
+   ],
+   "at": 1.25
+  },
+  {
+   "id": "p2",
+   "src": [
+    5.79,
+    9.34
+   ],
+   "at": 6
+  },
+  {
+   "id": "p3",
+   "src": [
+    13.38,
+    18.79
+   ],
+   "at": 13.25
+  },
+  {
+   "id": "p4",
+   "src": [
+    23.59,
+    29.41
+   ],
+   "at": 23.6
+  },
+  {
+   "id": "p5a",
+   "src": [
+    33.74,
+    34.58
+   ],
+   "at": 34.3
+  },
+  {
+   "id": "p5b",
+   "src": [
+    34.72,
+    36.71
+   ],
+   "at": 35.55
   }
  ],
  "ev": {
@@ -148,7 +222,8 @@
   ],
   "siteDrop": 22.5,
   "drumsOut": 32.5,
-  "logo": 35
+  "logo": 35,
+  "logoHit": 35.4
  },
  "S": {
   "introduction": [

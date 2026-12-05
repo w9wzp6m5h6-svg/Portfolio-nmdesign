@@ -45,14 +45,31 @@
     { t0: T(13) + 0.5, t1: T(14) - 0.2, text: 'Beyond the horizon' },
   ];
 
-  // ---------- voix off : trois blocs, emplacements seulement (aucun enregistrement inventé) ----------
-  const VO = [
-    { bloc: 1, at: 1.0, end: 3.8, text: 'Le luxe ne se raconte pas…' },
-    { bloc: 1, at: 6.2, end: 11.6, text: 'Il se découvre, au fil de l’eau, là où la Méditerranée rencontre l’exceptionnel.' },
-    { bloc: 2, at: 13.6, end: 21.2, text: 'J’ai imaginé une expérience dédiée à la location de yachts de prestige, inspirée par l’élégance de la Riviera.' },
-    { bloc: 2, at: 23.8, end: 31.0, text: 'Un univers digital où chaque embarcation possède son histoire, où chaque détail invite au voyage.' },
-    { bloc: 3, at: 34.0, end: 37.4, text: 'NM Design. L’expérience commence bien avant le départ.' },
+  // ---------- voix off de Noah (enregistrement fourni, une seule prise de 38,9 s) ----------
+  // src : début/fin de la phrase dans l'enregistrement (bruits de bouche exclus) ; at : premier mot dans le Reel.
+  // Calages : « l'ex-ceptionnel » sur l'apparition du yacht (8,75 s) ; « inspirée » sur le plan des reflets (16,25 s) ;
+  // « chaque détail » quand la fiche s'ouvre (27,7 s) ; « NM Design. » juste avant le tracé du logo (35,4 s).
+  const VO_TAKES = [
+    { id: 'p1', src: [0.72, 2.00], at: 1.25 },
+    { id: 'p2', src: [5.79, 9.34], at: 6.00 },
+    { id: 'p3', src: [13.38, 18.79], at: 13.25 },
+    { id: 'p4', src: [23.59, 29.41], at: 23.60 },
+    { id: 'p5a', src: [33.74, 34.58], at: 34.30 },
+    { id: 'p5b', src: [34.72, 36.71], at: 35.55 },
   ];
+  // sous-titres (texte du brief), calés sur la voix
+  const VO = [ // sous-titres calés sur la voix enregistrée, coupés à ses respirations
+    { bloc: 1, at: 1.15, end: 3.6, text: 'Le luxe ne se raconte pas…' },
+    { bloc: 1, at: 5.9, end: 7.3, text: 'Il se découvre, au fil de l’eau,' },
+    { bloc: 1, at: 7.32, end: 10.0, text: 'là où la Méditerranée rencontre l’exceptionnel.' },
+    { bloc: 2, at: 13.15, end: 16.12, text: 'J’ai imaginé une expérience dédiée à la location de yachts de prestige,' },
+    { bloc: 2, at: 16.14, end: 19.1, text: 'inspirée par l’élégance de la Riviera.' },
+    { bloc: 2, at: 23.5, end: 27.25, text: 'Un univers digital où chaque embarcation possède son histoire,' },
+    { bloc: 2, at: 27.27, end: 29.9, text: 'où chaque détail invite au voyage.' },
+    { bloc: 3, at: 34.2, end: 35.35, text: 'NM Design.' },
+    { bloc: 3, at: 35.45, end: 37.9, text: 'L’expérience commence bien avant le départ.' },
+  ];
+  const voAt = (t, pad = 0.12) => VO_TAKES.some((v) => t >= v.at - pad && t < v.at + (v.src[1] - v.src[0]) + pad);
 
   // ---------- harmonie (ré mineur, couleurs de neuvième) ----------
   const { chords, chordAt } = makeChords(clock, {
@@ -78,6 +95,7 @@
     siteDrop: T(9),      // entrée dans le site : impact sourd
     drumsOut: T(13),     // le coucher de soleil : la rythmique s'efface
     logo: T(14),         // apparition du logo
+    logoHit: 35.4,       // le monogramme se trace : cloches + impact, juste après « NM Design. »
   };
 
   const markers = {
@@ -85,9 +103,9 @@
     kickIn: { t: ev.kickIn, sync: 'a' },
     siteDrop: { t: ev.siteDrop, sync: 'av' },
     horizon: { t: ev.drumsOut, sync: 'av' },
-    logo: { t: ev.logo, sync: 'av' },
+    logo: { t: ev.logoHit, sync: 'av' },
   };
 
-  const SCORE = { FPS, FORMAT, W, H, DURATION, clock, T, BEAT, S, m, chords, chordAt, ev, markers, SHOTS, TEXTS, VO };
+  const SCORE = { FPS, FORMAT, W, H, DURATION, clock, T, BEAT, S, m, chords, chordAt, ev, markers, SHOTS, TEXTS, VO, VO_TAKES, voAt };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();

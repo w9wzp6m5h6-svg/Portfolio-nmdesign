@@ -1,25 +1,34 @@
 /**
- * Séquence « digital » du Reel : le vrai site Azuréa, capturé image par image (iPhone, double densité).
- *   node capture-site.mjs http://localhost:4173/concepts/azurea/
- * Sortie : site/f_0000.jpg … (780×1688) + site/plan.json (moment de chaque image, gestes « toucher »)
+ * Séquence « digital » du Reel : le vrai site Azuréa, capturé image par image (iPhone 390 × 844).
+ *   node capture-site.mjs http://localhost:4173/concepts/azurea/                  → site/   (double densité, 780×1688)
+ *   DPR=3 SITE=site4k POLICE=luxe node capture-site.mjs http://localhost:4173/…    → site4k/ (triple densité, 1170×2532,
+ *       typographie « luxe » de polices-luxe.mjs, injectée dans la page capturée seulement)
+ * Sortie : f_0000.jpg … + plan.json (moment de chaque image, gestes « toucher »)
  * Déterministe : le film du hero est positionné image par image, le défilement est calculé.
  */
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-// Playwright : celui du dépôt du portfolio (PORTFOLIO_DIR=/chemin/du/portfolio) ou installé à côté de ce script
-const { chromium } = createRequire(process.env.PORTFOLIO_DIR ? `${process.env.PORTFOLIO_DIR}/package.json` : import.meta.url)('playwright');
+const { chromium } = createRequire('/home/user/Portfolio-nmdesign/package.json')('playwright');
 const PAGE = process.argv[2] || 'http://localhost:4173/concepts/azurea/';
-const OUT = new URL('./site/', import.meta.url).pathname;
+const OUT = new URL(`./${process.env.SITE || 'site'}/`, import.meta.url).pathname;
+const DPR = Number(process.env.DPR || 2);
+const LUXE = process.env.POLICE === 'luxe' ? await import('./polices-luxe.mjs') : null;
 mkdirSync(OUT, { recursive: true });
 const FPS = 30;
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const lerp = (a, b, x) => a + (b - a) * x;
 
 const browser = await chromium.launch({ args: ['--lang=en-GB'] });
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce', bypassCSP: true, locale: 'en-GB' });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, reducedMotion: 'reduce', bypassCSP: true, locale: 'en-GB' });
 const page = await ctx.newPage();
 await page.goto(PAGE, { waitUntil: 'networkidle' });
 await page.addStyleTag({ content: '.concept-bar{display:none!important}.az-nav{transform:none!important}.az-hero__toggle{display:none!important}::-webkit-scrollbar{display:none}' });
+if (LUXE) {
+  await page.addStyleTag({ content: LUXE.POLICE_LUXE });
+  await page.evaluate(async (f) => { await Promise.all(f.map((x) => document.fonts.load(x))); await document.fonts.ready; }, LUXE.FAMILLES);
+  const ok = await page.evaluate(() => [...document.fonts].filter((f) => f.family.includes('NM ') && f.status === 'loaded').length);
+  if (ok < 3) throw new Error(`polices luxe non chargées (${ok}/4)`);
+}
 await page.evaluate(() => window.dispatchEvent(new Event('resize'))); // hauteur du hero recalculée sans le bandeau
 // le film du hero : chargé et piloté image par image
 await page.evaluate(async () => {
@@ -81,6 +90,6 @@ for (const u of range(7.3, 10)) {
   if (!chose3d && u >= 9.2) { await page.selectOption('[data-duration]', '3d'); chose3d = true; }
   await shot(u, 'book');
 }
-writeFileSync(`${OUT}plan.json`, JSON.stringify({ fps: FPS, css: { w: 390, h: 844 }, frames, taps }, null, 1));
+writeFileSync(`${OUT}plan.json`, JSON.stringify({ fps: FPS, css: { w: 390, h: 844 }, dpr: DPR, police: LUXE ? 'luxe' : 'site', frames, taps }, null, 1));
 console.log(`${n} images, gestes :`, JSON.stringify(taps));
 await browser.close();

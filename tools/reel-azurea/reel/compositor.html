@@ -45,19 +45,19 @@
 </head>
 <body>
 <div class="stage">
-  <div class="layer" id="footA"><video id="vA" src="plans/sequence-a.mp4" muted preload="auto"></video></div>
+  <div class="layer" id="footA"><video id="vA" data-src="sequence-a.mp4" muted preload="auto"></video></div>
   <div class="layer digital" id="digital" style="opacity:0">
     <div class="glow"></div>
     <div class="label title" id="dlabel" style="top:228px">Azuréa Yachting — concept NM Design</div>
   </div>
   <div class="phone-wrap"><div class="phone" id="phone" style="opacity:0"></div></div>
   <div class="screen" id="screen">
-    <video id="vT" src="plans/sequence-a.mp4" muted preload="auto"></video>
+    <video id="vT" data-src="sequence-a.mp4" muted preload="auto"></video>
     <img id="s1" alt="" /><img id="s2" alt="" />
     <div class="gloss" id="gloss"></div>
     <div class="tap" id="tap" style="opacity:0"></div>
   </div>
-  <div class="layer" id="footB" style="opacity:0"><video id="vB" src="plans/sequence-b.mp4" muted preload="auto"></video></div>
+  <div class="layer" id="footB" style="opacity:0"><video id="vB" data-src="sequence-b.mp4" muted preload="auto"></video></div>
   <div class="layer ink" id="ink" style="opacity:0"></div>
   <div class="logo" id="logo">
     <svg viewBox="-6 -6 132 112" aria-hidden="true"><polyline id="mark" points="0,100 0,0 60,100 60,0 90,60 120,0 120,100" /></svg>
@@ -71,10 +71,15 @@
 </div>
 <script>
 (async () => {
+  const Q = new URLSearchParams(location.search);
+  // ?plans=plans4k&site=site4k : mêmes plans et même capture, en plus haute définition (master 4K)
+  const PLANS = /^[\w-]+$/.test(Q.get('plans') || '') ? Q.get('plans') : 'plans';
+  const SITE = /^[\w-]+$/.test(Q.get('site') || '') ? Q.get('site') : 'site';
+  for (const v of document.querySelectorAll('video[data-src]')) v.src = `${PLANS}/${v.dataset.src}`;
   const TL = await (await fetch('timeline.json')).json();
-  const PLAN = await (await fetch('site/plan.json')).json();
-  const SUBS = new URLSearchParams(location.search).get('subs') === '1';
-  const CLEAN = new URLSearchParams(location.search).get('clean') === '1'; // segments sans titres pour un logiciel de montage
+  const PLAN = await (await fetch(`${SITE}/plan.json`)).json();
+  const SUBS = Q.get('subs') === '1';
+  const CLEAN = Q.get('clean') === '1'; // segments sans titres pour un logiciel de montage
   const $ = (id) => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, x) => a + (b - a) * x;
@@ -104,7 +109,7 @@
     v.currentTime = Math.min(target, v.duration - 0.01);
   });
   const frameFor = (u) => { let best = PLAN.frames[0]; for (const f of PLAN.frames) { if (f.u <= u + 1e-6) best = f; else break; } return best; };
-  const setImg = async (img, f) => { const src = `site/f_${String(f.i).padStart(4, '0')}.jpg`; if (img.getAttribute('src') !== src) { img.src = src; await img.decode(); } };
+  const setImg = async (img, f) => { const src = `${SITE}/f_${String(f.i).padStart(4, '0')}.jpg`; if (img.getAttribute('src') !== src) { img.src = src; await img.decode(); } };
   await Promise.all(['vA', 'vT', 'vB'].map((id) => new Promise((r) => { const v = $(id); if (v.readyState >= 2) r(); else v.addEventListener('loadeddata', r, { once: true }); })));
   await document.fonts.ready;
 

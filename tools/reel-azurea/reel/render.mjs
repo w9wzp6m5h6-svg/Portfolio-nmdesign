@@ -3,21 +3,24 @@
  * directement dans FFmpeg (aucun fichier intermédiaire).
  *   node render.mjs [sortie.mp4] [--subs] [--clean] [--from=0] [--to=38] [--stills=1,5.5,…]
  *   --clean : sans les titres (le bandeau « concept NM Design » reste toujours affiché)
+ *   --scale=2 --plans=plans4k --site=site4k : master 4K (2160 × 3840), même montage dessiné à double densité
+ *   --from/--to : un segment (rendu parallèle, voir rendu-4k.sh), --crf / --preset : réglages H.264 (15, slow)
  */
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-// Playwright : celui du dépôt du portfolio (PORTFOLIO_DIR=/chemin/du/portfolio) ou installé à côté de ce script
-const { chromium } = createRequire(process.env.PORTFOLIO_DIR ? `${process.env.PORTFOLIO_DIR}/package.json` : import.meta.url)('playwright');
+const { chromium } = createRequire('/home/user/Portfolio-nmdesign/package.json')('playwright');
 const ROOT = new globalThis.URL('.', import.meta.url).pathname;
 const args = process.argv.slice(2);
 const out = args.find((a) => !a.startsWith('--')) || 'out/video.mp4';
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=')[1] : d; };
 const SUBS = args.includes('--subs');
 const CLEAN = args.includes('--clean');
-const QUERY = [SUBS && 'subs=1', CLEAN && 'clean=1'].filter(Boolean).join('&');
+const SCALE = Number(opt('scale', 1));
+const PLANS = opt('plans', 'plans'), SITE = opt('site', 'site');
+const QUERY = [SUBS && 'subs=1', CLEAN && 'clean=1', PLANS !== 'plans' && `plans=${PLANS}`, SITE !== 'site' && `site=${SITE}`].filter(Boolean).join('&');
 const TL = JSON.parse(await readFile(join(ROOT, 'timeline.json')));
 const FPS = TL.FPS;
 const from = Number(opt('from', 0)), to = Number(opt('to', TL.DURATION));
@@ -43,7 +46,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: SCALE });
 page.on('pageerror', (e) => console.error('erreur page :', e.message));
 await page.goto(`http://127.0.0.1:${port}/compositor.html${QUERY ? `?${QUERY}` : ''}`);
 await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
@@ -52,7 +55,7 @@ if (stills) {
   for (const t of stills) { await page.evaluate((t) => window.renderAt(t), t); await page.screenshot({ path: join(ROOT, `out/still-${t.toFixed(2)}.jpg`), type: 'jpeg', quality: 80 }); }
   console.log(`${stills.length} images fixes`);
 } else {
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', join(ROOT, out)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', opt('preset', 'slow'), '-crf', opt('crf', '15'), '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', join(ROOT, out)], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(from * FPS), n1 = Math.round(to * FPS);
   const t0 = Date.now();
   for (let k = n0; k < n1; k += 1) {
