@@ -78,6 +78,7 @@
 - **Musique** : mêmes accords et tempo ; piano feutré dans les silences de la voix, arpège en retrait sous la voix, groove du site moins chargé, cordes sur la signature, accord du logo à 35,4 s (tracé du monogramme). Musique baissée d'environ 4 dB sous chaque phrase ; voix +7 à +11 dB devant la musique ; masters −14 LUFS / −1,5 dBTP (avec et sans voix). **Vérifiée par mesure, pas par écoute.**
 - **Typographie du site (capture seulement)** : Cormorant 500 pour les titres, Jost pour le texte, chiffres alignés ; champ date sans sélection résiduelle. Le site en ligne est inchangé.
 - **4K** : plans en 2160 × 3840 depuis les originaux, site capturé en 1170 × 2532, montage rendu à double densité (`rendu-4k.sh`). Plans, titres et minutage identiques à la v1 (vérifié sur `timeline.json`).
+- **Couleurs** : le rendu image par image encodait en BT.601 sans balise (déjà le cas en v1), lu en BT.709 par iPhone et Instagram (bleus décalés). Corrigé : `render.mjs` sort en BT.709 balisé ; `exports.sh` convertit les anciens rendus avec `colormatrix` (écart moyen de 2 niveaux, neutre, avec l'image du montage). Noah poste la version 4K (175 Mo).
 
 ## 5. Tests (29/11/2026)
 
