@@ -1,0 +1,213 @@
+TITLE: SVR_ART_x_NM_DESIGN_MARKERS
+FCM: NON-DROP FRAME
+
+001  001      V     C        00:00:00:00 00:00:00:01 00:00:00:00 00:00:00:01  
+ |C:ResolveColorBlue |M:CUT 41160 |D:1
+
+002  001      V     C        00:00:00:00 00:00:00:01 00:00:00:00 00:00:00:01  
+ |C:ResolveColorRed |M:01 INTRO |D:1
+
+003  001      V     C        00:00:01:14 00:00:01:15 00:00:01:14 00:00:01:15  
+ |C:ResolveColorBlue |M:CUT 50951 |D:1
+
+004  001      V     C        00:00:03:04 00:00:03:05 00:00:03:04 00:00:03:05  
+ |C:ResolveColorBlue |M:CUT 1235 |D:1
+
+005  001      V     C        00:00:03:04 00:00:03:05 00:00:03:04 00:00:03:05  
+ |C:ResolveColorRed |M:02 LIFESTYLE |D:1
+
+006  001      V     C        00:00:04:13 00:00:04:14 00:00:04:13 00:00:04:14  
+ |C:ResolveColorBlue |M:CUT 3528 |D:1
+
+007  001      V     C        00:00:05:13 00:00:05:14 00:00:05:13 00:00:05:14  
+ |C:ResolveColorBlue |M:CUT 4893 |D:1
+
+008  001      V     C        00:00:06:08 00:00:06:09 00:00:06:08 00:00:06:09  
+ |C:ResolveColorBlue |M:CUT 50989 |D:1
+
+009  001      V     C        00:00:06:08 00:00:06:09 00:00:06:08 00:00:06:09  
+ |C:ResolveColorRed |M:03 CITY CULTURE |D:1
+
+010  001      V     C        00:00:07:03 00:00:07:04 00:00:07:03 00:00:07:04  
+ |C:ResolveColorBlue |M:CUT 4331 |D:1
+
+011  001      V     C        00:00:07:21 00:00:07:22 00:00:07:21 00:00:07:22  
+ |C:ResolveColorBlue |M:CUT 1622 |D:1
+
+012  001      V     C        00:00:08:07 00:00:08:08 00:00:08:07 00:00:08:08  
+ |C:ResolveColorBlue |M:CUT 2026 |D:1
+
+013  001      V     C        00:00:08:16 00:00:08:17 00:00:08:16 00:00:08:17  
+ |C:ResolveColorBlue |M:CUT 22646 |D:1
+
+014  001      V     C        00:00:09:11 00:00:09:12 00:00:09:11 00:00:09:12  
+ |C:ResolveColorBlue |M:CUT 2374 |D:1
+
+015  001      V     C        00:00:09:11 00:00:09:12 00:00:09:11 00:00:09:12  
+ |C:ResolveColorRed |M:04 STUDIO |D:1
+
+016  001      V     C        00:00:10:06 00:00:10:07 00:00:10:06 00:00:10:07  
+ |C:ResolveColorBlue |M:CUT 44074 |D:1
+
+017  001      V     C        00:00:11:06 00:00:11:07 00:00:11:06 00:00:11:07  
+ |C:ResolveColorBlue |M:CUT studio_screen |D:1
+
+018  001      V     C        00:00:12:15 00:00:12:16 00:00:12:15 00:00:12:16  
+ |C:ResolveColorBlue |M:CUT 5197 |D:1
+
+019  001      V     C        00:00:12:15 00:00:12:16 00:00:12:15 00:00:12:16  
+ |C:ResolveColorRed |M:05 PROCESS |D:1
+
+020  001      V     C        00:00:12:15 00:00:12:16 00:00:12:15 00:00:12:16  
+ |C:ResolveColorYellow |M:FLASH drop |D:1
+
+021  001      V     C        00:00:13:10 00:00:13:11 00:00:13:10 00:00:13:11  
+ |C:ResolveColorBlue |M:CUT 43444 |D:1
+
+022  001      V     C        00:00:14:05 00:00:14:06 00:00:14:05 00:00:14:06  
+ |C:ResolveColorBlue |M:CUT 40310 |D:1
+
+023  001      V     C        00:00:14:15 00:00:14:16 00:00:14:15 00:00:14:16  
+ |C:ResolveColorBlue |M:CUT 3827 |D:1
+
+024  001      V     C        00:00:15:00 00:00:15:01 00:00:15:00 00:00:15:01  
+ |C:ResolveColorBlue |M:CUT board_wood |D:1
+
+025  001      V     C        00:00:15:19 00:00:15:20 00:00:15:19 00:00:15:20  
+ |C:ResolveColorBlue |M:CUT portrait_orbit |D:1
+
+026  001      V     C        00:00:15:19 00:00:15:20 00:00:15:19 00:00:15:20  
+ |C:ResolveColorRed |M:06 PORTRAIT |D:1
+
+027  001      V     C        00:00:16:23 00:00:17:00 00:00:16:23 00:00:17:00  
+ |C:ResolveColorBlue |M:CUT portrait_cu |D:1
+
+028  001      V     C        00:00:17:14 00:00:17:15 00:00:17:14 00:00:17:15  
+ |C:ResolveColorBlue |M:CUT portrait_cu |D:1
+
+029  001      V     C        00:00:17:23 00:00:18:00 00:00:17:23 00:00:18:00  
+ |C:ResolveColorBlue |M:CUT portrait_cu |D:1
+
+030  001      V     C        00:00:18:06 00:00:18:07 00:00:18:06 00:00:18:07  
+ |C:ResolveColorBlue |M:CUT portrait_paper |D:1
+
+031  001      V     C        00:00:18:23 00:00:19:00 00:00:18:23 00:00:19:00  
+ |C:ResolveColorBlue |M:CUT board_orbit |D:1
+
+032  001      V     C        00:00:18:23 00:00:19:00 00:00:18:23 00:00:19:00  
+ |C:ResolveColorRed |M:07 PAINT-BOARD |D:1
+
+033  001      V     C        00:00:20:03 00:00:20:04 00:00:20:03 00:00:20:04  
+ |C:ResolveColorBlue |M:CUT board_macro |D:1
+
+034  001      V     C        00:00:20:13 00:00:20:14 00:00:20:13 00:00:20:14  
+ |C:ResolveColorBlue |M:CUT board_rack |D:1
+
+035  001      V     C        00:00:21:08 00:00:21:09 00:00:21:08 00:00:21:09  
+ |C:ResolveColorBlue |M:CUT board_rack |D:1
+
+036  001      V     C        00:00:22:03 00:00:22:04 00:00:22:03 00:00:22:04  
+ |C:ResolveColorBlue |M:CUT 21420 |D:1
+
+037  001      V     C        00:00:22:03 00:00:22:04 00:00:22:03 00:00:22:04  
+ |C:ResolveColorRed |M:08 URBAN OBJECT |D:1
+
+038  001      V     C        00:00:22:21 00:00:22:22 00:00:22:21 00:00:22:22  
+ |C:ResolveColorBlue |M:CUT 1364 |D:1
+
+039  001      V     C        00:00:24:02 00:00:24:03 00:00:24:02 00:00:24:03  
+ |C:ResolveColorBlue |M:CUT 4568 |D:1
+
+040  001      V     C        00:00:24:16 00:00:24:17 00:00:24:16 00:00:24:17  
+ |C:ResolveColorBlue |M:CUT board_rack |D:1
+
+041  001      V     C        00:00:25:06 00:00:25:07 00:00:25:06 00:00:25:07  
+ |C:ResolveColorBlue |M:CUT 20841 |D:1
+
+042  001      V     C        00:00:25:06 00:00:25:07 00:00:25:06 00:00:25:07  
+ |C:ResolveColorRed |M:09 EXHIBITION |D:1
+
+043  001      V     C        00:00:26:01 00:00:26:02 00:00:26:01 00:00:26:02  
+ |C:ResolveColorBlue |M:CUT 46425 |D:1
+
+044  001      V     C        00:00:26:20 00:00:26:21 00:00:26:20 00:00:26:21  
+ |C:ResolveColorYellow |M:FLASH spotlights |D:1
+
+045  001      V     C        00:00:26:20 00:00:26:21 00:00:26:20 00:00:26:21  
+ |C:ResolveColorBlue |M:CUT expo_lights |D:1
+
+046  001      V     C        00:00:27:06 00:00:27:07 00:00:27:06 00:00:27:07  
+ |C:ResolveColorBlue |M:CUT expo_travel |D:1
+
+047  001      V     C        00:00:28:10 00:00:28:11 00:00:28:10 00:00:28:11  
+ |C:ResolveColorBlue |M:CUT expo_approach |D:1
+
+048  001      V     C        00:00:28:10 00:00:28:11 00:00:28:10 00:00:28:11  
+ |C:ResolveColorRed |M:10 ARTWORK |D:1
+
+049  001      V     C        00:00:29:15 00:00:29:16 00:00:29:15 00:00:29:16  
+ |C:ResolveColorBlue |M:CUT expo_boards |D:1
+
+050  001      V     C        00:00:30:09 00:00:30:10 00:00:30:09 00:00:30:10  
+ |C:ResolveColorBlue |M:CUT portrait_whole |D:1
+
+051  001      V     C        00:00:31:14 00:00:31:15 00:00:31:14 00:00:31:15  
+ |C:ResolveColorBlue |M:CUT 2374 |D:1
+
+052  001      V     C        00:00:31:14 00:00:31:15 00:00:31:14 00:00:31:15  
+ |C:ResolveColorRed |M:11 FINAL BUILD-UP |D:1
+
+053  001      V     C        00:00:31:19 00:00:31:20 00:00:31:19 00:00:31:20  
+ |C:ResolveColorBlue |M:CUT still |D:1
+
+054  001      V     C        00:00:31:23 00:00:32:00 00:00:31:23 00:00:32:00  
+ |C:ResolveColorBlue |M:CUT 50989 |D:1
+
+055  001      V     C        00:00:32:04 00:00:32:05 00:00:32:04 00:00:32:05  
+ |C:ResolveColorBlue |M:CUT word |D:1
+
+056  001      V     C        00:00:32:04 00:00:32:05 00:00:32:04 00:00:32:05  
+ |C:ResolveColorYellow |M:FLASH accent |D:1
+
+057  001      V     C        00:00:32:09 00:00:32:10 00:00:32:09 00:00:32:10  
+ |C:ResolveColorBlue |M:CUT still |D:1
+
+058  001      V     C        00:00:32:18 00:00:32:19 00:00:32:18 00:00:32:19  
+ |C:ResolveColorBlue |M:CUT 5197 |D:1
+
+059  001      V     C        00:00:33:04 00:00:33:05 00:00:33:04 00:00:33:05  
+ |C:ResolveColorBlue |M:CUT word |D:1
+
+060  001      V     C        00:00:33:04 00:00:33:05 00:00:33:04 00:00:33:05  
+ |C:ResolveColorYellow |M:FLASH accent |D:1
+
+061  001      V     C        00:00:33:09 00:00:33:10 00:00:33:09 00:00:33:10  
+ |C:ResolveColorBlue |M:CUT 1364 |D:1
+
+062  001      V     C        00:00:33:13 00:00:33:14 00:00:33:13 00:00:33:14  
+ |C:ResolveColorBlue |M:CUT still |D:1
+
+063  001      V     C        00:00:33:18 00:00:33:19 00:00:33:18 00:00:33:19  
+ |C:ResolveColorBlue |M:CUT word |D:1
+
+064  001      V     C        00:00:33:18 00:00:33:19 00:00:33:18 00:00:33:19  
+ |C:ResolveColorYellow |M:FLASH accent |D:1
+
+065  001      V     C        00:00:33:23 00:00:34:00 00:00:33:23 00:00:34:00  
+ |C:ResolveColorBlue |M:CUT 44687 |D:1
+
+066  001      V     C        00:00:34:03 00:00:34:04 00:00:34:03 00:00:34:04  
+ |C:ResolveColorBlue |M:CUT still |D:1
+
+067  001      V     C        00:00:34:08 00:00:34:09 00:00:34:08 00:00:34:09  
+ |C:ResolveColorBlue |M:CUT word |D:1
+
+068  001      V     C        00:00:34:08 00:00:34:09 00:00:34:08 00:00:34:09  
+ |C:ResolveColorYellow |M:FLASH accent |D:1
+
+069  001      V     C        00:00:34:18 00:00:34:19 00:00:34:18 00:00:34:19  
+ |C:ResolveColorBlue |M:CUT signature |D:1
+
+070  001      V     C        00:00:34:18 00:00:34:19 00:00:34:18 00:00:34:19  
+ |C:ResolveColorRed |M:12 SIGNATURE |D:1
+

@@ -1,0 +1,1652 @@
+{
+ "name": "SVR ART x NM DESIGN",
+ "rate": 24,
+ "duration": 37.8949,
+ "tracks": {
+  "V1_rushes": [
+   {
+    "name": "41160",
+    "media": "02_RUSHES/originaux/mixkit_41160_streets-of-a-big-city-at-night_2160.mp4",
+    "record": [
+     0.0,
+     1.579
+    ],
+    "source": [
+     0.4,
+     1.9849
+    ],
+    "metadata": {
+     "block": 1,
+     "crop": {
+      "c0": [
+       0.62,
+       0.5
+      ],
+      "c1": [
+       0.6,
+       0.48
+      ],
+      "z0": 1.0,
+      "z1": 1.12,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "50951",
+    "media": "02_RUSHES/originaux/mixkit_50951_a-trail-of-smoke-rapidly-twirls-over-a-d_2160.mp4",
+    "record": [
+     1.579,
+     3.1579
+    ],
+    "source": [
+     4.0,
+     5.5849
+    ],
+    "metadata": {
+     "block": 1,
+     "crop": {
+      "c0": [
+       0.55,
+       0.5
+      ],
+      "c1": [
+       0.55,
+       0.48
+      ],
+      "z0": 1.0,
+      "z1": 1.18,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "1235",
+    "media": "02_RUSHES/originaux/mixkit_1235_urban-man-puts-on-a-glasses-at-a-dark-ro_1080.mp4",
+    "record": [
+     3.1579,
+     4.5395
+    ],
+    "source": [
+     4.0,
+     5.3764
+    ],
+    "metadata": {
+     "block": 2,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.5,
+       0.47
+      ],
+      "z0": 1.0,
+      "z1": 1.08,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "3528",
+    "media": "02_RUSHES/originaux/mixkit_3528_feet-of-a-person-on-the-pavement_2160.mp4",
+    "record": [
+     4.5395,
+     5.5264
+    ],
+    "source": [
+     5.0,
+     6.001
+    ],
+    "metadata": {
+     "block": 2,
+     "crop": {
+      "c0": [
+       0.5,
+       0.62
+      ],
+      "c1": [
+       0.47,
+       0.62
+      ],
+      "z0": 1.35,
+      "z1": 1.42,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "4893",
+    "media": "02_RUSHES/originaux/mixkit_4893_footsteps-of-a-young-man-walking-down-th_2160.mp4",
+    "record": [
+     5.5264,
+     6.3158
+    ],
+    "source": [
+     1.2,
+     1.834
+    ],
+    "metadata": {
+     "block": 2,
+     "crop": {
+      "c0": [
+       0.52,
+       0.55
+      ],
+      "c1": [
+       0.52,
+       0.55
+      ],
+      "z0": 1.0,
+      "z1": 1.06,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 1.2488
+    }
+   },
+   {
+    "name": "50989",
+    "media": "02_RUSHES/originaux/mixkit_50989_timelapse-of-a-drive-through-the-city-st_2160.mp4",
+    "record": [
+     6.3158,
+     7.1053
+    ],
+    "source": [
+     6.0,
+     6.7917
+    ],
+    "metadata": {
+     "block": 3,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.5,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.1,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "4331",
+    "media": "02_RUSHES/originaux/mixkit_4331_traffic-on-a-rainy-night_1080.mp4",
+    "record": [
+     7.1053,
+     7.8948
+    ],
+    "source": [
+     6.1,
+     6.7
+    ],
+    "metadata": {
+     "block": 3,
+     "crop": {
+      "c0": [
+       0.42,
+       0.55
+      ],
+      "c1": [
+       0.5,
+       0.55
+      ],
+      "z0": 1.0,
+      "z1": 1.04,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 1.25
+    }
+   },
+   {
+    "name": "1622",
+    "media": "02_RUSHES/originaux/mixkit_1622_train-arriving-to-a-subway-station_2160.mp4",
+    "record": [
+     7.8948,
+     8.2895
+    ],
+    "source": [
+     4.0,
+     4.4171
+    ],
+    "metadata": {
+     "block": 3,
+     "crop": {
+      "c0": [
+       0.6,
+       0.5
+      ],
+      "c1": [
+       0.6,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.05,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "2026",
+    "media": "02_RUSHES/originaux/mixkit_2026_driving-in-a-dark-tunnel_2160.mp4",
+    "record": [
+     8.2895,
+     8.6843
+    ],
+    "source": [
+     8.5,
+     8.8754
+    ],
+    "metadata": {
+     "block": 3,
+     "crop": {
+      "c0": [
+       0.6,
+       0.55
+      ],
+      "c1": [
+       0.6,
+       0.55
+      ],
+      "z0": 1.05,
+      "z1": 1.12,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "22646",
+    "media": "02_RUSHES/originaux/mixkit_22646_crossing-a-wet-road-at-night_720.mp4",
+    "record": [
+     8.6843,
+     9.4738
+    ],
+    "source": [
+     1.6,
+     2.3917
+    ],
+    "metadata": {
+     "block": 3,
+     "crop": {
+      "c0": [
+       0.5,
+       0.55
+      ],
+      "c1": [
+       0.5,
+       0.55
+      ],
+      "z0": 1.0,
+      "z1": 1.05,
+      "layout": "band"
+     },
+     "grade": "mono",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "2374",
+    "media": "02_RUSHES/originaux/mixkit_2374_dsrl-camera-shutter-opening-and-closing_2160.mp4",
+    "record": [
+     9.4738,
+     10.2632
+    ],
+    "source": [
+     6.6,
+     7.3917
+    ],
+    "metadata": {
+     "block": 4,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.5,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.12,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "44074",
+    "media": "02_RUSHES/originaux/mixkit_44074_close-shot-of-a-guy-editing-a-video-on-a_2160.mp4",
+    "record": [
+     10.2632,
+     11.2501
+    ],
+    "source": [
+     5.0,
+     6.001
+    ],
+    "metadata": {
+     "block": 4,
+     "crop": {
+      "c0": [
+       0.38,
+       0.6
+      ],
+      "c1": [
+       0.42,
+       0.6
+      ],
+      "z0": 1.0,
+      "z1": 1.08,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "5197",
+    "media": "02_RUSHES/originaux/mixkit_5197_hand-of-an-artist-with-a-brush-when-pain_2160.mp4",
+    "record": [
+     12.6317,
+     13.4212
+    ],
+    "source": [
+     1.0,
+     1.7925
+    ],
+    "metadata": {
+     "block": 5,
+     "crop": {
+      "c0": [
+       0.55,
+       0.45
+      ],
+      "c1": [
+       0.52,
+       0.48
+      ],
+      "z0": 1.0,
+      "z1": 1.08,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "43444",
+    "media": "02_RUSHES/originaux/mixkit_43444_artist-painting-painting-on-a-canvas_2160.mp4",
+    "record": [
+     13.4212,
+     14.2106
+    ],
+    "source": [
+     9.0,
+     9.7925
+    ],
+    "metadata": {
+     "block": 5,
+     "crop": {
+      "c0": [
+       0.6,
+       0.45
+      ],
+      "c1": [
+       0.6,
+       0.45
+      ],
+      "z0": 1.0,
+      "z1": 1.05,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "40310",
+    "media": "02_RUSHES/originaux/mixkit_40310_detail-view-of-an-artist-painting-a-pict_2160.mp4",
+    "record": [
+     14.2106,
+     14.6054
+    ],
+    "source": [
+     2.0,
+     2.4171
+    ],
+    "metadata": {
+     "block": 5,
+     "crop": {
+      "c0": [
+       0.55,
+       0.45
+      ],
+      "c1": [
+       0.53,
+       0.45
+      ],
+      "z0": 1.05,
+      "z1": 1.12,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "3827",
+    "media": "02_RUSHES/originaux/mixkit_3827_detail-view-of-the-texture-of-a-wooden-b_1080.mp4",
+    "record": [
+     14.6054,
+     15.0001
+    ],
+    "source": [
+     3.0,
+     3.375
+    ],
+    "metadata": {
+     "block": 5,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.5,
+       0.47
+      ],
+      "z0": 1.0,
+      "z1": 1.04,
+      "layout": "full"
+     },
+     "grade": "warm",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "21420",
+    "media": "02_RUSHES/originaux/mixkit_21420_feet-of-skateboarders-on-the-street-trac_720.mp4",
+    "record": [
+     22.1054,
+     22.8949
+    ],
+    "source": [
+     9.0,
+     9.6
+    ],
+    "metadata": {
+     "block": 8,
+     "crop": {
+      "c0": [
+       0.45,
+       0.6
+      ],
+      "c1": [
+       0.5,
+       0.6
+      ],
+      "z0": 1.0,
+      "z1": 1.04,
+      "layout": "band"
+     },
+     "grade": "mono",
+     "speed": 1.25
+    }
+   },
+   {
+    "name": "1364",
+    "media": "02_RUSHES/originaux/mixkit_1364_top-aerial-shot-of-a-skater-skating-on-a_2160.mp4",
+    "record": [
+     22.8949,
+     24.0791
+    ],
+    "source": [
+     4.5,
+     5.7095
+    ],
+    "metadata": {
+     "block": 8,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.5,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.1,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "4568",
+    "media": "02_RUSHES/originaux/mixkit_4568_skateboarders-in-an-urban-area-with-graf_2160.mp4",
+    "record": [
+     24.0791,
+     24.6712
+    ],
+    "source": [
+     8.2,
+     8.6667
+    ],
+    "metadata": {
+     "block": 8,
+     "crop": {
+      "c0": [
+       0.62,
+       0.5
+      ],
+      "c1": [
+       0.6,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.05,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 1.25
+    }
+   },
+   {
+    "name": "20841",
+    "media": "02_RUSHES/originaux/mixkit_20841_visting-an-art-museum_720.mp4",
+    "record": [
+     25.2633,
+     26.0528
+    ],
+    "source": [
+     0.5,
+     1.26
+    ],
+    "metadata": {
+     "block": 9,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": [
+       0.52,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.05,
+      "layout": "band"
+     },
+     "grade": "mono",
+     "speed": 1.0417
+    }
+   },
+   {
+    "name": "46425",
+    "media": "02_RUSHES/originaux/mixkit_46425_young-woman-visits-a-photography-gallery_720.mp4",
+    "record": [
+     26.0528,
+     26.8423
+    ],
+    "source": [
+     9.0,
+     9.38
+    ],
+    "metadata": {
+     "block": 9,
+     "crop": {
+      "c0": [
+       0.45,
+       0.5
+      ],
+      "c1": [
+       0.47,
+       0.5
+      ],
+      "z0": 1.0,
+      "z1": 1.03,
+      "layout": "band"
+     },
+     "grade": "mono",
+     "speed": 2.0833
+    }
+   },
+   {
+    "name": "2374",
+    "media": "02_RUSHES/originaux/mixkit_2374_dsrl-camera-shutter-opening-and-closing_2160.mp4",
+    "record": [
+     31.5792,
+     31.7765
+    ],
+    "source": [
+     2.4,
+     2.6083
+    ],
+    "metadata": {
+     "block": 11,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": null,
+      "z0": 1.2,
+      "z1": null,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "50989",
+    "media": "02_RUSHES/originaux/mixkit_50989_timelapse-of-a-drive-through-the-city-st_2160.mp4",
+    "record": [
+     31.9739,
+     32.1713
+    ],
+    "source": [
+     9.0,
+     9.2083
+    ],
+    "metadata": {
+     "block": 11,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": null,
+      "z0": 1.1,
+      "z1": null,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 1.0
+    }
+   },
+   {
+    "name": "5197",
+    "media": "02_RUSHES/originaux/mixkit_5197_hand-of-an-artist-with-a-brush-when-pain_2160.mp4",
+    "record": [
+     32.7634,
+     33.1581
+    ],
+    "source": [
+     6.0,
+     6.4171
+    ],
+    "metadata": {
+     "block": 11,
+     "crop": {
+      "c0": [
+       0.55,
+       0.45
+      ],
+      "c1": null,
+      "z0": 1.15,
+      "z1": null,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "1364",
+    "media": "02_RUSHES/originaux/mixkit_1364_top-aerial-shot-of-a-skater-skating-on-a_2160.mp4",
+    "record": [
+     33.3555,
+     33.5529
+    ],
+    "source": [
+     12.0,
+     12.1668
+    ],
+    "metadata": {
+     "block": 11,
+     "crop": {
+      "c0": [
+       0.5,
+       0.5
+      ],
+      "c1": null,
+      "z0": 1.2,
+      "z1": null,
+      "layout": "full"
+     },
+     "grade": "mono",
+     "speed": 0.999
+    }
+   },
+   {
+    "name": "44687",
+    "media": "02_RUSHES/originaux/mixkit_44687_car-lights-at-night-in-a-defocused-video_2160.mp4",
+    "record": [
+     33.9476,
+     34.145
+    ],
+    "source": [
+     10.0,
+     10.1668
+    ],
+    "metadata": {
+     "block": 11,
+     "crop": {
+      "c0": [
+       0.6,
+       0.5
+      ],
+      "c1": null,
+      "z0": 1.0,
+      "z1": null,
+      "layout": "full"
+     },
+     "grade": "mono_red",
+     "speed": 0.999
+    }
+   }
+  ],
+  "V2_artworks_graphics": [
+   {
+    "name": "studio_screen",
+    "media": "rendered (clip.art.studio_screen)",
+    "record": [
+     11.2501,
+     12.6317
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 4,
+     "params": {}
+    }
+   },
+   {
+    "name": "board_wood",
+    "media": "rendered (clip.art.board_wood)",
+    "record": [
+     15.0001,
+     15.7896
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 5,
+     "params": {
+      "word": "BY HAND"
+     }
+    }
+   },
+   {
+    "name": "portrait_orbit",
+    "media": "rendered (clip.art.portrait_orbit)",
+    "record": [
+     15.7896,
+     16.9738
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 6,
+     "params": {}
+    }
+   },
+   {
+    "name": "portrait_cu",
+    "media": "rendered (clip.art.portrait_cu)",
+    "record": [
+     16.9738,
+     17.5659
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 6,
+     "params": {
+      "which": "face"
+     }
+    }
+   },
+   {
+    "name": "portrait_cu",
+    "media": "rendered (clip.art.portrait_cu)",
+    "record": [
+     17.5659,
+     17.9607
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 6,
+     "params": {
+      "which": "fists"
+     }
+    }
+   },
+   {
+    "name": "portrait_cu",
+    "media": "rendered (clip.art.portrait_cu)",
+    "record": [
+     17.9607,
+     18.2567
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 6,
+     "params": {
+      "which": "watch"
+     }
+    }
+   },
+   {
+    "name": "portrait_paper",
+    "media": "rendered (clip.art.portrait_paper)",
+    "record": [
+     18.2567,
+     18.9475
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 6,
+     "params": {}
+    }
+   },
+   {
+    "name": "board_orbit",
+    "media": "rendered (clip.art.board_orbit)",
+    "record": [
+     18.9475,
+     20.1317
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 7,
+     "params": {
+      "key": "B1"
+     }
+    }
+   },
+   {
+    "name": "board_macro",
+    "media": "rendered (clip.art.board_macro)",
+    "record": [
+     20.1317,
+     20.5265
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 7,
+     "params": {
+      "key": "B1F"
+     }
+    }
+   },
+   {
+    "name": "board_rack",
+    "media": "rendered (clip.art.board_rack)",
+    "record": [
+     20.5265,
+     21.3159
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 7,
+     "params": {
+      "key": "B3",
+      "numeral": "04",
+      "title": "TONGUE, HAND, HAIR"
+     }
+    }
+   },
+   {
+    "name": "board_rack",
+    "media": "rendered (clip.art.board_rack)",
+    "record": [
+     21.3159,
+     22.1054
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 7,
+     "params": {
+      "key": "B4",
+      "numeral": "05",
+      "title": "PROFILE, CIGARETTE"
+     }
+    }
+   },
+   {
+    "name": "board_rack",
+    "media": "rendered (clip.art.board_rack)",
+    "record": [
+     24.6712,
+     25.2633
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 8,
+     "params": {
+      "key": "B2",
+      "numeral": "03",
+      "title": "SUNGLASSES, GOLD TEETH"
+     }
+    }
+   },
+   {
+    "name": "expo_lights",
+    "media": "rendered (clip.art.expo_lights)",
+    "record": [
+     26.8423,
+     27.237
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 9,
+     "params": {}
+    }
+   },
+   {
+    "name": "expo_travel",
+    "media": "rendered (clip.art.expo_travel)",
+    "record": [
+     27.237,
+     28.4212
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 9,
+     "params": {
+      "word": "BLACK WALLS."
+     }
+    }
+   },
+   {
+    "name": "expo_approach",
+    "media": "rendered (clip.art.expo_approach)",
+    "record": [
+     28.4212,
+     29.6055
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 10,
+     "params": {}
+    }
+   },
+   {
+    "name": "expo_boards",
+    "media": "rendered (clip.art.expo_boards)",
+    "record": [
+     29.6055,
+     30.3949
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 10,
+     "params": {}
+    }
+   },
+   {
+    "name": "portrait_whole",
+    "media": "rendered (clip.art.portrait_whole)",
+    "record": [
+     30.3949,
+     31.5792
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 10,
+     "params": {}
+    }
+   },
+   {
+    "name": "still",
+    "media": "rendered (clip.art.still)",
+    "record": [
+     31.7765,
+     31.9739
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "key": "P",
+      "cx": 540,
+      "cy": 470,
+      "h": 540
+     }
+    }
+   },
+   {
+    "name": "word",
+    "media": "rendered (clip.art.word)",
+    "record": [
+     32.1713,
+     32.3686
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "word": "FACES",
+      "bg": "signal"
+     }
+    }
+   },
+   {
+    "name": "still",
+    "media": "rendered (clip.art.still)",
+    "record": [
+     32.3686,
+     32.7634
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "key": "B1F",
+      "cx": 445,
+      "cy": 118,
+      "h": 640
+     }
+    }
+   },
+   {
+    "name": "word",
+    "media": "rendered (clip.art.word)",
+    "record": [
+     33.1581,
+     33.3555
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "word": "THE STREET",
+      "bg": "paper"
+     }
+    }
+   },
+   {
+    "name": "still",
+    "media": "rendered (clip.art.still)",
+    "record": [
+     33.5529,
+     33.7502
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "key": "EX",
+      "cx": 467,
+      "cy": 905,
+      "h": 900
+     }
+    }
+   },
+   {
+    "name": "word",
+    "media": "rendered (clip.art.word)",
+    "record": [
+     33.7502,
+     33.9476
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "word": "ALREADY",
+      "bg": "coal"
+     }
+    }
+   },
+   {
+    "name": "still",
+    "media": "rendered (clip.art.still)",
+    "record": [
+     34.145,
+     34.3423
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "key": "B3F",
+      "cx": 430,
+      "cy": 125,
+      "h": 640
+     }
+    }
+   },
+   {
+    "name": "word",
+    "media": "rendered (clip.art.word)",
+    "record": [
+     34.3423,
+     34.7371
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 11,
+     "params": {
+      "word": "KNOWS.",
+      "bg": "signal"
+     }
+    }
+   },
+   {
+    "name": "signature",
+    "media": "rendered (clip.art.signature)",
+    "record": [
+     34.7371,
+     37.8949
+    ],
+    "source": [
+     null,
+     null
+    ],
+    "metadata": {
+     "block": 12,
+     "params": {}
+    }
+   }
+  ],
+  "audio": [
+   {
+    "name": "STEM_music_TEMP.wav",
+    "media": "01_MUSIQUE/stems/STEM_music_TEMP.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   },
+   {
+    "name": "STEM_impacts.wav",
+    "media": "01_MUSIQUE/stems/STEM_impacts.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   },
+   {
+    "name": "STEM_flashes.wav",
+    "media": "01_MUSIQUE/stems/STEM_flashes.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   },
+   {
+    "name": "STEM_paint.wav",
+    "media": "01_MUSIQUE/stems/STEM_paint.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   },
+   {
+    "name": "STEM_ambience.wav",
+    "media": "01_MUSIQUE/stems/STEM_ambience.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   },
+   {
+    "name": "STEM_transitions.wav",
+    "media": "01_MUSIQUE/stems/STEM_transitions.wav",
+    "record": [
+     0,
+     37.8949
+    ]
+   }
+  ]
+ },
+ "markers": [
+  {
+   "t": 0.0,
+   "color": "ResolveColorBlue",
+   "name": "CUT 41160"
+  },
+  {
+   "t": 0.0,
+   "color": "ResolveColorRed",
+   "name": "01 INTRO"
+  },
+  {
+   "t": 1.579,
+   "color": "ResolveColorBlue",
+   "name": "CUT 50951"
+  },
+  {
+   "t": 3.1579,
+   "color": "ResolveColorBlue",
+   "name": "CUT 1235"
+  },
+  {
+   "t": 3.1579,
+   "color": "ResolveColorRed",
+   "name": "02 LIFESTYLE"
+  },
+  {
+   "t": 4.5395,
+   "color": "ResolveColorBlue",
+   "name": "CUT 3528"
+  },
+  {
+   "t": 5.5264,
+   "color": "ResolveColorBlue",
+   "name": "CUT 4893"
+  },
+  {
+   "t": 6.3158,
+   "color": "ResolveColorBlue",
+   "name": "CUT 50989"
+  },
+  {
+   "t": 6.3158,
+   "color": "ResolveColorRed",
+   "name": "03 CITY CULTURE"
+  },
+  {
+   "t": 7.1053,
+   "color": "ResolveColorBlue",
+   "name": "CUT 4331"
+  },
+  {
+   "t": 7.8948,
+   "color": "ResolveColorBlue",
+   "name": "CUT 1622"
+  },
+  {
+   "t": 8.2895,
+   "color": "ResolveColorBlue",
+   "name": "CUT 2026"
+  },
+  {
+   "t": 8.6843,
+   "color": "ResolveColorBlue",
+   "name": "CUT 22646"
+  },
+  {
+   "t": 9.4738,
+   "color": "ResolveColorBlue",
+   "name": "CUT 2374"
+  },
+  {
+   "t": 9.4738,
+   "color": "ResolveColorRed",
+   "name": "04 STUDIO"
+  },
+  {
+   "t": 10.2632,
+   "color": "ResolveColorBlue",
+   "name": "CUT 44074"
+  },
+  {
+   "t": 11.2501,
+   "color": "ResolveColorBlue",
+   "name": "CUT studio_screen"
+  },
+  {
+   "t": 12.6317,
+   "color": "ResolveColorBlue",
+   "name": "CUT 5197"
+  },
+  {
+   "t": 12.6317,
+   "color": "ResolveColorRed",
+   "name": "05 PROCESS"
+  },
+  {
+   "t": 12.6317,
+   "color": "ResolveColorYellow",
+   "name": "FLASH drop"
+  },
+  {
+   "t": 13.4212,
+   "color": "ResolveColorBlue",
+   "name": "CUT 43444"
+  },
+  {
+   "t": 14.2106,
+   "color": "ResolveColorBlue",
+   "name": "CUT 40310"
+  },
+  {
+   "t": 14.6054,
+   "color": "ResolveColorBlue",
+   "name": "CUT 3827"
+  },
+  {
+   "t": 15.0001,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_wood"
+  },
+  {
+   "t": 15.7896,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_orbit"
+  },
+  {
+   "t": 15.7896,
+   "color": "ResolveColorRed",
+   "name": "06 PORTRAIT"
+  },
+  {
+   "t": 16.9738,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_cu"
+  },
+  {
+   "t": 17.5659,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_cu"
+  },
+  {
+   "t": 17.9607,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_cu"
+  },
+  {
+   "t": 18.2567,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_paper"
+  },
+  {
+   "t": 18.9475,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_orbit"
+  },
+  {
+   "t": 18.9475,
+   "color": "ResolveColorRed",
+   "name": "07 PAINT-BOARD"
+  },
+  {
+   "t": 20.1317,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_macro"
+  },
+  {
+   "t": 20.5265,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_rack"
+  },
+  {
+   "t": 21.3159,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_rack"
+  },
+  {
+   "t": 22.1054,
+   "color": "ResolveColorBlue",
+   "name": "CUT 21420"
+  },
+  {
+   "t": 22.1054,
+   "color": "ResolveColorRed",
+   "name": "08 URBAN OBJECT"
+  },
+  {
+   "t": 22.8949,
+   "color": "ResolveColorBlue",
+   "name": "CUT 1364"
+  },
+  {
+   "t": 24.0791,
+   "color": "ResolveColorBlue",
+   "name": "CUT 4568"
+  },
+  {
+   "t": 24.6712,
+   "color": "ResolveColorBlue",
+   "name": "CUT board_rack"
+  },
+  {
+   "t": 25.2633,
+   "color": "ResolveColorBlue",
+   "name": "CUT 20841"
+  },
+  {
+   "t": 25.2633,
+   "color": "ResolveColorRed",
+   "name": "09 EXHIBITION"
+  },
+  {
+   "t": 26.0528,
+   "color": "ResolveColorBlue",
+   "name": "CUT 46425"
+  },
+  {
+   "t": 26.84225,
+   "color": "ResolveColorYellow",
+   "name": "FLASH spotlights"
+  },
+  {
+   "t": 26.8423,
+   "color": "ResolveColorBlue",
+   "name": "CUT expo_lights"
+  },
+  {
+   "t": 27.237,
+   "color": "ResolveColorBlue",
+   "name": "CUT expo_travel"
+  },
+  {
+   "t": 28.4212,
+   "color": "ResolveColorBlue",
+   "name": "CUT expo_approach"
+  },
+  {
+   "t": 28.4212,
+   "color": "ResolveColorRed",
+   "name": "10 ARTWORK"
+  },
+  {
+   "t": 29.6055,
+   "color": "ResolveColorBlue",
+   "name": "CUT expo_boards"
+  },
+  {
+   "t": 30.3949,
+   "color": "ResolveColorBlue",
+   "name": "CUT portrait_whole"
+  },
+  {
+   "t": 31.5792,
+   "color": "ResolveColorBlue",
+   "name": "CUT 2374"
+  },
+  {
+   "t": 31.5792,
+   "color": "ResolveColorRed",
+   "name": "11 FINAL BUILD-UP"
+  },
+  {
+   "t": 31.7765,
+   "color": "ResolveColorBlue",
+   "name": "CUT still"
+  },
+  {
+   "t": 31.9739,
+   "color": "ResolveColorBlue",
+   "name": "CUT 50989"
+  },
+  {
+   "t": 32.1713,
+   "color": "ResolveColorBlue",
+   "name": "CUT word"
+  },
+  {
+   "t": 32.1713,
+   "color": "ResolveColorYellow",
+   "name": "FLASH accent"
+  },
+  {
+   "t": 32.3686,
+   "color": "ResolveColorBlue",
+   "name": "CUT still"
+  },
+  {
+   "t": 32.7634,
+   "color": "ResolveColorBlue",
+   "name": "CUT 5197"
+  },
+  {
+   "t": 33.1581,
+   "color": "ResolveColorBlue",
+   "name": "CUT word"
+  },
+  {
+   "t": 33.1581,
+   "color": "ResolveColorYellow",
+   "name": "FLASH accent"
+  },
+  {
+   "t": 33.3555,
+   "color": "ResolveColorBlue",
+   "name": "CUT 1364"
+  },
+  {
+   "t": 33.5529,
+   "color": "ResolveColorBlue",
+   "name": "CUT still"
+  },
+  {
+   "t": 33.7502,
+   "color": "ResolveColorBlue",
+   "name": "CUT word"
+  },
+  {
+   "t": 33.7502,
+   "color": "ResolveColorYellow",
+   "name": "FLASH accent"
+  },
+  {
+   "t": 33.9476,
+   "color": "ResolveColorBlue",
+   "name": "CUT 44687"
+  },
+  {
+   "t": 34.145,
+   "color": "ResolveColorBlue",
+   "name": "CUT still"
+  },
+  {
+   "t": 34.3423,
+   "color": "ResolveColorBlue",
+   "name": "CUT word"
+  },
+  {
+   "t": 34.3423,
+   "color": "ResolveColorYellow",
+   "name": "FLASH accent"
+  },
+  {
+   "t": 34.7371,
+   "color": "ResolveColorBlue",
+   "name": "CUT signature"
+  },
+  {
+   "t": 34.7371,
+   "color": "ResolveColorRed",
+   "name": "12 SIGNATURE"
+  }
+ ]
+}

@@ -10,3 +10,10 @@ svr-art/dist
 SVR_REEL_CAMPAIGN/06_RENDERS/Masters/
 SVR_REEL_CAMPAIGN/06_RENDERS/Previsualisations/stills_*/
 SVR_REEL_CAMPAIGN/07_PROJECT/Code/reel/__pycache__/
+# SVR clip: stock footage (re-downloadable with clip.stock), cache, previews of candidates, 4K master
+SVR_CLIP_HEADLINES/.cache/
+SVR_CLIP_HEADLINES/02_RUSHES/originaux/
+SVR_CLIP_HEADLINES/02_RUSHES/apercus/
+SVR_CLIP_HEADLINES/05_RENDERS/*MASTER*
+SVR_CLIP_HEADLINES/07_CODE/clip/__pycache__/
+SVR_CLIP_HEADLINES/05_RENDERS/PREVIEW_*

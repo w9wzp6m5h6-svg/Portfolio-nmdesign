@@ -1,0 +1,25 @@
+{
+  "title": "SVR ART × NM DESIGN — music video",
+  "_music": "Path of the track (relative to SVR_CLIP_HEADLINES/). Drop the licensed Headlines file into 01_MUSIQUE/ and set it here, then: python3 -m clip.build all",
+  "music": "01_MUSIQUE/TEMP_mixkit_305_trap_152bpm.mp3",
+  "music_is_temp": true,
+  "_window": "Where the 24 bars start in the track: 'auto' (the earliest strongest energy jump — the drop — lands on block `drop_on_block`), or seconds",
+  "window_start": "auto",
+  "drop_on_block": 5,
+  "bpm_hint": 152,
+  "blocks": 12,
+  "bars_per_block": 2,
+  "fps": 24,
+  "resolution_master": [
+    2160,
+    3840
+  ],
+  "resolution_instagram": [
+    1080,
+    1920
+  ],
+  "resolution_preview": [
+    540,
+    960
+  ]
+}

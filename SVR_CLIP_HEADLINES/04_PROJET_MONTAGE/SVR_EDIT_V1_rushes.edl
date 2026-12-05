@@ -1,0 +1,127 @@
+TITLE: SVR_ART_x_NM_DESIGN_V1_RUSHES
+FCM: NON-DROP FRAME
+
+001  MX41160  V     C        00:00:00:10 00:00:02:00 00:00:00:00 00:00:01:14
+M2   MX41160        0024.0                00:00:00:10
+* FROM CLIP NAME: mixkit_41160_streets-of-a-big-city-at-night_2160.mp4
+* COMMENT: block 01 — City at night, neon — slow push — conform 0.999x (native frames, no interpolation)
+
+002  MX50951  V     C        00:00:04:00 00:00:05:14 00:00:01:14 00:00:03:04
+M2   MX50951        0024.0                00:00:04:00
+* FROM CLIP NAME: mixkit_50951_a-trail-of-smoke-rapidly-twirls-over-a-d_2160.mp4
+* COMMENT: block 01 — Real smoke, red line, SVR rises letter by letter — conform 0.999x (native frames, no interpolation)
+
+003  MX1235   V     C        00:00:04:00 00:00:05:09 00:00:03:04 00:00:04:13
+M2   MX1235         0024.0                00:00:04:00
+* FROM CLIP NAME: mixkit_1235_urban-man-puts-on-a-glasses-at-a-dark-ro_1080.mp4
+* COMMENT: block 02 — Silhouette in the dark, glasses on (anonymous) — conform 0.999x (native frames, no interpolation)
+
+004  MX3528   V     C        00:00:05:00 00:00:06:00 00:00:04:13 00:00:05:13
+M2   MX3528         0024.0                00:00:05:00
+* FROM CLIP NAME: mixkit_3528_feet-of-a-person-on-the-pavement_2160.mp4
+* COMMENT: block 02 — Sneakers on the pavement — conform 0.999x (native frames, no interpolation)
+
+005  MX4893   V     C        00:00:01:06 00:00:01:25 00:00:05:13 00:00:06:08
+M2   MX4893         0030.0                00:00:01:06
+* FROM CLIP NAME: mixkit_4893_footsteps-of-a-young-man-walking-down-th_2160.mp4
+* COMMENT: block 02 — Footsteps — 29.97 fps conformed to 24 = real 1.25x slow motion — conform 1.249x (native frames, no interpolation)
+
+006  MX50989  V     C        00:00:06:00 00:00:06:19 00:00:06:08 00:00:07:03
+* FROM CLIP NAME: mixkit_50989_timelapse-of-a-drive-through-the-city-st_2160.mp4
+* COMMENT: block 03 — Drive through the night, light streaks — conform 1.000x (native frames, no interpolation)
+
+007  MX4331   V     C        00:00:06:03 00:00:06:21 00:00:07:03 00:00:07:21
+M2   MX4331         0030.0                00:00:06:03
+* FROM CLIP NAME: mixkit_4331_traffic-on-a-rainy-night_1080.mp4
+* COMMENT: block 03 — Rain, reflections on the asphalt — conform 1.250x (native frames, no interpolation)
+
+008  MX1622   V     C        00:00:04:00 00:00:04:10 00:00:07:21 00:00:08:07
+M2   MX1622         0024.0                00:00:04:00
+* FROM CLIP NAME: mixkit_1622_train-arriving-to-a-subway-station_2160.mp4
+* COMMENT: block 03 — Train arriving — conform 0.999x (native frames, no interpolation)
+
+009  MX2026   V     C        00:00:08:12 00:00:08:21 00:00:08:07 00:00:08:16
+M2   MX2026         0024.0                00:00:08:12
+* FROM CLIP NAME: mixkit_2026_driving-in-a-dark-tunnel_2160.mp4
+* COMMENT: block 03 — Tunnel exit — conform 0.999x (native frames, no interpolation)
+
+010  MX22646  V     C        00:00:01:14 00:00:02:09 00:00:08:16 00:00:09:11
+* FROM CLIP NAME: mixkit_22646_crossing-a-wet-road-at-night_720.mp4
+* COMMENT: block 03 — Crossing a wet road at night (720p → band) — conform 1.000x (native frames, no interpolation)
+
+011  MX2374   V     C        00:00:06:14 00:00:07:09 00:00:09:11 00:00:10:06
+* FROM CLIP NAME: mixkit_2374_dsrl-camera-shutter-opening-and-closing_2160.mp4
+* COMMENT: block 04 — The lens opens — preparation (no brand in frame) — conform 1.000x (native frames, no interpolation)
+
+012  MX44074  V     C        00:00:05:00 00:00:06:00 00:00:10:06 00:00:11:06
+M2   MX44074        0024.0                00:00:05:00
+* FROM CLIP NAME: mixkit_44074_close-shot-of-a-guy-editing-a-video-on-a_2160.mp4
+* COMMENT: block 04 — Hands on the keyboard, red light — conform 0.999x (native frames, no interpolation)
+
+013  MX5197   V     C        00:00:01:00 00:00:01:19 00:00:12:15 00:00:13:10
+M2   MX5197         0024.0                00:00:01:00
+* FROM CLIP NAME: mixkit_5197_hand-of-an-artist-with-a-brush-when-pain_2160.mp4
+* COMMENT: block 05 — DROP — hand and brush: the work starts with the beat — conform 0.999x (native frames, no interpolation)
+
+014  MX43444  V     C        00:00:09:00 00:00:09:19 00:00:13:10 00:00:14:05
+M2   MX43444        0024.0                00:00:09:00
+* FROM CLIP NAME: mixkit_43444_artist-painting-painting-on-a-canvas_2160.mp4
+* COMMENT: block 05 — Painting under the lamp — conform 0.999x (native frames, no interpolation)
+
+015  MX40310  V     C        00:00:02:00 00:00:02:10 00:00:14:05 00:00:14:15
+M2   MX40310        0024.0                00:00:02:00
+* FROM CLIP NAME: mixkit_40310_detail-view-of-an-artist-painting-a-pict_2160.mp4
+* COMMENT: block 05 — Brush stroke, detail — conform 0.999x (native frames, no interpolation)
+
+016  MX3827   V     C        00:00:03:00 00:00:03:09 00:00:14:15 00:00:15:00
+* FROM CLIP NAME: mixkit_3827_detail-view-of-the-texture-of-a-wooden-b_1080.mp4
+* COMMENT: block 05 — Wood grain — conform 1.000x (native frames, no interpolation)
+
+017  MX21420  V     C        00:00:09:00 00:00:09:18 00:00:22:03 00:00:22:21
+M2   MX21420        0030.0                00:00:09:00
+* FROM CLIP NAME: mixkit_21420_feet-of-skateboarders-on-the-street-trac_720.mp4
+* COMMENT: block 08 — Skate decks on the street (30 fps → real slow motion) — conform 1.250x (native frames, no interpolation)
+
+018  MX1364   V     C        00:00:04:12 00:00:05:17 00:00:22:21 00:00:24:02
+M2   MX1364         0024.0                00:00:04:12
+* FROM CLIP NAME: mixkit_1364_top-aerial-shot-of-a-skater-skating-on-a_2160.mp4
+* COMMENT: block 08 — Top shot, half-pipe — native vertical 4K — conform 0.999x (native frames, no interpolation)
+
+019  MX4568   V     C        00:00:08:06 00:00:08:20 00:00:24:02 00:00:24:16
+M2   MX4568         0030.0                00:00:08:06
+* FROM CLIP NAME: mixkit_4568_skateboarders-in-an-urban-area-with-graf_2160.mp4
+* COMMENT: block 08 — Skaters, graffiti tunnel — conform 1.250x (native frames, no interpolation)
+
+020  MX20841  V     C        00:00:00:12 00:00:01:07 00:00:25:06 00:00:26:01
+M2   MX20841        0025.0                00:00:00:12
+* FROM CLIP NAME: mixkit_20841_visting-an-art-museum_720.mp4
+* COMMENT: block 09 — Silhouette facing paintings (720p → band) — conform 1.042x (native frames, no interpolation)
+
+021  MX46425  V     C        00:00:09:00 00:00:09:19 00:00:26:01 00:00:26:20
+M2   MX46425        0050.0                00:00:09:00
+* FROM CLIP NAME: mixkit_46425_young-woman-visits-a-photography-gallery_720.mp4
+* COMMENT: block 09 — Gallery visit — 50 fps conformed to 24 = real 2x slow motion — conform 2.083x (native frames, no interpolation)
+
+022  MX2374   V     C        00:00:02:10 00:00:02:15 00:00:31:14 00:00:31:19
+* FROM CLIP NAME: mixkit_2374_dsrl-camera-shutter-opening-and-closing_2160.mp4
+* COMMENT: block 11 — Shutter — conform 1.000x (native frames, no interpolation)
+
+023  MX50989  V     C        00:00:09:00 00:00:09:05 00:00:31:23 00:00:32:04
+* FROM CLIP NAME: mixkit_50989_timelapse-of-a-drive-through-the-city-st_2160.mp4
+* COMMENT: block 11 — Light streaks — conform 1.000x (native frames, no interpolation)
+
+024  MX5197   V     C        00:00:06:00 00:00:06:10 00:00:32:18 00:00:33:04
+M2   MX5197         0024.0                00:00:06:00
+* FROM CLIP NAME: mixkit_5197_hand-of-an-artist-with-a-brush-when-pain_2160.mp4
+* COMMENT: block 11 — Brush — conform 0.999x (native frames, no interpolation)
+
+025  MX1364   V     C        00:00:12:00 00:00:12:04 00:00:33:09 00:00:33:13
+M2   MX1364         0024.0                00:00:12:00
+* FROM CLIP NAME: mixkit_1364_top-aerial-shot-of-a-skater-skating-on-a_2160.mp4
+* COMMENT: block 11 — Half-pipe — conform 0.999x (native frames, no interpolation)
+
+026  MX44687  V     C        00:00:10:00 00:00:10:04 00:00:33:23 00:00:34:03
+M2   MX44687        0024.0                00:00:10:00
+* FROM CLIP NAME: mixkit_44687_car-lights-at-night-in-a-defocused-video_2160.mp4
+* COMMENT: block 11 — Red lights — conform 0.999x (native frames, no interpolation)
+
