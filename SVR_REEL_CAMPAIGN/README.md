@@ -3,9 +3,9 @@
 
 | | |
 | --- | --- |
-| Master 1 | `06_RENDERS/Masters/SVR_BeyondTheCanvas_MASTER_2160x3840_120fps_Rec709.mov` — H.264 High, 4:2:0, CRF 14, Rec.709, PCM 24 bits |
-| Master 2 | `06_RENDERS/Masters/SVR_BeyondTheCanvas_MASTER_2160x3840_60fps_Rec709.mov` |
-| Instagram | `06_RENDERS/Exports_Instagram/SVR_BeyondTheCanvas_Instagram_1080x1920_30fps.mp4` — H.264, AAC 48 kHz, faststart |
+| Master 1 | `06_RENDERS/Masters/SVR_BeyondTheCanvas_MASTER_2160x3840_120fps_Rec709.mov` — 4 575 images, H.264 High L6.0, 4:2:0, CRF 14 (≈ 190 Mb/s), Rec.709, PCM 24 bits — 909 Mo |
+| Master 2 | `06_RENDERS/Masters/SVR_BeyondTheCanvas_MASTER_2160x3840_60fps_Rec709.mov` — 2 288 images, ≈ 180 Mb/s — 861 Mo |
+| Instagram | `06_RENDERS/Exports_Instagram/SVR_BeyondTheCanvas_Instagram_1080x1920_30fps.mp4` — 1 144 images, H.264 High ≈ 20 Mb/s, AAC 48 kHz, faststart — 98 Mo |
 | Aperçu | `06_RENDERS/Previsualisations/SVR_BeyondTheCanvas_preview_540x960_30fps.mp4` |
 | Son | `06_RENDERS/Audio/` — stem SFX séparé + click track |
 
@@ -37,7 +37,7 @@ Storyboard détaillé : `03_DIRECTION_ARTISTIQUE/Storyboard/STORYBOARD.png` et `
 
 ## Relancer
 ```bash
-cd SVR_REEL_CAMPAIGN && ./07_PROJECT/Scripts/render_all.sh          # tout (≈ 1 h sur 4 cœurs)
+cd SVR_REEL_CAMPAIGN && ./07_PROJECT/Scripts/render_all.sh          # tout (≈ 40 min de rendu 4K sur 4 cœurs)
 cd SVR_REEL_CAMPAIGN/07_PROJECT/Code && python3 -m reel.render preview   # aperçu (≈ 40 s)
 ```
 Dépendances : Python 3 + Pillow + numpy, ffmpeg (libx264, AAC). Rien d'autre.

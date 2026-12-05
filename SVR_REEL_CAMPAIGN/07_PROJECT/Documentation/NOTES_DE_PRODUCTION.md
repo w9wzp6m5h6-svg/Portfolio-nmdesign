@@ -19,7 +19,9 @@
 ## Codec et couleurs
 - Masters : H.264 High 4:2:0 8 bits, CRF 14, preset medium, Rec.709 (primaries / transfer / matrix
   bt709, range limitée, conversion RGB → YUV en matrice bt709), son PCM 24 bits 48 kHz, conteneur MOV.
-  Débit ≈ 160 Mb/s en 120 i/s.
+  Débit mesuré ≈ 190 Mb/s en 120 i/s (909 Mo), ≈ 180 Mb/s en 60 i/s (861 Mo).
+- Contrôle : deux images consécutives du master 120 i/s diffèrent (écart moyen ≈ 0,45 niveau dû au
+  mouvement, pic tous les 5 images quand le grain 24 i/s se renouvelle) — aucune image dupliquée.
 - Pas de ProRes : un ProRes 422 HQ 4K 120 i/s de 38 s pèserait ≈ 17 Go. Il suffit d'ajouter une sortie
   `-c:v prores_ks -profile:v 3` dans `render.py` si un poste de montage le demande.
 - Lecture : le 4K 120 i/s H.264 est un fichier de montage (Premiere, Resolve, Final Cut). Beaucoup
