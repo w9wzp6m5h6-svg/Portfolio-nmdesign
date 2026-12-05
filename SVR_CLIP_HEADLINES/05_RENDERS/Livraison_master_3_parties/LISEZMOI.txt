@@ -1,0 +1,6 @@
+Master 4K (2160x3840, 24p, Rec.709, son PCM 24 bits = sound design seul) livré en 3 parties
+(limite d'envoi de 400 Mo par fichier). Découpe sans réencodage : aucune perte.
+
+Recoller :
+  ffmpeg -f concat -safe 0 -i join_master.txt -c copy SVR_ART_x_NM_DESIGN_MASTER_2160x3840_24p_Rec709.mov
+Ou poser part0, part1, part2 bout à bout dans Premiere / Resolve / Final Cut.
