@@ -75,6 +75,7 @@ for (const u of range(4.8, 7.3)) {
 await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 await page.fill('#az-date', '2027-07-07'); // une date d'été pour la démonstration
+await page.evaluate(() => document.activeElement && document.activeElement.blur()); // pas de champ resté sélectionné à l'image
 const yBook = await topOf('#book', 40);
 const yEst = await topOf('.az-estimate', -420);
 let chose85 = false, chose3d = false;

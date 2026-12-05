@@ -35,5 +35,5 @@ NETLIFY_AUTH_TOKEN=proxy-injected NODE_USE_ENV_PROXY=1 node tools/deploy/netlify
 - Sécurité : CSP en `<meta>` générée au build, en-têtes depuis `vercel.json` → `_headers` (Netlify).
 - Concept AZURÉA (yachting) : `concepts/azurea/index.html`, `src/concepts/azurea/` ; film et photos Pexels dans `public/media/works/azurea/` (crédits dans `CREDITS.md`).
 - Médias : `tools/media/variants.mjs` (déclinaisons WebP), `tools/capture/case-studies.mjs` (captures Azuréa + vrai site Cynthia Rimo).
-- Reel Instagram Azuréa (concept fictif) : `tools/reel-azurea/` (partition `musique/score.js`, musique synthétisée, montage, rendu, EDL, kit voix off ; aucun média versionné).
+- Reel Instagram Azuréa (concept fictif) : `tools/reel-azurea/` (partition `musique/score.js`, musique synthétisée mixée avec la voix de Noah, `voix/` traitement de la voix, montage, capture du site en typographie luxe, rendu 4K `reel/rendu-4k.sh`, EDL ; aucun média versionné).
 - Tests : `tools/qa/*.mjs` (Playwright, déjà installé dans l'environnement cloud).

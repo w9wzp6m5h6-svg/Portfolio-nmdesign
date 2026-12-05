@@ -13,7 +13,7 @@
 | Concept AZURÉA Yachting | Site complet `concepts/azurea/` (film drone, flotte, fiches, expériences, réservation avec estimation) + étude de cas n° 02 |
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
-| Reel Instagram AZURÉA | **Livré le 05/12/2026** (concept fictif) : 38 s 9:16, musique originale, version texte à l'écran, audio séparé, kit voix off (voix **non enregistrée**), EDL. Fabrication dans `tools/reel-azurea/` |
+| Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -38,6 +38,9 @@
 | 05/12/2026 | Reel Azuréa : musique **synthétisée** (pas de bibliothèque musicale) | Licences Mixkit illisibles depuis l'environnement ; une création originale évite tout morceau tiers et toute revendication de droits |
 | 05/12/2026 | Reel : un seul minutage (`musique/score.js`) lu par la musique et par le montage | Coupes sur la mesure (96 BPM, 2,5 s), aucun décalage possible entre son et image |
 | 05/12/2026 | Voix off : emplacements, texte, sous-titres et script de mixage seulement | Brief : « sans inventer d'enregistrement ». Aucune voix de synthèse |
+| 05/12/2026 | Reel v2 : la voix de Noah est découpée par phrase et chaque phrase est replacée sur l'image (`VO_TAKES`), plutôt que posée d'un bloc | Les mots clés tombent sur les coupes (« l'exceptionnel » → yacht 8,75 s, « inspirée » → reflets 16,25 s, « chaque détail » → fiche) ; le bruit entre les phrases disparaît |
+| 05/12/2026 | Typographie luxe appliquée **à la capture du Reel seulement** | Demande « sans toucher à la vidéo » ; modifier le site en ligne demande un déploiement, donc l'accord de Noah |
+| 05/12/2026 | 4K = plans repréparés depuis les originaux Pexels + site en triple densité + montage dessiné à double résolution | Même montage au pixel près ; seuls le coucher de soleil (4K vertical natif), le texte, le logo et le site sont en vraie 4K, les autres plans sont agrandis (× 1,8 à × 2,7) |
 
 ## 4. Fait pendant la session du 29/11/2026
 
@@ -69,6 +72,12 @@
   - les rushes préparés (SSIM 0,993) ;
   - les fichiers de fabrication.
 - **Écarts signalés** : orbite sur un voilier (pas de yacht à moteur en orbite sous licence libre) ; Monaco de jour, ciel voilé.
+
+### Version 2 (même jour) — voix off de Noah, musique prestige, typographie, 4K
+- **Voix** : enregistrement de Noah (38,9 s, conservé intact, non versionné) → nettoyage reproductible au bit près (`voix/traiter-voix.sh`), 6 phrases repérées et transcrites mot à mot (faster-whisper local), replacées sur l'image (`score.js` → `VO_TAKES`). Sous-titres coupés aux respirations. Transcription automatique imparfaite (« du Hôte », « Révi-Ra ») : les sous-titres suivent le texte du brief ; « là où » à vérifier à l'écoute.
+- **Musique** : mêmes accords et tempo ; piano feutré dans les silences de la voix, arpège en retrait sous la voix, groove du site moins chargé, cordes sur la signature, accord du logo à 35,4 s (tracé du monogramme). Musique baissée d'environ 4 dB sous chaque phrase ; voix +7 à +11 dB devant la musique ; masters −14 LUFS / −1,5 dBTP (avec et sans voix). **Vérifiée par mesure, pas par écoute.**
+- **Typographie du site (capture seulement)** : Cormorant 500 pour les titres, Jost pour le texte, chiffres alignés ; champ date sans sélection résiduelle. Le site en ligne est inchangé.
+- **4K** : plans en 2160 × 3840 depuis les originaux, site capturé en 1170 × 2532, montage rendu à double densité (`rendu-4k.sh`). Plans, titres et minutage identiques à la v1 (vérifié sur `timeline.json`).
 
 ## 5. Tests (29/11/2026)
 
@@ -110,7 +119,7 @@
 
 ## 7. Prochaine étape
 
-0. **Toi** : écouter la musique du Reel (casque + téléphone) ; enregistrer la voix off (`SCRIPT-VOIX-OFF.md`) puis lancer `mixer-voix-off.sh`.
+0. **Toi** : écouter le Reel v2 au casque et sur un téléphone (niveau de la voix réglable avec `VOIX_DB` dans `musique/song.js`), puis le publier (`azurea-reel-instagram-1080.mp4`). Dire si la typographie Cormorant + Jost doit aussi être appliquée au site en ligne (modification + déploiement, avec ton accord).
 
 1. **Toi** : décider les produits et les prix (ou valider que Claude les crée — voir proposition dans le compte rendu), activer les paiements, ajouter CGV et politique de remboursement, puis **retirer le mot de passe** de la boutique — voir `SHOPIFY.md` § 3.
 2. **Toi** : fournir statut, SIRET, adresse (mentions légales).
