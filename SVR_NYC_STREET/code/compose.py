@@ -186,13 +186,25 @@ def render(shot, f):
 
 
 def nearest_render(shot, f):
-    """For previews while the renders are in progress: the nearest frame already rendered."""
-    for d in range(0, 400):
+    """Preview while the renders are in progress: the nearest final frame, or else the nearest
+    previz still of the same shot (renders/previz)."""
+    t0, t1 = (round(x * FPS) for x in plan.SHOTS[shot])
+    best, bd = None, 10 ** 9
+    for d in range(0, 4):
         for g in (f - d, f + d):
-            im = render(shot, g)
-            if im is not None:
-                return im
-    return Image.new('RGB', (W, H), (40, 40, 40))
+            if os.path.exists(os.path.join(ROOT, 'renders', shot, 'f%05d.png' % g)):
+                return render(shot, g)
+    pv = os.path.join(ROOT, 'renders', 'previz')
+    for name in os.listdir(pv):
+        g = int(name[1:6])
+        if t0 <= g <= t1 and abs(g - f) < bd:
+            best, bd = os.path.join(pv, name), abs(g - f)
+    for g in range(t0, t1 + 1):
+        if os.path.exists(os.path.join(ROOT, 'renders', shot, 'f%05d.png' % g)) and abs(g - f) < bd:
+            best, bd = os.path.join(ROOT, 'renders', shot, 'f%05d.png' % g), abs(g - f)
+    if best is None:
+        return Image.new('RGB', (W, H), (40, 40, 40))
+    return Image.open(best).convert('RGB').resize((W, H), Image.LANCZOS)
 
 
 def frame_3d(t, preview=False):
@@ -442,17 +454,20 @@ def frame(f, preview=False):
 
 def _work(args):
     f, preview = args
-    return np.asarray(frame(f, preview)).tobytes()
+    img = frame(f, preview)
+    if preview:
+        img = img.resize((W // 2, H // 2), Image.LANCZOS)
+    return np.asarray(img).tobytes()
 
 
 def film(preview=False, out=None, frames=None):
     import multiprocessing as mp
     os.makedirs(os.path.join(ROOT, 'final'), exist_ok=True)
     wav = os.path.join(ROOT, 'audio', 'NYC_music_extended_48k.wav')
-    out = out or os.path.join(ROOT, 'final', 'SVR_ART_A_STREET_OF_ART_1080x1920_30fps.mp4')
+    out = out or os.path.join(ROOT, 'final', 'SVR_ART_A_STREET_OF_ART_PREVIEW_540x960.mp4' if preview else 'SVR_ART_A_STREET_OF_ART_1080x1920_30fps.mp4')
     frames = frames or list(range(NFRAMES))
     footage()
-    cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+    cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % ((W // 2, H // 2) if preview else (W, H)), '-r', str(FPS), '-i', '-',
            '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow' if not preview else 'veryfast',
            '-crf', '17' if not preview else '23', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-color_primaries', 'bt709',
            '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
