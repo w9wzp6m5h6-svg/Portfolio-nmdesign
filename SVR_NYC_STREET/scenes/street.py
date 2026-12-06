@@ -1329,16 +1329,21 @@ def main():
                 print('SCREEN %d %s' % (f, ' '.join('%.5f %.5f' % (p.x, 1 - p.y) for p in pts)), flush=True)
         return
     if mode == 'stills':        # stills f1,f2,... (film frames) -> camera chosen by time
-        frames = [int(x) for x in pos[1].split(',')]
+        if pos[1].startswith('@'):     # @list: lines 'SHOT:frame' -> renders into OUT/SHOT/ (shared locks)
+            frames = [(x.split(':')[0], int(x.split(':')[1])) for x in open(pos[1][1:]).read().split()]
+        else:
+            frames = [int(x) for x in pos[1].split(',')]
         out = os.path.join(opts['--out'], 'stills')
     os.makedirs(out, exist_ok=True)
     import time
-    for f in frames:
-        path = os.path.join(out, 'f%05d.png' % f)
+    for item in frames:
+        given, f = item if isinstance(item, tuple) else (None, item)
+        path = os.path.join(opts['--out'], given, 'f%05d.png' % f) if given else os.path.join(out, 'f%05d.png' % f)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         if os.path.exists(path) or not claim(path):     # several renderers share a shot
             continue
         t = f / FPS
-        shot = pos[1] if mode == 'render' else ('SH1' if t < plan.WHIP_OUT else 'SH2')
+        shot = given or (pos[1] if mode == 'render' else ('SH1' if t < plan.WHIP_OUT else 'SH2'))
         sc.camera = cams[shot]
         for o in sc.objects:          # lights of the other interior are behind walls: off (render time)
             if o.type == 'LIGHT':

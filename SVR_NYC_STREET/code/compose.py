@@ -260,7 +260,7 @@ MB_EEVEE = 0.08      # same threshold as scenes/street.py: above it the render a
 MB_MIN = 0.002
 
 
-def vector_blur(im, prev, nxt, n=8):
+def vector_blur(im, prev, nxt, n=8, gp=1, gn=1):
     """180-degree shutter motion blur from optical flow: each pixel is averaged along its own motion
     path, a quarter frame towards the next frame and a quarter frame towards the previous one
     (2 x n samples). Replaces EEVEE's velocity blur, which leaves a hatched fringe at 4 samples."""
@@ -271,9 +271,9 @@ def vector_blur(im, prev, nxt, n=8):
     ga = g(im)
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     flows = []
-    for other in (nxt, prev):
+    for other, gap in ((nxt, gn), (prev, gp)):     # flows to frames gap frames away -> motion per frame
         if other is not None:
-            flows.append(cv2.resize(dis.calc(ga, g(other), None), (W, H)) / s)
+            flows.append(cv2.resize(dis.calc(ga, g(other), None), (W, H)) / (s * gap))
     if not flows:
         return im
     if len(flows) == 1:
@@ -300,16 +300,8 @@ def render(shot, f):
     """Rendered frame (with flow-based motion blur where the render has none); a frame not rendered
     (yet) is rebuilt from the nearest rendered frames of the same shot on each side
     (motion-compensated in-between)."""
-    im = _load_render(shot, f)
-    if im is not None:
-        m = motion_3d(shot, f)
-        if MB_MIN < m < MB_EEVEE and os.environ.get('SVR_VBLUR', '1') == '1':
-            t0, t1 = (int(round(x * FPS)) for x in plan.SHOTS[shot])
-            prev = _load_render(shot, f - 1) if f - 1 >= t0 else None
-            nxt = _load_render(shot, f + 1) if f + 1 <= t1 else None
-            im = vector_blur(im, prev, nxt)
-        return im
     t0, t1 = (int(round(x * FPS)) for x in plan.SHOTS[shot])
+    im = _load_render(shot, f)
     a = b = None
     for g in range(f - 1, max(t0, f - 12) - 1, -1):
         a = _load_render(shot, g)
@@ -319,9 +311,15 @@ def render(shot, f):
         b = _load_render(shot, h)
         if b is not None:
             break
-    if a is None or b is None:
-        return a or b or nearest_render(shot, f)
-    return _inbetween(a, b, (f - g) / (h - g))
+    if im is None:
+        if a is None or b is None:
+            return a or b or nearest_render(shot, f)
+        im = _inbetween(a, b, (f - g) / (h - g))
+    # same flow-based motion blur on rendered and in-between frames (no sharp / soft alternation)
+    m = motion_3d(shot, f)
+    if MB_MIN < m < MB_EEVEE and os.environ.get('SVR_VBLUR', '1') == '1':
+        im = vector_blur(im, a, b, gp=f - g if a is not None else 1, gn=h - f if b is not None else 1)
+    return im
 
 
 def nearest_render(shot, f):
@@ -691,7 +689,7 @@ def _work(args):
 
 OUTPUTS = {
     # name: (codec args, size)
-    'master': ['-c:v', 'libx265', '-preset', 'slow', '-crf', '12', '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1',
+    'master': ['-c:v', 'libx265', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1',
                '-x265-params', 'vbv-maxrate=90000:vbv-bufsize=180000:colorprim=bt709:transfer=bt709:colormatrix=bt709:log-level=error'],
 }
 
@@ -716,9 +714,7 @@ def film(preview=False, frames=None):
     else:
         size = (W, H)
         outs = [(None, OUTPUTS['master'], fin('SVR_ART_A_STREET_OF_ART_%dx%d_30fps_MASTER_HEVC.mp4' % (W, H))),
-                (None, ['-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-                        '-level', '5.2', '-maxrate', '100M', '-bufsize', '200M'],
-                 fin('SVR_ART_A_STREET_OF_ART_%dx%d_30fps_H264.mp4' % (W, H)))]
+                ]
         if RES == '4k':
             outs.append(('scale=1080:1920:flags=lanczos', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
                                                            '-profile:v', 'high', '-maxrate', '15M', '-bufsize', '30M'],
