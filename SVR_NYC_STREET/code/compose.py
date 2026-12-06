@@ -454,7 +454,7 @@ def film(preview=False, out=None, frames=None):
     footage()
     cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
            '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow' if not preview else 'veryfast',
-           '-crf', '16' if not preview else '23', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-color_primaries', 'bt709',
+           '-crf', '17' if not preview else '23', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-color_primaries', 'bt709',
            '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
            '-movflags', '+faststart', '-shortest', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

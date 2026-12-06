@@ -76,7 +76,7 @@ occultation (meneau de la vitrine, vitre de la galerie) et par whip pan sur le t
 Montage réel coupé sur les temps (vitesse native : aucune image dupliquée ni interpolée ; un plan plus
 court que son temps se fige avec un flash photo), triptyque 16:9, typographie cinétique (Archivo,
 ligne rouge, Bodoni italique du site), flashs, whip pans, glow des sources, étalonnage du décor 3D calé
-sur la vidéo réelle, grain argentique fin, vignettage, signature. ffmpeg : H.264 High, CRF 16,
+sur la vidéo réelle, grain argentique fin, vignettage, signature. ffmpeg : H.264 High, CRF 17 plafonné à 16 Mb/s,
 yuv420p, Rec.709, AAC 320 kb/s 48 kHz, faststart.
 
 ## 8. Points à valider / droits
