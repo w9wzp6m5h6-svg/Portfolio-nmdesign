@@ -1,0 +1,9 @@
+# heavy or regenerated files (see README)
+renders/SH1/
+renders/SH2/
+compositing/cache_footage.npy
+compositing/site/*.png
+compositing/check/
+scenes/*.blend
+scenes/*.blend1
+final/*_PREVIEW*.mp4
