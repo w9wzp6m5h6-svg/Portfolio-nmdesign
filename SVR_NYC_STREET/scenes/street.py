@@ -1223,7 +1223,7 @@ def build():
 
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['save']
-    opts = {'--spp': 1, '--scale': 1.25, '--out': os.path.join(ROOT, 'renders')}
+    opts = {'--spp': 1, '--scale': 1.25, '--out': os.path.join(ROOT, 'renders'), '--mod': 1, '--rem': 0, '--rev': 0}
     pos = []
     i = 0
     while i < len(argv):
@@ -1231,28 +1231,33 @@ def main():
             opts[argv[i]] = type(opts[argv[i]])(argv[i + 1]); i += 2
         else:
             pos.append(argv[i]); i += 1
+    mode = pos[0]
+    if mode == 'render':          # render SHOT [f0 f1] [--mod m --rem r --rev 1]: frames f % m == r first
+        shot = pos[1]
+        t0, t1 = plan.SHOTS[shot]
+        f0 = int(pos[2]) if len(pos) > 2 else int(round(t0 * FPS))
+        f1 = int(pos[3]) if len(pos) > 3 else int(round(t1 * FPS))
+        frames = [f for f in range(f0, f1 + 1) if f in (f0, f1) or f % opts['--mod'] == opts['--rem']]
+        if opts['--rev']:
+            frames.reverse()
+        out = os.path.join(opts['--out'], shot)
+        if all(os.path.exists(os.path.join(out, 'f%05d.png' % f)) for f in frames):
+            print('NOTHING TO RENDER', shot, opts['--mod'], opts['--rem'], flush=True)
+            return
     cams = build()
     setup_render(opts['--spp'], opts['--scale'])
     sc = bpy.context.scene
-    mode = pos[0]
     if mode == 'save':
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'scenes', 'street.blend'), compress=True)
         return
     if mode == 'stills':        # stills f1,f2,... (film frames) -> camera chosen by time
         frames = [int(x) for x in pos[1].split(',')]
         out = os.path.join(opts['--out'], 'stills')
-    else:
-        shot = pos[1]
-        t0, t1 = plan.SHOTS[shot]
-        f0 = int(pos[2]) if len(pos) > 2 else int(round(t0 * FPS))
-        f1 = int(pos[3]) if len(pos) > 3 else int(round(t1 * FPS))
-        frames = list(range(f0, f1 + 1))
-        out = os.path.join(opts['--out'], shot)
     os.makedirs(out, exist_ok=True)
     import time
     for f in frames:
         path = os.path.join(out, 'f%05d.png' % f)
-        if os.path.exists(path):
+        if os.path.exists(path) or not claim(path):     # several renderers share a shot
             continue
         t = f / FPS
         shot = pos[1] if mode == 'render' else ('SH1' if t < plan.WHIP_OUT else 'SH2')
@@ -1265,8 +1270,37 @@ def main():
         sc.frame_set(f)
         sc.render.filepath = path
         t_0 = time.time()
-        bpy.ops.render.render(write_still=True)
+        try:
+            bpy.ops.render.render(write_still=True)
+        finally:
+            try:
+                os.remove(path + '.lock')
+            except OSError:
+                pass
         print('RENDERED %s %d %.1fs' % (shot, f, time.time() - t_0), flush=True)
+
+
+def claim(path):
+    """Lock file holding the renderer's pid; a lock whose process is gone is taken over."""
+    lk = path + '.lock'
+    for _ in range(2):
+        try:
+            fd = os.open(lk, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                txt = open(lk).read().strip()
+            except OSError:
+                continue
+            if not txt or os.path.exists('/proc/' + txt):
+                return False
+            try:
+                os.remove(lk)
+            except OSError:
+                pass
+    return False
 
 
 if __name__ == "__main__":

@@ -177,12 +177,57 @@ def triptych(t):
 
 
 # ------------------------------------------------------------------------------------- renders ---
-def render(shot, f):
+def _load_render(shot, f):
     p = os.path.join(ROOT, 'renders', shot, 'f%05d.png' % f)
     if not os.path.exists(p):
         return None
-    im = Image.open(p).convert('RGB')
+    try:
+        im = Image.open(p).convert('RGB')
+    except Exception:
+        return None
     return im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
+
+
+def _inbetween(A, B, t):
+    """Frame at fraction t between two rendered frames: optical flow both ways (DIS, half
+    resolution), backward warps blended. Plain cross-fade if OpenCV is missing."""
+    try:
+        import cv2
+    except ImportError:
+        return Image.blend(A, B, t)
+    a, b = np.asarray(A), np.asarray(B)
+    s = 0.5
+    ga = cv2.cvtColor(cv2.resize(a, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+    gb = cv2.cvtColor(cv2.resize(b, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    fab = cv2.resize(dis.calc(ga, gb, None), (W, H)) / s
+    fba = cv2.resize(dis.calc(gb, ga, None), (W, H)) / s
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    wa = cv2.remap(a, xx - t * fab[..., 0], yy - t * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    wb = cv2.remap(b, xx - (1 - t) * fba[..., 0], yy - (1 - t) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    out = wa.astype(np.float32) * (1 - t) + wb.astype(np.float32) * t
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
+
+
+def render(shot, f):
+    """Rendered frame; a frame not rendered (yet) is rebuilt from the nearest rendered frames of the
+    same shot on each side (motion-compensated in-between)."""
+    im = _load_render(shot, f)
+    if im is not None:
+        return im
+    t0, t1 = (int(round(x * FPS)) for x in plan.SHOTS[shot])
+    a = b = None
+    for g in range(f - 1, max(t0, f - 12) - 1, -1):
+        a = _load_render(shot, g)
+        if a is not None:
+            break
+    for h in range(f + 1, min(t1, f + 12) + 1):
+        b = _load_render(shot, h)
+        if b is not None:
+            break
+    if a is None or b is None:
+        return a or b or nearest_render(shot, f)
+    return _inbetween(a, b, (f - g) / (h - g))
 
 
 def nearest_render(shot, f):
