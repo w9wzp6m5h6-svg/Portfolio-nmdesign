@@ -70,7 +70,7 @@ NY4K = [
     dict(t=B(1, 2), clip='5834627', inp=3.0),                    # yellow cabs
     dict(t=B(1, 3), clip='40154596', inp=6.0),                   # Times Square
     dict(t=B(2), clip='34155868', inp=12.0),                     # above Manhattan
-    dict(t=B(2, 1), clip='37692145', inp=2.5, nfr=8, freeze_flash=True),   # a crossing: photo freeze
+    dict(t=B(2, 1), clip='37692145', inp=6.3, nfr=8, freeze_flash=True),   # a crossing (cyclist): photo freeze
     dict(t=B(2, 2), clip='5827627', inp=4.0, whip=True),         # brownstone -> whip tilt -> 3D
 ]
 MATCH_CUT = 7.72                    # real brownstones (whip tilt) -> 3D street, same move, 2-frame mix

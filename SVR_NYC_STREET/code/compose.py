@@ -203,9 +203,16 @@ def triptych(t):
 
 
 # ------------------------------------------------------------------------------------- renders ---
+RENDER_DIRS = (tuple(os.environ['SVR_RENDER_DIRS'].split(',')) if os.environ.get('SVR_RENDER_DIRS')
+               else ('renders4k', 'renders') if RES == '4k' else ('renders', 'renders4k'))
+
+
 def _load_render(shot, f):
-    p = os.path.join(ROOT, 'renders', shot, 'f%05d.png' % f)
-    if not os.path.exists(p):
+    for d in RENDER_DIRS:
+        p = os.path.join(ROOT, d, shot, 'f%05d.png' % f)
+        if os.path.exists(p):
+            break
+    else:
         return None
     try:
         im = Image.open(p).convert('RGB')
@@ -235,11 +242,72 @@ def _inbetween(A, B, t):
     return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
 
 
+_MOTION = {}
+
+
+def motion_3d(shot, f):
+    """Image motion per frame (fraction of the width) measured on the 3D cameras and animated
+    objects by scenes/street.py (mode 'motion')."""
+    if not _MOTION:
+        for line in open(os.path.join(ROOT, 'compositing', 'motion_3d.txt')):
+            k = line.split()
+            if len(k) == 4 and k[0] == 'MOTION':
+                _MOTION[(k[1], int(k[2]))] = float(k[3])
+    return _MOTION.get((shot, f), 0.0)
+
+
+MB_EEVEE = 0.08      # same threshold as scenes/street.py: above it the render already has motion blur
+MB_MIN = 0.002
+
+
+def vector_blur(im, prev, nxt, n=8):
+    """180-degree shutter motion blur from optical flow: each pixel is averaged along its own motion
+    path, a quarter frame towards the next frame and a quarter frame towards the previous one
+    (2 x n samples). Replaces EEVEE's velocity blur, which leaves a hatched fringe at 4 samples."""
+    import cv2
+    a = np.asarray(im)
+    s = 0.5
+    g = lambda x: cv2.cvtColor(cv2.resize(np.asarray(x), None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+    ga = g(im)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    flows = []
+    for other in (nxt, prev):
+        if other is not None:
+            flows.append(cv2.resize(dis.calc(ga, g(other), None), (W, H)) / s)
+    if not flows:
+        return im
+    if len(flows) == 1:
+        flows.append(-flows[0])
+    yy, xx = _grid()
+    acc = np.zeros(a.shape, np.float32)
+    for F in flows:
+        for k in range(n):
+            u = 0.25 * (k + 0.5) / n
+            acc += cv2.remap(a, xx + u * F[..., 0], yy + u * F[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return Image.fromarray(np.clip(acc / (2 * n) + 0.5, 0, 255).astype(np.uint8))
+
+
+_GRID = {}
+
+
+def _grid():
+    if 'g' not in _GRID:
+        _GRID['g'] = tuple(x.astype(np.float32) for x in np.mgrid[0:H, 0:W])
+    return _GRID['g']
+
+
 def render(shot, f):
-    """Rendered frame; a frame not rendered (yet) is rebuilt from the nearest rendered frames of the
-    same shot on each side (motion-compensated in-between)."""
+    """Rendered frame (with flow-based motion blur where the render has none); a frame not rendered
+    (yet) is rebuilt from the nearest rendered frames of the same shot on each side
+    (motion-compensated in-between)."""
     im = _load_render(shot, f)
     if im is not None:
+        m = motion_3d(shot, f)
+        if MB_MIN < m < MB_EEVEE and os.environ.get('SVR_VBLUR', '1') == '1':
+            t0, t1 = (int(round(x * FPS)) for x in plan.SHOTS[shot])
+            prev = _load_render(shot, f - 1) if f - 1 >= t0 else None
+            nxt = _load_render(shot, f + 1) if f + 1 <= t1 else None
+            im = vector_blur(im, prev, nxt)
         return im
     t0, t1 = (int(round(x * FPS)) for x in plan.SHOTS[shot])
     a = b = None
@@ -372,6 +440,59 @@ def frame_site(t):
         w, h = W / z, H / z
         img = img.resize((W, H), Image.LANCZOS, box=((W - w) / 2, (H - h) * 0.35, (W - w) / 2 + w, (H - h) * 0.35 + h))
     return img
+
+
+# ------------------------------------------------------------------- the screen -> site hand-off ---
+_SCREEN = {}
+PIN_F0 = 1077        # first frame after the whip to the screen
+
+
+def screen_quad(f):
+    """Corners of the gallery screen in the image (pixels; tl, tr, br, bl) at film frame f (may be
+    fractional), exported from the 3D camera by scenes/street.py (mode 'motion')."""
+    if not _SCREEN:
+        for line in open(os.path.join(ROOT, 'compositing', 'motion_3d.txt')):
+            k = line.split()
+            if len(k) == 10 and k[0] == 'SCREEN':
+                _SCREEN[int(k[1])] = np.array([float(x) for x in k[2:]]).reshape(4, 2)
+    f0 = int(math.floor(f))
+    a, b = _SCREEN.get(f0), _SCREEN.get(f0 + 1)
+    if a is None:
+        return None
+    q = a if b is None else a + (b - a) * (f - f0)
+    return q * np.array([W, H])
+
+
+def pin_site(img, f, n=8):
+    """The 4K capture of the site's first frame laid on the gallery screen in perspective (it replaces
+    the screen's texture), motion-blurred over the same 180-degree shutter as the render. On the beat
+    the camera lands with the screen exactly filling the frame, so the cut to the capture is invisible."""
+    import cv2
+    q = screen_quad(f)
+    if q is None:
+        return img
+    if 'pin_src' not in _cache:
+        _cache['pin_src'] = np.asarray(frame_site(SITE_T0)).astype(np.float32)
+    full = _cache['pin_src']
+    # pre-shrink the page to about its size on screen (no aliasing of the text when it is small)
+    s = clamp(float(np.linalg.norm(q[1] - q[0])) / W, 0.05, 1.0)
+    src = full if s > 0.9 else cv2.resize(full, (max(2, int(W * s)), max(2, int(H * s))), interpolation=cv2.INTER_AREA)
+    h, w = src.shape[:2]
+    corners = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
+    ones = np.ones((h, w), np.float32)
+    k = n if motion_3d('SH2', f) > 0.002 else 1
+    acc = np.zeros((H, W, 3), np.float32)
+    macc = np.zeros((H, W), np.float32)
+    for i in range(k):
+        qq = screen_quad(f + (0.5 * (i + 0.5) / k - 0.25) if k > 1 else f)
+        M = cv2.getPerspectiveTransform(corners, qq.astype(np.float32))
+        mk = cv2.warpPerspective(ones, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        acc += cv2.warpPerspective(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0) * mk[..., None]
+        macc += mk
+    acc /= k
+    macc /= k
+    out = np.asarray(img).astype(np.float32) * (1 - macc[..., None]) + acc
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
 
 
 # ----------------------------------------------------------------------------------- signature ---
@@ -524,8 +645,8 @@ def frame(f, preview=False):
         g = 0.024
     elif t < SITE_T0:
         img = look_3d(frame_3d(t, preview), t)
-        if t > SITE_T0 - 0.25:                  # screen -> capture, same page, same place
-            img = Image.blend(img, frame_site(SITE_T0), seg(t, SITE_T0 - 0.25, SITE_T0))
+        if int(round(t * FPS)) >= PIN_F0:        # screen -> capture: same page, same place, same scale
+            img = pin_site(img, int(round(t * FPS)))
         g = 0.028
     elif t < plan.SIGN_IN:
         img = frame_site(t)
@@ -544,9 +665,25 @@ def frame(f, preview=False):
     return finish(img, t, g)
 
 
+FCACHE = os.path.join(ROOT, 'compositing', 'frames4k' if RES == '4k' else 'frames')
+
+
+def needs_3d(f):
+    return plan.MATCH_CUT - 0.02 <= f / FPS < SITE_T0
+
+
 def _work(args):
+    """One finished frame. Final frames are kept in compositing/frames4k (SVR_FCACHE=1 writes them):
+    the parts without 3D can be composited while the 3D is still rendering."""
     f, preview = args
-    img = frame(f, preview)
+    cp = os.path.join(FCACHE, 'c%05d.png' % f)
+    if not preview and os.path.exists(cp):
+        img = Image.open(cp).convert('RGB')
+    else:
+        img = frame(f, preview)
+        if not preview and os.environ.get('SVR_FCACHE') == '1':
+            os.makedirs(FCACHE, exist_ok=True)
+            img.save(cp, compress_level=3)
     if preview:
         img = img.resize((W // 4, H // 4) if RES == '4k' else (W // 2, H // 2), Image.LANCZOS)
     return np.asarray(img).tobytes()
@@ -593,5 +730,13 @@ if __name__ == '__main__':
         os.makedirs(os.path.join(ROOT, 'compositing', 'check'), exist_ok=True)
         for f in sys.argv[2].split(','):
             frame(int(f), preview='--final' not in sys.argv).save(os.path.join(ROOT, 'compositing', 'check', 'c%05d.png' % int(f)))
+    elif sys.argv[1] == 'precompose':          # frames that do not depend on the 3D renders
+        prepare_ny()
+        os.environ['SVR_FCACHE'] = '1'
+        todo = [f for f in range(NFRAMES) if not needs_3d(f) and not os.path.exists(os.path.join(FCACHE, 'c%05d.png' % f))]
+        for k, f in enumerate(todo):
+            _work((f, False))
+            print('\r%d/%d' % (k + 1, len(todo)), end='', flush=True)
+        print()
     elif sys.argv[1] == 'film':
         film(preview='--preview' in sys.argv)

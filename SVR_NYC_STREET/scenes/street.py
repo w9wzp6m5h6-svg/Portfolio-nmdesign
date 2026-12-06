@@ -1152,7 +1152,9 @@ def camera_keys():
         K(B(15), (-17.0, 43.3, 1.5), hero, 40, 0.0),
         K(B(15, 2), (-17.8, 44.4, 1.47), hero, 60, 0.0),                         # detail
         K(B(16) - 0.25, (-17.6, 43.6, 1.6), (SCREEN_X, G['y0'], 1.57), 30, 0.0, 'in'),   # turn to the screen
-        K(B(16, 1.2), (SCREEN_X, 39.25, 1.57), (SCREEN_X, G['y0'] - 1, 1.57), 30, 0.0, 'out'),
+        # lands where the screen exactly fills the frame (height 1.85 m, 30 mm on a 36 mm sensor) on the
+        # beat where the site capture takes over: the hand-off is a continuous move, not a jump in scale
+        K(B(16, 1.0), (SCREEN_X, G['y0'] + 0.045 + 1.85 * 30 / 36, 1.575), (SCREEN_X, G['y0'] - 1, 1.575), 30, 0.0, 'out'),
     ]
     return dict(SH1=sh1, SH2=sh2)
 
@@ -1307,6 +1309,24 @@ def main():
         for name, (t0, t1) in plan.SHOTS.items():
             for f in range(int(round(t0 * FPS)), int(round(t1 * FPS)) + 1):
                 print('MOTION %s %d %.4f' % (name, f, screen_motion(sc, cams[name], f)), flush=True)
+        # corners of the site screen in the image (x right, y down, fractions), image corners
+        # top-left, top-right, bottom-right, bottom-left -> compose.py pins the 4K capture on them
+        from bpy_extras.object_utils import world_to_camera_view
+        scr = bpy.data.objects.get('site_screen')
+        t1 = plan.SHOTS['SH2'][1]
+        if scr is not None:
+            me = scr.data
+            uv = me.uv_layers[0].data
+            vuv = {}
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    vuv[me.loops[li].vertex_index] = tuple(uv[li].uv)
+            order = sorted(vuv, key=lambda v: (-round(vuv[v][1]), round(vuv[v][0])))   # tl, tr, bl, br
+            order = [order[0], order[1], order[3], order[2]]
+            for f in range(int(round((t1 - 2.0) * FPS)), int(round(t1 * FPS)) + 1):
+                sc.frame_set(f)
+                pts = [world_to_camera_view(sc, cams['SH2'], scr.matrix_world @ me.vertices[v].co) for v in order]
+                print('SCREEN %d %s' % (f, ' '.join('%.5f %.5f' % (p.x, 1 - p.y) for p in pts)), flush=True)
         return
     if mode == 'stills':        # stills f1,f2,... (film frames) -> camera chosen by time
         frames = [int(x) for x in pos[1].split(',')]

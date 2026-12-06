@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const out = process.argv[2], N = parseInt(process.argv[3] || '135');
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 2.6667, isMobile: true, hasTouch: true });
+  const p = await b.newPage({ viewport: { width: 405, height: 720 }, deviceScaleFactor: parseFloat(process.env.SVR_DPR || '2.6667'), isMobile: true, hasTouch: true });
   await p.goto('http://localhost:4173/?intro=0', { waitUntil: 'networkidle' });
   await p.waitForTimeout(1200);
   const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
