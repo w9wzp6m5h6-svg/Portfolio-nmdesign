@@ -1273,6 +1273,10 @@ def build():
     for name, keys in camera_keys().items():
         t0, t1 = plan.SHOTS[name]
         cams[name] = make_camera(name, keys, t0, t1)
+    # the gold AF1 exists as one photograph: it keeps facing the lens (the photo's own viewpoint), so its
+    # relief is never seen from an angle that would show it is not a full 3D shoe; 8 % of the sway is kept
+    tr = gold.constraints.new('LOCKED_TRACK')
+    tr.target, tr.track_axis, tr.lock_axis, tr.influence = cams['SH1'], 'TRACK_Z', 'LOCK_Y', 0.92
     return cams
 
 
@@ -1309,6 +1313,15 @@ def main():
         for name, (t0, t1) in plan.SHOTS.items():
             for f in range(int(round(t0 * FPS)), int(round(t1 * FPS)) + 1):
                 print('MOTION %s %d %.4f' % (name, f, screen_motion(sc, cams[name], f)), flush=True)
+        from bpy_extras.object_utils import world_to_camera_view
+        g = bpy.data.objects['sneaker_af1_gold']
+        for f in range(int(round(plan.SHOTS['SH1'][0] * FPS)), int(round(plan.SHOTS['SH1'][1] * FPS)) + 1):
+            sc.frame_set(f)
+            c = cams['SH1'].matrix_world.translation
+            p = world_to_camera_view(sc, cams['SH1'], g.matrix_world.translation)
+            fwd = g.matrix_world.to_3x3() @ Vector((0, 0, 1))
+            to = (c - g.matrix_world.translation).normalized()
+            print('GOLD %d %.3f %.3f %.2f %.1f' % (f, p.x, 1 - p.y, p.z, math.degrees(fwd.angle(to))), flush=True)
         # corners of the site screen in the image (x right, y down, fractions), image corners
         # top-left, top-right, bottom-right, bottom-left -> compose.py pins the 4K capture on them
         from bpy_extras.object_utils import world_to_camera_view
