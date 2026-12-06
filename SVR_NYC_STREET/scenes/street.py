@@ -227,7 +227,7 @@ def build_materials():
     mat_slabs('sidewalk', (0.40, 0.385, 0.36), (0.36, 0.35, 0.33), (0.2, 0.19, 0.18))
     mat_noise('granite', (0.30, 0.30, 0.29), (0.40, 0.39, 0.37), scale=8, rough=(0.65, 0.65))
     mat_plain('paint_line', (0.75, 0.74, 0.70), rough=0.6)
-    mat_noise('bark', (0.03, 0.026, 0.022), (0.07, 0.058, 0.045), scale=14, bump=0.6)
+    mat_noise('bark', (0.014, 0.013, 0.012), (0.034, 0.031, 0.027), scale=14, bump=0.6)
     mat_noise('soil', (0.05, 0.035, 0.025), (0.09, 0.06, 0.04), scale=20)
     mat_leaves('leaves')
     mat_glass_shop('shop_glass')
@@ -251,7 +251,7 @@ def build_materials():
     mat_plain('plinth_white', (0.78, 0.77, 0.74), rough=0.55)
     mat_plain('screen_bezel', (0.01, 0.01, 0.01), rough=0.25)
     mat_plain('sign_white', (0.9, 0.9, 0.88), rough=0.4, emit=(1, 0.97, 0.92), estr=1.6)
-    mat_plain('sign_grey', (0.22, 0.22, 0.22), rough=0.5)
+    mat_plain('sign_grey', (0.085, 0.085, 0.085), rough=0.5)
     mat_volume('haze_store', 0.012)
     mat_volume('haze_gallery', 0.003)
 
@@ -304,6 +304,24 @@ class MB:
             self.f.append((a, b, b + n, a + n)); self.mi.append(k)
         self.f.append(tuple(i + j for j in range(n))[::-1]); self.mi.append(k)
         self.f.append(tuple(i + n + j for j in range(n))); self.mi.append(k)
+
+    def tube(self, p0, p1, r0, r1, mat, n=7):
+        """Tapered tube between two 3D points (branches)."""
+        p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+        d = p1 - p0
+        d /= np.linalg.norm(d)
+        a = np.cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0))
+        a /= np.linalg.norm(a)
+        b = np.cross(d, a)
+        i = len(self.v)
+        for p, r in ((p0, r0), (p1, r1)):
+            for k in range(n):
+                ang = 2 * math.pi * k / n
+                self.v.append(tuple(p + r * (math.cos(ang) * a + math.sin(ang) * b)))
+        k = self._m(mat)
+        for j in range(n):
+            q, w = i + j, i + (j + 1) % n
+            self.f.append((q, w, w + n, q + n)); self.mi.append(k)
 
     def build(self, smooth=False, coll=None):
         me = bpy.data.meshes.new(self.name)
@@ -645,11 +663,9 @@ def tree(name, x, y, h=7.5, crown=3.2, seed=0):
         a = r.uniform(0, 2 * math.pi)
         z0 = h * r.uniform(0.38, 0.55)
         dx, dy = math.cos(a) * crown * 0.55, math.sin(a) * crown * 0.55
-        n = 6
-        for j in range(n):           # branch as a chain of thin boxes
-            f0, f1 = j / n, (j + 1) / n
-            p0 = (x + dx * f0, y + dy * f0, z0 + (h * 0.75 - z0) * f0)
-            mb.cyl(p0[0], p0[1], p0[2], p0[2] + (h * 0.75 - z0) / n, 0.06 * (1 - f0) + 0.02, 0.06 * (1 - f1) + 0.02, 'bark', n=6)
+        mid = (x + dx * 0.45, y + dy * 0.45, z0 + (h * 0.75 - z0) * 0.6)
+        mb.tube((x, y, z0 - 0.3), mid, 0.07, 0.045, 'bark')
+        mb.tube(mid, (x + dx, y + dy, h * 0.75), 0.045, 0.015, 'bark')
         tips.append((x + dx, y + dy, h * 0.75))
     trunk = mb.build()
     # crown: clusters of leaf quads
@@ -835,7 +851,7 @@ def build_gallery():
     n = 48
     pts = [(fx + 0.07, cy - 3.2 + oval_w / 2 * math.cos(2 * math.pi * k / n), 6.15 + oval_h / 2 * math.sin(2 * math.pi * k / n)) for k in range(n)]
     mb.v += pts
-    mb.f.append(tuple(range(n))[::-1])
+    mb.f.append(tuple(range(n)))
     mb.mi.append(mb._m('sign_grey'))
     image_plane('gallery_logo', os.path.join(ROOT, 'assets', 'originals', 'svr-logo-letters.webp'), oval_w * 0.78, oval_w * 0.78 * 1334 / 2162,
                 (fx + 0.08, cy - 3.2, 6.15), (math.radians(90), 0, math.radians(90)), alpha=True, rough=0.4)
