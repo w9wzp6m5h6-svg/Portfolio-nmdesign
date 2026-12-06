@@ -7,3 +7,4 @@ compositing/check/
 scenes/*.blend
 scenes/*.blend1
 final/*_PREVIEW*.mp4
+__pycache__/
