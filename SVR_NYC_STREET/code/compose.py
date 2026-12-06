@@ -696,21 +696,43 @@ OUTPUTS = {
 }
 
 
-def film(preview=False, out=None, frames=None):
+V1_AUDIO = os.path.join(ROOT, 'final', 'V1_backup', 'SVR_ART_A_STREET_OF_ART_V1_1080x1920_30fps.mp4')
+
+
+def film(preview=False, frames=None):
+    """Composites every frame once and feeds three encoders in a single ffmpeg:
+    the UHD master (HEVC Main10, CRF 12), a UHD H.264 version, and a 1080 x 1920 H.264 copy small
+    enough for git. The soundtrack is the validated V1's AAC stream copied bit for bit (the film's
+    timing is unchanged, so picture and sound stay in sync)."""
     import multiprocessing as mp
     os.makedirs(os.path.join(ROOT, 'final'), exist_ok=True)
     prepare_ny()
-    wav = os.path.join(ROOT, 'audio', 'NYC_music_extended_48k.wav')
-    tag = '2160x3840' if RES == '4k' else '1080x1920'
-    out = out or os.path.join(ROOT, 'final', ('SVR_ART_A_STREET_OF_ART_PREVIEW.mp4' if preview else
-                                              'SVR_ART_A_STREET_OF_ART_%s_30fps_MASTER_HEVC.mp4' % tag))
     frames = frames or list(range(NFRAMES))
-    size = ((W // 4, H // 4) if RES == '4k' else (W // 2, H // 2)) if preview else (W, H)
-    venc = (['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p'] if preview else OUTPUTS['master'])
+    fin = lambda n: os.path.join(ROOT, 'final', n)
+    if preview:
+        size = (W // 4, H // 4) if RES == '4k' else (W // 2, H // 2)
+        outs = [(None, ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p'],
+                 fin('SVR_ART_A_STREET_OF_ART_PREVIEW.mp4'))]
+    else:
+        size = (W, H)
+        outs = [(None, OUTPUTS['master'], fin('SVR_ART_A_STREET_OF_ART_%dx%d_30fps_MASTER_HEVC.mp4' % (W, H))),
+                (None, ['-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+                        '-level', '5.2', '-maxrate', '100M', '-bufsize', '200M'],
+                 fin('SVR_ART_A_STREET_OF_ART_%dx%d_30fps_H264.mp4' % (W, H)))]
+        if RES == '4k':
+            outs.append(('scale=1080:1920:flags=lanczos', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+                                                           '-profile:v', 'high', '-maxrate', '15M', '-bufsize', '30M'],
+                         fin('SVR_ART_A_STREET_OF_ART_1080x1920_30fps_V2.mp4')))
+    n = len(outs)
+    fc = '[0:v]split=%d%s' % (n, ''.join('[s%d]' % k for k in range(n)))
+    for k, (flt, _, _) in enumerate(outs):
+        fc += ';[s%d]%s[v%d]' % (k, flt or 'null', k)
     cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % size, '-r', str(FPS), '-i', '-',
-           '-i', wav, '-map', '0:v', '-map', '1:a', *venc,
-           '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
-           '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out]
+           '-i', V1_AUDIO, '-filter_complex', fc]
+    for k, (_, venc, out) in enumerate(outs):
+        cmd += ['-map', '[v%d]' % k, '-map', '1:a', *venc,
+                '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+                '-c:a', 'copy', '-movflags', '+faststart', '-shortest', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     workers = int(os.environ.get('WORKERS', '3'))
     with mp.Pool(workers) as pool:
@@ -720,8 +742,8 @@ def film(preview=False, out=None, frames=None):
             print('\r%d/%d' % (min(k + workers * 2, len(frames)), len(frames)), end='', flush=True)
     p.stdin.close()
     p.wait()
-    print('\n', out)
-    return out
+    print('\n', [o[2] for o in outs])
+    return [o[2] for o in outs]
 
 
 if __name__ == '__main__':
