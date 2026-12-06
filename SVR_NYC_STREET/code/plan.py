@@ -53,6 +53,26 @@ NY = [
     dict(t=B(2, 1), src=R(415, 423), cx=420, freeze_flash=True),  # a street, a crossing: photo freeze
     dict(t=B(2, 2), src=R(440, 464), cx=300, whip=True),        # brownstones, low angle -> whip tilt -> 3D
 ]
+# Mastering (V2): the same edit, shot for shot, on 4K vertical sources (Pexels License, 2160 x 3840,
+# footage/pexels_4k/, list and licence in docs/LICENCES_NY_4K.md). clip = Pexels id, inp = in-point (s);
+# frames are read one source frame per film frame (24 fps clips play 1.25x: no frame invented).
+# Tri bands: cy = vertical centre of the 16:9 band in the source (fraction of its height).
+NY4K = [
+    dict(t=0.0, band=0, clip='33579491', inp=1.2, cy=0.60, mode='tri'),          # sunset skyline
+    dict(t=B(0, -2), band=1, clip='34737123', inp=1.0, cy=0.38, mode='tri'),     # Brooklyn Bridge, trees
+    dict(t=B(0, -1), band=2, clip='12459866', inp=20.0, cy=0.43, mode='tri'),    # skyline from the ferry
+    dict(t=B(0), clip='5825782', inp=3.0),                       # Empire State, low angle
+    dict(t=B(0, 1), clip='35909404', inp=0.8),                   # street signs, ONE WAY
+    dict(t=B(0, 2), clip='13801266', inp=3.0),                   # traffic light, Wall St
+    dict(t=B(0, 3), clip='7065829', inp=3.0),                    # towers, low angle
+    dict(t=B(1), clip='36233953', inp=2.0),                      # Manhattan Bridge
+    dict(t=B(1, 1), clip='28994406', inp=2.5),                   # flag on a facade
+    dict(t=B(1, 2), clip='5834627', inp=3.0),                    # yellow cabs
+    dict(t=B(1, 3), clip='40154596', inp=6.0),                   # Times Square
+    dict(t=B(2), clip='34155868', inp=12.0),                     # above Manhattan
+    dict(t=B(2, 1), clip='37692145', inp=2.5, nfr=8, freeze_flash=True),   # a crossing: photo freeze
+    dict(t=B(2, 2), clip='5827627', inp=4.0, whip=True),         # brownstone -> whip tilt -> 3D
+]
 MATCH_CUT = 7.72                    # real brownstones (whip tilt) -> 3D street, same move, 2-frame mix
 
 # 3D shots (Blender cameras). Each is rendered a little beyond its cut for the transitions.

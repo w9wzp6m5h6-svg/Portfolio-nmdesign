@@ -145,7 +145,7 @@ def mat_slabs(name, c1, c2, joint, size=1.5, rough=0.82):
     return m
 
 
-def mat_image(name, path, rough=0.6, spec=0.35, alpha=False, emit=0.0, interp='Cubic'):
+def mat_image(name, path, rough=0.6, spec=0.35, alpha=False, emit=0.0, interp='Cubic', coat=0.0):
     m, nt, b, _ = new_mat(name)
     img = bpy.data.images.load(path, check_existing=True)
     tex = node(nt, 'ShaderNodeTexImage', _image=img, _interpolation=interp)
@@ -158,6 +158,31 @@ def mat_image(name, path, rough=0.6, spec=0.35, alpha=False, emit=0.0, interp='C
         b.inputs['Emission Strength'].default_value = emit
     b.inputs['Roughness'].default_value = rough
     b.inputs['Specular IOR Level'].default_value = spec
+    if coat:
+        b.inputs['Coat Weight'].default_value = coat
+        b.inputs['Coat Roughness'].default_value = 0.28
+    return m
+
+
+def mat_concrete_floor(name):
+    """Polished concrete: two-scale mottling, saw-cut joints every 3 m, roughness varying 0.12-0.32."""
+    m, nt, b, _ = new_mat(name)
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    big = node(nt, 'ShaderNodeTexNoise', Vector=geo.outputs['Position'], Scale=0.45, Detail=3.0)
+    small = node(nt, 'ShaderNodeTexNoise', Vector=geo.outputs['Position'], Scale=7.0, Detail=8.0, Roughness=0.62)
+    mot = node(nt, 'ShaderNodeMix', _data_type='RGBA', Factor=big.outputs['Fac'], A=rgba((0.36, 0.352, 0.338)), B=rgba((0.47, 0.462, 0.445)))
+    fine = node(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='OVERLAY', Factor=0.35, A=mot.outputs[2], B=small.outputs['Fac'])
+    jt = node(nt, 'ShaderNodeTexBrick', Vector=geo.outputs['Position'], Color1=(1, 1, 1, 1), Color2=(1, 1, 1, 1), Mortar=(0.55, 0.55, 0.55, 1),
+              Scale=1.0, **{'Mortar Size': 0.004, 'Brick Width': 3.0, 'Row Height': 3.0, 'Mortar Smooth': 0.3})
+    jt.offset = 0.0
+    col = node(nt, 'ShaderNodeMix', _data_type='RGBA', _blend_type='MULTIPLY', Factor=1.0, A=fine.outputs[2], B=jt.outputs['Color'])
+    nt.links.new(col.outputs[2], b.inputs['Base Color'])
+    rr = node(nt, 'ShaderNodeMapRange', Value=big.outputs['Fac'], **{'From Min': 0.35, 'From Max': 0.65, 'To Min': 0.12, 'To Max': 0.32})
+    nt.links.new(rr.outputs[0], b.inputs['Roughness'])
+    bp = node(nt, 'ShaderNodeBump', Strength=0.25, Distance=0.002, Height=jt.outputs['Fac'])
+    bp.invert = True
+    nt.links.new(bp.outputs[0], b.inputs['Normal'])
+    b.inputs['Specular IOR Level'].default_value = 0.5
     return m
 
 
@@ -240,15 +265,16 @@ def build_materials():
     mat_plain('lacquer', (0.012, 0.012, 0.012), rough=0.08, coat=1.0)
     mat_plain('led_warm', (1, 1, 1), emit=(1.0, 0.86, 0.7), estr=10.0)
     mat_plain('led_red', (1, 1, 1), emit=(1.0, 0.23, 0.11), estr=9.0)
-    mat_plain('led_panel', (0.9, 0.9, 0.9), rough=0.6, emit=(1.0, 0.93, 0.85), estr=0.28)
+    mat_plain('led_panel', (0.9, 0.9, 0.9), rough=0.6, emit=(1.0, 0.93, 0.85), estr=0.13)
     mat_plain('shelf_glass', (0.8, 0.85, 0.85), rough=0.05, spec=0.8)
     # gallery interior
-    mat_plain('gallery_wall', (0.74, 0.725, 0.69), rough=0.92, spec=0.3)
-    mat_noise('gallery_floor', (0.40, 0.395, 0.38), (0.48, 0.47, 0.45), scale=1.1, rough=(0.22, 0.38), bump=0.03)
+    mat_noise('gallery_wall', (0.805, 0.795, 0.765), (0.835, 0.825, 0.795), scale=0.7, rough=(0.86, 0.93), bump=0.012, detail=3.0)
+    mat_concrete_floor('gallery_floor')
     mat_plain('ceiling', (0.75, 0.75, 0.73), rough=0.9)
     mat_plain('frame_black', (0.015, 0.015, 0.015), rough=0.35, metal=0.4)
     mat_plain('canvas_side', (0.62, 0.57, 0.48), rough=0.9)
-    mat_plain('plinth_white', (0.78, 0.77, 0.74), rough=0.55)
+    mat_plain('plinth_white', (0.80, 0.79, 0.76), rough=0.6, spec=0.4)
+    mat_plain('steel', (0.62, 0.62, 0.61), rough=0.28, metal=1.0)
     mat_plain('screen_bezel', (0.01, 0.01, 0.01), rough=0.25)
     mat_plain('sign_white', (0.9, 0.9, 0.88), rough=0.4, emit=(1, 0.97, 0.92), estr=1.6)
     mat_plain('sign_grey', (0.085, 0.085, 0.085), rough=0.5)
@@ -336,17 +362,26 @@ class MB:
         return ob
 
 
+def bevel(ob, width=0.004):
+    mod = ob.modifiers.new('bevel', 'BEVEL')
+    mod.width = width
+    mod.segments = 2
+    mod.limit_method = 'ANGLE'
+    mod.use_clamp_overlap = True
+    return ob
+
+
 def link(ob, coll=None):
     (coll or bpy.context.scene.collection).objects.link(ob)
     return ob
 
 
-def image_plane(name, path, w, h, loc, rot, rough=0.6, alpha=False, emit=0.0):
+def image_plane(name, path, w, h, loc, rot, rough=0.6, alpha=False, emit=0.0, spec=0.35):
     me = bpy.data.meshes.new(name)
     me.from_pydata([(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)], [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new(name='UVMap')
     uv.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1])
-    me.materials.append(mat_image('m_' + name, path, rough=rough, alpha=alpha, emit=emit))
+    me.materials.append(mat_image('m_' + name, path, rough=rough, spec=spec, alpha=alpha, emit=emit))
     ob = bpy.data.objects.new(name, me)
     ob.location, ob.rotation_euler = loc, rot
     return link(ob)
@@ -800,26 +835,28 @@ def build_store():
         mb.box(xx - 0.03, xx + 0.03, S['y0'] + 0.8, S['y1'] - 0.8, S['z1'] - 0.02, S['z1'], 'led_warm')
     bx = fx - S['depth']
     mb.box(bx + 0.02, bx + 0.05, S['y0'] + 1.0, S['y1'] - 1.0, 2.35, 2.38, 'led_red')
-    mb.build()
+    bevel(mb.build(), 0.003)
     # haze inside the store (light beams)
     vol = MB('store_haze')
     vol.box(fx - 0.2, fx - S['depth'] + 0.1, S['y0'] + 0.1, S['y1'] - 0.1, 0.02, S['z1'] - 0.05, 'haze_store')
     vol.build()
     text('SVR', 'Archivo-Condensed62-W850.ttf', 0.62, (bx + 0.06, cy, 3.0), (math.radians(90), 0, math.radians(90)), 'sign_white', spacing=1.1)
     # the objects (photo reliefs)
-    gold = relief('sneaker_af1_gold', mat_image('m_af1_gold', os.path.join(A, 'sneaker_af1_gold.png'), rough=0.42, alpha=True))
+    gold = relief('sneaker_af1_gold', mat_image('m_af1_gold', os.path.join(A, 'sneaker_af1_gold_edge.png'), rough=0.42, coat=0.22))
     gold.location = (cx, cy, 1.45)
     gold.rotation_euler = (math.radians(90), 0, math.radians(90))
-    cart = relief('sneaker_af1_cartoon', mat_image('m_af1_cartoon', os.path.join(A, 'sneaker_af1_cartoon.png'), rough=0.45, alpha=True))
+    cart = relief('sneaker_af1_cartoon', mat_image('m_af1_cartoon', os.path.join(A, 'sneaker_af1_cartoon_edge.png'), rough=0.45, coat=0.18))
     cart.location = (fx - 4.6, wy + 0.68, 1.05 + 0.135)
     cart.rotation_euler = (math.radians(90), 0, math.radians(180))
-    pouch = relief('pouch_scarface', mat_image('m_pouch', os.path.join(A, 'pouch_scarface.png'), rough=0.5, alpha=True))
+    pouch = relief('pouch_scarface', mat_image('m_pouch', os.path.join(A, 'pouch_scarface_edge.png'), rough=0.5))
     pouch.location = (fx - 4.6, wy + 0.66, 1.75 + 0.087)
     pouch.rotation_euler = (math.radians(90), 0, math.radians(180))
     # lights
     spot('spot_gold', (cx + 0.15, cy, S['z1'] - 0.1), (cx, cy, 1.4), 900, 16, 0.45, (1.0, 0.9, 0.78), radius=0.05)
     spot('spot_gold_rim', (cx - 1.6, cy - 1.2, 3.4), (cx, cy, 1.45), 380, 20, 0.6, (1.0, 0.86, 0.7), radius=0.08)
-    spot('spot_niche', (fx - 4.6, wy + 2.2, 3.9), (fx - 4.6, wy + 0.7, 1.3), 380, 34, 0.5, (1.0, 0.9, 0.8), radius=0.1)
+    sb = (cx + 0.75, cy + 0.45, 2.15)
+    area('gold_softbox', sb, (Vector((cx, cy, 1.45)) - Vector(sb)).to_track_quat('-Z', 'Y').to_euler(), 55, 0.7, (1.0, 0.95, 0.88))
+    spot('spot_niche', (fx - 4.6, wy + 2.2, 3.9), (fx - 4.6, wy + 0.7, 1.3), 320, 34, 0.55, (1.0, 0.9, 0.8), radius=0.1)
     spot('spot_pouch', (fx - 4.6, wy + 1.8, 3.4), (fx - 4.6, wy + 0.66, 1.84), 260, 20, 0.5, (1.0, 0.9, 0.8), radius=0.06)
     area('store_fill', (fx - 4.6, cy, S['z1'] - 0.15), (0, 0, 0), 140, 6.0, (1.0, 0.85, 0.7))
     return gold
@@ -864,7 +901,7 @@ def build_gallery():
         w = h * img.size[0] / img.size[1]
         cz = 1.62
         yv = wall_y - 0.045
-        image_plane('painting_%d' % k, os.path.join(A, f), w, h, (cxp, yv, cz), (math.radians(90), 0, 0), rough=0.62)
+        image_plane('painting_%d' % k, os.path.join(A, f), w, h, (cxp, yv, cz), (math.radians(90), 0, 0), rough=0.74, spec=0.2)
         mb.box(cxp - w / 2, cxp + w / 2, yv + 0.0005, wall_y, cz - h / 2, cz + h / 2, 'canvas_side')
         g, p, d = 0.008, 0.012, 0.055                                             # gap, profile, depth
         for (a, b, c, e) in ((cxp - w / 2 - g - p, cxp - w / 2 - g, cz - h / 2 - g - p, cz + h / 2 + g + p),
@@ -873,21 +910,21 @@ def build_gallery():
                              (cxp - w / 2 - g, cxp + w / 2 + g, cz + h / 2 + g, cz + h / 2 + g + p)):
             mb.box(a, b, wall_y - d, wall_y, c, e, 'frame_black')
         mb.box(cxp - w / 2 - g, cxp + w / 2 + g, wall_y - 0.004, wall_y, cz - h / 2 - g, cz + h / 2 + g, 'frame_black')
-        spot('spot_p%d' % k, (cxp, wall_y - 2.6, 4.75), (cxp, wall_y, cz), PAINT_SPOT_W, 27, 0.3, (1.0, 0.96, 0.9), radius=0.04)
+        spot('spot_p%d' % k, (cxp, wall_y - 2.6, 4.75), (cxp, wall_y, cz), PAINT_SPOT_W, 29, 0.55, (1.0, 0.96, 0.9), radius=0.06)
         # wall label
         mb.box(cxp + w / 2 + 0.25, cxp + w / 2 + 0.37, wall_y - 0.006, wall_y, 1.3, 1.38, 'plinth_white')
     # Paint-Boards: 4 on the back wall (stacked, as in the artist's post), 1 on a plinth
     bx = fx - G['depth']
     for k in range(2, 6):
-        d = relief('board_%02d' % k, mat_image('m_board_%02d' % k, os.path.join(A, 'board_%02d.png' % k), rough=0.45, alpha=True))
+        d = relief('board_%02d' % k, mat_image('m_board_%02d' % k, os.path.join(A, 'board_%02d_edge.png' % k), rough=0.45))
         d.location = (bx + 0.07, cy - 2.6, 2.55 - (k - 2) * 0.36)
         d.rotation_euler = (math.radians(90), 0, math.radians(90))
         mb.box(bx, bx + 0.04, cy - 2.65, cy - 2.55, d.location.z - 0.02, d.location.z + 0.02, 'iron')
     spot('spot_rack', (bx + 3.2, cy - 2.6, 4.7), (bx, cy - 2.6, 2.0), 520, 30, 0.3, (1.0, 0.96, 0.9), radius=0.04)
     px, py = HERO
     mb.box(px - 0.45, px + 0.45, py - 0.45, py + 0.45, 0, 1.0, 'plinth_white')
-    mb.box(px - 0.012, px + 0.012, py - 0.012, py + 0.012, 1.0, 1.32, 'iron')
-    hero = relief('board_01', mat_image('m_board_01', os.path.join(A, 'board_01.png'), rough=0.45, alpha=True))
+    mb.box(px - 0.012, px + 0.012, py - 0.012, py + 0.012, 1.0, 1.32, 'steel')
+    hero = relief('board_01', mat_image('m_board_01', os.path.join(A, 'board_01_edge.png'), rough=0.45))
     hero.location = (px, py, 1.45)
     hero.rotation_euler = (math.radians(90), 0, 0)
     spot('spot_hero', (px + 0.6, py - 1.6, G['z1'] - 0.15), (px, py, 1.4), 420, 24, 0.5, (1.0, 0.95, 0.88), radius=0.05)
@@ -902,18 +939,21 @@ def build_gallery():
     # track lights (visible fixtures)
     for xx in np.arange(fx - 1.5, bx, -1.7):
         mb.box(xx - 0.02, xx + 0.02, G['y0'] + 1.0, G['y1'] - 1.0, G['z1'] - 0.06, G['z1'], 'iron')
-    mb.build()
+    bevel(mb.build(), 0.003)
     vol = MB('gallery_haze')
     vol.box(fx - 0.2, bx + 0.1, G['y0'] + 0.1, G['y1'] - 0.1, 0.02, G['z1'] - 0.05, 'haze_gallery')
     vol.build()
     for k, xx in enumerate(np.arange(fx - 2.5, bx + 1, -4.0)):
-        area('gal_fill%d' % k, (xx, cy, G['z1'] - 0.1), (0, 0, 0), 150, 3.0, (1.0, 0.96, 0.9))
+        area('gal_fill%d' % k, (xx, cy, G['z1'] - 0.1), (0, 0, 0), 240, 3.0, (1.0, 0.96, 0.9))
+        wl = (xx, G['y1'] - 1.2, G['z1'] - 0.1)
+        area('gal_wash%d' % k, wl, (Vector((xx, G['y1'], 2.0)) - Vector(wl)).to_track_quat('-Z', 'Y').to_euler(), 170, 2.4, (1.0, 0.96, 0.9))
     return hero, screen
 
 
 # -------------------------------------------------------------------------------------- lights ---
-SHADOW_LIGHTS = ('spot_gold', 'spot_niche', 'spot_hero')
-PAINT_SPOT_W = 640
+SHADOW_LIGHTS = ('spot_gold', 'spot_niche', 'spot_hero', 'spot_p0', 'spot_p1', 'spot_p2', 'spot_p3', 'spot_rack')
+PAINT_SPOT_W = 560
+SHOT_EXPOSURE = {'SH2': float(os.environ.get('SVR_EXP2', -0.8))}   # gallery: paintings at their scanned tones
 
 
 def probe(name, loc, radius):
@@ -1204,6 +1244,19 @@ def setup_render(spp=1, scale=1.25):
     sc.render.image_settings.color_mode = 'RGB'
     sc.render.image_settings.color_depth = '8'
     sc.render.image_settings.compression = 15
+    # look-dev overrides: SVR_EEVEE="fast_gi_ray_count=4;ray_tracing_options.resolution_scale='1'"
+    for kv in filter(None, os.environ.get('SVR_EEVEE', '').split(';')):
+        k, v = kv.split('=', 1)
+        path = k.split('.')
+        tgt = sc.render if path[0] == 'render' else e
+        for part in path[(1 if path[0] == 'render' else 0):-1]:
+            tgt = getattr(tgt, part)
+        setattr(tgt, k.split('.')[-1], eval(v))
+    if os.environ.get('SVR_BORDER'):       # x0,y0,x1,y1 fractions, for crop tests only
+        x0, y0, x1, y1 = map(float, os.environ['SVR_BORDER'].split(','))
+        sc.render.use_border = True
+        sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = x0, y0, x1, y1
 
 
 def build():
@@ -1250,6 +1303,11 @@ def main():
     if mode == 'save':
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'scenes', 'street.blend'), compress=True)
         return
+    if mode == 'motion':        # per-frame image motion -> which frames get motion blur
+        for name, (t0, t1) in plan.SHOTS.items():
+            for f in range(int(round(t0 * FPS)), int(round(t1 * FPS)) + 1):
+                print('MOTION %s %d %.4f' % (name, f, screen_motion(sc, cams[name], f)), flush=True)
+        return
     if mode == 'stills':        # stills f1,f2,... (film frames) -> camera chosen by time
         frames = [int(x) for x in pos[1].split(',')]
         out = os.path.join(opts['--out'], 'stills')
@@ -1264,9 +1322,14 @@ def main():
         sc.camera = cams[shot]
         for o in sc.objects:          # lights of the other interior are behind walls: off (render time)
             if o.type == 'LIGHT':
-                gal = o.name.startswith(('spot_p', 'spot_rack', 'spot_hero', 'gal_fill'))
-                sto = o.name.startswith(('spot_gold', 'spot_niche', 'spot_pouch', 'store_fill'))
+                gal = o.name.startswith(('spot_p', 'spot_rack', 'spot_hero', 'gal_fill', 'gal_wash'))
+                sto = o.name.startswith(('spot_gold', 'spot_niche', 'spot_pouch', 'store_fill', 'gold_softbox'))
                 o.hide_render = (gal and shot == 'SH1') or (sto and shot == 'SH2')
+        # EEVEE's velocity blur leaves a hatched fringe on silhouettes at 4 samples: it is kept only
+        # where the image moves fast (whips), where it is needed and the fringe is lost in the blur
+        mv = screen_motion(sc, cams[shot], f)
+        sc.render.use_motion_blur = mv > MB_MIN and os.environ.get('SVR_MB', '1') == '1'
+        sc.view_settings.exposure = SHOT_EXPOSURE.get(shot, 0.0)
         sc.frame_set(f)
         sc.render.filepath = path
         t_0 = time.time()
@@ -1277,7 +1340,38 @@ def main():
                 os.remove(path + '.lock')
             except OSError:
                 pass
-        print('RENDERED %s %d %.1fs' % (shot, f, time.time() - t_0), flush=True)
+        print('RENDERED %s %d %.1fs motion %.4f blur %d' % (shot, f, time.time() - t_0, mv, sc.render.use_motion_blur), flush=True)
+
+
+MB_MIN = 0.08      # image motion per frame (fraction of width) above which EEVEE motion blur is on (whips);
+                   # slower moves get a smooth vector blur in compositing (code/compose.py)
+
+
+def screen_motion(sc, cam, f):
+    """Largest image displacement between f and f+1 (fraction of the width) of points at the focus
+    distance and of the corners of the animated objects."""
+    from bpy_extras.object_utils import world_to_camera_view
+    d = cam.data.dof.focus_distance if cam.data.dof.use_dof else 4.0
+    movers = [o for o in sc.objects if o.animation_data and o.type == 'MESH']
+    sc.frame_set(f)
+    mw = cam.matrix_world.copy()
+    pts = [mw @ Vector((x * d * 0.4, y * d * 0.7, -d)) for x in (-1, 0, 1) for y in (-1, 0, 1)]
+    obj0 = [[o.matrix_world @ Vector(c) for c in o.bound_box] for o in movers]
+    p0 = [world_to_camera_view(sc, cam, q) for q in pts] + [world_to_camera_view(sc, cam, q) for qs in obj0 for q in qs]
+    sc.frame_set(f + 1)
+    obj1 = [[o.matrix_world @ Vector(c) for c in o.bound_box] for o in movers]
+    p1 = [world_to_camera_view(sc, cam, q) for q in pts] + [world_to_camera_view(sc, cam, q) for qs in obj1 for q in qs]
+    best = 0.0
+    names = ['cam'] * len(pts) + [o.name for o in movers for _ in range(8)]
+    who = ''
+    for a, b, nm in zip(p0, p1, names):
+        if a.z > 0 and b.z > 0 and -0.2 < a.x < 1.2 and -0.2 < a.y < 1.2:
+            v = ((a.x - b.x) ** 2 + ((a.y - b.y) * 16 / 9) ** 2) ** 0.5
+            if v > best:
+                best, who = v, nm
+    if os.environ.get('SVR_MDBG'):
+        print('MDBG', f, who, '%.4f' % best, 'focus %.2f' % d, flush=True)
+    return best
 
 
 def claim(path):

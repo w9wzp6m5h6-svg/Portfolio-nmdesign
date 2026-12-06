@@ -8,3 +8,7 @@ scenes/*.blend
 scenes/*.blend1
 final/*_PREVIEW*.mp4
 __pycache__/
+footage/pexels_4k/*.mp4
+compositing/ny4k/
+compositing/site4k/
+renders4k/
