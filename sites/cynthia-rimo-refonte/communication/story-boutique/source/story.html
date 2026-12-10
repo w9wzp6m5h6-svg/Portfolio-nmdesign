@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Story boutique Cynthia Rimo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap">
+<style>
+:root{
+  --mur:#f6f5f1;--encre:#141312;--gris:#6a6761;--cerise:#d3182a;--rose:#f7dcd6;--nuit:#0e0c0b;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;--serif:"Bodoni Moda","Didot",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;margin:0 0 40px}
+.etroit{font-family:var(--sans);font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em;line-height:.86}
+.etroit span{display:block;white-space:nowrap;width:max-content}
+.voix{font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.18}
+.label{font-family:var(--sans);font-weight:600;font-size:25px;letter-spacing:.22em;text-transform:uppercase}
+.marque{position:absolute;left:80px;top:262px;font-family:var(--sans);font-weight:800;font-stretch:62%;font-size:58px;letter-spacing:.005em;text-transform:uppercase}
+.abs{position:absolute}
+
+/* téléphone */
+.tel{position:absolute;border-radius:70px;background:#0c0c0d;padding:15px;box-shadow:0 2px 0 1px #2a2a2c inset,0 50px 90px -20px rgba(20,19,18,.45),0 18px 30px -12px rgba(20,19,18,.35)}
+.tel .ecran{position:relative;border-radius:56px;overflow:hidden;aspect-ratio:390/844;background:var(--mur)}
+.tel .barre{height:5.6%;position:relative}
+.tel .barre::after{content:"";position:absolute;left:50%;top:26%;width:31%;height:62%;transform:translateX(-50%);background:#000;border-radius:40px}
+.tel .ecran img{display:block;width:100%;height:94.4%;object-fit:cover;object-position:top}
+
+/* timbre (repris du site) */
+.timbre-ombre{filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 14px 20px rgba(0,0,0,.28))}
+.timbre{--r:7px;display:grid;place-items:center;background:#fff;padding:calc(var(--r)*3.4);
+  -webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+  mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.timbre img{max-width:100%;max-height:100%;display:block}
+
+/* 1 — accroche */
+.f1{background:var(--cerise);color:#fff}
+.f1 .marque span,.f5 .marque span{color:var(--rose)}
+.f1 .couv{position:absolute;left:270px;top:385px;width:560px;transform:rotate(-5deg);box-shadow:0 40px 70px -20px rgba(60,0,8,.55),0 10px 24px -8px rgba(60,0,8,.4)}
+.f1 .titre{position:absolute;left:80px;top:1055px;color:#fff}
+.f1 .sous{position:absolute;left:80px;top:1420px;width:900px;font-size:54px;color:#fff}
+.f1 .nouveau{position:absolute;right:80px;top:268px;border:2px solid rgba(255,255,255,.75);border-radius:40px;padding:12px 26px 10px;color:#fff}
+
+/* 2 — le site */
+.f2{background:var(--mur);color:var(--encre)}
+.f2 .label{position:absolute;left:80px;top:268px;color:var(--gris)}
+.f2 .titre{position:absolute;left:80px;top:320px}
+.f2 .titre .r{color:var(--cerise)}
+.f2 .sous{position:absolute;left:80px;top:632px;width:900px;font-size:46px;color:var(--cerise)}
+.f2 .tel{left:280px;top:765px;width:520px}
+
+/* 3 — les œuvres */
+.f3{background:var(--encre);color:#fff}
+.f3 .label{position:absolute;left:80px;top:268px;color:rgba(255,255,255,.62)}
+.f3 .titre{position:absolute;left:80px;top:318px}
+.f3 .sous{position:absolute;left:80px;top:548px;width:920px;font-size:44px;color:var(--rose)}
+.f3 .grille{position:absolute;left:130px;top:655px;width:820px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;row-gap:34px}
+.f3 .carte .timbre{aspect-ratio:4/5}
+.f3 .carte h3{margin-top:20px;font-size:34px;line-height:.95}
+.f3 .carte p{margin-top:8px;font-size:27px;font-weight:500;color:rgba(255,255,255,.78)}
+.f3 .prix{position:absolute;left:80px;right:80px;text-align:center;top:1520px;color:rgba(255,255,255,.62)}
+
+/* 4 — l’expérience */
+.f4{background:var(--rose);color:var(--encre)}
+.f4 .label{position:absolute;left:80px;top:268px;color:#8a4a44}
+.f4 .titre{position:absolute;left:80px;top:318px}
+.f4 .titre .r{color:var(--cerise)}
+.f4 .liste{position:absolute;left:80px;top:665px;list-style:none;display:grid;gap:18px}
+.f4 .liste li{display:flex;align-items:center;gap:22px;font-size:27px;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
+.f4 .liste li::before{content:"";width:34px;height:3px;background:var(--cerise);flex:none}
+.f4 .tel.a{left:90px;top:860px;width:420px;transform:rotate(-6deg)}
+.f4 .tel.b{left:570px;top:900px;width:420px;transform:rotate(5deg)}
+
+/* 5 — appel */
+.f5{background:var(--cerise);color:#fff}
+.f5 .titre{position:absolute;left:80px;top:360px}
+.f5 .sous{position:absolute;left:80px;top:755px;width:920px;font-size:50px}
+.f5 .geste{position:absolute;left:0;right:0;top:965px;text-align:center}
+.f5 .geste .label{color:#fff}
+.f5 .geste svg{display:block;margin:14px auto 0}
+.f5 .url{position:absolute;left:0;right:0;top:1385px;text-align:center;color:rgba(255,255,255,.86);font-size:27px;letter-spacing:.14em}
+.f5 .credit{position:absolute;left:0;right:0;top:1490px;text-align:center;color:rgba(255,255,255,.66);font-size:21px;letter-spacing:.2em}
+.f5 .deco{position:absolute}
+.f5 .deco.g{left:22px;top:1040px;width:236px;transform:rotate(-11deg)}
+.f5 .deco.d{right:26px;top:985px;width:236px;transform:rotate(9deg)}
+.f5 .deco .timbre{aspect-ratio:4/5}
+</style>
+</head>
+<body>
+
+<!-- 1 · L’accroche -->
+<section class="f f1" id="f1">
+  <div class="marque">Cynthia <span>Rimo</span></div>
+  <div class="nouveau label">Nouveau</div>
+  <img class="couv" src="../../../assets/img/site/couverture.webp" alt="">
+  <h1 class="titre etroit fit" data-l="920"><span>La boutique</span><span>est en ligne</span></h1>
+  <p class="sous voix">16 œuvres originales,<br>toutes disponibles.</p>
+</section>
+
+<!-- 2 · Le site -->
+<section class="f f2" id="f2">
+  <div class="label">Nouveau site · Cynthia Rimo</div>
+  <h1 class="titre etroit fit" data-l="920"><span>Un univers</span><span class="r">pop et féminin</span></h1>
+  <p class="sous voix">comme une ode à la liberté.</p>
+  <div class="tel"><div class="ecran"><div class="barre"></div><img id="ecran-f2" src="captures/accueil.webp" alt=""></div></div>
+</section>
+
+<!-- 3 · Les œuvres -->
+<section class="f f3" id="f3">
+  <div class="label">Galerie &amp; boutique</div>
+  <h1 class="titre etroit fit" data-l="920"><span>16 œuvres</span></h1>
+  <p class="sous voix">originales · collections Affranchie et Forever Pop</p>
+  <div class="grille">
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/pin-up-760.webp" alt=""></div></div><h3 class="etroit">Pin Up</h3><p>650 €</p></div>
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/culottee-760.webp" alt=""></div></div><h3 class="etroit">Culottée</h3><p>650 €</p></div>
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/marilyn-760.webp" alt=""></div></div><h3 class="etroit">Marilyn</h3><p>650 €</p></div>
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/wonder-minnie-760.webp" alt=""></div></div><h3 class="etroit">Wonder Minnie</h3><p>180 €</p></div>
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/l-eau-a-la-bouche-760.webp" alt=""></div></div><h3 class="etroit">L’eau à la bouche</h3><p>950 €</p></div>
+    <div class="carte"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/blanche-neige-760.webp" alt=""></div></div><h3 class="etroit">Blanche Neige</h3><p>450 €</p></div>
+  </div>
+  <p class="prix label">De 180 € à 1 200 €</p>
+</section>
+
+<!-- 4 · L’expérience -->
+<section class="f f4" id="f4">
+  <div class="label">Sur chaque fiche</div>
+  <h1 class="titre etroit fit" data-l="700"><span>Voyez-la</span><span class="r">chez vous</span></h1>
+  <ul class="liste">
+    <li>Explorer l’œuvre en détail</li>
+    <li>La voir à l’échelle sur votre mur</li>
+    <li>Commander en ligne</li>
+  </ul>
+  <div class="tel a"><div class="ecran"><div class="barre"></div><img src="captures/fiche.webp" alt=""></div></div>
+  <div class="tel b"><div class="ecran"><div class="barre" style="background:#7d7c79"></div><img src="captures/chez-moi.webp" alt=""></div></div>
+</section>
+
+<!-- 5 · L’appel -->
+<section class="f f5" id="f5">
+  <div class="marque">Cynthia <span>Rimo</span></div>
+  <h1 class="titre etroit fit" data-l="920"><span>Découvrez</span><span>la boutique</span></h1>
+  <p class="sous voix">Les œuvres de Cynthia Rimo,<br>en vente en ligne.</p>
+  <div class="deco g"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/la-saveur-de-la-liberte-760.webp" alt=""></div></div></div>
+  <div class="deco d"><div class="timbre-ombre"><div class="timbre"><img src="../../../assets/img/oeuvres/cigarette-after-sex-760.webp" alt=""></div></div></div>
+  <div class="geste">
+    <div class="label">Touchez le lien</div>
+    <svg width="60" height="90" viewBox="0 0 60 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4 V82"/><path d="M12 64 L30 84 L48 64"/></svg>
+  </div>
+  <p class="url label">cynthirimo.myshopify.com</p>
+  <p class="credit label">Site &amp; boutique · NM Design</p>
+</section>
+
+<script>
+// Ajuste chaque titre .fit à la largeur voulue (la ligne la plus longue occupe data-l px)
+function ajuster(){
+  document.querySelectorAll('.fit').forEach(el=>{
+    el.style.fontSize='200px';
+    const max=Math.max(...[...el.children].map(s=>s.getBoundingClientRect().width));
+    el.style.fontSize=(200*(+el.dataset.l)/max).toFixed(1)+'px';
+  });
+}
+document.fonts.ready.then(()=>{ajuster();document.body.dataset.pret='1'});
+</script>
+</body>
+</html>
