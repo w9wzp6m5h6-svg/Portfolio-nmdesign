@@ -50,6 +50,5 @@ Rien n'est inventé. Si une œuvre est vendue, l'écran 3 n'est plus exact : rem
 ## Modifier et régénérer
 
 - Les textes, couleurs et œuvres sont dans `source/story.html`, aux couleurs et polices du site.
-- La signature « Site & boutique · NM Design » est en bas de l'écran 5 ; à retirer si Cynthia publie la story elle-même.
 - Pour régénérer les images : `cd source && node rendu.cjs ../rendu`. Il faut Playwright et un accès à Google Fonts.
 - La vidéo de l'écran 2 a été enregistrée image par image sur la copie locale du site, identique au thème en ligne, puis montée dans le téléphone avec ffmpeg.
