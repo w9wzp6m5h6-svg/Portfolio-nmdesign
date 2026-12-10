@@ -1,0 +1,31 @@
+/* Thème Shopify : pages rendues par Shopify (mentions légales, recherche, 404, pages, blog, mot de passe),
+   dans l’habillage du site. Les jetons de couleur, de taille et de mouvement viennent de site.css. */
+.page-shopify{min-height:72vh;padding-top:calc(var(--tete) + clamp(56px,8vw,120px));padding-bottom:var(--sec)}
+.page-shopify>.label,.page-shopify .shopify-policy__container::before{margin-bottom:20px}
+.page-shopify h1,.page-shopify .shopify-policy__title h1{margin-bottom:clamp(24px,3vw,40px);font:800 var(--t-h1)/.88 var(--etroit);font-stretch:62%;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+.page-shopify .lead{margin-bottom:30px}
+.page-shopify__texte,.page-shopify .rte,.page-shopify .shopify-policy__body{max-width:44em;color:var(--texte-2)}
+.page-shopify__texte>*+*,.page-shopify .rte>*+*{margin-top:1em}
+.page-shopify h2,.page-shopify h3{margin-top:1.6em;color:var(--texte);font:800 var(--t-h3)/.95 var(--etroit);font-stretch:62%;text-transform:uppercase}
+.page-shopify a:not(.btn):not(.lien){text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--trait-2)}
+.page-shopify ul:not([class]),.page-shopify ol{padding-left:1.2em;list-style:revert}
+.page-shopify table{width:100%;border-collapse:collapse}.page-shopify td,.page-shopify th{padding:10px 0;border-bottom:1px solid var(--trait);text-align:left}
+.page-shopify__actions{margin-top:10px}
+.page-shopify__image{width:100%;max-width:1100px;margin:0 0 40px}
+.page-shopify__recherche{display:grid;gap:12px;max-width:760px;margin-bottom:clamp(40px,5vw,72px)}
+.page-shopify__champ{display:flex;flex-wrap:wrap;gap:10px}
+.page-shopify__champ input{flex:1 1 240px;min-height:56px;padding:14px 18px;border:1.5px solid var(--trait-2);border-radius:14px;background:#fff;font-size:17px;color:var(--encre)}
+.page-shopify__champ input:focus{outline:0;border-color:var(--encre);box-shadow:0 0 0 3px rgba(20,19,18,.08)}
+.page-shopify__compte{margin-bottom:28px}
+.page-shopify__resultats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:40px var(--gout)}
+.page-shopify__resultats a{display:grid;gap:10px}
+.page-shopify__resultats img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;padding:12px}
+.page-shopify__articles{display:grid;border-top:1px solid var(--trait-2)}
+.page-shopify__articles a{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid var(--trait-2)}
+.page-shopify__pages{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:48px;font-weight:600}
+.page-shopify__pages a,.page-shopify__pages span{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
+/* Page « mot de passe » (boutique en préparation) */
+.mdp{display:grid;align-content:center;gap:24px;min-height:100svh;padding-block:64px}
+.mdp .geant{font-size:clamp(72px,16vw,260px)}
+.mdp__form{display:grid;gap:12px;max-width:560px}
+.mdp__erreur{color:var(--cerise-2);font-weight:600}
