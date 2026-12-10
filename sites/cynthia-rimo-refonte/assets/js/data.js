@@ -652,18 +652,6 @@ window.CR = {
        "vignette": "assets/img/vernissage/08-960.webp"
       },
       {
-       "alt": "Deux femmes enlacées, souriant à l’objectif",
-       "src": "assets/img/vernissage/09.webp",
-       "w": 1178,
-       "h": 769,
-       "caption": "Un câlin, deux sourires. Parfois une seule photo suffit à résumer toute une soirée.",
-       "zoom": "Agrandir la photographie 9",
-       "mise": "--c:9/13;--r:1;--mt:12vh;--mc:3/7;--mmt:0;--ar:1178/769",
-       "sha1": "c975213d37af",
-       "bytes": 58514,
-       "vignette": "assets/img/vernissage/09-960.webp"
-      },
-      {
        "alt": "Un homme et une femme souriants, un gobelet à la main",
        "src": "assets/img/vernissage/10.webp",
        "w": 1179,

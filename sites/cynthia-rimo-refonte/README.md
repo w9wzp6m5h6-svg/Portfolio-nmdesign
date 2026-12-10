@@ -13,7 +13,7 @@ Site statique sans dépendance : HTML, CSS et JavaScript, sans framework ni éta
 | `#oeuvre-<slug>` | Fiche œuvre | Image haute définition, exploration au zoom, informations, disponibilité, acquisition, renseignements, création personnalisée, « Voir chez moi », sélection, œuvres voisines |
 | `#collectif` | Collectif Culotté | Entrée en 3D (« la traversée »), Cynthia Rimo présidente et figure centrale, six rubriques (vision, identité, projets, événements, actions, artistes), « Rejoindre le collectif » |
 | `#candidature` | Déposer ma candidature | Formulaire de candidature au collectif. Sur la boutique Shopify : page `/pages/candidature`, envoyée à l’adresse e-mail de la boutique |
-| `#lempreinte` | L’Empreinte | Carnet de vernissage : couverture, manifeste, reportage (3 chapitres, 12 photos en compositions éditoriales), artistes exposés, expositions, visite et horaires |
+| `#lempreinte` | L’Empreinte | Carnet de vernissage : couverture, manifeste, reportage (3 chapitres, 11 photos en compositions éditoriales), artistes exposés, expositions, visite et horaires |
 | `#contact` | Contact | 7 sujets, message prêt à envoyer par WhatsApp ou par e-mail, coordonnées |
 
 Les anciennes ancres du site restent valables : `#o01`…`#o16`, `#manifeste`, `#visiter`, `#portfolio`, `#evenements`…
