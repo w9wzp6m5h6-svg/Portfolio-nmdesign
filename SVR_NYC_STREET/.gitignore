@@ -17,3 +17,7 @@ compositing/site4k_new/
 final/*_MASTER_HEVC.mp4
 renders4k_V21_SH1/
 final/*MASTER_HEVC*.mp4
+# V4: footage (re-downloadable, ids in docs/V4_PREMIUM.md), Mixkit SFX (mix_v4.py re-downloads), frames, mix
+footage/pexels_v4/
+audio/sfx_v4/
+compositing/v4/

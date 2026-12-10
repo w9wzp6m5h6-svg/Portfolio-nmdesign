@@ -1,0 +1,37 @@
+#,track,source,source_in_s,record_in_s,record_out_s,note
+1,V1,33579491,1.2,0.0,1.497,New York (band 1)
+2,V2,34737123,1.0,0.406,1.497,New York (band 2)
+3,V3,12459866,20.0,0.951,1.497,New York (band 3)
+4,V,5825782,3.0,1.497,2.043,New York
+5,V,35909404,0.8,2.043,2.588,New York
+6,V,13801266,3.0,2.588,3.134,New York
+7,V,7065829,3.0,3.134,3.68,New York
+8,V,36233953,2.0,3.68,4.225,New York
+9,V,28994406,2.5,4.225,4.771,New York
+10,V,5834627,3.0,4.771,5.317,New York
+11,V,40154596,6.0,5.317,5.862,New York
+12,V,34155868,12.0,5.862,6.408,New York
+13,V,37692145,6.3,6.408,6.954,New York (photo freeze)
+14,V,5827627,4.0,6.954,7.72,New York (whip tilt)
+15,V,41378756,2.6,7.72,9.136,"subway_pass, street look, one source frame per film frame (speed 1.000)"
+16,V,12312930,16.25,9.136,10.228,"subway_elev, street look, one source frame per film frame (speed 1.000)"
+17,V,41378870,4.5,10.228,11.319,"subway_platform, street look, one source frame per film frame (speed 1.000)"
+18,V,5275219,4.45,11.319,11.865,"court_sky, court look, one source frame per film frame (speed 0.833)"
+19,V,5275695,0.4,11.865,12.41,"court_bounce, court look, one source frame per film frame (speed 0.833)"
+20,V,20521157,4.66,12.41,14.593,"court_shot, court look, one source frame per film frame (speed 1.000)"
+21,V,10397706,0.55,14.593,15.685,"court_rim, court look, one source frame per film frame (speed 0.833)"
+22,V,5275089,9.0,15.685,16.776,"court_flare, court look, one source frame per film frame (speed 0.833)"
+23,V,5008996,1.3,16.776,17.867,"studio_brush, studio look, one source frame per film frame (speed 0.833)"
+24,V,10533418,0.3,17.867,18.959,"studio_stroke, studio look, one source frame per film frame (speed 0.833)"
+25,V,8347853,0.2,18.959,20.05,"studio_knife, studio look, one source frame per film frame (speed 0.833)"
+26,V,8347919,32.0,20.05,21.233,"studio_teal, studio look, one source frame per film frame (speed 0.833)"
+27,V,39807324,0.833,21.233,25.507,"gallery plate: Pexels 39807324 with the five works composited (compositing/v4/gal/g020-g147.jpg, gallery_v4.py)"
+28,V,WORKS,0.0,25.507,27.689,three works on a lit wall (compose_v4.set_works)
+29,V,SNEAKERS,0.0,27.689,29.872,Sasuke AF1 then cartoon AF1 packshots (compose_v4.set_sneakers)
+30,V,8745115,7.4,29.872,32.055,"training, bw look, one source frame per film frame (speed 0.833)"
+31,V,BOARDS,0.0,32.055,34.237,the five Paint-Boards (compose_v4.set_boards)
+32,V,34155868,24.0,34.237,35.329,"city_aerial, street look, one source frame per film frame (speed 0.800)"
+33,V,POUCH,0.0,35.329,36.42,Scarface pouch packshot (compose_v4.set_pouch)
+34,V,SITE,0.0,36.42,40.785,"site capture (svr-art), push-in"
+35,V,SIGN,0.0,40.785,44.0,signature
+36,A,MIX_V4,0.0,0.0,44.0,"original NY soundtrack (Jules Tinet, unchanged) + sound of the images (compositing/v4/mix_v4.wav, code/mix_v4.py)"

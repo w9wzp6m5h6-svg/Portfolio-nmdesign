@@ -1,0 +1,146 @@
+TITLE: SVR ART - A STREET OF ART V4
+FCM: NON-DROP FRAME
+
+001  33579491 V    C        00:00:01:06 00:00:02:21 00:00:00:00 00:00:01:15
+* FROM CLIP NAME: 33579491.mp4
+* COMMENT: New York (band 1) [track V1]
+
+002  34737123 V    C        00:00:01:00 00:00:02:03 00:00:00:12 00:00:01:15
+* FROM CLIP NAME: 34737123.mp4
+* COMMENT: New York (band 2) [track V2]
+
+003  12459866 V    C        00:00:20:00 00:00:20:16 00:00:00:29 00:00:01:15
+* FROM CLIP NAME: 12459866.mp4
+* COMMENT: New York (band 3) [track V3]
+
+004  5825782  V    C        00:00:03:00 00:00:03:16 00:00:01:15 00:00:02:01
+* FROM CLIP NAME: 5825782.mp4
+* COMMENT: New York
+
+005  35909404 V    C        00:00:00:24 00:00:01:10 00:00:02:01 00:00:02:18
+* FROM CLIP NAME: 35909404.mp4
+* COMMENT: New York
+
+006  13801266 V    C        00:00:03:00 00:00:03:16 00:00:02:18 00:00:03:04
+* FROM CLIP NAME: 13801266.mp4
+* COMMENT: New York
+
+007  7065829  V    C        00:00:03:00 00:00:03:16 00:00:03:04 00:00:03:20
+* FROM CLIP NAME: 7065829.mp4
+* COMMENT: New York
+
+008  36233953 V    C        00:00:02:00 00:00:02:16 00:00:03:20 00:00:04:07
+* FROM CLIP NAME: 36233953.mp4
+* COMMENT: New York
+
+009  28994406 V    C        00:00:02:15 00:00:03:01 00:00:04:07 00:00:04:23
+* FROM CLIP NAME: 28994406.mp4
+* COMMENT: New York
+
+010  5834627  V    C        00:00:03:00 00:00:03:16 00:00:04:23 00:00:05:10
+* FROM CLIP NAME: 5834627.mp4
+* COMMENT: New York
+
+011  40154596 V    C        00:00:06:00 00:00:06:16 00:00:05:10 00:00:05:26
+* FROM CLIP NAME: 40154596.mp4
+* COMMENT: New York
+
+012  34155868 V    C        00:00:12:00 00:00:12:16 00:00:05:26 00:00:06:12
+* FROM CLIP NAME: 34155868.mp4
+* COMMENT: New York
+
+013  37692145 V    C        00:00:06:09 00:00:06:25 00:00:06:12 00:00:06:29
+* FROM CLIP NAME: 37692145.mp4
+* COMMENT: New York (photo freeze)
+
+014  5827627  V    C        00:00:04:00 00:00:04:23 00:00:06:29 00:00:07:22
+* FROM CLIP NAME: 5827627.mp4
+* COMMENT: New York (whip tilt)
+
+015  41378756 V    C        00:00:02:18 00:00:04:00 00:00:07:22 00:00:09:04
+* FROM CLIP NAME: 41378756.mp4
+* COMMENT: subway_pass, street look, one source frame per film frame (speed 1.000)
+
+016  12312930 V    C        00:00:16:08 00:00:17:10 00:00:09:04 00:00:10:07
+* FROM CLIP NAME: 12312930.mp4
+* COMMENT: subway_elev, street look, one source frame per film frame (speed 1.000)
+
+017  41378870 V    C        00:00:04:15 00:00:05:18 00:00:10:07 00:00:11:10
+* FROM CLIP NAME: 41378870.mp4
+* COMMENT: subway_platform, street look, one source frame per film frame (speed 1.000)
+
+018  5275219  V    C        00:00:04:14 00:00:05:00 00:00:11:10 00:00:11:26
+* FROM CLIP NAME: 5275219.mp4
+* COMMENT: court_sky, court look, one source frame per film frame (speed 0.833)
+
+019  5275695  V    C        00:00:00:12 00:00:00:28 00:00:11:26 00:00:12:12
+* FROM CLIP NAME: 5275695.mp4
+* COMMENT: court_bounce, court look, one source frame per film frame (speed 0.833)
+
+020  20521157 V    C        00:00:04:20 00:00:06:25 00:00:12:12 00:00:14:18
+* FROM CLIP NAME: 20521157.mp4
+* COMMENT: court_shot, court look, one source frame per film frame (speed 1.000)
+
+021  10397706 V    C        00:00:00:16 00:00:01:19 00:00:14:18 00:00:15:21
+* FROM CLIP NAME: 10397706.mp4
+* COMMENT: court_rim, court look, one source frame per film frame (speed 0.833)
+
+022  5275089  V    C        00:00:09:00 00:00:10:03 00:00:15:21 00:00:16:23
+* FROM CLIP NAME: 5275089.mp4
+* COMMENT: court_flare, court look, one source frame per film frame (speed 0.833)
+
+023  5008996  V    C        00:00:01:09 00:00:02:12 00:00:16:23 00:00:17:26
+* FROM CLIP NAME: 5008996.mp4
+* COMMENT: studio_brush, studio look, one source frame per film frame (speed 0.833)
+
+024  10533418 V    C        00:00:00:09 00:00:01:12 00:00:17:26 00:00:18:29
+* FROM CLIP NAME: 10533418.mp4
+* COMMENT: studio_stroke, studio look, one source frame per film frame (speed 0.833)
+
+025  8347853  V    C        00:00:00:06 00:00:01:09 00:00:18:29 00:00:20:01
+* FROM CLIP NAME: 8347853.mp4
+* COMMENT: studio_knife, studio look, one source frame per film frame (speed 0.833)
+
+026  8347919  V    C        00:00:32:00 00:00:33:06 00:00:20:01 00:00:21:07
+* FROM CLIP NAME: 8347919.mp4
+* COMMENT: studio_teal, studio look, one source frame per film frame (speed 0.833)
+
+027  39807324 V    C        00:00:00:25 00:00:05:03 00:00:21:07 00:00:25:15
+* FROM CLIP NAME: 39807324.mp4
+* COMMENT: gallery plate: Pexels 39807324 with the five works composited (compositing/v4/gal/g020-g147.jpg, gallery_v4.py)
+
+028  WORKS    V    C        00:00:00:00 00:00:02:05 00:00:25:15 00:00:27:21
+* FROM CLIP NAME: WORKS
+* COMMENT: three works on a lit wall (compose_v4.set_works)
+
+029  SNEAKERS V    C        00:00:00:00 00:00:02:05 00:00:27:21 00:00:29:26
+* FROM CLIP NAME: SNEAKERS
+* COMMENT: Sasuke AF1 then cartoon AF1 packshots (compose_v4.set_sneakers)
+
+030  8745115  V    C        00:00:07:12 00:00:09:17 00:00:29:26 00:00:32:02
+* FROM CLIP NAME: 8745115.mp4
+* COMMENT: training, bw look, one source frame per film frame (speed 0.833)
+
+031  BOARDS   V    C        00:00:00:00 00:00:02:05 00:00:32:02 00:00:34:07
+* FROM CLIP NAME: BOARDS
+* COMMENT: the five Paint-Boards (compose_v4.set_boards)
+
+032  34155868 V    C        00:00:24:00 00:00:25:03 00:00:34:07 00:00:35:10
+* FROM CLIP NAME: 34155868.mp4
+* COMMENT: city_aerial, street look, one source frame per film frame (speed 0.800)
+
+033  POUCH    V    C        00:00:00:00 00:00:01:03 00:00:35:10 00:00:36:13
+* FROM CLIP NAME: POUCH
+* COMMENT: Scarface pouch packshot (compose_v4.set_pouch)
+
+034  SITE     V    C        00:00:00:00 00:00:04:11 00:00:36:13 00:00:40:24
+* FROM CLIP NAME: SITE
+* COMMENT: site capture (svr-art), push-in
+
+035  SIGN     V    C        00:00:00:00 00:00:03:06 00:00:40:24 00:00:44:00
+* FROM CLIP NAME: SIGN
+* COMMENT: signature
+
+036  MIX_V4   A    C        00:00:00:00 00:00:44:00 00:00:00:00 00:00:44:00
+* FROM CLIP NAME: MIX_V4
+* COMMENT: original NY soundtrack (Jules Tinet, unchanged) + sound of the images (compositing/v4/mix_v4.wav, code/mix_v4.py)
