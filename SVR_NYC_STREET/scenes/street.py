@@ -20,7 +20,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Euler, Quaternion, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'code'))
@@ -263,6 +263,9 @@ def build_materials():
     mat_noise('store_wall', (0.018, 0.017, 0.016), (0.03, 0.028, 0.026), scale=2, rough=(0.75, 0.75), bump=0.1)
     mat_noise('store_floor', (0.010, 0.010, 0.011), (0.022, 0.021, 0.022), scale=1.2, rough=(0.08, 0.22), bump=0.02)
     mat_plain('lacquer', (0.012, 0.012, 0.012), rough=0.08, coat=1.0)
+    mat_plain('plinth_satin', (0.012, 0.012, 0.012), rough=0.42)
+    mat_noise('display_stone', (0.011, 0.011, 0.011), (0.022, 0.021, 0.020), scale=9, rough=(0.78, 0.88), bump=0.06)
+    mat_plain('frame_oak', (0.42, 0.31, 0.19), rough=0.55, spec=0.35)
     mat_plain('led_warm', (1, 1, 1), emit=(1.0, 0.86, 0.7), estr=10.0)
     mat_plain('led_red', (1, 1, 1), emit=(1.0, 0.23, 0.11), estr=9.0)
     mat_plain('led_panel', (0.9, 0.9, 0.9), rough=0.6, emit=(1.0, 0.93, 0.85), estr=0.13)
@@ -438,6 +441,7 @@ LEFT = [('bs', -60, -52, 'brick_red'), ('bs', -52, -44, 'brownstone'), ('bs', -4
 RIGHT_MATS = ['brick_red', 'brownstone', 'brick_dark', 'brick_red', 'brownstone', 'brick_red', 'brick_dark', 'brownstone']
 
 STORE = dict(y0=5.6, y1=16.4, z0=0.0, z1=4.2, depth=11.0)          # interior of the sneaker store
+DOOR = (10.35, 11.65, 2.7)       # open doorway in the middle bay of the storefront (y0, y1, height)
 GALLERY = dict(y0=38.4, y1=53.6, z0=0.0, z1=5.2, depth=17.0)       # interior of the gallery
 
 
@@ -592,12 +596,18 @@ def store_building(mb, y0, y1, mat):
     # ground floor storefront frame
     mb.box(fx, fx - 0.5, y0, S['y0'], 0, 4.9, 'brick_black')
     mb.box(fx, fx - 0.5, S['y1'], y1, 0, 4.9, 'brick_black')
-    mb.box(fx + 0.02, fx - 0.5, S['y0'], S['y1'], 0, 0.35, 'brick_black')         # stall riser
+    d0, d1, dz = DOOR
+    for ya, yb in ((S['y0'], d0), (d1, S['y1'])):
+        mb.box(fx + 0.02, fx - 0.5, ya, yb, 0, 0.35, 'brick_black')               # stall riser
+        mb.box(fx + 0.03, fx - 0.12, ya, yb, 0.35, 0.42, 'paint_black')
+    for ya, yb in ((d0 - 0.08, d0), (d1, d1 + 0.08)):                                 # door jambs + header
+        mb.box(fx + 0.03, fx - 0.12, ya, yb, 0, dz + 0.08, 'paint_black')
+    mb.box(fx + 0.03, fx - 0.12, d0 - 0.08, d1 + 0.08, dz, dz + 0.08, 'paint_black')
+    mb.box(fx + 0.06, fx - 0.5, d0, d1, -0.01, 0.012, 'steel')                       # threshold plate
     mb.box(fx + 0.04, fx - 0.5, S['y0'], S['y1'], 3.75, 4.9, 'paint_black')        # sign band
     for yy in np.linspace(S['y0'], S['y1'] - 0.12, 4):                              # mullions
         mb.box(fx + 0.03, fx - 0.12, yy, yy + 0.12, 0.35, 3.75, 'paint_black')
     mb.box(fx + 0.03, fx - 0.12, S['y0'], S['y1'], 3.62, 3.75, 'paint_black')
-    mb.box(fx + 0.03, fx - 0.12, S['y0'], S['y1'], 0.35, 0.42, 'paint_black')
     # upper floors: brick with 4 windows each, fire escape
     z = 4.9
     zs = []
@@ -801,13 +811,49 @@ def build_city():
 
 
 # ------------------------------------------------------------------------------- sneaker store ---
+def oriented_box(name, center, ax, ay, az, size, mat):
+    """Box with its own axes (unit vectors ax, ay, az) and half-sizes size = (sx, sy, sz)."""
+    c, ax, ay, az = Vector(center), Vector(ax), Vector(ay), Vector(az)
+    vs = [c + ax * (i * size[0]) + ay * (j * size[1]) + az * (k * size[2]) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]
+    fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in vs], [], fs)
+    me.materials.append(MATS[mat])
+    me.validate()
+    ob = link(bpy.data.objects.new(name, me))
+    bevel(ob, 0.002)
+    return ob
+
+
+# The hero sneaker of the FPV shot: the Sasuke AF1 (one photograph, lateral side) lies on a 42° lectern
+# that faces the doorway. Its photo axis (the lectern normal) is 48° above the horizontal: from the low
+# approach to the overflight the camera stays within ~5-42° of the photo's own viewpoint, so the relief
+# is never seen from a side the photo does not show. A steel lip holds the sole.
+LECTERN = dict(slope=42.0, front=0.30, back=0.05, half_w=0.24)
+PLINTH_DX = 3.4                  # the plinth, 3.4 m inside the facade, in line with the doorway
+
+
+def lectern_frame(cx, cy, top=0.95):
+    a = math.radians(LECTERN['slope'])
+    u = Vector((-math.cos(a), 0, math.sin(a)))          # up the slope
+    n = Vector((math.sin(a), 0, math.cos(a)))           # out of the slope
+    o = Vector((cx + LECTERN['front'], cy, top))        # front (bottom) edge, centre
+    return o, u, n
+
+
 def build_store():
     S = STORE
     fx = -WALK
-    # shop window
-    me = bpy.data.meshes.new('store_window')
+    d0, d1, dz = DOOR
+    # shop window: three panes around the open doorway
     gx = fx - 0.05
-    me.from_pydata([(gx, S['y0'], 0.42), (gx, S['y1'], 0.42), (gx, S['y1'], 3.62), (gx, S['y0'], 3.62)], [], [(0, 1, 2, 3)])
+    vs, fs = [], []
+    for ya, yb, za, zb in ((S['y0'], d0 - 0.08, 0.42, 3.62), (d1 + 0.08, S['y1'], 0.42, 3.62), (d0 - 0.08, d1 + 0.08, dz + 0.08, 3.62)):
+        k = len(vs)
+        vs += [(gx, ya, za), (gx, yb, za), (gx, yb, zb), (gx, ya, zb)]
+        fs.append((k, k + 1, k + 2, k + 3))
+    me = bpy.data.meshes.new('store_window')
+    me.from_pydata(vs, [], fs)
     me.materials.append(MATS['shop_glass'])
     link(bpy.data.objects.new('store_window', me))
     # sign: SVR letters (the artist's own logo file) + CUSTOM in Archivo
@@ -817,10 +863,10 @@ def build_store():
     text('CUSTOM SNEAKERS', 'Archivo-Condensed62-W850.ttf', 0.34, (fx + 0.06, (S['y0'] + S['y1']) / 2 + 1.25, 4.32),
          (math.radians(90), 0, math.radians(90)), 'sign_white', spacing=1.15)
     mb = MB('store_fit')
-    cx = fx - 4.6
+    cx = fx - PLINTH_DX
     cy = (S['y0'] + S['y1']) / 2
-    # central plinth (gold AF1 floats above it)
-    mb.box(cx - 0.5, cx + 0.5, cy - 0.5, cy + 0.5, 0, 0.95, 'lacquer')
+    # central plinth with its LED edge; the lectern sits on it
+    mb.box(cx - 0.5, cx + 0.5, cy - 0.5, cy + 0.5, 0, 0.95, 'plinth_satin')
     for (a, b, c, d) in ((cx - 0.5, cx + 0.5, cy - 0.51, cy - 0.5), (cx - 0.5, cx + 0.5, cy + 0.5, cy + 0.51),
                          (cx - 0.51, cx - 0.5, cy - 0.5, cy + 0.5), (cx + 0.5, cx + 0.51, cy - 0.5, cy + 0.5)):
         mb.box(a, b, c, d, 0.935, 0.95, 'led_warm')
@@ -835,31 +881,59 @@ def build_store():
         mb.box(xx - 0.03, xx + 0.03, S['y0'] + 0.8, S['y1'] - 0.8, S['z1'] - 0.02, S['z1'], 'led_warm')
     bx = fx - S['depth']
     mb.box(bx + 0.02, bx + 0.05, S['y0'] + 1.0, S['y1'] - 1.0, 2.35, 2.38, 'led_red')
+    # three works of the artist on the back wall, under the red line (framed, 3.5 cm deep)
+    zc = 1.56
+    for k, (name, px, dy, h, fmat) in enumerate((('painting_mic_sheet_music', (444, 560), -1.75, 1.25, 'frame_oak'),
+                                                ('painting_eyes_grid', (230, 469), 0.0, 1.36, 'frame_black'),
+                                                ('painting_red_cap', (450, 449), 1.75, 1.06, 'frame_black'))):
+        w = h * px[0] / px[1]
+        mb.box(bx, bx + 0.035, cy + dy - w / 2, cy + dy + w / 2, zc - h / 2, zc + h / 2, fmat)
+        image_plane(name, os.path.join(A, name + '.png'), w, h, (bx + 0.036, cy + dy, zc),
+                    (math.radians(90), 0, math.radians(90)), rough=0.74, spec=0.2)
+        spot('store_paint_%d' % k, (bx + 2.1, cy + dy, S['z1'] - 0.12), (bx, cy + dy, zc - 0.05), 230, 26, 0.55, (1.0, 0.9, 0.8), radius=0.04)
     bevel(mb.build(), 0.003)
     # haze inside the store (light beams)
     vol = MB('store_haze')
     vol.box(fx - 0.2, fx - S['depth'] + 0.1, S['y0'] + 0.1, S['y1'] - 0.1, 0.02, S['z1'] - 0.05, 'haze_store')
     vol.build()
     text('SVR', 'Archivo-Condensed62-W850.ttf', 0.62, (bx + 0.06, cy, 3.0), (math.radians(90), 0, math.radians(90)), 'sign_white', spacing=1.1)
+    # the lectern: a wedge of dark stone, a brushed steel lip
+    o, u, n = lectern_frame(cx, cy)
+    hw = LECTERN['half_w']
+    depth = LECTERN['front'] - LECTERN['back']
+    top = 0.95 + depth * math.tan(math.radians(LECTERN['slope']))
+    xf, xb = cx + LECTERN['front'], cx + LECTERN['back']
+    wv = [(xf, cy - hw, 0.95), (xb, cy - hw, 0.95), (xb, cy - hw, top), (xf, cy + hw, 0.95), (xb, cy + hw, 0.95), (xb, cy + hw, top)]
+    me = bpy.data.meshes.new('store_lectern')
+    me.from_pydata(wv, [], [(0, 2, 1), (3, 4, 5), (0, 3, 5, 2), (1, 2, 5, 4), (0, 1, 4, 3)])
+    me.materials.append(MATS['display_stone'])
+    me.validate()
+    bevel(link(bpy.data.objects.new('store_lectern', me)), 0.004)
+    lip = 0.014
+    oriented_box('store_lip', o + u * (lip / 2) + n * 0.014, (0, 1, 0), u, n, (hw, lip / 2, 0.014), 'steel')
     # the objects (photo reliefs)
-    gold = relief('sneaker_af1_gold', mat_image('m_af1_gold', os.path.join(A, 'sneaker_af1_gold_edge.png'), rough=0.42, coat=0.22))
-    gold.location = (cx, cy, 1.45)
-    gold.rotation_euler = (math.radians(90), 0, math.radians(90))
+    sas = relief('sneaker_af1_sasuke', mat_image('m_af1_sasuke', os.path.join(A, 'sneaker_af1_sasuke_edge.png'), rough=0.45, coat=0.15))
+    h = 0.32 * 438 / 876
+    sas.location = o + u * (lip + 0.004 + h / 2) + n * 0.028
+    sas.rotation_euler = Matrix((Vector((0, 1, 0)), u, n)).transposed().to_euler()
     cart = relief('sneaker_af1_cartoon', mat_image('m_af1_cartoon', os.path.join(A, 'sneaker_af1_cartoon_edge.png'), rough=0.45, coat=0.18))
     cart.location = (fx - 4.6, wy + 0.68, 1.05 + 0.135)
     cart.rotation_euler = (math.radians(90), 0, math.radians(180))
     pouch = relief('pouch_scarface', mat_image('m_pouch', os.path.join(A, 'pouch_scarface_edge.png'), rough=0.5))
     pouch.location = (fx - 4.6, wy + 0.66, 1.75 + 0.087)
     pouch.rotation_euler = (math.radians(90), 0, math.radians(180))
-    # lights
-    spot('spot_gold', (cx + 0.15, cy, S['z1'] - 0.1), (cx, cy, 1.4), 900, 16, 0.45, (1.0, 0.9, 0.78), radius=0.05)
-    spot('spot_gold_rim', (cx - 1.6, cy - 1.2, 3.4), (cx, cy, 1.45), 380, 20, 0.6, (1.0, 0.86, 0.7), radius=0.08)
-    sb = (cx + 0.75, cy + 0.45, 2.15)
-    area('gold_softbox', sb, (Vector((cx, cy, 1.45)) - Vector(sb)).to_track_quat('-Z', 'Y').to_euler(), 55, 0.7, (1.0, 0.95, 0.88))
+    # lights: a key from above the doorway side (the photo was lit from the front-top), a rim, a softbox
+    tgt = sas.location.copy()
+    spot('store_key', (cx + 1.5, cy + 0.6, S['z1'] - 0.1), tgt, 520, 18, 0.5, (1.0, 0.93, 0.84), radius=0.06)
+    spot('store_rim', (cx - 1.5, cy - 1.1, 3.3), tgt, 240, 22, 0.6, (1.0, 0.86, 0.7), radius=0.08)
+    sb = tgt + n * 0.9 + Vector((0, 0.5, 0.25))
+    area('store_softbox', sb, (tgt - sb).to_track_quat('-Z', 'Y').to_euler(), 30, 0.8, (1.0, 0.95, 0.88))
     spot('spot_niche', (fx - 4.6, wy + 2.2, 3.9), (fx - 4.6, wy + 0.7, 1.3), 320, 34, 0.55, (1.0, 0.9, 0.8), radius=0.1)
     spot('spot_pouch', (fx - 4.6, wy + 1.8, 3.4), (fx - 4.6, wy + 0.66, 1.84), 260, 20, 0.5, (1.0, 0.9, 0.8), radius=0.06)
     area('store_fill', (fx - 4.6, cy, S['z1'] - 0.15), (0, 0, 0), 140, 6.0, (1.0, 0.85, 0.7))
-    return gold
+    for nm in ('store_key', 'store_rim', 'store_softbox'):       # close to the lens: no glow in the haze
+        bpy.data.objects[nm].data.volume_factor = 0.08
+    return sas
 
 
 # ------------------------------------------------------------------------------------- gallery ---
@@ -951,7 +1025,7 @@ def build_gallery():
 
 
 # -------------------------------------------------------------------------------------- lights ---
-SHADOW_LIGHTS = ('spot_gold', 'spot_niche', 'spot_hero', 'spot_p0', 'spot_p1', 'spot_p2', 'spot_p3', 'spot_rack')
+SHADOW_LIGHTS = ('store_key', 'store_paint_0', 'store_paint_1', 'store_paint_2', 'spot_niche', 'spot_hero', 'spot_p0', 'spot_p1', 'spot_p2', 'spot_p3', 'spot_rack')
 PAINT_SPOT_W = 560
 SHOT_EXPOSURE = {'SH2': float(os.environ.get('SVR_EXP2', -0.8))}   # gallery: paintings at their scanned tones
 
@@ -1159,7 +1233,172 @@ def camera_keys():
     return dict(SH1=sh1, SH2=sh2)
 
 
-def make_camera(name, keys, t0, t1):
+# ------------------------------------------------------------------------------ FPV signature ---
+# One continuous drone path from the sidewalk to the lectern (SH1, from B(4) to the whip):
+#  A  approach: down the sidewalk, a banked turn and through the open doorway on the downbeat B(5)
+#  B  slow-down towards the lectern (the photo's own viewpoint is reached ~14.3 s)
+#  C  overflight in slow motion: the camera itself slows to 0.33 m/s; every frame is rendered
+#  D  climb and reveal: the back wall, its three works, the red line, the store
+#  then the whip pan of V2 (same angular profile) on the downbeat B(7).
+# Position: C1 Hermite spline through control points; time -> distance: C1 Hermite on speed keys
+# (no stop-and-go at the keys); roll: from the lateral acceleration, as a drone banks.
+FPV_T0 = B(4)
+
+
+def _herm(p0, p1, m0, m1, u):
+    return ((2 * u ** 3 - 3 * u ** 2 + 1) * p0 + (u ** 3 - 2 * u ** 2 + u) * m0
+            + (-2 * u ** 3 + 3 * u ** 2) * p1 + (u ** 3 - u ** 2) * m1)
+
+
+class FPV:
+    N = 160
+
+    def __init__(self, old):
+        S = STORE
+        cx, cy = -WALK - PLINTH_DX, (S['y0'] + S['y1']) / 2
+        o, u, n = lectern_frame(cx, cy)
+        shoe = np.array(o + u * 0.096 + n * 0.0)
+        self.old = old
+        t0 = FPV_T0
+        p0 = sample(old, t0, 'pos')
+        v0 = (p0 - sample(old, t0 - 0.004, 'pos')) / 0.004
+        P = np.array([p0, (-7.05, 2.8, 1.50), (-7.2, 7.9, 1.37), (-7.9, 10.35, 1.28), (-9.0, 10.95, 1.22),
+                      (cx + 2.2, 11.0, 1.22), (cx + 1.05, 11.0, 1.32), (cx + 0.60, 10.97, 1.48), (cx + 0.20, 10.88, 1.63),
+                      (cx - 0.25, 10.72, 1.84), (cx - 0.95, 10.6, 2.12), (cx - 1.7, 10.55, 2.30)], float)
+        T = np.array([(P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]) for i in range(len(P))])
+        T /= np.linalg.norm(T, axis=1)[:, None]
+        T[0] = v0 / np.linalg.norm(v0)
+        pts = []
+        for i in range(len(P) - 1):
+            c = np.linalg.norm(P[i + 1] - P[i])
+            for uu in np.linspace(0, 1, self.N, endpoint=False):
+                pts.append(_herm(P[i], P[i + 1], T[i] * c, T[i + 1] * c, uu))
+        pts.append(P[-1])
+        self.pts = np.array(pts)
+        self.s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.pts, axis=0), axis=1))])
+        sk = lambda i: self.s[i * self.N]
+        # door on the downbeat B(5); 0.3 m/s from the photo viewpoint (p7, 14.0 s) to the overflight (p8);
+        # the climb picks the pace up again into the whip on B(7)
+        self.tk = [(t0, sk(0), float(np.linalg.norm(v0))), (B(5) - 0.01, sk(4), 3.2), (13.3, sk(6), 0.8),
+                   (14.0, sk(7), 0.3), (15.15, sk(8), 0.3), (B(7), sk(11), 1.6)]
+        self.T = shoe + np.array((0, 0, 0.05))
+        self.A2 = np.array((cx - 0.6, 10.8, 0.97))
+        self.A3 = np.array((-WALK - S['depth'], 11.0, 1.72))
+        self.t_lock = 14.3
+        th = lambda tt: (lambda d: math.asin(d[2] / np.linalg.norm(d)))(self.state_points(tt)[1] - self.state_points(tt)[0])
+        r = math.radians
+        k = [(self.t_lock, th(self.t_lock)), (15.15, r(-55)), (15.6, r(-45)), (16.1, r(-27)), (16.6, r(-9)), (B(7, 0.5), r(-7))]
+        sl = [(th(self.t_lock) - th(self.t_lock - 0.02)) / 0.02]
+        sl += [(k[i + 1][1] - k[i - 1][1]) / (k[i + 1][0] - k[i - 1][0]) for i in range(1, len(k) - 1)] + [0.0]
+        self.pk = [(a, b, c) for (a, b), c in zip(k, sl)]
+        self.t_end = B(7)
+        self.end = self.state(self.t_end)
+        d = self.end[1] - self.end[0]
+        self.h_end = math.atan2(d[1], d[0])
+        self.pitch_end = math.asin(d[2] / np.linalg.norm(d))
+        self.v_end = (self.end[0] - self.state(self.t_end - 0.01)[0]) / 0.01
+
+    def dist(self, t):
+        tk = self.tk
+        if t <= tk[0][0]:
+            return tk[0][1] + tk[0][2] * (t - tk[0][0])
+        if t >= tk[-1][0]:
+            return tk[-1][1] + tk[-1][2] * (t - tk[-1][0])
+        i = max(k for k in range(len(tk) - 1) if tk[k][0] <= t)
+        (ta, sa, va), (tb, sb, vb) = tk[i], tk[i + 1]
+        h = tb - ta
+        return _herm(sa, sb, va * h, vb * h, (t - ta) / h)
+
+    def at(self, s):
+        s = min(max(s, 0.0), self.s[-1])
+        return np.array([np.interp(s, self.s, self.pts[:, k]) for k in range(3)])
+
+    def pitch(self, t):
+        pk = self.pk
+        i = max([j for j in range(len(pk) - 1) if pk[j][0] <= t] or [0])
+        (ta, a, sa), (tb, b, sb) = pk[i], pk[min(i + 1, len(pk) - 1)]
+        if tb <= ta or t >= pk[-1][0]:
+            return pk[-1][1]
+        h = tb - ta
+        return _herm(a, b, sa * h, sb * h, (t - ta) / h)
+
+    def heading(self, s):
+        d = self.at(s + 0.05) - self.at(s - 0.05)
+        return math.atan2(d[1], d[0])
+
+    def state(self, t):
+        p = self.at(self.dist(t))
+        if t >= getattr(self, 't_lock', 1e9):
+            ya = self.state_points(self.t_lock)
+            y0 = (lambda d: math.atan2(d[1], d[0]))(ya[1] - ya[0])
+            y3 = math.atan2(self.A3[1] - p[1], self.A3[0] - p[0])
+            yaw = y0                      # the drone keeps its heading over the lectern (no swing)
+            w3 = smoothstep((t - 16.0) / 0.5)
+            dy3 = (y3 - yaw + math.pi) % (2 * math.pi) - math.pi
+            yaw += w3 * dy3
+            pt = self.pitch(t)
+            wf = smoothstep((t - 15.1) / 0.9)
+            f = (1 - wf) * np.linalg.norm(self.T - p) + wf * np.linalg.norm(self.A3 - p)
+            d = np.array((math.cos(yaw) * math.cos(pt), math.sin(yaw) * math.cos(pt), math.sin(pt)))
+            return p, p + d * f
+        return self.state_points(t)
+
+    def state_points(self, t):
+        p = self.at(self.dist(t))
+        look = self.at(self.dist(t) + 3.0)
+        if t > self.tk[-1][0] - 0.5:
+            look = p + (self.at(self.s[-1]) - self.at(self.s[-1] - 0.05)) * 60
+        a_old = sample(self.old, FPV_T0, 'aim')
+        stages = [(FPV_T0, a_old), (10.85, look), (12.05, look), (12.75, self.T), (99.0, self.T)]
+        tgt = stages[-1][1]
+        for (ta, xa), (tb, xb) in zip(stages, stages[1:]):
+            if ta <= t < tb:
+                w = smoothstep((t - ta) / (tb - ta))
+                da, db = np.asarray(xa) - p, np.asarray(xb) - p
+                la, lb = np.linalg.norm(da), np.linalg.norm(db)
+                d = (1 - w) * da / la + w * db / lb
+                tgt = p + d / np.linalg.norm(d) * ((1 - w) * la + w * lb)
+                break
+        else:
+            if t < FPV_T0:
+                tgt = a_old
+        return p, tgt
+
+    def roll(self, t):
+        acc = []
+        for dt in np.linspace(-0.25, 0.25, 11):
+            h = 1 / 60
+            pa, pb, pc = (self.state(t + dt + k * h)[0] for k in (-1, 0, 1))
+            a = (pa - 2 * pb + pc) / h ** 2
+            fwd = pc - pa
+            if np.linalg.norm(fwd[:2]) < 1e-6:
+                acc.append(0.0)
+                continue
+            right = np.array((fwd[1], -fwd[0], 0.0)) / np.linalg.norm(fwd[:2])
+            acc.append(float(a @ right))
+        lat = float(np.mean(acc))
+        return max(-7.0, min(7.0, -math.degrees(math.atan2(lat, 9.81)) * 0.25))
+
+    def __call__(self, t):
+        if t <= self.t_end:
+            p, a = self.state(t)
+            r = self.roll(t) * smoothstep((t - FPV_T0) / 0.3)
+            r *= 1 - smoothstep((t - (self.t_end - 0.4)) / 0.4)
+            return p, a, r, 26.0, float(np.linalg.norm(a - p))
+        # whip pan: the V2 heading curve, relative to where the drone looks at B(7)
+        tau = t - self.t_end
+        hd = lambda tt: (lambda d: math.atan2(d[1], d[0]))(sample(self.old, tt, 'aim') - sample(self.old, tt, 'pos'))
+        dh = hd(self.t_end + tau) - hd(self.t_end)
+        dh = (dh + math.pi) % (2 * math.pi) - math.pi if abs(dh) > math.pi else dh
+        h = self.h_end + dh
+        pt = self.pitch_end * (1 - smoothstep(tau / 0.3))
+        tt = min(tau, 0.45)
+        p = self.end[0] + self.v_end * (tt - tt * tt / 0.9)
+        d = np.array((math.cos(h) * math.cos(pt), math.sin(h) * math.cos(pt), math.sin(pt)))
+        return p, p + 3 * d, float(sample(self.old, self.t_end + tau, 'roll')), 26.0, 3.0
+
+
+def make_camera(name, keys, t0, t1, override=None):
     cd = bpy.data.cameras.new(name)
     cd.sensor_fit = 'VERTICAL'
     cd.sensor_height = 36.0
@@ -1170,20 +1409,25 @@ def make_camera(name, keys, t0, t1):
     prev = None
     for f in range(int(math.floor(t0 * FPS)) - 2, int(math.ceil(t1 * FPS)) + 3):
         t = f / FPS
-        p = sample(keys, t, 'pos')
-        a = sample(keys, t, 'aim')
+        if override and t >= override[0]:
+            p, a, roll_deg, lens, focus = override[1](t)
+        else:
+            p, a = sample(keys, t, 'pos'), sample(keys, t, 'aim')
+            roll_deg, lens, focus = float(sample(keys, t, 'roll')), float(sample(keys, t, 'lens')), float(sample(keys, t, 'focus'))
         d = Vector(a) - Vector(p)
         e = d.to_track_quat('-Z', 'Y').to_euler('XYZ', prev) if prev else d.to_track_quat('-Z', 'Y').to_euler()
         q = e.to_quaternion()
-        roll = math.radians(float(sample(keys, t, 'roll')))
+        roll = math.radians(roll_deg)
         q = q @ Quaternion((0, 0, 1), roll)
         e = q.to_euler('XYZ', e)
         prev = e
-        cam.location = p
+        cam.location = Vector(p)
         cam.rotation_euler = e
-        cd.lens = float(sample(keys, t, 'lens'))
-        cd.dof.focus_distance = max(0.3, float(sample(keys, t, 'focus')))   # pulled key to key
+        cd.lens = lens
+        cd.dof.focus_distance = max(0.3, focus)   # pulled key to key
         cd.dof.aperture_fstop = 2.8 if cd.lens >= 45 else 5.6
+        if override and t >= override[0]:
+            cd.dof.aperture_fstop = float(np.interp(focus, (0.6, 1.5), (16.0, 8.0)))
         cam.keyframe_insert('location', frame=f)
         cam.keyframe_insert('rotation_euler', frame=f)
         cd.keyframe_insert('lens', frame=f)
@@ -1196,15 +1440,8 @@ def make_camera(name, keys, t0, t1):
     return cam
 
 
-def animate_objects(gold, hero):
-    """Gold AF1: floats and turns (±32°) in its light. Hero board: turns ±40° on its stand."""
-    for f in range(int(7.5 * FPS), int(17.5 * FPS)):
-        t = f / FPS
-        u = t - B(5)
-        gold.location.z = 1.45 + 0.025 * math.sin(2 * math.pi * u / (2 * plan.BAR))
-        gold.rotation_euler.z = math.radians(90 - 32 * math.sin(2 * math.pi * u / (4 * plan.BAR)))
-        gold.keyframe_insert('location', index=2, frame=f)
-        gold.keyframe_insert('rotation_euler', index=2, frame=f)
+def animate_objects(hero):
+    """Hero board: turns ±40° on its stand. (The sneakers do not move: the lectern holds them.)"""
     for f in range(int(B(12) * FPS), int(B(16, 2) * FPS)):
         t = f / FPS
         u = (t - B(14)) / (2 * plan.BAR)
@@ -1265,18 +1502,15 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     build_materials()
     build_city()
-    gold = build_store()
+    build_store()
     hero, screen = build_gallery()
     build_light()
-    animate_objects(gold, hero)
+    animate_objects(hero)
     cams = {}
-    for name, keys in camera_keys().items():
+    keys = camera_keys()
+    for name, k in keys.items():
         t0, t1 = plan.SHOTS[name]
-        cams[name] = make_camera(name, keys, t0, t1)
-    # the gold AF1 exists as one photograph: it keeps facing the lens (the photo's own viewpoint), so its
-    # relief is never seen from an angle that would show it is not a full 3D shoe; 8 % of the sway is kept
-    tr = gold.constraints.new('LOCKED_TRACK')
-    tr.target, tr.track_axis, tr.lock_axis, tr.influence = cams['SH1'], 'TRACK_Z', 'LOCK_Y', 0.92
+        cams[name] = make_camera(name, k, t0, t1, override=(FPV_T0, FPV(k)) if name == 'SH1' else None)
     return cams
 
 
@@ -1314,14 +1548,14 @@ def main():
             for f in range(int(round(t0 * FPS)), int(round(t1 * FPS)) + 1):
                 print('MOTION %s %d %.4f' % (name, f, screen_motion(sc, cams[name], f)), flush=True)
         from bpy_extras.object_utils import world_to_camera_view
-        g = bpy.data.objects['sneaker_af1_gold']
+        g = bpy.data.objects['sneaker_af1_sasuke']
         for f in range(int(round(plan.SHOTS['SH1'][0] * FPS)), int(round(plan.SHOTS['SH1'][1] * FPS)) + 1):
             sc.frame_set(f)
             c = cams['SH1'].matrix_world.translation
             p = world_to_camera_view(sc, cams['SH1'], g.matrix_world.translation)
             fwd = g.matrix_world.to_3x3() @ Vector((0, 0, 1))
             to = (c - g.matrix_world.translation).normalized()
-            print('GOLD %d %.3f %.3f %.2f %.1f' % (f, p.x, 1 - p.y, p.z, math.degrees(fwd.angle(to))), flush=True)
+            print('SHOE %d %.3f %.3f %.2f %.1f' % (f, p.x, 1 - p.y, p.z, math.degrees(fwd.angle(to))), flush=True)
         # corners of the site screen in the image (x right, y down, fractions), image corners
         # top-left, top-right, bottom-right, bottom-left -> compose.py pins the 4K capture on them
         from bpy_extras.object_utils import world_to_camera_view
@@ -1361,7 +1595,7 @@ def main():
         for o in sc.objects:          # lights of the other interior are behind walls: off (render time)
             if o.type == 'LIGHT':
                 gal = o.name.startswith(('spot_p', 'spot_rack', 'spot_hero', 'gal_fill', 'gal_wash'))
-                sto = o.name.startswith(('spot_gold', 'spot_niche', 'spot_pouch', 'store_fill', 'gold_softbox'))
+                sto = o.name.startswith(('store_', 'spot_niche', 'spot_pouch'))
                 o.hide_render = (gal and shot == 'SH1') or (sto and shot == 'SH2')
         # EEVEE's velocity blur leaves a hatched fringe on silhouettes at 4 samples: it is kept only
         # where the image moves fast (whips), where it is needed and the fringe is lost in the blur

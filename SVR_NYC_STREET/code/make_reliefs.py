@@ -144,6 +144,10 @@ def deck(name, length_m=0.80, thick=0.012, kick=0.045, step=3):
 
 
 if __name__ == '__main__':
+    import sys
+    if 'v3' in sys.argv:          # the Sasuke AF1 (reference of 2026-12), leveled side view, 0.32 m long
+        print('af1 sasuke', inflate('sneaker_af1_sasuke', 0.32, 0.055, 0.030))
+        sys.exit()
     # sizes: an AF1 is ~0.30 m long; the gold one is photographed from above the toe (0.30 m tall in frame)
     print('af1 cartoon', inflate('sneaker_af1_cartoon', 0.33, 0.055, 0.030))
     print('af1 gold', inflate('sneaker_af1_gold', 0.245, 0.06, 0.035))

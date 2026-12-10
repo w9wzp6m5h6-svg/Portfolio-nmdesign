@@ -9,6 +9,12 @@ assets/prepared/
   pouch_scarface.png    the painted leather pouch, cut out
   studio_easel.png      story: the gold-grills board on the easel (photo, used as a framed print)
   wip_painting.png, wip_sketch.png   work in progress (stories)
+
+V3 (references of 2026-12, assets/originals/refs_2026-12/, `python3 code/prepare_assets.py v3`):
+  sneaker_af1_sasuke.png       ref_05, cut out with BiRefNet (hand and pavement removed), turned 38° so
+                               the sole is level; pixels otherwise unchanged
+  painting_mic_sheet_music.png ref_02, painting_eyes_grid.png ref_04, painting_red_cap.png ref_07:
+                               the framed works cropped from the artist's mock-ups (frame kept, wall dropped)
 """
 import os
 
@@ -147,8 +153,34 @@ def clean_alpha(a):
     return Image.fromarray(np.maximum(np.minimum(np.asarray(a), np.asarray(solid)), np.asarray(inner)).astype('uint8'))
 
 
+def v3():
+    import cv2
+    from rembg import remove, new_session
+    R = os.path.join(O, 'refs_2026-12')
+    for ref, out, box in (('ref_02', 'painting_mic_sheet_music', (108, 16, 552, 576)),
+                          ('ref_04', 'painting_eyes_grid', (224, 15, 454, 484)),
+                          ('ref_07', 'painting_red_cap', (110, 73, 560, 522))):
+        Image.open(os.path.join(R, ref + '.jpg')).convert('RGB').crop(box).save(os.path.join(P, out + '.png'))
+    im = Image.open(os.path.join(R, 'ref_05.jpg')).convert('RGB')
+    cut = remove(im, session=new_session('birefnet-general'))
+    a = clean_alpha(cut.getchannel('A'))
+    rgba = np.dstack([np.asarray(im), np.asarray(a)])
+    H, W = a.size[1], a.size[0]
+    M = cv2.getRotationMatrix2D((W / 2, H / 2), 38, 1.0)          # the shoe is held toe-down: level the sole
+    c, s_ = abs(M[0, 0]), abs(M[0, 1])
+    nW, nH = int(H * s_ + W * c), int(H * c + W * s_)
+    M[0, 2] += nW / 2 - W / 2
+    M[1, 2] += nH / 2 - H / 2
+    r = cv2.warpAffine(rgba, M, (nW, nH), flags=cv2.INTER_LANCZOS4, borderValue=(0, 0, 0, 0))
+    ys, xs = np.nonzero(r[..., 3] > 40)
+    Image.fromarray(r[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(os.path.join(P, 'sneaker_af1_sasuke.png'))
+
+
 if __name__ == '__main__':
     import sys
+    if 'v3' in sys.argv:
+        v3()
+        sys.exit()
     if 'cutouts' not in sys.argv:
         paintings()
         print('boards rows:', boards())

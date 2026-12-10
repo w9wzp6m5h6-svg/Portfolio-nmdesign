@@ -1,0 +1,20 @@
+#,track,source,source_in_s,record_in_s,record_out_s,note
+1,V1,33579491,1.2,0.0,1.497,New York (band 1)
+2,V2,34737123,1.0,0.406,1.497,New York (band 2)
+3,V3,12459866,20.0,0.951,1.497,New York (band 3)
+4,V,5825782,3.0,1.497,2.043,New York
+5,V,35909404,0.8,2.043,2.588,New York
+6,V,13801266,3.0,2.588,3.134,New York
+7,V,7065829,3.0,3.134,3.68,New York
+8,V,36233953,2.0,3.68,4.225,New York
+9,V,28994406,2.5,4.225,4.771,New York
+10,V,5834627,3.0,4.771,5.317,New York
+11,V,40154596,6.0,5.317,5.862,New York
+12,V,34155868,12.0,5.862,6.408,New York
+13,V,37692145,6.3,6.408,6.954,New York (photo freeze)
+14,V,5827627,4.0,6.954,7.72,New York (whip tilt)
+15,V,SH1,7.72,7.72,16.776,"3D: street, FPV into the store, Sasuke AF1 overflight"
+16,V,SH2,16.776,16.776,36.453,"3D: street, gallery, paintings, Paint-Boards, screen"
+17,V,SITE,0.0,36.453,40.785,site capture (svr-art)
+18,V,SIGN,0.0,40.785,44.0,signature
+19,A,MUSIC,0.0,0.0,44.0,"original New York soundtrack (Jules Tinet), bit-identical to V1"

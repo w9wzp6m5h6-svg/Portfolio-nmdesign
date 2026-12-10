@@ -718,7 +718,7 @@ def film(preview=False, frames=None):
         if RES == '4k':
             outs.append(('scale=1080:1920:flags=lanczos', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
                                                            '-profile:v', 'high', '-maxrate', '15M', '-bufsize', '30M'],
-                         fin('SVR_ART_A_STREET_OF_ART_1080x1920_30fps_V2.mp4')))
+                         fin('SVR_ART_A_STREET_OF_ART_1080x1920_30fps_%s.mp4' % os.environ.get('SVR_VTAG', 'V2'))))
     n = len(outs)
     fc = '[0:v]split=%d%s' % (n, ''.join('[s%d]' % k for k in range(n)))
     for k, (flt, _, _) in enumerate(outs):
