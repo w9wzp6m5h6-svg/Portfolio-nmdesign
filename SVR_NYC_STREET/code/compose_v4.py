@@ -31,6 +31,12 @@ sys.path.insert(0, HERE)
 import compose as C  # noqa: E402
 import plan  # noqa: E402
 
+# V4 opening: the two New York shots that showed passers-by (Times Square crowd 40154596, the crossing with
+# a cyclist and a pedestrian 37692145) are replaced by shots without anyone in them. Same slots, same cuts.
+plan.NY4K[10] = dict(t=plan.B(1, 3), clip='29934702', inp=0.50)            # Williamsburg Bridge signs, rain, night
+plan.NY4K[12] = dict(t=plan.B(2, 1), clip='5834567', inp=0.60, nfr=8, freeze_flash=True)  # cab, Empire State: photo freeze
+C.NYDIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'compositing', 'v4', 'ny4k')
+
 ROOT, W, H, FPS, B, P = C.ROOT, C.W, C.H, C.FPS, plan.B, C.P
 seg, ease_out, ease_io = C.seg, C.ease_out, C.ease_io
 FOOT = os.path.join(ROOT, 'footage', 'pexels_v4')
@@ -469,6 +475,44 @@ def film(frames=None):
     print('\n', [o[2] for o in outs])
 
 
+def film_patch(redo):
+    """Re-renders only the frames in `redo`; every other frame is taken from the existing UHD master
+    (decoded once), so a local fix does not regenerate the whole film. Both outputs are rewritten."""
+    import multiprocessing as mp
+    C.prepare_ny()
+    fin = lambda n: os.path.join(ROOT, 'final', n)
+    master = fin('SVR_ART_A_STREET_OF_ART_2160x3840_30fps_V4_MASTER_HEVC.mp4')
+    prev = master.replace('.mp4', '_prev.mp4')
+    os.replace(master, prev)
+    with mp.Pool(int(os.environ.get('WORKERS', '4'))) as pool:
+        fresh = dict(zip(redo, pool.map(_work, redo)))
+    print('re-rendered', len(fresh), 'frames', flush=True)
+    outs = [(None, C.OUTPUTS['master'], master),
+            ('scale=1080:1920:flags=lanczos', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+                                               '-profile:v', 'high', '-maxrate', '15M', '-bufsize', '30M'],
+             fin('SVR_ART_A_STREET_OF_ART_1080x1920_30fps_V4.mp4'))]
+    fc = '[0:v]split=2[s0][s1]' + ''.join(';[s%d]%s[v%d]' % (k, o[0] or 'null', k) for k, o in enumerate(outs))
+    cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+           '-i', AUDIO, '-filter_complex', fc]
+    for k, (_, venc, out) in enumerate(outs):
+        cmd += ['-map', '[v%d]' % k, '-map', '1:a', *venc, '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', out]
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', prev, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                           stdout=subprocess.PIPE)
+    enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    size = W * H * 3
+    for f in range(NFR):
+        buf = dec.stdout.read(size)
+        assert len(buf) == size, f
+        enc.stdin.write(fresh.get(f, buf))
+        if f % 60 == 0:
+            print('\r%d/%d' % (f, NFR), end='', flush=True)
+    enc.stdin.close()
+    enc.wait()
+    dec.wait()
+    print('\n', [o[2] for o in outs])
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'extract':
@@ -481,3 +525,6 @@ if __name__ == '__main__':
             frame(int(f)).save(os.path.join(d, 'c%05d.jpg' % int(f)), quality=92)
     elif cmd == 'film':
         film()
+    elif cmd == 'patch':
+        a, b = map(int, sys.argv[2].split('-'))
+        film_patch(list(range(a, b + 1)))

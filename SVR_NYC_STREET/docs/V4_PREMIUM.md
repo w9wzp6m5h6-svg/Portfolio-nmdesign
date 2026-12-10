@@ -2,7 +2,7 @@
 
 ## Ce qui change par rapport à la V3
 
-Toute la partie entre l'ouverture New York (0–7,7 s, inchangée) et le site (36,4 s) est refaite.
+Toute la partie entre l'ouverture New York (0–7,7 s) et le site (36,4 s) est refaite.
 
 - Les scènes 3D et 2D sont remplacées par de **vrais plans tournés en 4K native** (Pexels), proches de vos références Artlist.
 - S'y ajoutent des packshots des œuvres et des objets de l'artiste.
@@ -46,7 +46,9 @@ Pour tout reconstruire, lancer dans l'ordre :
 
 | Temps film | Pexels | Entrée source | À l'image | Vitesse |
 | --- | --- | --- | --- | --- |
-| 0,00–7,72 s | 14 plans New York | voir `LICENCES_NY_4K.md` | Ouverture, inchangée | — |
+| 0,00–7,72 s | 12 plans New York | voir `LICENCES_NY_4K.md` | Ouverture de la V3 | — |
+| 5,32 s | [29934702](https://www.pexels.com/video/29934702/) | 0,50 s | **Remplace Times Square (foule)** : panneaux Williamsburg Bridge / Houston St / Bowery, nuit, pluie — vrai 60 i/s, donc ralenti réel 0,5× | 0,5 |
+| 6,41 s | [5834567](https://www.pexels.com/video/5834567/) | 0,60 s | **Remplace le carrefour (cycliste, passant)** : taxi jaune, Empire State au fond, arrêt sur image photo | 0,8 |
 | 7,72 s | [41378756](https://www.pexels.com/video/41378756/) | 2,60 s | Métro qui passe (filé vertical depuis le brownstone) | 1,0 |
 | 9,14 s | [12312930](https://www.pexels.com/video/12312930/) | 16,25 s | Métro aérien qui arrive, personne à l'image | 1,0 |
 | 10,23 s | [41378870](https://www.pexels.com/video/41378870/) | 4,50 s | Quai, voyageurs vus de dos uniquement | 1,0 |
@@ -79,6 +81,9 @@ Pour tout reconstruire, lancer dans l'ordre :
 | --- | --- |
 | 5275217 | Dunk : visage flouté mais en partie visible |
 | 5275270, 7686908, 7857452, 7857476, 6455098, 8745660, 5752068 | Visages de personnes inconnues visibles |
+| 40154596, 37692145 (ouverture V3) | Foule de Times Square, passant et cycliste : retirés |
+| 19933501, 35419222, 35819810, 40154547 | Sans personne mais en 1080p ou 1440p seulement : il aurait fallu les agrandir |
+| 29335753, 31997525, 19933084 | Foules ou visages visibles |
 | 10533421, 8212631, 8347841 | Annoncés UHD mais en réalité 1440 × 2560 / 2732 : il aurait fallu les agrandir |
 | 8347845, 8694183 | Non retenus au montage |
 
@@ -148,4 +153,5 @@ Notes techniques :
   - pour les utiliser, il faut les fichiers originaux sans filigrane téléchargés avec votre licence.
 - **Vraie FPV 3D autour des chaussures** : impossible sans scan 3D ni tournage réel des paires. Les sneakers restent des packshots des photos fournies, sans détail inventé.
 - **Musique** : les droits du morceau « New York » de Jules Tinet doivent couvrir l'usage réseaux sociaux et publicitaire.
-- **Ouverture New York** (0–7,7 s) : c'est celle de la V2/V3, en plans Pexels 4K.
+- **Ouverture New York** (0–7,7 s) : celle de la V3, en plans Pexels 4K, sauf deux plans remplacés car on y voyait des passants (Times Square, le carrefour). Seules les images 155 à 215 ont été recalculées (`compose_v4.py patch 155-215`) ; le reste du master est repris tel quel.
+- Dans le plan du taxi, on devine au fond de la rue deux ou trois silhouettes de quelques pixels, sans visage discernable.
