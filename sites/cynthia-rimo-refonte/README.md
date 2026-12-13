@@ -122,6 +122,10 @@ Ce qui est en place, sans rien inventer :
 - `/pages/candidature` : le formulaire « Déposer ma candidature ». Les adresses `#candidature` y mènent.
 - Les pages propres à Shopify (mentions légales, CGV, recherche, 404, pages, blog) gardent l’habillage du site.
 
+#### Livraison
+
+Audit des frais de port, limites des transporteurs par œuvre et options : **`shopify/livraison/LIVRAISON.md`**. Les poids et colis à fournir se notent dans **`shopify/livraison/colis-a-renseigner.csv`**.
+
 #### Collectif Culotté : contenus et candidatures
 
 **Contenus** (*Contenu → Métaobjets* dans l’admin) — quatre types, créés vides :
