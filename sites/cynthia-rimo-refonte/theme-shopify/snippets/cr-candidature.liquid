@@ -1,0 +1,45 @@
+{%- comment -%}
+  Déposer ma candidature — Collectif Culotté. Page Shopify « candidature » (/pages/candidature).
+  - Envoi : formulaire de contact de Shopify. Chaque champ contact[…] figure dans l’e-mail envoyé
+    à l’adresse e-mail de la boutique (Paramètres → Coordonnées de la boutique). Rien n’est publié.
+  - Protection : anti-spam de Shopify, champ piège, validation des champs (assets/app.js → formulaireCandidature).
+  - Les champs sont ceux du formulaire du site (assets/js/app.js → CHAMPS_CAND) : garder les deux identiques.
+{%- endcomment -%}
+<section class="cand" data-theme="rose">
+  <div class="cand__grille wrap">
+    <div class="cand__tete">
+      <a class="lien lien--retour" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}#collectif">Le Collectif Culotté</a>
+      <p class="label label--accent">Rejoindre le collectif</p>
+      <h1 class="h1" tabindex="-1">Déposer ma candidature</h1>
+      <p class="lead">Le Collectif Culotté est un espace de rencontres, de création et de partage. Vous êtes artiste, créateur ou porteur d’un projet artistique ? Faites-nous découvrir votre univers et présentez-nous votre démarche.</p>
+      {%- if page.content != blank %}
+      <div class="prose">{{ page.content }}</div>
+      {%- endif %}
+      <p class="petit cand__note">Les informations de ce formulaire sont transmises à l’équipe du Collectif Culotté, uniquement pour étudier votre candidature. Elles ne sont ni publiées ni transmises à des tiers. Vous pouvez demander à les consulter, les corriger ou les supprimer à tout moment en écrivant à atelier.culotte06@gmail.com.{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">Politique de confidentialité</a>{% endif %}</p>
+    </div>
+    <div class="cand__corps">
+      {%- form 'contact', class: 'cand__form', novalidate: 'novalidate', data-mode: 'shopify' -%}
+        {%- if form.posted_successfully? %}
+        <div class="cand__merci" tabindex="-1" role="status">
+          <p class="label label--accent">Merci</p>
+          <h2 class="h2">Votre candidature est envoyée</h2>
+          <p class="lead">Elle a bien été transmise à l’équipe du Collectif Culotté. Merci de nous avoir fait découvrir votre univers.</p>
+          <a class="lien lien--retour" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}#collectif">Retour au collectif</a>
+        </div>
+        {%- else %}
+          {%- if form.errors %}
+          <div class="cand__alerte" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif %}
+          <input type="hidden" name="contact[Objet]" value="Candidature au Collectif Culotté">
+          <fieldset><legend class="h3" style="">Vous</legend><div class="champ"><label class="label" for="cand-nom">Nom et prénom <abbr title="obligatoire">*</abbr></label><input type="text" id="cand-nom" name="contact[Nom et prénom]" data-valider="" data-nom="Nom et prénom" required="" maxlength="120" aria-describedby="cand-nom-erreur" autocomplete="name"><p class="cand__erreur" id="cand-nom-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-email">Adresse e-mail <abbr title="obligatoire">*</abbr></label><input type="email" id="cand-email" name="contact[email]" data-valider="" data-nom="Adresse e-mail" required="" maxlength="160" aria-describedby="cand-email-erreur" autocomplete="email"><p class="cand__erreur" id="cand-email-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-discipline">Discipline artistique <abbr title="obligatoire">*</abbr></label><p class="petit cand__aide" id="cand-discipline-aide">Par exemple : peinture, photographie, sculpture, illustration…</p><input type="text" id="cand-discipline" name="contact[Discipline artistique]" data-valider="" data-nom="Discipline artistique" required="" maxlength="120" aria-describedby="cand-discipline-erreur cand-discipline-aide"><p class="cand__erreur" id="cand-discipline-erreur" role="alert"></p></div></fieldset>
+          <fieldset><legend class="h3" style="">Votre travail en ligne</legend><div class="champ"><label class="label" for="cand-instagram">Instagram</label><p class="petit cand__aide" id="cand-instagram-aide">@votrecompte ou l’adresse de votre profil</p><input type="text" id="cand-instagram" name="contact[Instagram]" data-valider="" data-nom="Instagram" maxlength="120" aria-describedby="cand-instagram-erreur cand-instagram-aide"><p class="cand__erreur" id="cand-instagram-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-site">Site ou portfolio</label><p class="petit cand__aide" id="cand-site-aide">Adresse complète, commençant par https://</p><input type="url" id="cand-site" name="contact[Site ou portfolio]" data-valider="" data-nom="Site ou portfolio" maxlength="300" aria-describedby="cand-site-erreur cand-site-aide" inputmode="url" placeholder="https://"><p class="cand__erreur" id="cand-site-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-dossier">Dossier artistique</label><p class="petit cand__aide" id="cand-dossier-aide">Lien vers votre dossier ou vos photographies (Google Drive, WeTransfer, Dropbox…)</p><input type="url" id="cand-dossier" name="contact[Dossier artistique]" data-valider="" data-nom="Dossier artistique" maxlength="300" aria-describedby="cand-dossier-erreur cand-dossier-aide" inputmode="url" placeholder="https://"><p class="cand__erreur" id="cand-dossier-erreur" role="alert"></p></div></fieldset>
+          <fieldset><legend class="h3" style="">Votre univers</legend><div class="champ"><label class="label" for="cand-presentation">Présentation personnelle <abbr title="obligatoire">*</abbr></label><textarea id="cand-presentation" name="contact[Présentation personnelle]" data-valider="" data-nom="Présentation personnelle" required="" data-min="30" maxlength="2000" aria-describedby="cand-presentation-erreur" rows="5"></textarea><p class="cand__erreur" id="cand-presentation-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-demarche">Démarche artistique <abbr title="obligatoire">*</abbr></label><textarea id="cand-demarche" name="contact[Démarche artistique]" data-valider="" data-nom="Démarche artistique" required="" data-min="30" maxlength="2000" aria-describedby="cand-demarche-erreur" rows="5"></textarea><p class="cand__erreur" id="cand-demarche-erreur" role="alert"></p></div><div class="champ"><label class="label" for="cand-motivation">Motivation pour rejoindre le collectif <abbr title="obligatoire">*</abbr></label><textarea id="cand-motivation" name="contact[Motivation pour rejoindre le collectif]" data-valider="" data-nom="Motivation pour rejoindre le collectif" required="" data-min="30" maxlength="2000" aria-describedby="cand-motivation-erreur" rows="5"></textarea><p class="cand__erreur" id="cand-motivation-erreur" role="alert"></p></div></fieldset>
+          <div class="cand__piege" aria-hidden="true"><label>Ne pas remplir ce champ<input type="text" name="cand_site_confirmation" tabindex="-1" autocomplete="off"></label></div>
+          <div class="cand__accord"><input type="checkbox" id="cand-accord" name="contact[Consentement]" value="Oui" required="" data-valider="" data-nom="Consentement" aria-describedby="cand-accord-erreur"><label for="cand-accord">J’accepte que ces informations soient transmises au Collectif Culotté pour étudier ma candidature.</label><p class="cand__erreur" id="cand-accord-erreur" role="alert"></p></div>
+          <div class="cand__envoi"><button class="btn btn--achat" type="submit"><span>Envoyer ma candidature</span></button><p class="petit">* Champs obligatoires</p></div>
+        {%- endif %}
+      {%- endform -%}
+      <div class="cand__merci" hidden tabindex="-1"><p class="label label--accent">Merci</p><h2 class="h2">Votre candidature est envoyée</h2><p class="lead">Merci de nous avoir fait découvrir votre univers.</p><a class="lien lien--retour" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}#collectif">Retour au collectif</a></div>
+    </div>
+  </div>
+</section>

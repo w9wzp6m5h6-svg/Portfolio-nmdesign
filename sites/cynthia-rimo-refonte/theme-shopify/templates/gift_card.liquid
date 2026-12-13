@@ -1,0 +1,21 @@
+{%- layout none -%}
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte cadeau · Cynthia Rimo</title>
+<meta name="robots" content="noindex">
+{{ 'site.css' | asset_url | stylesheet_tag }}
+{{ 'pages-shopify.css' | asset_url | stylesheet_tag }}
+</head>
+<body data-theme="mur">
+<main class="page-shopify wrap">
+  <p class="label">Carte cadeau</p>
+  <h1 class="h1">{{ gift_card.balance | money }}</h1>
+  {%- if gift_card.expired or gift_card.enabled == false -%}<p class="lead">Cette carte cadeau n’est plus valable.</p>{%- endif -%}
+  <p class="lead">Code : <strong>{{ gift_card.code | format_code }}</strong></p>
+  <p><a class="btn" href="{{ shop.url }}">Visiter la boutique</a></p>
+</main>
+</body>
+</html>
