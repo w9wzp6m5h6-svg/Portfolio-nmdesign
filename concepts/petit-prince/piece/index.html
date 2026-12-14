@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pièce — PETIT PRINCE · concept NM Design</title>
+  <meta name="description" content="Fiche produit PETIT PRINCE, marque de streetwear fictive imaginée par NM Design : visuels, coloris, tailles, mesures et vue 3D. Prix fictifs, aucune vente." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#eceae4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="PETIT PRINCE — concept NM Design" />
+  <meta property="og:title" content="PETIT PRINCE — Collection 01 « Alliage »" />
+  <meta property="og:description" content="Six pièces noires et métal, une marque fictive imaginée par NM Design." />
+  <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
+  <script type="module" src="/src/concepts/petit-prince/piece.js"></script>
+</head>
+<body class="pp pp-light" data-page="piece">
+  <!-- include:pp-top -->
+
+  <main id="main" class="pp-page pp-page--piece">
+    <nav class="pp-crumbs pp-mono" aria-label="Fil d'Ariane">
+      <a href="{{href:ppCollection}}">Collection</a><span aria-hidden="true">/</span><span data-crumb aria-current="page">Pièce</span>
+    </nav>
+
+    <div class="pp-piece" data-piece hidden>
+      <div class="pp-gallery">
+        <div class="pp-gallery__tabs" data-tabs hidden>
+          <button class="pp-chip" type="button" aria-pressed="true" data-tab="photos">Photos</button>
+          <button class="pp-chip" type="button" aria-pressed="false" data-tab="3d">Vue 3D</button>
+        </div>
+        <div class="pp-gallery__list" data-gallery tabindex="0" aria-label="Photos de la pièce"></div>
+        <div class="pp-viewer" data-viewer hidden>
+          <canvas data-viewer-canvas tabindex="0" role="img" aria-label="Vue 3D de la pièce : glisser, ou utiliser les flèches du clavier, pour la tourner."></canvas>
+          <p class="pp-viewer__status pp-mono" data-viewer-status>Chargement de la 3D…</p>
+          <div class="pp-viewer__parts" role="group" aria-label="Pièce de l'ensemble" data-viewer-parts hidden></div>
+          <p class="pp-viewer__hint pp-mono" aria-hidden="true"><span>Glisser pour tourner</span><span>Simulation 3D</span></p>
+        </div>
+      </div>
+
+      <div class="pp-buy">
+        <div class="pp-buy__head">
+          <p class="pp-buy__ref pp-mono" data-ref></p>
+          <h1 class="pp-display pp-buy__name" data-name></h1>
+          <p class="pp-buy__price" data-price></p>
+          <p class="pp-buy__tagline" data-tagline></p>
+        </div>
+        <form class="pp-buy__form" data-buy novalidate>
+          <fieldset class="pp-field">
+            <legend><span>Coloris</span><output data-colour-name></output></legend>
+            <div class="pp-options" data-colours></div>
+          </fieldset>
+          <fieldset class="pp-field" data-size-field aria-describedby="pp-buy-error">
+            <legend><span>Taille</span><output data-size-name></output></legend>
+            <div class="pp-options" data-sizes></div>
+            <button class="pp-link pp-buy__guide" type="button" data-guide>Voir les mesures</button>
+          </fieldset>
+          <p class="pp-buy__error" id="pp-buy-error" data-error aria-live="assertive"></p>
+          <button class="pp-btn pp-btn--full" type="submit" data-add>Ajouter au panier</button>
+        </form>
+        <p class="pp-note">Concept fictif : le panier fonctionne et reste enregistré sur cet appareil, mais aucun paiement ni aucune commande n'est possible.</p>
+        <div class="pp-acc">
+          <details open><summary>Description</summary><div class="pp-acc__body"><p data-description></p></div></details>
+          <details><summary>Détails</summary><div class="pp-acc__body"><ul data-features></ul></div></details>
+          <details><summary>Matières et entretien</summary><div class="pp-acc__body"><p data-materials></p><p class="pp-acc__care" data-care></p></div></details>
+          <details id="mesures" data-measures-panel><summary>Mesures</summary><div class="pp-acc__body"><table class="pp-measures"><caption class="pp-mono" data-measures-caption></caption><tbody data-measures></tbody></table></div></details>
+        </div>
+      </div>
+    </div>
+
+    <section class="pp-pairs" aria-labelledby="pp-pairs-title" data-pairs-section hidden>
+      <div class="pp-section__head">
+        <h2 class="pp-h2" id="pp-pairs-title">À porter <span class="pp-serif">avec.</span></h2>
+      </div>
+      <div class="pp-grid" data-pairs></div>
+    </section>
+
+    <div class="pp-empty pp-missing" data-missing hidden>
+      <h1 class="pp-display pp-page__title">Pièce <span class="pp-serif">introuvable.</span></h1>
+      <p class="pp-empty__text">Cette référence n'existe pas dans la collection 01.</p>
+      <a class="pp-btn" href="{{href:ppCollection}}">Voir la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+    <noscript><p class="pp-note">La fiche s'affiche avec JavaScript activé. <a href="{{href:ppCollection}}">Retour à la collection</a>.</p></noscript>
+  </main>
+
+  <!-- include:pp-bottom -->
+</body>
+</html>

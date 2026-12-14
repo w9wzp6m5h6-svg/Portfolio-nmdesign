@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#1a1a1c}canvas{display:block}</style></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const name = q.get('g') || 'tee', base = q.get('base') || '/public/media/works/petit-prince/garments/';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(1);
+r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2a2e');
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 20);
+const meta = await (await fetch(base + name + '.json')).json();
+const buf = await (await fetch(base + name + '.bin')).arrayBuffer();
+const L = meta.layout;
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, L.position.offset, L.position.length), 3));
+g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, L.index.offset, L.index.length), 1));
+g.computeVertexNormals();
+const m = new THREE.MeshStandardMaterial({ color: q.get('c') || '#8a8d93', roughness: 0.8, side: THREE.DoubleSide });
+const mesh = new THREE.Mesh(g, m); scene.add(mesh);
+const key = new THREE.DirectionalLight('#fff', 2.2); key.position.set(-1.5, 1.2, 2); scene.add(key);
+g.computeBoundingBox(); const bb = g.boundingBox; const c = bb.getCenter(new THREE.Vector3()); const sz = bb.getSize(new THREE.Vector3());
+const yaw = +(q.get('yaw') || 0) * Math.PI / 180;
+const d = Math.max(sz.y, sz.x * innerHeight / innerWidth) * 2.1;
+cam.position.set(c.x + Math.sin(yaw) * d, c.y + 0.05, c.z + Math.cos(yaw) * d); cam.lookAt(c);
+r.render(scene, cam); window.__done = true;
+</script></body></html>

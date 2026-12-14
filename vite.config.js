@@ -17,6 +17,11 @@ const PAGES = {
   elan: { file: 'concepts/elan/index.html', url: 'concepts/elan/', concept: true },
   portant: { file: 'concepts/portant/index.html', url: 'concepts/portant/', concept: true },
   azurea: { file: 'concepts/azurea/index.html', url: 'concepts/azurea/', concept: true },
+  petitPrince: { file: 'concepts/petit-prince/index.html', url: 'concepts/petit-prince/', concept: true },
+  ppCollection: { file: 'concepts/petit-prince/collection/index.html', url: 'concepts/petit-prince/collection/', concept: true },
+  ppPiece: { file: 'concepts/petit-prince/piece/index.html', url: 'concepts/petit-prince/piece/', concept: true, dynamic: true },
+  ppMaison: { file: 'concepts/petit-prince/maison/index.html', url: 'concepts/petit-prince/maison/', concept: true },
+  ppPanier: { file: 'concepts/petit-prince/panier/index.html', url: 'concepts/petit-prince/panier/', concept: true },
   // boutique Shopify : dans le sitemap seulement quand une boutique est branchée (src/data/shop.js)
   shop: { file: 'boutique/index.html', url: 'boutique/', shop: true },
   // fiche produit : contenu chargé depuis Shopify (?p=identifiant), hors sitemap
@@ -83,6 +88,8 @@ function seo(siteUrl, shopEnabled) {
       return html
         .replace(/<!-- %SEO_URL%[^>]*-->/, dynamic ? '' : `<link rel="canonical" href="${url}" />\n  <meta property="og:url" content="${url}" />`)
         .replace(/content="(?:\.\.\/|\.\/)*\/?media\/og\.jpg"/, `content="${abs('media/og.jpg')}"`)
+        // image de partage propre à un concept (ex. media/works/petit-prince/og-petit-prince.jpg)
+        .replace(/(<meta property="og:image" content=")(?:\.\.\/|\.\/)*\/?(media\/works\/[^"]+)"/, (_, a, p) => `${a}${abs(p)}"`)
         .replace(/"image": "[^"]*og\.jpg"/, `"image": "${abs('media/og.jpg')}", "url": "${base}"`)
         .replace('"@id": "#noah",', `"@id": "${base}#noah", "url": "${base}",`)
         .replace('"@id": "#studio",', `"@id": "${base}#studio",`)

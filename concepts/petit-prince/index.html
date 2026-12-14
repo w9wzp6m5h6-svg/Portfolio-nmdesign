@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PETIT PRINCE — Collection 01 « Alliage » · concept NM Design</title>
+  <meta name="description" content="PETIT PRINCE, marque de streetwear fictive imaginée par NM Design : six pièces noires et métal, une quincaillerie chromée en orbite, des vêtements simulés en 3D et une boutique au panier fonctionnel." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="PETIT PRINCE — concept NM Design" />
+  <meta property="og:title" content="PETIT PRINCE — Collection 01 « Alliage »" />
+  <meta property="og:description" content="Brut, poli, porté. Six pièces noires et métal, une marque fictive imaginée par NM Design." />
+  <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="{{root}}media/works/petit-prince/campagne/hoodie-orbite-large-1920.webp" imagesrcset="{{root}}media/works/petit-prince/campagne/hoodie-orbite-mobile-640.webp 640w, {{root}}media/works/petit-prince/campagne/hoodie-orbite-large-960.webp 960w, {{root}}media/works/petit-prince/campagne/hoodie-orbite-large-1920.webp 1920w" imagesizes="100vw" />
+  <script type="module" src="/src/concepts/petit-prince/home.js"></script>
+</head>
+<body class="pp" data-page="accueil">
+  <!-- include:pp-top -->
+
+  <!-- Ouverture : les deux moitiés du logo se referment comme une presse -->
+  <div class="pp-intro" data-intro hidden>
+    <div class="pp-intro__mark" data-intro-mark></div>
+    <span class="pp-intro__flash" aria-hidden="true"></span>
+    <p class="pp-intro__caption pp-mono" aria-hidden="true"><span>Coulée n° 01</span><span>Zn · Al · Mg · Cu</span><span>Alliage</span></p>
+    <button class="pp-intro__skip pp-link" type="button" data-intro-skip>Passer l'intro</button>
+  </div>
+
+  <main id="main">
+    <!-- Scène : héros → manifeste → anatomie (une seule scène 3D, collée à l'écran) -->
+    <section class="pp-stage" data-stage aria-labelledby="pp-hero-title">
+      <div class="pp-stage__sticky">
+        <div class="pp-stage__word" aria-hidden="true"></div>
+        <picture class="pp-stage__poster">
+          <source media="(orientation: portrait) and (max-width: 900px)" srcset="{{root}}media/works/petit-prince/campagne/hoodie-orbite-mobile-640.webp 640w, {{root}}media/works/petit-prince/campagne/hoodie-orbite-mobile-1200.webp 1200w" sizes="100vw" />
+          <img src="{{root}}media/works/petit-prince/campagne/hoodie-orbite-large-1920.webp" srcset="{{root}}media/works/petit-prince/campagne/hoodie-orbite-large-960.webp 960w, {{root}}media/works/petit-prince/campagne/hoodie-orbite-large-1920.webp 1920w" sizes="100vw" alt="Le Hoodie Coulée noir suspendu dans la pénombre, entouré de pièces de quincaillerie chromée en apesanteur." width="1920" height="1080" fetchpriority="high" />
+        </picture>
+        <canvas class="pp-stage__canvas" data-stage-canvas aria-hidden="true"></canvas>
+
+        <div class="pp-hero">
+          <div class="pp-hero__top">
+            <p class="pp-mono">Collection 01 — Alliage</p>
+            <p class="pp-mono">Six pièces · noir et métal</p>
+          </div>
+          <h1 class="pp-hero__title" id="pp-hero-title">PETIT PRINCE, collection 01 « Alliage »</h1>
+          <div class="pp-hero__bottom">
+            <p class="pp-hero__line">Brut, poli, porté.<span class="pp-serif">Ce qui tient tout.</span></p>
+            <div class="pp-hero__ctas">
+              <a class="pp-btn" href="{{href:ppCollection}}">Voir la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+              <a class="pp-link" href="{{href:ppPiece}}?p=pp01" data-cursor="Voir">Hoodie Coulée — 190 €</a>
+            </div>
+          </div>
+          <p class="pp-hero__scroll pp-mono" aria-hidden="true">Défiler</p>
+        </div>
+
+        <div class="pp-anatomy" data-anatomy>
+          <div class="pp-anatomy__head">
+            <h2 class="pp-h2" id="pp-anatomy-title">Huit pièces de métal <span class="pp-serif">dans une garde-robe.</span></h2>
+            <p class="pp-mono pp-anatomy__note">Chromées, poinçonnées, posées là où elles servent.</p>
+          </div>
+          <ol class="pp-anatomy__grid" aria-labelledby="pp-anatomy-title" data-anatomy-grid>
+            <li class="pp-anatomy__item" data-piece="oeillet"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">01</span><span class="pp-anatomy__name">Œillet</span><span class="pp-anatomy__where">Capuche du Hoodie Coulée</span></li>
+            <li class="pp-anatomy__item" data-piece="ferret"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">02</span><span class="pp-anatomy__name">Ferret</span><span class="pp-anatomy__where">Bouts de cordons</span></li>
+            <li class="pp-anatomy__item" data-piece="stop-cordon"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">03</span><span class="pp-anatomy__name">Stop-cordon</span><span class="pp-anatomy__where">Capuche du Laminoir</span></li>
+            <li class="pp-anatomy__item" data-piece="bouton-pression"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">04</span><span class="pp-anatomy__name">Bouton-pression</span><span class="pp-anatomy__where">Rabats du Pantalon Étau</span></li>
+            <li class="pp-anatomy__item" data-piece="tirette"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">05</span><span class="pp-anatomy__name">Tirette</span><span class="pp-anatomy__where">Fermeture de la Veste Tôle</span></li>
+            <li class="pp-anatomy__item" data-piece="mousqueton"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">06</span><span class="pp-anatomy__name">Mousqueton</span><span class="pp-anatomy__where">Sangle du Sac Poinçon</span></li>
+            <li class="pp-anatomy__item" data-piece="anneau-brise"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">07</span><span class="pp-anatomy__name">Anneau brisé</span><span class="pp-anatomy__where">Porte-clés du sac</span></li>
+            <li class="pp-anatomy__item" data-piece="chaine-a-billes"><span class="pp-anatomy__slot" data-slot aria-hidden="true"></span><span class="pp-anatomy__num pp-mono">08</span><span class="pp-anatomy__name">Chaîne à billes</span><span class="pp-anatomy__where">Étiquette de la collection</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pp-steps">
+        <div class="pp-step" aria-hidden="true"></div>
+        <div class="pp-step pp-step--manifest">
+          <div class="pp-manifest" data-c-reveal>
+            <p class="pp-kicker pp-mono">Le manifeste</p>
+            <div class="pp-manifest__formula" role="img" aria-label="Zinc, aluminium, magnésium, cuivre">
+              <span><b>Zn</b><small>zinc</small></span><span><b>Al</b><small>alu</small></span><span><b>Mg</b><small>magn.</small></span><span><b>Cu</b><small>cuivre</small></span>
+            </div>
+            <h2 class="pp-h2">Ce qui tient tout <span class="pp-serif">ne se voit jamais.</span></h2>
+            <p class="pp-lead">Le zamak est l'alliage de zinc qu'on coule depuis près d'un siècle dans les tirettes, les œillets et les boutons-pression. Petit, discret, indispensable.</p>
+            <p class="pp-lead">PETIT PRINCE le met au premier plan : six pièces noires, et le métal en vedette.</p>
+          </div>
+        </div>
+        <div class="pp-step pp-step--anatomy" aria-hidden="true"></div>
+        <div class="pp-step pp-step--tail" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- La collection -->
+    <section class="pp-section pp-light" aria-labelledby="pp-rail-title">
+      <div class="pp-section__head">
+        <div>
+          <p class="pp-kicker pp-mono">Collection 01 — Alliage</p>
+          <h2 class="pp-h2" id="pp-rail-title">Six pièces, <span class="pp-serif">une coulée.</span></h2>
+        </div>
+        <div class="pp-rail-nav" data-rail-nav>
+          <button type="button" data-rail="-1"><span class="visually-hidden">Pièces précédentes</span><span aria-hidden="true">←</span></button>
+          <button type="button" data-rail="1"><span class="visually-hidden">Pièces suivantes</span><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="pp-rail" data-rail-list tabindex="0" aria-label="Pièces de la collection (défilement horizontal)" data-cursor="Glisser"></div>
+      <p class="pp-section__foot"><a class="pp-btn" href="{{href:ppCollection}}">Toute la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- Campagne -->
+    <section class="pp-section" aria-labelledby="pp-campaign-title">
+      <div class="pp-section__head">
+        <div>
+          <p class="pp-kicker pp-mono">Campagne</p>
+          <h2 class="pp-h2" id="pp-campaign-title">La fonderie, <span class="pp-serif">de nuit.</span></h2>
+        </div>
+      </div>
+      <div class="pp-campaign">
+        <figure class="pp-shot pp-shot--a" data-c-reveal>
+          <img src="{{root}}media/works/petit-prince/campagne/ensemble-1200.webp" srcset="{{root}}media/works/petit-prince/campagne/ensemble-640.webp 640w, {{root}}media/works/petit-prince/campagne/ensemble-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 58vw" alt="Le coupe-vent Laminoir graphite à capuche, bande argent sur la poitrine, au-dessus d'un sol de tôle perforée." width="1200" height="1500" loading="lazy" decoding="async" />
+          <figcaption><span><span class="pp-mono">PP-02</span><br /><span class="pp-shot__title">Laminoir</span></span><a class="pp-link" href="{{href:ppPiece}}?p=pp02">Voir l'ensemble</a></figcaption>
+        </figure>
+        <figure class="pp-shot pp-shot--b" data-c-reveal>
+          <img src="{{root}}media/works/petit-prince/campagne/sac-1200.webp" srcset="{{root}}media/works/petit-prince/campagne/sac-640.webp 640w, {{root}}media/works/petit-prince/campagne/sac-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 40vw" alt="Le Sac Poinçon noir suspendu à une patère chromée, plaque PETIT PRINCE sur la face." width="1200" height="1500" loading="lazy" decoding="async" />
+          <figcaption><span><span class="pp-mono">PP-06</span><br /><span class="pp-shot__title">Poinçon</span></span><a class="pp-link" href="{{href:ppPiece}}?p=pp06">Voir le sac</a></figcaption>
+        </figure>
+        <figure class="pp-shot pp-shot--c" data-c-reveal>
+          <img src="{{root}}media/works/petit-prince/campagne/veste-1200.webp" srcset="{{root}}media/works/petit-prince/campagne/veste-640.webp 640w, {{root}}media/works/petit-prince/campagne/veste-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 48vw" alt="La Veste Tôle zinc, matelassée en bandes horizontales, sur un cintre chromé." width="1200" height="1500" loading="lazy" decoding="async" />
+          <figcaption><span><span class="pp-mono">PP-05</span><br /><span class="pp-shot__title">Tôle</span></span><a class="pp-link" href="{{href:ppPiece}}?p=pp05">Voir la veste</a></figcaption>
+        </figure>
+        <div class="pp-campaign__text" data-c-reveal>
+          <p class="pp-lead">Aucun mannequin, aucune pose : les vêtements tiennent seuls, comme sortis du moule. Chaque pièce a été patronnée, cousue et suspendue en simulation avant d'exister en image.</p>
+          <p class="pp-note">Photographies de synthèse, rendues en temps réel depuis le même modèle 3D que la scène d'accueil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coulée -->
+    <section class="pp-section pp-light" aria-labelledby="pp-process-title">
+      <div class="pp-section__head">
+        <div>
+          <p class="pp-kicker pp-mono">La méthode</p>
+          <h2 class="pp-h2" id="pp-process-title">Trois temps, <span class="pp-serif">comme le métal.</span></h2>
+        </div>
+      </div>
+      <ol class="pp-process">
+        <li data-c-reveal><span class="pp-process__num pp-mono">Temps 01</span><h3 class="pp-process__title">Brut</h3><p class="pp-process__text">Des matières épaisses et franches : molleton 480 g, toile sergée, nylon ripstop. Des coupes droites qui tiennent debout.</p></li>
+        <li data-c-reveal><span class="pp-process__num pp-mono">Temps 02</span><h3 class="pp-process__title">Poli</h3><p class="pp-process__text">Le métal fait la lumière : œillets, ferrets, tirettes et plaques en zamak chromé, posés là où ils servent.</p></li>
+        <li data-c-reveal><span class="pp-process__num pp-mono">Temps 03</span><h3 class="pp-process__title">Porté</h3><p class="pp-process__text">Six pièces qui s'assemblent entre elles, du sweat au sac. Une garde-robe courte, sans couleur à expliquer.</p></li>
+      </ol>
+    </section>
+
+    <section class="pp-section pp-final" aria-labelledby="pp-final-title">
+      <div class="pp-final__inner" data-c-reveal>
+        <p class="pp-kicker pp-mono">Coulée n° 01</p>
+        <h2 class="pp-display" id="pp-final-title">Brut. Poli. <span class="pp-serif">Porté.</span></h2>
+        <a class="pp-btn" href="{{href:ppCollection}}">Entrer dans la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- include:pp-bottom -->
+</body>
+</html>

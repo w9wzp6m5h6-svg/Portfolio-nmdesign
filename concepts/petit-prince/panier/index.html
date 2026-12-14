@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Panier — PETIT PRINCE · concept NM Design</title>
+  <meta name="description" content="Le panier de PETIT PRINCE, marque fictive imaginée par NM Design : quantités, total, enregistrement sur cet appareil. Aucun paiement réel." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#eceae4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="PETIT PRINCE — concept NM Design" />
+  <meta property="og:title" content="PETIT PRINCE — Collection 01 « Alliage »" />
+  <meta property="og:description" content="Six pièces noires et métal, une marque fictive imaginée par NM Design." />
+  <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
+  <script type="module" src="/src/concepts/petit-prince/panier.js"></script>
+</head>
+<body class="pp pp-light" data-page="panier">
+  <!-- include:pp-top -->
+
+  <main id="main" class="pp-page">
+    <header class="pp-page__head">
+      <p class="pp-kicker pp-mono">Collection 01 — Alliage</p>
+      <h1 class="pp-display pp-page__title">Panier <span class="pp-serif" data-cart-heading-count></span></h1>
+    </header>
+
+    <div class="pp-cart" data-cart>
+      <div class="pp-cart__lines" data-page-lines></div>
+      <aside class="pp-summary" aria-labelledby="pp-summary-title" data-summary>
+        <h2 id="pp-summary-title">Récapitulatif</h2>
+        <dl class="pp-totals">
+          <div><dt>Articles</dt><dd data-sum-count>0</dd></div>
+          <div><dt>Sous-total</dt><dd data-sum-subtotal>0 €</dd></div>
+          <div><dt>Livraison</dt><dd>Non calculée</dd></div>
+          <div class="is-total"><dt>Total</dt><dd data-sum-total>0 €</dd></div>
+        </dl>
+        <button class="pp-btn pp-btn--full" type="button" data-checkout>Commander<span class="pp-btn__arrow" aria-hidden="true">→</span></button>
+        <button class="pp-link pp-summary__clear" type="button" data-clear>Vider le panier</button>
+        <p class="pp-note" data-persist-note>Concept fictif : prix fictifs, aucun paiement, aucune commande. Le panier est enregistré sur cet appareil uniquement.</p>
+      </aside>
+    </div>
+  </main>
+
+  <section class="pp-section pp-light pp-suggest" aria-labelledby="pp-suggest-title" data-suggest-section hidden>
+    <div class="pp-section__head">
+      <h2 class="pp-h2" id="pp-suggest-title">Pour compléter <span class="pp-serif">la coulée.</span></h2>
+    </div>
+    <div class="pp-grid" data-suggest></div>
+  </section>
+
+  <!-- include:pp-bottom -->
+</body>
+</html>

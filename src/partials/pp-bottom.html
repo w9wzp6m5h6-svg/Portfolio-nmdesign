@@ -1,0 +1,40 @@
+<footer class="pp-footer">
+  <a class="pp-footer__mark" href="{{href:petitPrince}}" aria-label="PETIT PRINCE, accueil"><!-- include:pp-logo --></a>
+  <div class="pp-footer__row">
+    <p class="pp-footer__sig">Brut, poli, porté.<br /><em class="pp-serif">Ce qui tient tout.</em></p>
+    <nav class="pp-footer__nav" aria-label="Pied de page">
+      <a href="{{href:ppCollection}}">Collection</a>
+      <a href="{{href:ppMaison}}">Maison</a>
+      <a href="{{href:ppPanier}}">Panier</a>
+    </nav>
+  </div>
+  <p class="pp-footer__credits">PETIT PRINCE est une marque fictive imaginée par <a href="{{href:home}}">Noah Milsztajn — NM Design</a> : vêtements modélisés et simulés en 3D, photographies de synthèse, prix fictifs, aucune vente. Sans lien avec l'œuvre d'Antoine de Saint-Exupéry ni avec ses ayants droit. Lettrage du logo dessiné pour le projet ; typographies Archivo, Geist Mono et Instrument Serif (licence SIL OFL). <a href="{{href:home}}#/work/petit-prince">Voir l'étude de cas</a>.</p>
+</footer>
+
+<!-- Panier en tiroir : rempli par cart.js -->
+<div class="pp-drawer" data-drawer hidden>
+  <div class="pp-drawer__scrim" data-drawer-close></div>
+  <section class="pp-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="pp-drawer-title" tabindex="-1">
+    <header class="pp-drawer__head">
+      <h2 class="pp-drawer__title" id="pp-drawer-title">Panier <span class="pp-mono" data-cart-count-label></span></h2>
+      <button type="button" class="pp-icon-btn" data-drawer-close><span class="visually-hidden">Fermer le panier</span><span aria-hidden="true">✕</span></button>
+    </header>
+    <div class="pp-drawer__body" data-cart-lines></div>
+    <footer class="pp-drawer__foot" data-cart-foot>
+      <dl class="pp-totals"><div><dt>Sous-total</dt><dd data-cart-subtotal>0 €</dd></div></dl>
+      <button class="pp-btn pp-btn--full" type="button" data-checkout>Commander<span class="pp-btn__arrow" aria-hidden="true">→</span></button>
+      <p class="pp-note">Concept : le paiement n'est pas ouvert. <a href="{{href:ppPanier}}">Voir le panier</a></p>
+    </footer>
+  </section>
+</div>
+
+<dialog class="pp-dialog" data-checkout-dialog aria-labelledby="pp-checkout-title">
+  <p class="pp-kicker pp-mono">Concept fictif</p>
+  <h2 class="pp-dialog__title" id="pp-checkout-title">Le paiement n'est pas ouvert.</h2>
+  <p>PETIT PRINCE est une marque imaginée pour un portfolio : aucun paiement n'est possible et aucune commande n'est créée. Ton panier reste enregistré sur cet appareil.</p>
+  <p class="pp-note">Dans un vrai projet, ce bouton ouvrirait le paiement sécurisé Shopify : chaque ligne du panier correspond déjà à une variante (référence, coloris, taille), sa quantité et son prix.</p>
+  <form method="dialog"><button class="pp-btn" type="submit">Compris</button></form>
+</dialog>
+
+<div class="pp-toast" role="status" aria-live="polite" data-toast></div>
+<div class="pp-cursor" aria-hidden="true"><span class="pp-cursor__ring"></span><span class="pp-cursor__label" data-cursor-label></span></div>

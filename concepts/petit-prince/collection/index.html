@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Collection 01 « Alliage » — PETIT PRINCE · concept NM Design</title>
+  <meta name="description" content="Les six pièces de la collection 01 de PETIT PRINCE, marque fictive imaginée par NM Design : hoodie, ensemble technique, pantalon, t-shirt, veste et sac. Prix fictifs." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#eceae4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="PETIT PRINCE — concept NM Design" />
+  <meta property="og:title" content="PETIT PRINCE — Collection 01 « Alliage »" />
+  <meta property="og:description" content="Six pièces noires et métal, une marque fictive imaginée par NM Design." />
+  <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
+  <script type="module" src="/src/concepts/petit-prince/collection.js"></script>
+</head>
+<body class="pp pp-light" data-page="collection">
+  <!-- include:pp-top -->
+
+  <main id="main" class="pp-page">
+    <header class="pp-page__head">
+      <p class="pp-kicker pp-mono">Collection 01 — Alliage</p>
+      <h1 class="pp-display pp-page__title">Six pièces, <span class="pp-serif">une coulée.</span></h1>
+      <p class="pp-lead">Noir, graphite, zinc et craie. Des matières épaisses, une quincaillerie en zamak chromé, des coupes qui tiennent debout.</p>
+    </header>
+
+    <div class="pp-filters">
+      <div class="pp-chips" role="group" aria-label="Filtrer par catégorie" data-filters></div>
+      <div class="pp-sort">
+        <p class="pp-count pp-mono" data-count aria-live="polite"></p>
+        <label class="visually-hidden" for="pp-sort">Trier les pièces</label>
+        <select class="pp-select" id="pp-sort" data-sort>
+          <option value="collection">Ordre de la collection</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pp-grid" data-grid></div>
+    <div class="pp-grid-empty" data-grid-empty hidden>
+      <p class="pp-empty__title">Aucune pièce dans cette catégorie.</p>
+      <button class="pp-link" type="button" data-reset>Voir toute la collection</button>
+    </div>
+    <noscript><p class="pp-note">La collection s'affiche avec JavaScript activé.</p></noscript>
+  </main>
+
+  <!-- include:pp-bottom -->
+</body>
+</html>
