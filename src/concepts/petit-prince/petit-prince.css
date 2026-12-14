@@ -195,6 +195,7 @@ body.pp.pp-light { background: var(--pp-craie); }
 .pp-stage__canvas { z-index: 1; }
 /* fondu bas : le texte du héros reste lisible au-dessus du sol */
 .pp-stage__sticky::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgb(11 11 12 / 0.55)); }
+@media (max-aspect-ratio: 9 / 10) { .pp-stage__sticky::after { height: 42%; background: linear-gradient(transparent, rgb(11 11 12 / 0.72) 45%); } }
 
 .pp-hero {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;

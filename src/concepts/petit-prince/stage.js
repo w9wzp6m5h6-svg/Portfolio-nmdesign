@@ -70,7 +70,7 @@ export async function createStage(canvas, { base, lite = false, reduced = false,
   // caméra ---------------------------------------------------------------------------
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
   const camBase = new THREE.Vector3();
-  let W = 1, Hh = 1;
+  let W = 1, Hh = 1, exitY = 0;
   const resize = () => {
     W = canvas.clientWidth || window.innerWidth; Hh = canvas.clientHeight || window.innerHeight;
     renderer.setSize(W, Hh, false);
@@ -79,6 +79,12 @@ export async function createStage(canvas, { base, lite = false, reduced = false,
     const fitH = Math.max(H / 0.72, (1.75 / cam.aspect));
     const dist = fitH / 2 / Math.tan((cam.fov * Math.PI) / 360);
     camBase.set(0, 0.02, dist);
+    exitY = Math.max(H * 1.6, fitH / 2 + H / 2 + 0.25); // assez haut pour sortir du cadre, même en portrait
+    // brouillard relatif à la caméra : en portrait elle recule, le vêtement ne doit pas s'y noyer
+    scene.fog.near = dist - 0.2;
+    scene.fog.far = dist + 4.4;
+    // en portrait, le sol passe sous le texte du héros : plus sombre
+    floor.material.color.setScalar(cam.aspect < 0.9 ? 0.24 : 0.42);
     cam.updateProjectionMatrix();
     slotsDirty = true;
   };
@@ -130,7 +136,7 @@ export async function createStage(canvas, { base, lite = false, reduced = false,
     const sway = reduced ? 0 : Math.sin(time * 0.35) * 0.08;
     pivot.rotation.y = sway + pointerSmooth.x * 0.25 * (1 - pManifest) + pManifest * (portrait ? 0.4 : -0.55);
     pivot.position.x = pManifest * (portrait ? 0 : 0.42);
-    pivot.position.y = pGather * (H * 1.6) + (portrait ? pManifest * 0.18 : 0);
+    pivot.position.y = pGather * exitY + (portrait ? pManifest * 0.18 : 0);
     pivot.position.z = portrait ? -pManifest * 0.4 : 0;
     floor.position.y = -H / 2 - 0.36 - pManifest * 0.25 - pGather * 2.4;
     floor.visible = pGather < 0.9;

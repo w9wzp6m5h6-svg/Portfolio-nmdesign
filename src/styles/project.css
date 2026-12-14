@@ -358,6 +358,13 @@
   font-size: clamp(3rem, 1rem + 6.8vw, 9rem); line-height: 0.9;
 }
 
+/* PETIT PRINCE : capitales très larges et grasses, comme les titres de la marque */
+.p-title[data-style='chrome'] {
+  font-family: 'Archivo Variable', 'Archivo', var(--f-display); font-stretch: 125%; font-weight: 800;
+  text-transform: uppercase; letter-spacing: -0.01em;
+  font-size: clamp(2.4rem, 1rem + 5.6vw, 7.6rem); line-height: 0.9;
+}
+
 /* Lien vers le vrai site en ligne */
 .p-concept__url { opacity: 0.66; overflow-wrap: anywhere; }
 

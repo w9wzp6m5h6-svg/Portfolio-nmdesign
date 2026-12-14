@@ -40,6 +40,8 @@ function initHeader() {
   };
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', measure);
+  // le bandeau change de hauteur au chargement des polices ou au retour à la ligne
+  if (bar && 'ResizeObserver' in window) new ResizeObserver(measure).observe(bar);
   measure();
 }
 

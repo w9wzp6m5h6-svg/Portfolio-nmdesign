@@ -44,7 +44,7 @@ const scrollShots = async (slug, n = 4) => {
 await scrollShots('stride', 6);
 
 // walk through every project with "next"
-for (const slug of ['vanta', 'afterimage', 'oscillo', 'cynthia-rimo', 'azurea', 'elan', 'portant']) {
+for (const slug of ['vanta', 'afterimage', 'oscillo', 'petit-prince', 'cynthia-rimo', 'azurea', 'elan', 'portant']) {
   await page.evaluate(() => { const s = document.querySelector('.project__scroller'); s.scrollTop = s.scrollHeight; });
   await page.waitForTimeout(900);
   await page.click('.p-next__link');
