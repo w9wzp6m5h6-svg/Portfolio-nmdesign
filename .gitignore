@@ -23,3 +23,6 @@ tools/reel-azurea/voix/*.m4a
 tools/reel-azurea/voix/*.f32
 tools/reel-azurea/voix/mots.json
 tools/reel-azurea/voix/phrases.json
+
+# utilitaires jetables des sessions de travail
+tools/.tmp-*

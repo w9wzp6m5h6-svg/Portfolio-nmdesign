@@ -26,6 +26,42 @@ export const BRAND = {
 
 export const COLOURS = { ivoire: '#E9DFCF', bordeaux: '#941F2B', noir: '#080808', metal: '#777777' };
 
+/**
+ * Windbreaker Set — les quatre coloris des planches de Noah (tools/petit-prince/planches/planche-ws-*).
+ * Même coupe, mêmes proportions, mêmes détails de construction : seule la matière change.
+ * Libellés, camouflages et broderies repris des planches ; couleurs relevées sur les planches
+ * (moyennes de zones éclairées, tools/petit-prince/colors : voir docs/ETAT-DU-PROJET.md).
+ *   base : tissu ; lining : doublure de capuche ; thread : broderies et passepoils ;
+ *   camo : fond + deux couleurs de taches (style « blob » ou « flower » pour le coloris noir).
+ */
+export const COLORWAYS = [
+  {
+    id: 'ivory-red', code: '01', name: 'Ivory / Red', label: 'Ivoire / Rouge', board: 'planche-ws-ivoire-rouge',
+    camoLabel: 'Rouge, bordeaux, ivoire', embroidery: 'Made With Love & Petit Prince®',
+    swatch: ['#ddd0bf', '#9b1b26'],
+    palette: { base: '#d2c2ad', lining: '#741720', thread: '#8a1520', tape: '#c6b5a0', sheen: '#fff1df', camo: { style: 'blob', seed: 11, bg: '#e9ddcd', c1: '#981a26', c2: '#55111a' } },
+  },
+  {
+    id: 'black-ivory', code: '02', name: 'Black / Ivory', label: 'Noir / Ivoire', board: 'planche-ws-noir-ivoire',
+    camoLabel: 'Noir, ivoire, gris foncé', embroidery: 'Made With Love / PETIT PRINCE®',
+    swatch: ['#141414', '#e4d8c6'],
+    palette: { base: '#151515', lining: '#111111', thread: '#e6dac8', tape: '#121212', sheen: '#3a3836', camo: { style: 'flower', seed: 23, bg: '#d9c8b1', c1: '#5b544d', c2: '#131211' } },
+  },
+  {
+    id: 'burgundy-ivory', code: '03', name: 'Burgundy / Ivory', label: 'Bordeaux / Ivoire', board: 'planche-ws-bordeaux-ivoire',
+    camoLabel: 'Bordeaux, rouge sombre, ivoire', embroidery: 'Made With Love®',
+    swatch: ['#5e131b', '#eddfce'],
+    palette: { base: '#5c131b', lining: '#4b0f15', thread: '#eddfcf', tape: '#4b0f15', sheen: '#6e2a31', camo: { style: 'blob', seed: 37, bg: '#eedccd', c1: '#7f1c26', c2: '#3b0c11' } },
+  },
+  {
+    id: 'pink-ivory', code: '04', name: 'Pink / Ivory', label: 'Rose / Ivoire', board: 'planche-ws-rose-ivoire',
+    camoLabel: 'Rose poudré, bordeaux clair, ivoire', embroidery: 'Made With Love & Petit Prince®',
+    swatch: ['#e2aeb0', '#7e2230'],
+    palette: { base: '#e3b0b2', lining: '#d9a0a4', thread: '#7d2130', tape: '#cf9a9d', sheen: '#f2d2d4', camo: { style: 'blob', seed: 53, bg: '#f2dfd9', c1: '#cd8d96', c2: '#8e3346' } },
+  },
+];
+export const colorway = (id) => COLORWAYS.find((c) => c.id === id) || COLORWAYS[0];
+
 const DIR = 'media/works/petit-prince/drop001/';
 /** Vue extraite d'une planche : nom de fichier, largeur d'origine (×1, ×2 disponibles), ratio. */
 const view = (file, w, h, label, alt) => ({ file, w, h, label, alt });

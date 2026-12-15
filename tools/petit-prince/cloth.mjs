@@ -323,6 +323,8 @@ export function buildGarment(def) {
  *   tethers: [[i, ancre, longueurMax]…]          // attaches longue portée : limite l'étirement
  *   faceOpen: { left: [i…], right: [i…], w: (y) → demi-largeur }  // ouverture de capuche
  *   wind: (t) → [x,y,z]
+ *   capsulesAt: (frame) → capsules        // corps animé (remplace capsules pour la collision)
+ *   compress: souplesse en compression    // le tissu flambe en plis au lieu de se comporter en ressort
  * }
  */
 export function simulate(g, opts = {}) {
@@ -343,6 +345,7 @@ export function simulate(g, opts = {}) {
   const fric = opts.friction ?? 0.6;
   const damp = opts.damping ?? 0.9985;
   const relax = opts.relax ?? 45, vmax = opts.vmax ?? 250;
+  const compress = opts.compress ?? 0; // souplesse XPBD des fils comprimés (0 = comme en traction)
 
   let curCaps = caps;
   const collide = () => {
@@ -445,7 +448,7 @@ export function simulate(g, opts = {}) {
       const k = Math.max(0, 1 - f / opts.sew);
       for (const [c, d0] of g.stitchIdx) dr[c] = d0 * k;
     }
-    curCaps = caps.filter((c) => (c.from ?? 0) <= f && f < (c.until ?? Infinity));
+    curCaps = opts.capsulesAt ? opts.capsulesAt(f) : caps.filter((c) => (c.from ?? 0) <= f && f < (c.until ?? Infinity));
     for (let s = 0; s < sub; s++) {
       // intégration
       for (let i = 0; i < np; i++) {
@@ -467,7 +470,8 @@ export function simulate(g, opts = {}) {
         const len = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (len < 1e-9) continue;
         const C = len - dr[k];
-        const alpha = dc[k] / h2;
+        // tissu comprimé : il flambe (plis) au lieu de repousser — souplesse de compression à part
+        const alpha = (C < 0 && compress && dc[k] < 1e-6 && dr[k] > 0 ? compress : dc[k]) / h2;
         const dl = -C / (ws + alpha);
         const sx = (dx / len) * dl, sy = (dy / len) * dl, sz = (dz / len) * dl;
         pos[3 * i] += sx * wi; pos[3 * i + 1] += sy * wi; pos[3 * i + 2] += sz * wi;
@@ -599,7 +603,7 @@ export function smoothGarment(g, iterations = 4, lambda = 0.5, mu = -0.53) {
   return g;
 }
 
-export function exportGarment(g, { name, offset = [0, 0, 0], extra = {} } = {}) {
+export function exportGarment(g, { name, offset = [0, 0, 0], extra = {}, attrs = {} } = {}) {
   // format compact pour le web : positions Int16 normalisées (boîte englobante), UV en mm (Int16),
   // n° de panneau Uint8, triangles Uint16. Les contours de patron nommés accompagnent les métadonnées.
   let nv = 0, nt = 0;
@@ -635,6 +639,7 @@ export function exportGarment(g, { name, offset = [0, 0, 0], extra = {} } = {}) 
     position[3 * i + a] = Math.round(((P[3 * i + a] - min[a]) / span) * 65534 - 32767);
   }
   const parts = [['position', position, 'i16'], ['uv', uv, 'i16'], ['index', index, 'u16'], ['panel', panel, 'u8']];
+  for (const [key, arr] of Object.entries(attrs)) parts.push([key, arr, 'u8']); // ex. occlusion ambiante (0-255)
   const byteLength = parts.reduce((s, [, b]) => s + Math.ceil(b.byteLength / 4) * 4, 0);
   const bin = Buffer.alloc(byteLength);
   let off = 0;

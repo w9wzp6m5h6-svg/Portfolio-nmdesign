@@ -25,11 +25,13 @@ export async function loadGarment(name, base) {
   const uvmm = arr('uv'), panel = arr('panel'), index = arr('index');
   const pattern = new Float32Array(n * 2);
   for (let i = 0; i < n * 2; i++) pattern[i] = uvmm[i] / 10;
-  return { meta, position, pattern, panel: Uint8Array.from(panel), index: Uint16Array.from(index) };
+  // occlusion ambiante cuite par sommet (format 2 + attribut « ao ») : 255 = aucune occlusion
+  const ao = meta.layout.ao ? Uint8Array.from(arr('ao')) : null;
+  return { meta, position, pattern, panel: Uint8Array.from(panel), index: Uint16Array.from(index), ao };
 }
 
 /** Range les panneaux dans un atlas (étagères), en centimètres. */
-function packAtlas(meta, margin = 2.5) {
+export function packAtlas(meta, margin = 2.5) {
   const rects = meta.panels.map((p, i) => {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const pts of Object.values(p.segs)) for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -53,19 +55,19 @@ function packAtlas(meta, margin = 2.5) {
 /* Outils de dessin en coordonnées de patron (cm, y vers le haut)      */
 /* ------------------------------------------------------------------ */
 
-const polyPath = (ctx, pts, close = false) => {
+export const polyPath = (ctx, pts, close = false) => {
   ctx.beginPath();
   pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
   if (close) ctx.closePath();
 };
 
-function outline(p) {
+export function outline(p) {
   const out = [];
   for (const pts of Object.values(p.segs)) for (let k = out.length ? 1 : 0; k < pts.length; k++) out.push(pts[k]);
   return out;
 }
 
-function inside(pt, poly) {
+export function inside(pt, poly) {
   let c = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const [xi, yi] = poly[i], [xj, yj] = poly[j];
@@ -75,7 +77,7 @@ function inside(pt, poly) {
 }
 
 /** Décale une polyligne vers l'intérieur du panneau (surpiqûre à d cm du bord). */
-function inset(pts, d, poly) {
+export function inset(pts, d, poly) {
   return pts.map((p, k) => {
     const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
     let nx = -(b[1] - a[1]), ny = b[0] - a[0];

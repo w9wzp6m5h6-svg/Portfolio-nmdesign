@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>PETIT PRINCE® — contrôle des matières (outil d'atelier, non publié)</title>
+<style>html, body { margin: 0; height: 100%; background: #ebe5db; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+/*
+ * Contrôle des matières du Windbreaker Set porté (servi par le serveur de dev, jamais publié).
+ *   ?cw=ivory-red&views=0,180,90,35            quatre vues en pied
+ *   ?cw=black-ivory&zoom=chest                 gros plan sur un point de détail (hotspots de outfit.js)
+ *   ?sweep=0.5                                  état figé d'une transition de coloris (vers &to=)
+ */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildOutfit } from '/src/concepts/petit-prince/3d/outfit.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+try {
+  const W = innerWidth, H = innerHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.setScissorTest(true);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = Number(q.get('exp') || 1.0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const outfit = await buildOutfit({ base: '/media/works/petit-prince/garments/', colorway: q.get('cw') || 'ivory-red', texture: Number(q.get('tex') || 2048) });
+  scene.add(outfit.group);
+  // diagnostic : ?dbg=nonormal (broderies sans relief), ?dbg=noshadow (broderies sans ombre reçue)
+  if (q.get('dbg') === 'edges') outfit.group.traverse((o) => { if (o.name.endsWith('-edges')) o.material = new THREE.MeshBasicMaterial({ color: '#ff0040' }); });
+  for (const pm of outfit.patches) { if (q.get('dbg') === 'nonormal') pm.material.normalMap = null; if (q.get('dbg') === 'noshadow') pm.receiveShadow = false; pm.material.needsUpdate = true; }
+  if (q.get('to')) { outfit.setColorway(q.get('to'), { duration: 1 }); outfit.update(Number(q.get('sweep') || 0.5)); }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.18 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  scene.add(new THREE.HemisphereLight('#fffaf2', '#b8ab98', 0.7));
+  const key = new THREE.DirectionalLight('#fff3e3', 2.2);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -1, right: 1, top: 2, bottom: -0.2, near: 0.5, far: 8 });
+  scene.add(key); scene.add(key.target);
+  const fill = new THREE.DirectionalLight('#e8eeff', 0.5); scene.add(fill);
+  const zoom = q.get('zoom');
+  const views = zoom ? [null] : (q.get('views') || '0,180,90,35').split(',').map(Number);
+  const vw = W / views.length;
+  views.forEach((deg, k) => {
+    const cam = new THREE.PerspectiveCamera(zoom ? 30 : 22, vw / H, 0.05, 20);
+    if (zoom) {
+      const h = outfit.hotspots.find((x) => x.id === zoom);
+      const d = Number(q.get('dist') || 0.42);
+      cam.position.copy(h.position).addScaledVector(q.get('dir') === 'normal' ? h.normal : h.view, d);
+      cam.lookAt(h.position);
+      key.position.copy(cam.position).add(new THREE.Vector3(1.2, 2.2, 0.6));
+    } else {
+      const c = new THREE.Vector3(0, 0.95, 0);
+      const dist = (1.95 * 1.06) / (2 * Math.tan(THREE.MathUtils.degToRad(11)));
+      const a = THREE.MathUtils.degToRad(deg);
+      cam.position.set(Math.sin(a) * dist, 1.0, Math.cos(a) * dist);
+      cam.lookAt(c);
+      key.position.set(Math.sin(a + 0.7) * 3, 3.4, Math.cos(a + 0.7) * 3);
+      fill.position.set(Math.sin(a - 1.2) * 3, 1.5, Math.cos(a - 1.2) * 3);
+    }
+    renderer.setViewport(k * vw, 0, vw, H);
+    renderer.setScissor(k * vw, 0, vw, H);
+    renderer.setClearColor(k % 2 ? '#e6e0d5' : '#ebe5db');
+    renderer.render(scene, cam);
+  });
+  window.__outfit = outfit;
+  window.__done = true;
+} catch (e) { window.__error = String(e.stack || e); console.error(e); }
+</script>
+</body>
+</html>

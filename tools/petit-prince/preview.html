@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>PETIT PRINCE® — contrôle des drapés (outil d'atelier, non publié)</title>
+<style>html, body { margin: 0; height: 100%; background: #e9e4da; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+/*
+ * Contrôle des vêtements cuits (servi par le serveur de dev, jamais publié) : quatre vues
+ * (face, dos, profil, trois-quarts) en matière neutre, occlusion cuite visible.
+ *   ?names=wb-jacket,wb-pants&base=/media/works/petit-prince/garments/&body=1&ao=1
+ */
+import * as THREE from 'three';
+import { loadGarment } from '/src/concepts/petit-prince/3d/garment.js';
+const q = new URLSearchParams(location.search);
+const base = q.get('base') || '/media/works/petit-prince/garments/';
+const names = (q.get('names') || 'wb-jacket,wb-pants').split(',');
+const canvas = document.getElementById('c');
+try {
+  const W = innerWidth, H = innerHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(W, H, false);
+  renderer.setScissorTest(true);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const colors = { 'wb-jacket': '#d8cfbf', 'wb-pants': '#cfc4b0' };
+  for (const n of names) {
+    const d = await loadGarment(n, base);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(d.position, 3));
+    g.setIndex(new THREE.BufferAttribute(d.index, 1));
+    g.computeVertexNormals();
+    const col = new Float32Array(d.meta.vertices * 3);
+    const tone = new THREE.Color(colors[n] || "#ccc");
+    for (let i = 0; i < d.meta.vertices; i++) {
+      const a = q.get('ao') === '0' || !d.ao ? 1 : Math.pow(d.ao[i] / 255, 1.2);
+      // panneaux repérés par une teinte légère (contrôle des coutures)
+      const tint = (d.panel[i] % 3) * 0.04;
+      col[3 * i] = tone.r * a * (1 - tint); col[3 * i + 1] = tone.g * a; col[3 * i + 2] = tone.b * a * (1 + tint);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }));
+    scene.add(m);
+  }
+  scene.add(new THREE.HemisphereLight('#ffffff', '#8a8070', 1.6));
+  const key = new THREE.DirectionalLight('#fff4e6', 1.6);
+  key.position.set(1.5, 3, 2.5);
+  scene.add(key);
+  const box = new THREE.Box3().setFromObject(scene);
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const views = [0, 180, 90, 35];
+  const vw = W / views.length;
+  views.forEach((deg, k) => {
+    const cam = new THREE.PerspectiveCamera(24, vw / H, 0.1, 20);
+    const dist = (size.y * 1.08) / (2 * Math.tan(THREE.MathUtils.degToRad(12)));
+    const a = THREE.MathUtils.degToRad(deg);
+    cam.position.set(c.x + Math.sin(a) * dist, c.y + 0.05, c.z + Math.cos(a) * dist);
+    cam.lookAt(c);
+    key.position.set(Math.sin(a + 0.6) * 3, 3, Math.cos(a + 0.6) * 3);
+    renderer.setViewport(k * vw, 0, vw, H);
+    renderer.setScissor(k * vw, 0, vw, H);
+    renderer.setClearColor(k % 2 ? '#e3ddd2' : '#e9e4da');
+    renderer.render(scene, cam);
+  });
+  window.__done = true;
+} catch (e) { window.__error = String(e.stack || e); }
+</script>
+</body>
+</html>
