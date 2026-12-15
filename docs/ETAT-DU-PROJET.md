@@ -132,6 +132,7 @@
 | Build, contrôle de sécurité (84 contrôles, dont le nouveau sur `url(data:…)`) et audit des fichiers publiés | Tout passe |
 | Études de cas (`projects.mjs`, version compilée, ordinateur + téléphone, PETIT PRINCE compris) | **18/18** chacun, aucune erreur console |
 | Responsive 19 formats × 5 pages PETIT PRINCE (`SET=petit-prince`) — 1er passage | 0 défilement horizontal, 0 élément hors écran ; relevé : grain bloqué par la CSP, lien Panier 32 px, repères du portant 32 px → corrigés |
+| Responsive 19 formats × 5 pages PETIT PRINCE — après corrections | **0 point signalé** (aucun débordement, aucune erreur console, cibles tactiles ≥ 40 px) |
 
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.
 
