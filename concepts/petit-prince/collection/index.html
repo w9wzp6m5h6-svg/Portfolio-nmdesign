@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Collection 01 « Alliage » — PETIT PRINCE · concept NM Design</title>
-  <meta name="description" content="Les six pièces de la collection 01 de PETIT PRINCE, marque fictive imaginée par NM Design : hoodie, ensemble technique, pantalon, t-shirt, veste et sac. Prix fictifs." />
+  <title>Drop 001 « Made With Love » — PETIT PRINCE®</title>
+  <meta name="description" content="Le Drop 001 de PETIT PRINCE® : le Windbreaker Set (veste et pantalon en nylon ripstop ivoire) et la NY Plate Cap, d'après les planches produits officielles." />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#eceae4" />
+  <meta name="theme-color" content="#080808" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:site_name" content="PETIT PRINCE — concept NM Design" />
-  <meta property="og:title" content="PETIT PRINCE — Collection 01 « Alliage »" />
-  <meta property="og:description" content="Six pièces noires et métal, une marque fictive imaginée par NM Design." />
+  <meta property="og:site_name" content="PETIT PRINCE®" />
+  <meta property="og:title" content="PETIT PRINCE® — Drop 001 « Made With Love »" />
+  <meta property="og:description" content="Windbreaker Set et NY Plate Cap : la première collection." />
   <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,35 +19,29 @@
   <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
   <script type="module" src="/src/concepts/petit-prince/collection.js"></script>
 </head>
-<body class="pp pp-light" data-page="collection">
+<body class="pp pp--page" data-page="collection">
   <!-- include:pp-top -->
 
-  <main id="main" class="pp-page">
-    <header class="pp-page__head">
-      <p class="pp-kicker pp-mono">Collection 01 — Alliage</p>
-      <h1 class="pp-display pp-page__title">Six pièces, <span class="pp-serif">une coulée.</span></h1>
-      <p class="pp-lead">Noir, graphite, zinc et craie. Des matières épaisses, une quincaillerie en zamak chromé, des coupes qui tiennent debout.</p>
+  <main id="main" class="pp-page" tabindex="-1">
+    <header class="pp-page-head">
+      <p class="pp-label">PETIT PRINCE® — première collection</p>
+      <h1 class="pp-page-title">Drop 001 <span class="pp-script pp-page-title__script">Made With Love</span></h1>
+      <p class="pp-page-lead">Première collection de Petit Prince®, entre héritage sensible et culture contemporaine. Des pièces conçues comme des essentiels, où chaque détail raconte une histoire d'amour, d'identité et de liberté.</p>
+      <p><a class="pp-btn pp-btn--ghost" href="{{href:petitPrince}}">Entrer dans la boutique 3D<span class="pp-btn__arrow" aria-hidden="true">→</span></a></p>
     </header>
 
-    <div class="pp-filters">
-      <div class="pp-chips" role="group" aria-label="Filtrer par catégorie" data-filters></div>
-      <div class="pp-sort">
-        <p class="pp-count pp-mono" data-count aria-live="polite"></p>
-        <label class="visually-hidden" for="pp-sort">Trier les pièces</label>
-        <select class="pp-select" id="pp-sort" data-sort>
-          <option value="collection">Ordre de la collection</option>
-          <option value="asc">Prix croissant</option>
-          <option value="desc">Prix décroissant</option>
-        </select>
-      </div>
-    </div>
+    <section class="pp-drop pp-drop--page" aria-label="Les pièces du Drop 001">
+      <div class="pp-drop__list" data-drop-list></div>
+    </section>
 
-    <div class="pp-grid" data-grid></div>
-    <div class="pp-grid-empty" data-grid-empty hidden>
-      <p class="pp-empty__title">Aucune pièce dans cette catégorie.</p>
-      <button class="pp-link" type="button" data-reset>Voir toute la collection</button>
-    </div>
-    <noscript><p class="pp-note">La collection s'affiche avec JavaScript activé.</p></noscript>
+    <section class="pp-boards pp-boards--page" aria-labelledby="pp-boards-title">
+      <header class="pp-section-head">
+        <p class="pp-label">Planches officielles</p>
+        <h2 class="pp-h2" id="pp-boards-title">Les pièces, telles que dessinées.</h2>
+        <p class="pp-section-head__text">Matières, couleurs, broderies et finitions : tout ce que montre le site vient de ces deux planches. Touche une planche pour l'agrandir.</p>
+      </header>
+      <div class="pp-boards__grid" data-boards></div>
+    </section>
   </main>
 
   <!-- include:pp-bottom -->

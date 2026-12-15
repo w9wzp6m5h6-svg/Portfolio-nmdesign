@@ -1,7 +1,7 @@
 # NM Design — état du projet
 
 > Document de continuité : à lire en début de session, à mettre à jour en fin de session.
-> Dernière mise à jour : **05/12/2026**.
+> Dernière mise à jour : **15/12/2026**.
 
 ## 1. En bref
 
@@ -14,6 +14,7 @@
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
+| PETIT PRINCE® — Drop 001 | **Construit et testé en local, non déployé.** Marque de streetwear de Noah : expérience e-commerce immersive `concepts/petit-prince/` (presse hydraulique 3D → boutique 3D → portant → fiche immersive → panier) + étude de cas n° 09 « IMMERSIVE STREETWEAR EXPERIENCE ». Produits tirés des 2 planches officielles. **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -41,6 +42,11 @@
 | 05/12/2026 | Reel v2 : la voix de Noah est découpée par phrase et chaque phrase est replacée sur l'image (`VO_TAKES`), plutôt que posée d'un bloc | Les mots clés tombent sur les coupes (« l'exceptionnel » → yacht 8,75 s, « inspirée » → reflets 16,25 s, « chaque détail » → fiche) ; le bruit entre les phrases disparaît |
 | 05/12/2026 | Typographie luxe appliquée **à la capture du Reel seulement** | Demande « sans toucher à la vidéo » ; modifier le site en ligne demande un déploiement, donc l'accord de Noah |
 | 05/12/2026 | 4K = plans repréparés depuis les originaux Pexels + site en triple densité + montage dessiné à double résolution | Même montage au pixel près ; seuls le coucher de soleil (4K vertical natif), le texte, le logo et le site sont en vraie 4K, les autres plans sont agrandis (× 1,8 à × 2,7) |
+| 14/12/2026 | PETIT PRINCE® : seuls les 2 produits des planches (Windbreaker Set, NY Plate Cap) ; textes, matières et détails repris mot pour mot | Brief : « produits réels uniquement », rien d'inventé. L'ancienne collection fictive (6 pièces, campagne) est retirée du site et reste dans l'historique git |
+| 14/12/2026 | Prix `null` (« Prix au lancement »), tailles marquées indicatives (`sizesConfirmed: false`), aucun bouton Commander tant que `SHOPIFY.variants` est vide | Non fournis par les planches ; « Ne simule pas une connexion Shopify si elle n'existe pas » |
+| 14/12/2026 | Script « Made With Love » en Yellowtail (Apache 2.0) | Police de remplacement en attendant les logos vectoriels de la marque |
+| 14/12/2026 | Pages PETIT PRINCE® en `noindex` ; mention « Sans lien avec l'œuvre d'Antoine de Saint-Exupéry » | « Le Petit Prince » est une marque de la succession Saint-Exupéry : n'utiliser ® que si la marque est réellement déposée |
+| 15/12/2026 | Flou de profondeur réduit en vue boutique (fort seulement fiche ouverte) | Sur ordinateur, le flou transformait le ® de l'enseigne et le néon en taches |
 
 ## 4. Fait pendant la session du 29/11/2026
 
@@ -80,6 +86,18 @@
 - **4K** : plans en 2160 × 3840 depuis les originaux, site capturé en 1170 × 2532, montage rendu à double densité (`rendu-4k.sh`). Plans, titres et minutage identiques à la v1 (vérifié sur `timeline.json`).
 - **Couleurs** : le rendu image par image encodait en BT.601 sans balise (déjà le cas en v1), lu en BT.709 par iPhone et Instagram (bleus décalés). Corrigé : `render.mjs` sort en BT.709 balisé ; `exports.sh` convertit les anciens rendus avec `colormatrix` (écart moyen de 2 niveaux, neutre, avec l'image du montage). Noah poste la version 4K (175 Mo).
 
+## 4 quater. Fait pendant les sessions des 14–15/12/2026 — PETIT PRINCE® Drop 001
+
+- **Ouverture** (nouvelle, il n'existait qu'un effet CSS sur le logo) : atelier, tubes qui s'allument, presse hydraulique 3D qui descend et écrase un T-shirt siglé (accessoire de mise en scène, pas un produit), caméra au-dessus du T-shirt aplati, contournement, rideau métallique levé, boutique allumée. Environ 10 s, bouton « Passer », une fois par visite, absente en mouvement réduit.
+- **Boutique 3D** (`world.js`, une seule scène) : béton, sol réfléchissant (ordinateur), spots, néons « Made With Love » et couronne, enseigne PETIT PRINCE®, structure métallique. Portant à ressorts : balancement, survol (la pièce avance, étiquette « Découvrir »), défilement, flèches, clavier. Halo + flou de profondeur sur ordinateur, rendu simple en version allégée.
+- **Fiche immersive** sans fenêtre blanche : pièce en 3D à tourner, textes des planches, caractéristiques, détails, galerie et agrandissement, taille obligatoire, quantité, ajout au panier. Pages `collection/`, `piece/?p=…&m=…` (visionneuse 3D chargée à l'approche, perte de contexte WebGL gérée, `?mode=2d`), `maison/`, `panier/`.
+- **Panier** (`cart.js`) : ajout, taille, quantités, retrait, total « Communiqué au lancement », enregistrement local, synchronisation entre onglets ; création de panier Shopify écrite mais inactive tant que les variantes ne sont pas associées.
+- **Son** (`sound.js`) synthétisé, coupé par défaut, jamais en lecture automatique. **Repli** sans WebGL : affiche rendue + portant en images.
+- **Modèles** : veste, pantalon, casquette NY Plate et T-shirt cousus et drapés en simulation (`bake.mjs`), textures d'après les planches ; cintre de la veste allongé (la capuche dépassait la tringle).
+- **Étude de cas** n° 09 réécrite : titre « PETIT PRINCE® », sous-titre « IMMERSIVE STREETWEAR EXPERIENCE », description de Noah, 13 captures (`tools/capture/petit-prince.mjs`), 3 rendus produits, 2 planches, palette des 4 couleurs, typographies Archivo / Geist Mono / Yellowtail.
+- **Corrections du 15/12** : le survol, le glisser et le clic sur les pièces ne fonctionnaient pas à la souris (`<main>` recouvrait la scène) ; ® de l'enseigne illisible sous le flou ; aide « Glisse pour tourner » sur deux lignes sur téléphone ; étiquette de survol coupée au bord droit (elle passe à gauche du curseur) ; grain de la scène refusé par la CSP (SVG intégré en `data:`, désormais fichier `grain.svg`) ; lien Panier (32 px) et repères du portant trop étroits au doigt.
+- **Contrôle de sécurité** : `check-security.mjs` signale désormais toute feuille de style contenant `url(data:…)` (bloquée en silence par la CSP).
+
 ## 5. Tests (29/11/2026)
 
 | Test | Résultat |
@@ -102,6 +120,19 @@
 | **Déploiement du 04/12/2026** (Azuréa + Cynthia Rimo) | `nmdesignportfolio` : `6b133c82763601b049ac1ee3` (précédent `6b0c90916a7dc271953b2e4c`) · `nmdesignportfolioo` : `6b133d0fafd02fe22e497222` (précédent `6b0c9099c3694d386386e9f8`). Publication confirmée par l'API ; en ligne : page Azuréa 200, film lu (206, lecture partielle), études de cas et liens « View live project » présents. Réseau de l'environnement instable vers netlify.app pendant la vérification (coupures du relais, pas du site) |
 | Déploiement du 29/11/2026 | `nmdesignportfolio` : `6b0c8d229d961938d15bbc8a` (précédent `6b0c8565939ac8147ea9bef5`) · `nmdesignportfolioo` : `6b0c8d2a9e21cc785d5d46cb` (précédent `6b0ae446dd07289a86324b7c`) |
 
+### Tests PETIT PRINCE® (15/12/2026, en local, rendu logiciel SwiftShader)
+
+| Test | Résultat |
+| --- | --- |
+| Ouverture (presse) image par image dans le studio (`?shot=press&t=…`) : 2,2 · 3,3 · 4,4 · 4,56 · 6,7 · 9,6 s | Presse, T-shirt écrasé, rideau, boutique : conformes |
+| Souris sur l'accueil (1440 × 900) : survol (étiquette + curseur main), étiquette basculée près du bord droit, clic → fiche, Échap, glisser du portant (01 → 02) sans ouvrir de fiche | **12/12**, aucune erreur console |
+| Toucher sur téléphone (390 × 844) : toucher la pièce → fiche, fermer, défilement au-dessus de la scène | **5/5**, aucune erreur console |
+| Son : coupé par défaut, aucun contexte audio avant un clic, activation / coupure, préférence mémorisée reprise seulement au premier geste | **8/8** |
+| Étude de cas n° 09 : 19 blocs, 38 fichiers d'images présents | OK |
+| Build, contrôle de sécurité (84 contrôles, dont le nouveau sur `url(data:…)`) et audit des fichiers publiés | Tout passe |
+| Études de cas (`projects.mjs`, version compilée, ordinateur + téléphone, PETIT PRINCE compris) | **18/18** chacun, aucune erreur console |
+| Responsive 19 formats × 5 pages PETIT PRINCE (`SET=petit-prince`) — 1er passage | 0 défilement horizontal, 0 élément hors écran ; relevé : grain bloqué par la CSP, lien Panier 32 px, repères du portant 32 px → corrigés |
+
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.
 
 ## 6. Problèmes connus / à surveiller
@@ -116,11 +147,19 @@
 - Tant que la boutique est verrouillée, la vérification d'ouverture reçoit un **400** de Shopify (visible seulement dans la console développeur, au plus une fois toutes les 15 min par visiteur). Disparaît à l'ouverture.
 - Paiements : statut non lisible avec l'accès du connecteur — à vérifier dans l'administration (Paramètres → Paiements).
 - Mentions légales incomplètes (avertissement à chaque build).
+- **PETIT PRINCE®** :
+  - **Prix** non fixés (`price: null`, affiché « Prix au lancement ») et **grilles de tailles indicatives** (S–XL, 55–61 cm, signalées comme telles) : rien n'est inventé, à fournir.
+  - **Police script provisoire** : Yellowtail (Apache 2.0) remplace le lettrage « Made With Love » / « Petit Prince » des planches. Logos vectoriels (SVG) à fournir pour l'enseigne, le néon et les broderies.
+  - **Marque** : « Le Petit Prince » est une marque de la succession Saint-Exupéry. N'afficher ® que si PETIT PRINCE est **déposée** (INPI / EUIPO) pour les vêtements ; la mention « Sans lien avec… » reste sur les pages, qui sont en `noindex`.
+  - **Shopify non branché** : panier local seulement, aucun bouton « Commander » tant que `SHOPIFY.variants` est vide (`src/concepts/petit-prince/data.js`). Créer les produits dans ta boutique demande ton accord.
+  - **Rendu logiciel** (navigateur sans carte graphique, tests automatiques) : l'ouverture est lente ; la version allégée (sans halo ni flou) s'active seule sur les petits appareils.
 - Durée de conservation des données (3 ans) dans la politique de confidentialité : à valider.
 
 ## 7. Prochaine étape
 
 0. **Toi** : écouter le Reel v2 au casque et sur un téléphone (niveau de la voix réglable avec `VOIX_DB` dans `musique/song.js`), puis le publier (`azurea-reel-instagram-1080.mp4`). Dire si la typographie Cormorant + Jost doit aussi être appliquée au site en ligne (modification + déploiement, avec ton accord).
+
+0 bis. **Toi — PETIT PRINCE®** : prix de la veste, du pantalon (ou de l'ensemble) et de la casquette ; grilles de tailles réelles ; logos vectoriels ; confirmer le dépôt de la marque (pour le ®). Puis, avec ton accord : création des produits et variantes dans Shopify, report des identifiants dans `SHOPIFY.variants`, test du panier Shopify, et mise en ligne de `concepts/petit-prince/` + étude de cas n° 09.
 
 1. **Toi** : décider les produits et les prix (ou valider que Claude les crée — voir proposition dans le compte rendu), activer les paiements, ajouter CGV et politique de remboursement, puis **retirer le mot de passe** de la boutique — voir `SHOPIFY.md` § 3.
 2. **Toi** : fournir statut, SIRET, adresse (mentions légales).

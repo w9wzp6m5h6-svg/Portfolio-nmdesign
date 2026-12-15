@@ -1,7 +1,7 @@
 /**
  * PETIT PRINCE — cuisson des vêtements : patrons → couture → drapé sur cintre → fichiers du site.
  *
- *   node tools/petit-prince/bake.mjs [tee hoodie jacket windbreaker pants trackpants] [--out=dossier]
+ *   node tools/petit-prince/bake.mjs [tee ws-jacket ws-pants] [--out=dossier]
  *
  * Écrit pour chaque pièce <nom>.json (métadonnées, points d'accroche) et <nom>.bin
  * (positions en mètres, UV en cm de patron, n° de panneau, triangles).
@@ -17,7 +17,7 @@ import {
 } from './cloth.mjs';
 import {
   topPanel, topSeams, bodyPanel, sleevePanel, setInSeams, hoodPanel, collarPanel, pantsPanel,
-  TEE, HOODIE, JACKET, PANTS,
+  TEE, JACKET, PANTS,
 } from './patterns.mjs';
 
 const args = process.argv.slice(2);
@@ -249,24 +249,17 @@ function bakePants(name, o, { material, cell = 1.3, frames = 300, cuffShrink = 0
 
 const JOBS = {
   // souplesses XPBD : plus la valeur est petite, plus le tissu est raide
-  // PP-04 T-shirt Plaqué : jersey épais
+  // T-shirt siglé écrasé par la presse de l'ouverture (accessoire de mise en scène) : jersey épais
   tee: () => bakeSetIn('tee', { ...TEE, hemHalf: 29, sleeveLen: 23, bicep: 20, wrist: 17.5, capH: 8.5, shoulderOut: 2.5 }, {
     material: { stretch: 1e-7, bend: 9e-4 }, cell: 1.25, neck: 'none', cuffShrink: 0, hemShrink: 0, repelDist: 1.6,
     neckZones: [{ segs: ['neckR', 'neckL'], width: 2.4, bend: 1.5e-5 }],
   }),
-  // PP-01 Hoodie Coulée : molleton 480 g
-  hoodie: () => bakeSetIn('hoodie', { ...HOODIE }, { material: { stretch: 1e-7, bend: 6e-4 }, neck: 'hood' }),
-  // PP-05 Veste Tôle : matelassée, col montant
-  jacket: () => bakeSetIn('jacket', { ...JACKET, half: 31, bicep: 19.5, wrist: 13.5 }, {
-    material: { stretch: 1e-7, bend: 1.2e-4 }, neck: 'collar', cuffShrink: 0, hemShrink: 0, repelDist: 1.8,
+  // Drop 001 — Windbreaker Set (planche officielle) : veste oversize à capuche, bas et poignets élastiques
+  'ws-jacket': () => bakeSetIn('ws-jacket', { ...JACKET, half: 33, hemHalf: 32, sleeveLen: 63, bicep: 22, wrist: 12, sleeveDrop: 16, shoulderOut: 3.5 }, {
+    material: { stretch: 1e-7, bend: 2.2e-4 }, neck: 'hood', cuffShrink: 0.62, hemShrink: 0.8, rib: 4,
   }),
-  // PP-02 Ensemble Laminoir : coupe-vent à capuche (nylon) + pantalon de survêtement
-  windbreaker: () => bakeSetIn('windbreaker', { ...JACKET, half: 31.5, sleeveLen: 62, bicep: 21, wrist: 12 }, {
-    material: { stretch: 1e-7, bend: 2.5e-4 }, neck: 'hood', cuffShrink: 0.8, hemShrink: 0.92, rib: 3.5,
-  }),
-  // PP-03 Pantalon Étau : toile de travail
-  pants: () => bakePants('pants', { ...PANTS }, { material: { stretch: 1e-7, bend: 2e-4 } }),
-  trackpants: () => bakePants('trackpants', { ...PANTS, hipHalf: 27, hemHalf: 9.5 }, { material: { stretch: 1e-7, bend: 7e-4 }, cuffShrink: 0.7 }),
+  // … et pantalon coupe large, taille élastique, chevilles resserrées
+  'ws-pants': () => bakePants('ws-pants', { ...PANTS, waistHalf: 22, hipHalf: 28.5, hemHalf: 12.5, crotchExt: 9 }, { material: { stretch: 1e-7, bend: 4.5e-4 }, cuffShrink: 0.52 }),
 };
 
 for (const [key, job] of Object.entries(JOBS)) {

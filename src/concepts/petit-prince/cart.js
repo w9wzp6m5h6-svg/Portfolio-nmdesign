@@ -1,20 +1,23 @@
 /**
- * PETIT PRINCE — panier.
+ * PETIT PRINCE® — panier.
  *
- * Le panier est un état local (une ligne = une variante : produit × coloris × taille, et sa quantité),
- * enregistré dans le navigateur par un « adaptateur » interchangeable :
- *   - localAdapter (utilisé ici) : localStorage, synchronisé entre onglets ;
- *   - pour une vraie boutique, un adaptateur Shopify reprendrait la même interface (load / save)
- *     en appelant la Storefront API (cartCreate, cartLinesAdd, cartLinesUpdate, cartLinesRemove)
- *     avec l'identifiant de variante Shopify associé à chaque sku, puis ouvrirait cart.checkoutUrl.
- *     Ce branchement n'est pas fait : PETIT PRINCE est une marque fictive, sans boutique ni paiement.
+ * Une ligne = une variante (produit × coloris × taille) et sa quantité (1 → 10), enregistrée dans le
+ * navigateur (localStorage, synchronisée entre onglets) : le panier survit au rechargement et à la
+ * navigation entre les pages.
+ *
+ * Paiement : il passe uniquement par Shopify. Tant que les pièces ne sont pas créées dans la boutique
+ * (data.js → SHOPIFY.variants vide), `checkoutReady` est faux et aucun bouton de commande n'apparaît.
+ * Une fois les variantes associées, `checkout()` crée un vrai panier Shopify (Storefront API,
+ * mutation cartCreate) avec les mêmes lignes et renvoie l'adresse du paiement sécurisé Shopify.
  */
-import { PRODUCTS, byId, sku as skuOf } from './data.js';
+import { PRODUCTS, byId, sku as skuOf, hasPrice, SHOPIFY } from './data.js';
+import { SHOP, storefront, ShopError } from '../../shop/client.js';
+import { CART_CREATE } from '../../shop/queries.js';
 
-const KEY = 'petit-prince:cart:v1';
+const KEY = 'petit-prince:cart:v2';
 export const MAX_QTY = 10;
 
-export const localAdapter = {
+const store = {
   load() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
   },
@@ -39,19 +42,25 @@ function sanitize(raw) {
   return out;
 }
 
-function createCart(adapter) {
-  let lines = sanitize(adapter.load());
+function createCart() {
+  let lines = sanitize(store.load());
   let persisted = true;
   const subs = new Set();
   const emit = (change) => subs.forEach((fn) => fn(api, change));
-  const commit = (change) => { persisted = adapter.save(lines); emit(change); };
+  const commit = (change) => { persisted = store.save(lines); emit(change); };
 
   const api = {
     get lines() { return lines.map((l) => ({ ...l, product: byId(l.id) })); },
     get count() { return lines.reduce((n, l) => n + l.qty, 0); },
-    get subtotal() { return lines.reduce((n, l) => n + l.qty * byId(l.id).price, 0); },
-    /** false si le navigateur refuse l'enregistrement (navigation privée stricte) : le panier vit alors le temps de la page. */
+    /** Total chiffré, ou null si un prix n'est pas encore fixé (aucun total inventé). */
+    get subtotal() {
+      if (!lines.every((l) => hasPrice(byId(l.id)))) return null;
+      return lines.reduce((n, l) => n + l.qty * byId(l.id).price, 0);
+    },
+    /** false si le navigateur refuse l'enregistrement (navigation privée stricte) : le panier vit le temps de la page. */
     get persisted() { return persisted; },
+    /** Vrai seulement si la boutique Shopify est configurée et que chaque ligne a sa variante Shopify. */
+    get checkoutReady() { return !!SHOP.enabled && lines.length > 0 && lines.every((l) => SHOPIFY.variants[l.sku]); },
     add({ id, colour, size, qty = 1 }) {
       const p = byId(id);
       if (!p) throw new Error(`produit inconnu : ${id}`);
@@ -59,9 +68,10 @@ function createCart(adapter) {
       if (!p.sizes.includes(size)) throw new Error(`taille inconnue : ${size}`);
       const key = skuOf(p, colour, size);
       const line = lines.find((l) => l.sku === key);
-      let added = qty;
-      if (line) { added = Math.min(MAX_QTY, line.qty + qty) - line.qty; line.qty += added; }
-      else lines.push({ sku: key, id, colour, size, qty: Math.min(MAX_QTY, qty) });
+      const want = Math.max(1, Math.floor(Number(qty) || 1));
+      let added;
+      if (line) { added = Math.min(MAX_QTY, line.qty + want) - line.qty; line.qty += added; }
+      else { added = Math.min(MAX_QTY, want); lines.push({ sku: key, id, colour, size, qty: added }); }
       commit({ type: 'add', sku: key, added });
       return added;
     },
@@ -80,16 +90,28 @@ function createCart(adapter) {
     },
     clear() { lines = []; commit({ type: 'clear' }); },
     subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },
+
+    /** Crée le panier Shopify et renvoie l'adresse du paiement (https) — uniquement si checkoutReady. */
+    async checkout() {
+      if (!api.checkoutReady) throw new ShopError('La boutique n’est pas encore ouverte.', 'config');
+      const input = lines.map((l) => ({ merchandiseId: SHOPIFY.variants[l.sku], quantity: l.qty }));
+      const data = await storefront(CART_CREATE, { lines: input });
+      const errs = data?.cartCreate?.userErrors || [];
+      if (errs.length) throw new ShopError(errs[0].message || 'La boutique a refusé le panier.', 'user', errs);
+      const url = data?.cartCreate?.cart?.checkoutUrl;
+      if (!url || !/^https:\/\//.test(url)) throw new ShopError('Adresse de paiement introuvable.', 'graphql');
+      return url;
+    },
   };
 
   // autre onglet : on relit le panier
   window.addEventListener('storage', (e) => {
     if (e.key !== KEY) return;
-    lines = sanitize(adapter.load());
+    lines = sanitize(store.load());
     emit({ type: 'sync' });
   });
   return api;
 }
 
-export const cart = createCart(localAdapter);
+export const cart = createCart();
 export { PRODUCTS };

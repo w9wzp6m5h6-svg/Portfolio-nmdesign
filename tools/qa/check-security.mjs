@@ -81,6 +81,13 @@ for (const f of files.filter((x) => x.endsWith('.html') && x !== DEMO)) {
   ok(`${f} : liens externes en noopener`, blank.length === 0);
 }
 
+// La CSP n'autorise ni img-src ni font-src « data: » : une image ou une police intégrée en data: dans
+// une feuille de style serait bloquée en silence (erreur console seulement). Mettre le fichier à part.
+{
+  const inlined = files.filter((x) => x.endsWith('.css') && /url\(\s*["']?data:/.test(read(x)));
+  ok('feuilles de style sans url(data:…) (refusées par la CSP)', inlined.length === 0, inlined.join(', '));
+}
+
 // 4. En-têtes HTTP prêts pour l'hébergeur
 const REQUIRED = ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy'];
 // cadrage : uniquement par le site lui-même (aperçu de L'Empreinte), jamais par un autre site

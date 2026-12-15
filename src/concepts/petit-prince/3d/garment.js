@@ -141,6 +141,19 @@ function paint(meta, atlas, spec, px) {
         C.fillStyle = gC; C.fillRect(r.minX - 2, y, W + 4, step);
       }
     }
+    // nylon ripstop : quadrillage de fils de renfort (en relief, à peine plus clair)
+    if (spec.fabric === 'ripstop') {
+      const step = spec.ripstop ?? 1.6;
+      const gh = spec.gridHeight ?? 205;
+      Hh.lineWidth = 0.08; Hh.strokeStyle = `rgba(${gh},${gh},${gh},0.9)`;
+      C.lineWidth = 0.07; C.strokeStyle = spec.gridColor || 'rgba(255,255,255,0.16)';
+      for (let x = Math.floor(r.minX / step) * step; x <= r.maxX; x += step) {
+        for (const ctx of [Hh, C]) { polyPath(ctx, [[x, r.minY - 1], [x, r.maxY + 1]]); ctx.stroke(); }
+      }
+      for (let y = Math.floor(r.minY / step) * step; y <= r.maxY; y += step) {
+        for (const ctx of [Hh, C]) { polyPath(ctx, [[r.minX - 1, y], [r.maxX + 1, y]]); ctx.stroke(); }
+      }
+    }
     // bords-côtes : nervures perpendiculaires au bord
     for (const rb of spec.rib || []) {
       if (!sel(rb.panels, p) || !p.segs[rb.seg]) continue;
@@ -199,16 +212,18 @@ function paint(meta, atlas, spec, px) {
         const [a, b] = sh.line;
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = -uy, ny = ux;
+        const k = sh.scale ?? 1; // fermeture fine (poches) : k < 1
         const tape = (w) => [[a[0] + nx * w, a[1] + ny * w], [b[0] + nx * w, b[1] + ny * w], [b[0] - nx * w, b[1] - ny * w], [a[0] - nx * w, a[1] - ny * w]];
-        C.fillStyle = sh.tape || '#151517'; polyPath(C, tape(1.3), true); C.fill();
-        Hh.fillStyle = '#6e6e6e'; polyPath(Hh, tape(1.3), true); Hh.fill();
-        O.fillStyle = 'rgb(255,180,0)'; polyPath(O, tape(1.3), true); O.fill();
-        for (let t = 0; t < len; t += 0.42) {
+        C.fillStyle = sh.tape || '#151517'; polyPath(C, tape(1.3 * k), true); C.fill();
+        Hh.fillStyle = '#6e6e6e'; polyPath(Hh, tape(1.3 * k), true); Hh.fill();
+        O.fillStyle = 'rgb(255,180,0)'; polyPath(O, tape(1.3 * k), true); O.fill();
+        const pitch = 0.42 * Math.max(0.6, k);
+        for (let t = 0; t < len; t += pitch) {
           const cx = a[0] + ux * t, cy = a[1] + uy * t;
-          const off = (Math.round(t / 0.42) % 2 ? 1 : -1) * 0.18;
-          const tooth = [[cx + nx * (off - 0.36) - ux * 0.13, cy + ny * (off - 0.36) - uy * 0.13], [cx + nx * (off + 0.36) - ux * 0.13, cy + ny * (off + 0.36) - uy * 0.13], [cx + nx * (off + 0.36) + ux * 0.13, cy + ny * (off + 0.36) + uy * 0.13], [cx + nx * (off - 0.36) + ux * 0.13, cy + ny * (off - 0.36) + uy * 0.13]];
+          const off = (Math.round(t / pitch) % 2 ? 1 : -1) * 0.18 * k, tw = 0.36 * k, th = 0.13 * Math.max(0.6, k);
+          const tooth = [[cx + nx * (off - tw) - ux * th, cy + ny * (off - tw) - uy * th], [cx + nx * (off + tw) - ux * th, cy + ny * (off + tw) - uy * th], [cx + nx * (off + tw) + ux * th, cy + ny * (off + tw) + uy * th], [cx + nx * (off - tw) + ux * th, cy + ny * (off - tw) + uy * th]];
           C.fillStyle = sh.teeth || '#c9ccd1'; polyPath(C, tooth, true); C.fill();
-          O.fillStyle = 'rgb(255,60,255)'; polyPath(O, tooth, true); O.fill();
+          O.fillStyle = `rgb(255,${sh.teethRough ?? 60},255)`; polyPath(O, tooth, true); O.fill();
           Hh.fillStyle = '#c8c8c8'; polyPath(Hh, tooth, true); Hh.fill();
         }
       } else if (sh.kind === 'print') {
@@ -216,7 +231,9 @@ function paint(meta, atlas, spec, px) {
         for (const [ctx, mode] of [[C, 'color'], [O, 'orm'], [Hh, 'height']]) {
           ctx.save();
           ctx.translate(sh.at[0], sh.at[1]);
-          ctx.scale(1, -1);
+          // y du dessin vers le bas ; « mirror » pour les panneaux vus de dos (x du patron inversé à l'écran)
+          ctx.scale(sh.mirror ? -1 : 1, -1);
+          if (sh.rotate) ctx.rotate(sh.rotate);
           sh.draw(ctx, mode);
           ctx.restore();
         }
@@ -228,6 +245,20 @@ function paint(meta, atlas, spec, px) {
           C.fillStyle = spec.stripeColor || '#b8bcc2'; polyPath(C, band, true); C.fill();
           O.fillStyle = 'rgb(255,70,180)'; polyPath(O, band, true); O.fill();
           Hh.strokeStyle = '#6a6a6a'; Hh.lineWidth = 0.15; polyPath(Hh, band, true); Hh.stroke();
+        }
+      } else if (sh.kind === 'piping') {
+        // passepoil : cordon rond cousu dans la couture (ou posé le long d'un tracé)
+        const seg = sh.pts || (p.segs[sh.seg] && (sh.inset ? inset(p.segs[sh.seg], sh.inset, poly) : p.segs[sh.seg]));
+        if (seg) {
+          const w = sh.width ?? 0.6;
+          C.lineCap = Hh.lineCap = O.lineCap = 'round';
+          C.lineJoin = Hh.lineJoin = 'round';
+          C.strokeStyle = sh.color; C.lineWidth = w; polyPath(C, seg); C.stroke();
+          C.strokeStyle = 'rgba(255,255,255,0.12)'; C.lineWidth = w * 0.3; polyPath(C, seg); C.stroke(); // reflet du cordon
+          for (const [lw, v] of [[w * 1.5, 95], [w, 175], [w * 0.62, 215], [w * 0.3, 240]]) {
+            Hh.strokeStyle = `rgb(${v},${v},${v})`; Hh.lineWidth = lw; polyPath(Hh, seg); Hh.stroke();
+          }
+          O.strokeStyle = `rgb(255,${Math.round((sh.roughness ?? 0.55) * 255)},0)`; O.lineWidth = w; polyPath(O, seg); O.stroke();
         }
       } else if (sh.kind === 'label') {
         C.fillStyle = sh.color; polyPath(C, sh.pts, true); C.fill();

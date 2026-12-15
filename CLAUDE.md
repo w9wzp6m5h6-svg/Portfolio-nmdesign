@@ -28,12 +28,13 @@ NETLIFY_AUTH_TOKEN=proxy-injected NODE_USE_ENV_PROXY=1 node tools/deploy/netlify
 ```
 
 ## Structure
-- Pages : `index.html`, `projets/`, `a-propos/`, `offres/`, `boutique/`, `boutique/produit/`, `concepts/elan/`, `concepts/portant/`, `concepts/azurea/` (liste dans `vite.config.js` → `PAGES`).
+- Pages : `index.html`, `projets/`, `a-propos/`, `offres/`, `boutique/`, `boutique/produit/`, `concepts/elan/`, `concepts/portant/`, `concepts/azurea/`, `concepts/petit-prince/` (+ `collection/`, `piece/`, `maison/`, `panier/`) (liste dans `vite.config.js` → `PAGES`).
 - Gabarits partagés : `src/partials/*.html` (`<!-- include:x -->`, `{{href:page}}`, blocs `<!-- if:shop -->` / `<!-- if:noshop -->`).
 - Données : `src/data/site.js` (contact, légal), `src/data/projects.js` (études de cas), `src/data/shop.js` (boutique).
 - Boutique Shopify : `src/shop/` (client Storefront, panier, catalogue, fiche, offres) + `src/styles/shop.css`.
 - Sécurité : CSP en `<meta>` générée au build, en-têtes depuis `vercel.json` → `_headers` (Netlify).
 - Concept AZURÉA (yachting) : `concepts/azurea/index.html`, `src/concepts/azurea/` ; film et photos Pexels dans `public/media/works/azurea/` (crédits dans `CREDITS.md`).
 - Médias : `tools/media/variants.mjs` (déclinaisons WebP), `tools/capture/case-studies.mjs` (captures Azuréa + vrai site Cynthia Rimo).
+- PETIT PRINCE® (marque de streetwear de Noah, Drop 001 : Windbreaker Set + NY Plate Cap) : `concepts/petit-prince/`, `src/concepts/petit-prince/` (monde 3D `world.js` : atelier, presse, boutique, portant ; `3d/` modèles ; `data.js` produits tirés des planches, prix `null`, tailles indicatives, `SHOPIFY.variants` vide ; `sound.js` son synthétisé). Outils : `tools/petit-prince/` (planches officielles, `boards.mjs` découpe, `bake.mjs` vêtements simulés, `studio.html` + `render.mjs` rendus et affiches), `tools/capture/petit-prince.mjs` (captures de l'étude de cas). Rendu logiciel lent : `?intro=0` saute l'ouverture, `?mode=2d` force le repli.
 - Reel Instagram Azuréa (concept fictif) : `tools/reel-azurea/` (partition `musique/score.js`, musique synthétisée mixée avec la voix de Noah, `voix/` traitement de la voix, montage, capture du site en typographie luxe, rendu 4K `reel/rendu-4k.sh`, EDL ; aucun média versionné).
 - Tests : `tools/qa/*.mjs` (Playwright, déjà installé dans l'environnement cloud).

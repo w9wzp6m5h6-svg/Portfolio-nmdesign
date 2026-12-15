@@ -10,7 +10,7 @@ The live site is https://cynthirimo.myshopify.com/ (custom Shopify theme). Scree
 
 - **ÉLAN** (fictional energy-drink brand): the can is built procedurally with three.js (no third-party model); label artwork drawn in code. All renders come from the same scene.
 - **PORTANT** (fictional clothing shop): the garments are parametric SVG illustrations drawn in code (`tools/garments`), not photographs.
-- **PETIT PRINCE** (fictional streetwear brand): the six pieces are original sewing patterns (`tools/petit-prince/patterns.mjs`), sewn and draped by an in-house cloth simulation (`cloth.mjs`, triangulation with [delaunator](https://github.com/mapbox/delaunator), ISC licence), then baked; the chrome hardware, the 3D scenes and every product and campaign image are rendered from those models (`render.mjs`). No stock photo, no third-party model. The logo is original lettering drawn for the project, in the spirit of 1980s pop logos; it copies no existing logo or typeface. The brand has no connection with Antoine de Saint-Exupéry’s work or its rights holders. Prices are fictional; nothing is sold.
+- **PETIT PRINCE®** (Noah Milsztajn’s own streetwear brand, Drop 001): the two official product boards (`tools/petit-prince/planches/`, Windbreaker Set and NY Plate Cap) were supplied by Noah and belong to the brand; the product views shown on the site are cut from them without retouching the products (`boards.mjs`), and every product text, material, finish and detail on the site is taken from them. The 3D pieces (jacket, trousers, cap) and the staging T-shirt are original sewing patterns (`tools/petit-prince/patterns.mjs`), sewn and draped by an in-house cloth simulation (`cloth.mjs`, triangulation with [delaunator](https://github.com/mapbox/delaunator), ISC licence), then baked (`bake.mjs`); the workshop, hydraulic press, shop and every render are built in code with three.js (`render.mjs`). No stock photo, no third-party model. The sound is synthesised in the browser (Web Audio), no audio file. The script lettering is set in Yellowtail as a stand-in until the brand’s vector logo files are supplied. The brand has no connection with Antoine de Saint-Exupéry’s work or its rights holders. Prices and sizes are not set yet; nothing is sold.
 
 ## AZURÉA Yachting (fictional brand) — film and photographs
 
@@ -43,16 +43,17 @@ All from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-S
 
 Changes made: textures recompressed to WebP and resized, geometry quantised (meshopt); third-party logos removed from renders (car licence plate, wheel emblem and printed tyre sidewalls hidden or replaced).
 
-## Fonts (self-hosted via Fontsource, SIL Open Font License 1.1)
+## Fonts (self-hosted via Fontsource; SIL Open Font License 1.1 unless stated)
 
 - Space Grotesk: Florian Karsten
 - Inter: Rasmus Andersson
 - Cormorant Garamond: Christian Thalmann (AZURÉA titles only)
 - Archivo: Omnibus-Type (PETIT PRINCE titles and interface)
 - Geist Mono: The Geist Project Authors (PETIT PRINCE references and prices)
-- Instrument Serif: The Instrument Serif Project Authors (PETIT PRINCE italic accent)
+- Instrument Serif: The Instrument Serif Project Authors (offline mock-up tools only)
+- Yellowtail: Astigmatic (PETIT PRINCE® script lettering, stand-in) — [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
-Space Grotesk and Inter are the typefaces of the portfolio and of the ÉLAN and PORTANT sites; AZURÉA adds Cormorant Garamond for its editorial titles; PETIT PRINCE uses Archivo, Geist Mono and Instrument Serif (also shown in its case study). Inter Tight remains a development dependency, used only by the offline tools that produced older concept visuals.
+Space Grotesk and Inter are the typefaces of the portfolio and of the ÉLAN and PORTANT sites; AZURÉA adds Cormorant Garamond for its editorial titles; PETIT PRINCE® uses Archivo, Geist Mono and Yellowtail (also shown in its case study). Inter Tight remains a development dependency, used only by the offline tools that produced older concept visuals.
 
 ## Libraries (MIT)
 

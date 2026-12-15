@@ -1,50 +1,50 @@
 /**
- * PETIT PRINCE — quincaillerie chromée procédurale : cintre, cordons et ferrets, œillets, tirette,
- * et les huit pièces du hero (œillet, ferret, stop-cordon, bouton-pression, tirette,
- * mousqueton, anneau brisé, chaîne à billes). Tout est construit en code, unités en mètres.
+ * PETIT PRINCE® — métal et accessoires procéduraux du Drop 001 (unités : mètres) :
+ * cintres de portant, cintre à pinces, support de casquette, cordons et ferrets, œillets,
+ * et la tirette « couronne » de la veste (détail de la planche : cadre en nickel brossé biseauté).
  */
 import * as THREE from 'three';
+import { CROWN } from '../brand.js';
 
 export function chromeMaterial(opts = {}) {
   return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(opts.color ?? '#eef0f3'),
+    color: new THREE.Color(opts.color ?? '#eceef1'),
     metalness: 1,
-    roughness: opts.roughness ?? 0.07,
-    clearcoat: opts.clearcoat ?? 0.4,
-    clearcoatRoughness: 0.05,
-    envMapIntensity: opts.env ?? 1.25,
+    roughness: opts.roughness ?? 0.12,
+    clearcoat: opts.clearcoat ?? 0.3,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: opts.env ?? 1.2,
   });
 }
 
-/** Zamak brut (alliage brossé, légèrement plus chaud que le chrome). */
-export function zamakMaterial() {
-  return new THREE.MeshPhysicalMaterial({ color: '#c9c6c0', metalness: 1, roughness: 0.32, envMapIntensity: 1.1 });
+/** Nickel brossé, un peu patiné (tirette, ferrets, dents de fermeture). */
+export function nickelMaterial() {
+  return new THREE.MeshPhysicalMaterial({ color: '#c4c2bd', metalness: 1, roughness: 0.34, envMapIntensity: 1.15 });
+}
+
+/** Acier noirci (structures, tringle) */
+export function steelMaterial(opts = {}) {
+  return new THREE.MeshPhysicalMaterial({ color: opts.color ?? '#2a2b2d', metalness: 0.9, roughness: opts.roughness ?? 0.42, envMapIntensity: 0.9 });
 }
 
 const curve = (pts, closed = false) => new THREE.CatmullRomCurve3(pts.map((p) => (p.isVector3 ? p : new THREE.Vector3(...p))), closed, 'centripetal');
 
 /* ------------------------------------------------------------------ */
-/* Cintre                                                              */
+/* Cintres                                                             */
 /* ------------------------------------------------------------------ */
 
-export function hanger(path, mat = chromeMaterial()) {
-  const g = new THREE.Group();
-  const arc = curve(path.map(([x, y, z]) => [x, y, z]));
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(arc, 96, 0.0068, 16, false), mat));
-  // embouts arrondis
-  for (const p of [path[0], path[path.length - 1]]) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.0095, 24, 16), mat);
-    s.position.set(...p);
-    g.add(s);
-  }
-  // col du crochet : tige torsadée puis crochet ouvert
-  const hook = [];
-  hook.push([0, 0, 0], [0, 0.03, 0], [0, 0.07, 0]);
+/** Le crochet est dans le plan YZ : il enserre une tringle parallèle aux épaules (vêtement de face). */
+export const HOOK = { top: 0.1348, z: -0.034 };
+
+// `neck` allonge la tige (crochet de boutique à col haut) : utile quand la capuche dépasse le cintre
+function hook(mat, neck = 0) {
+  const pts = [[0, 0, 0], [0, 0.03, 0], [0, 0.07 + neck, 0]];
   for (let i = 0; i <= 24; i++) {
     const a = Math.PI * (1 + (i / 24) * 1.35);
-    hook.push([0.034 + Math.cos(a) * 0.034, 0.105 + Math.sin(a) * -0.034 + 0.0, 0]);
+    pts.push([0, 0.105 + neck + Math.sin(a) * -0.034, -(0.034 + Math.cos(a) * 0.034)]);
   }
-  const hk = curve(hook.map(([x, y, z], i) => (i < 3 ? [x, y, z] : [x - 0.0, y, z])));
+  const hk = curve(pts);
+  const g = new THREE.Group();
   g.add(new THREE.Mesh(new THREE.TubeGeometry(hk, 120, 0.0042, 12, false), mat));
   const tip = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 16, 12), mat);
   tip.position.copy(hk.getPoint(1));
@@ -52,42 +52,94 @@ export function hanger(path, mat = chromeMaterial()) {
   return g;
 }
 
-/* ------------------------------------------------------------------ */
-/* Cordons de capuche                                                  */
-/* ------------------------------------------------------------------ */
-
-export function aglet(mat = chromeMaterial(), len = 0.034, r = 0.0042) {
-  const pts = [];
-  pts.push(new THREE.Vector2(0, 0));
-  for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(Math.sin(a) * r * 0.9, r * 0.9 - Math.cos(a) * r * 0.9)); }
-  pts.push(new THREE.Vector2(r, len * 0.2), new THREE.Vector2(r * 1.06, len * 0.55), new THREE.Vector2(r, len * 0.9), new THREE.Vector2(r * 0.86, len), new THREE.Vector2(0, len));
-  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), mat);
-  return m;
+/** Cintre d'épaules (chemin issu de la cuisson du vêtement), crochet face. */
+export function hanger(path, mat = chromeMaterial(), neck = 0) {
+  const g = new THREE.Group();
+  const arc = curve(path);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(arc, 96, 0.0068, 16, false), mat));
+  for (const p of [path[0], path[path.length - 1]]) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.0095, 24, 16), mat);
+    s.position.set(...p);
+    g.add(s);
+  }
+  g.add(hook(mat, neck));
+  return g;
 }
 
-export function eyelet(mat = chromeMaterial(), r = 0.0068) {
+/** Cintre à pinces pour le pantalon : barre droite, deux pinces aux points d'attache. */
+export function clipHanger(clips, mat = chromeMaterial()) {
   const g = new THREE.Group();
-  const t = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.38, 16, 40), mat);
-  g.add(t);
+  const y = 0.03;
+  const xs = clips.map((c) => c[0]);
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, Math.max(...xs) - Math.min(...xs) + 0.05, 20), mat);
+  bar.rotation.z = Math.PI / 2;
+  bar.position.y = y;
+  g.add(bar);
+  for (const [x] of clips) {
+    const clip = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.05, 0.012, 1, 1, 1), mat);
+    clip.position.set(x, y - 0.012, 0);
+    g.add(clip);
+    const spring = new THREE.Mesh(new THREE.TorusGeometry(0.007, 0.0018, 8, 20), mat);
+    spring.position.set(x, y + 0.002, 0);
+    spring.rotation.y = Math.PI / 2;
+    g.add(spring);
+  }
+  const hk = hook(mat);
+  hk.position.y = y;
+  g.add(hk);
+  g.userData.hookTop = HOOK.top + y;
   return g;
 }
 
 /**
- * Deux cordons qui tombent des œillets (points d'accroche du vêtement), légèrement écartés.
+ * Support de casquette suspendu : crochet, tige, calotte d'appui (la casquette s'y pose
+ * comme sur une tête). La base de la casquette est en y = -drop.
  */
-export function hoodCords(points, { length = 0.34, color = '#1b1c1f', mat = chromeMaterial(), sway = 0 } = {}) {
+export function capHanger(mat = chromeMaterial(), drop = 0.2) {
   const g = new THREE.Group();
-  const cordMat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+  g.add(hook(mat));
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, drop - 0.1, 12), mat);
+  rod.position.y = -(drop - 0.1) / 2;
+  g.add(rod);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.075, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.6 }));
+  dome.scale.set(1.05, 1.25, 1.2);
+  dome.position.y = -drop + 0.025;
+  g.add(dome);
+  return g;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cordons                                                             */
+/* ------------------------------------------------------------------ */
+
+export function aglet(mat = nickelMaterial(), len = 0.03, r = 0.0042) {
+  const pts = [new THREE.Vector2(0, 0)];
+  for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(Math.sin(a) * r * 0.9, r * 0.9 - Math.cos(a) * r * 0.9)); }
+  pts.push(new THREE.Vector2(r, len * 0.2), new THREE.Vector2(r * 1.06, len * 0.55), new THREE.Vector2(r, len * 0.9), new THREE.Vector2(r * 0.86, len), new THREE.Vector2(0, len));
+  return new THREE.Mesh(new THREE.LatheGeometry(pts, 24), mat);
+}
+
+export function eyelet(mat = nickelMaterial(), r = 0.0062) {
+  return new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.38, 12, 32), mat);
+}
+
+/**
+ * Deux cordons qui tombent de leurs œillets (points d'accroche du vêtement), légèrement écartés.
+ * opts.out : direction « vers l'extérieur » du vêtement au point d'accroche (z par défaut).
+ */
+export function cords(points, { length = 0.32, color = '#d9d1c3', mat = nickelMaterial(), radius = 0.0034, eyelets = true, spread = 1 } = {}) {
+  const g = new THREE.Group();
+  const cordMat = new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
   points.forEach((p, k) => {
     const side = k === 0 ? -1 : 1;
     const a = new THREE.Vector3(...p);
-    const pts = [a.clone().add(new THREE.Vector3(0, 0.004, -0.006)), a.clone().add(new THREE.Vector3(side * 0.004, -0.03, 0.012))];
+    const pts = [a.clone().add(new THREE.Vector3(0, 0.004, -0.006)), a.clone().add(new THREE.Vector3(side * 0.004 * spread, -0.03, 0.012))];
     for (let i = 1; i <= 6; i++) {
       const t = i / 6;
-      pts.push(a.clone().add(new THREE.Vector3(side * (0.006 + t * 0.012) + Math.sin(t * 3 + sway) * 0.004 * side, -0.03 - t * length, 0.016 + Math.sin(t * Math.PI) * 0.01)));
+      pts.push(a.clone().add(new THREE.Vector3(side * (0.006 + t * 0.012) * spread + Math.sin(t * 3) * 0.004 * side, -0.03 - t * length, 0.016 + Math.sin(t * Math.PI) * 0.01)));
     }
     const c = curve(pts);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 80, 0.0034, 10, false), cordMat);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 64, radius, 10, false), cordMat);
     tube.castShadow = true;
     g.add(tube);
     const end = c.getPoint(1), dir = c.getTangent(1);
@@ -96,163 +148,68 @@ export function hoodCords(points, { length = 0.34, color = '#1b1c1f', mat = chro
     ag.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().negate());
     ag.castShadow = true;
     g.add(ag);
-    const ey = eyelet(mat);
-    ey.position.copy(a);
-    ey.lookAt(a.clone().add(new THREE.Vector3(side * 0.2, 0.15, 1)));
-    g.add(ey);
+    if (eyelets) {
+      const ey = eyelet(mat);
+      ey.position.copy(a);
+      ey.lookAt(a.clone().add(new THREE.Vector3(side * 0.2, 0.15, 1)));
+      g.add(ey);
+    }
   });
   return g;
 }
 
 /* ------------------------------------------------------------------ */
-/* Tirette de fermeture                                                */
+/* Tirette couronne                                                    */
 /* ------------------------------------------------------------------ */
 
-function roundedSlab(w, h, d, r) {
-  const s = new THREE.Shape();
-  s.moveTo(-w / 2 + r, -h / 2);
-  s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-  s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
-  s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-  s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-  return s;
+/** Décalage d'un polygone vers l'intérieur (intersection des côtés décalés). */
+function insetPolygon(pts, d) {
+  const n = pts.length;
+  // orientation : aire signée
+  let area = 0;
+  for (let i = 0; i < n; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % n]; area += x0 * y1 - x1 * y0; }
+  const s = area > 0 ? 1 : -1;
+  const lines = pts.map((p, i) => {
+    const q = pts[(i + 1) % n];
+    const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+    const nx = (-dy / l) * s, ny = (dx / l) * s; // normale intérieure
+    return { p: [p[0] + nx * d, p[1] + ny * d], d: [dx, dy] };
+  });
+  return lines.map((L1, i) => {
+    const L0 = lines[(i - 1 + n) % n];
+    const den = L0.d[0] * L1.d[1] - L0.d[1] * L1.d[0];
+    const t = ((L1.p[0] - L0.p[0]) * L1.d[1] - (L1.p[1] - L0.p[1]) * L1.d[0]) / den;
+    return [L0.p[0] + L0.d[0] * t, L0.p[1] + L0.d[1] * t];
+  });
 }
 
-export function zipPuller(mat = chromeMaterial(), { slot = true } = {}) {
+/**
+ * Tirette : curseur à anse + couronne ajourée (cadre biseauté) suspendue par la pointe centrale.
+ * Origine : haut du curseur ; la tirette pend vers -y, face vers +z.
+ */
+export function crownPuller(mat = nickelMaterial(), width = 0.028) {
   const g = new THREE.Group();
-  const s = roundedSlab(0.013, 0.036, 0, 0.0055);
-  if (slot) {
-    const hole = roundedSlab(0.005, 0.014, 0, 0.0025);
-    hole.getPoints().forEach((p) => (p.y -= 0.007));
-    const h = new THREE.Path(roundedSlab(0.005, 0.012, 0, 0.0024).getPoints().map((p) => new THREE.Vector2(p.x, p.y - 0.008)));
-    s.holes.push(h);
-  }
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.0022, bevelEnabled: true, bevelThickness: 0.0009, bevelSize: 0.0008, bevelSegments: 4, curveSegments: 16 });
-  geo.translate(0, -0.018, -0.0011);
-  g.add(new THREE.Mesh(geo, mat));
-  const slider = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.012, 0.006), mat);
-  slider.geometry.translate(0, 0.004, 0);
-  g.add(slider);
-  return g;
-}
-
-/* ------------------------------------------------------------------ */
-/* Pièces du hero                                                      */
-/* ------------------------------------------------------------------ */
-
-function snapButton(mat) {
-  const pts = [new THREE.Vector2(0, 0)];
-  const R = 0.016;
-  pts.push(new THREE.Vector2(R * 0.98, 0), new THREE.Vector2(R, 0.0012), new THREE.Vector2(R * 0.96, 0.0026));
-  for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI / 2; pts.push(new THREE.Vector2(R * 0.9 * Math.cos(a), 0.0026 + 0.0055 * Math.sin(a))); }
-  return new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mat);
-}
-
-function cordLock(mat) {
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.016, 8, 24), mat);
-  body.scale.set(1, 1, 0.62);
+  const k = width / 94;
+  // repère couronne : y vers le haut, pointe centrale en haut
+  const outer = CROWN.map(([x, y]) => [(x - 50) * k, (32 - y) * k]);
+  const inner = insetPolygon(outer, 0.0024);
+  const shape = new THREE.Shape(outer.map(([x, y]) => new THREE.Vector2(x, y)));
+  shape.holes.push(new THREE.Path(inner.map(([x, y]) => new THREE.Vector2(x, y))));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.0018, bevelEnabled: true, bevelThickness: 0.0007, bevelSize: 0.0006, bevelSegments: 2 });
+  geo.translate(0, 0, -0.0009);
+  const crown = new THREE.Mesh(geo, mat);
+  // suspendue par la pointe centrale : la pointe (y = 26k) sous l'anse du curseur
+  crown.position.y = -0.016 - 26 * k;
+  crown.rotation.x = -0.12;
+  g.add(crown);
+  // curseur et anse
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.014, 0.006), mat);
+  body.position.y = -0.006;
   g.add(body);
-  const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.01, 24), mat);
-  btn.position.y = 0.021;
-  g.add(btn);
-  const hole = new THREE.Mesh(new THREE.TorusGeometry(0.0042, 0.0013, 10, 24), mat);
-  hole.position.z = 0.0072;
-  g.add(hole);
+  const bail = new THREE.Mesh(new THREE.TorusGeometry(0.0042, 0.0012, 10, 24, Math.PI * 1.3), mat);
+  bail.position.set(0, -0.014, 0.003);
+  bail.rotation.set(0, Math.PI / 2, -Math.PI * 0.15);
+  g.add(bail);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return g;
-}
-
-export function carabiner(mat, { closed = false } = {}) {
-  // contour en D, tube de 3 mm, doigt légèrement entrouvert
-  const pts = [];
-  for (let i = 0; i <= 40; i++) {
-    const a = (i / 40) * Math.PI * 2;
-    const x = Math.cos(a) * 0.017 * (Math.cos(a) > 0 ? 1 : 0.82);
-    const y = Math.sin(a) * 0.03;
-    pts.push(new THREE.Vector3(x, y, 0));
-  }
-  const g = new THREE.Group();
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve(pts.slice(0, 34)), 120, 0.0032, 14, false), mat));
-  const gate = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, closed ? 0.0262 : 0.026, 14), mat);
-  if (closed) {
-    // doigt fermé : relie exactement les deux extrémités de l'arc
-    const p0 = pts[33], p1 = pts[40];
-    gate.position.set((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, 0);
-    gate.scale.y = p0.distanceTo(p1) / 0.0262;
-    gate.rotation.z = Math.atan2(p1.y - p0.y, p1.x - p0.x) - Math.PI / 2;
-    g.add(gate);
-    return g;
-  }
-  gate.position.set(0.0142, 0.004, 0.001);
-  gate.rotation.z = 0.08;
-  g.add(gate);
-  return g;
-}
-
-function splitRing(mat) {
-  const pts = [];
-  const turns = 1.9, R = 0.016;
-  for (let i = 0; i <= 160; i++) { const t = i / 160; const a = t * turns * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, (t - 0.5) * 0.0032)); }
-  const geo = new THREE.TubeGeometry(curve(pts), 320, 0.0014, 8, false);
-  geo.scale(1, 1, 1);
-  const m = new THREE.Mesh(geo, mat);
-  m.scale.set(1, 1, 1);
-  // section plate : on écrase le tube
-  const flat = new THREE.Group();
-  m.scale.z = 0.6;
-  flat.add(m);
-  return flat;
-}
-
-function ballChain(mat) {
-  const g = new THREE.Group();
-  const n = 16;
-  const ball = new THREE.SphereGeometry(0.0034, 18, 12);
-  const link = new THREE.CylinderGeometry(0.0009, 0.0009, 0.004, 8);
-  const pts = [];
-  for (let i = 0; i < n; i++) { const t = i / (n - 1); pts.push(new THREE.Vector3((t - 0.5) * 0.09, -Math.sin(t * Math.PI) * 0.03, Math.sin(t * 6) * 0.004)); }
-  const c = curve(pts);
-  const N = 22;
-  for (let i = 0; i < N; i++) {
-    const t = i / (N - 1);
-    const b = new THREE.Mesh(ball, mat);
-    b.position.copy(c.getPoint(t));
-    g.add(b);
-    if (i < N - 1) {
-      const l = new THREE.Mesh(link, mat);
-      const p0 = c.getPoint(t), p1 = c.getPoint((i + 1) / (N - 1));
-      l.position.copy(p0).lerp(p1, 0.5);
-      l.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize());
-      g.add(l);
-    }
-  }
-  return g;
-}
-
-function bigEyelet(mat) {
-  const pts = [];
-  const r0 = 0.0085, r1 = 0.016;
-  pts.push(new THREE.Vector2(r0, -0.002), new THREE.Vector2(r0, 0.0028));
-  for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI; pts.push(new THREE.Vector2(r0 + (r1 - r0) * (1 - Math.cos(a)) / 2, 0.0028 + Math.sin(a) * 0.0024)); }
-  pts.push(new THREE.Vector2(r1, 0.0012), new THREE.Vector2(r1 * 0.96, 0));
-  return new THREE.Mesh(new THREE.LatheGeometry(pts, 56), mat);
-}
-
-/** Les huit pièces du hero, chacune centrée et à l'échelle réelle (×k pour la scène). */
-export const HERO_PIECES = [
-  { id: 'oeillet', label: 'Œillet', make: bigEyelet },
-  { id: 'ferret', label: 'Ferret', make: (m) => { const a = aglet(m, 0.05, 0.006); a.geometry.translate(0, -0.025, 0); return a; } },
-  { id: 'stop-cordon', label: 'Stop-cordon', make: cordLock },
-  { id: 'bouton-pression', label: 'Bouton-pression', make: snapButton },
-  { id: 'tirette', label: 'Tirette', make: (m) => zipPuller(m) },
-  { id: 'mousqueton', label: 'Mousqueton', make: carabiner },
-  { id: 'anneau-brise', label: 'Anneau brisé', make: splitRing },
-  { id: 'chaine-a-billes', label: 'Chaîne à billes', make: ballChain },
-];
-
-export function heroPiece(id, mat = chromeMaterial()) {
-  const p = HERO_PIECES.find((x) => x.id === id);
-  const obj = p.make(mat);
-  obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
-  return obj;
 }
