@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>PETIT PRINCE® — rendus HD du Drop 001 (outil d'atelier, non publié)</title>
+<style>html, body { margin: 0; height: 100%; background: transparent; } canvas { display: block; width: 100vw; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+/*
+ * Rendus HD du Drop 001, servis par le serveur de dev (jamais publiés) et pilotés par
+ * tools/petit-prince/render-drop.mjs :
+ *   ?product=outfit|cap&ss=1.5      puis window.__render(colorwayId, vue) → PNG transparent (data URL)
+ * Même plateau que la fiche produit (src/concepts/petit-prince/3d/stage.js).
+ */
+import * as THREE from 'three';
+import { createStage, frameBox, VIEWS } from '/src/concepts/petit-prince/3d/stage.js';
+import { buildOutfit } from '/src/concepts/petit-prince/3d/outfit.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+try {
+  const W = innerWidth, H = innerHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Number(q.get('ss') || 1));
+  renderer.setSize(W, H, false);
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const stage = createStage(renderer, { shadowSize: 4096 });
+  const camera = new THREE.PerspectiveCamera(20, W / H, 0.05, 20);
+  const product = q.get('product') || 'outfit';
+  let subject;
+  const views = { ...VIEWS };
+  if (product === 'cap') {
+    const { buildCapDrop, CAP_VIEWS } = await import('/src/concepts/petit-prince/3d/cap-drop.js');
+    subject = await buildCapDrop({ texture: 4096 });
+    Object.assign(views, CAP_VIEWS);
+  } else {
+    subject = await buildOutfit({ base: '/media/works/petit-prince/garments/', colorway: 'ivory-red', texture: 2048, patchPx: 48 });
+  }
+  stage.setSubject(subject.group);
+  // la casquette tourne autour du centre de son encombrement (visière comprise), comme sur un plateau
+  if (product === 'cap') {
+    const c = new THREE.Box3().setFromObject(subject.group).getCenter(new THREE.Vector3());
+    subject.group.position.set(-c.x, 0, -c.z);
+  }
+  const box = new THREE.Box3().setFromObject(subject.group);
+  frameBox(camera, box, { margin: product === 'cap' ? 0.02 : 0.07, tilt: product === 'cap' ? 0.28 : 0.02 });
+  window.__render = (cw, view) => {
+    if (cw && subject.setColorway) subject.setColorway(cw, { duration: 0 });
+    stage.turntable.rotation.y = THREE.MathUtils.degToRad(views[view] ?? Number(view) ?? 0);
+    renderer.render(stage.scene, camera);
+    return canvas.toDataURL('image/png');
+  };
+  window.__done = true;
+} catch (e) { window.__error = String(e.stack || e); console.error(e); }
+</script>
+</body>
+</html>

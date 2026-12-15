@@ -72,7 +72,8 @@ if (run('ouverture')) {
 
 // 2. la boutique sur ordinateur : vue d'arrivée, pièce survolée, fiche immersive, tiroir du panier
 if (run('boutique')) {
-  const { ctx, page } = await open(desk, '?intro=0');
+  // depuis la refonte du 15/12 (thème clair, fiche 3D par coloris), la boutique 3D est l'atelier
+  const { ctx, page } = await open(desk, 'atelier/?intro=0');
   await inStore(page);
   await page.waitForTimeout(9000); // les pièces descendent sur le portant
   await save(await page.screenshot(), `${SCREENS}/ui_petitprince_d`, [800, 1400]);
@@ -101,6 +102,7 @@ if (run('boutique')) {
 }
 
 // 3. la fiche produit : la veste de trois-quarts face, avant que la rotation au repos ne commence
+//    (première version de la fiche : à réécrire pour la fiche actuelle, piece/?p=…&c=…, si l'étude de cas est refaite)
 if (run('fiche')) {
   const { ctx, page } = await open(desk, 'piece/?p=windbreaker-set&m=ws-jacket');
   await viewer3d(page);

@@ -20,6 +20,7 @@ const PAGES = {
   petitPrince: { file: 'concepts/petit-prince/index.html', url: 'concepts/petit-prince/', concept: true },
   ppCollection: { file: 'concepts/petit-prince/collection/index.html', url: 'concepts/petit-prince/collection/', concept: true },
   ppPiece: { file: 'concepts/petit-prince/piece/index.html', url: 'concepts/petit-prince/piece/', concept: true, dynamic: true },
+  ppAtelier: { file: 'concepts/petit-prince/atelier/index.html', url: 'concepts/petit-prince/atelier/', concept: true },
   ppMaison: { file: 'concepts/petit-prince/maison/index.html', url: 'concepts/petit-prince/maison/', concept: true },
   ppPanier: { file: 'concepts/petit-prince/panier/index.html', url: 'concepts/petit-prince/panier/', concept: true },
   // boutique Shopify : dans le sitemap seulement quand une boutique est branchée (src/data/shop.js)

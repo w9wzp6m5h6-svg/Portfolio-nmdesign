@@ -26,27 +26,27 @@ export const CAP = {
 export const CAP_IVORY = '#DDD1BE';
 export const CAP_RED = '#941F2B';
 
-const SEAMS = [-Math.PI, (-2 * Math.PI) / 3, -Math.PI / 3, 0, Math.PI / 3, (2 * Math.PI) / 3, Math.PI];
-const EYELETS = [-150, -90, -30, 30, 90, 150].map((d) => (d * Math.PI) / 180);
-const EYELET_PHI = 1.0;
+export const SEAMS = [-Math.PI, (-2 * Math.PI) / 3, -Math.PI / 3, 0, Math.PI / 3, (2 * Math.PI) / 3, Math.PI];
+export const EYELETS = [-150, -90, -30, 30, 90, 150].map((d) => (d * Math.PI) / 180);
+export const EYELET_PHI = 1.0;
 
 /** Rayon de l'ouverture (vue de dessus) dans la direction θ (θ = 0 : devant). */
-function baseRadius(th) {
+export function baseRadius(th) {
   const s = Math.abs(Math.sin(th)) / CAP.b, c = Math.abs(Math.cos(th)) / CAP.a;
   return Math.pow(Math.pow(s, CAP.n) + Math.pow(c, CAP.n), -1 / CAP.n);
 }
 /** Exposant du profil : flancs presque droits en bas, sommet arrondi ; devant un peu plus carré. */
-const profileExp = (th, s) => 0.33 + 0.32 * s * s - 0.06 * Math.cos(th);
+export const profileExp = (th, s) => 0.33 + 0.32 * s * s - 0.06 * Math.cos(th);
 
 /** Distance angulaire signée à la couture la plus proche, et position dans le panneau (0..1). */
-function seamInfo(th) {
+export function seamInfo(th) {
   const k = (th + Math.PI) / (Math.PI / 3);
   const frac = k - Math.floor(k);
   return { frac, d: (frac < 0.5 ? frac : frac - 1) * (Math.PI / 3) };
 }
 
 /** Point de la calotte (cm) : θ autour de la tête, φ de la base (0) au sommet (π/2). */
-function crownPoint(th, ph, out = new THREE.Vector3(), relief = true) {
+export function crownPoint(th, ph, out = new THREE.Vector3(), relief = true) {
   const c = Math.max(Math.cos(ph), 0), s = Math.sin(ph);
   let rr = baseRadius(th) * Math.pow(c, profileExp(th, s));
   if (relief) {
@@ -83,7 +83,7 @@ function embroideryCanvas(text, ppc, { size, at, rotate }) {
 }
 
 /** Flou de boîte séparable (2 passes) sur un champ Float32 — arrondi du relief « puff ». */
-function boxBlur(src, W, H, r) {
+export function boxBlur(src, W, H, r) {
   const tmp = new Float32Array(src.length), out = new Float32Array(src.length);
   const pass = (a, b, horiz) => {
     const n = horiz ? W : H, m = horiz ? H : W;
@@ -244,7 +244,7 @@ function projectEmbroideries(maps, ppc) {
 /* Géométries                                                           */
 /* ------------------------------------------------------------------ */
 
-function crownGeometry(segU, segV) {
+export function crownGeometry(segU, segV) {
   const nU = segU + 1, nV = segV + 1;
   const pos = new Float32Array(nU * nV * 3), uv = new Float32Array(nU * nV * 2);
   const P = new THREE.Vector3();
@@ -282,7 +282,7 @@ function crownGeometry(segU, segV) {
 }
 
 /** Relief des broderies : déplace les sommets le long de la normale (silhouette en relief). */
-function displacePuff(g, puff, W, H, amount) {
+export function displacePuff(g, puff, W, H, amount) {
   const pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
   for (let i = 0; i < pos.count; i++) {
     const x = Math.min(W - 1, Math.round(uv.getX(i) * (W - 1))), y = Math.min(H - 1, Math.round((1 - uv.getY(i)) * (H - 1)));
@@ -295,7 +295,7 @@ function displacePuff(g, puff, W, H, amount) {
 }
 
 /** Contour de la visière (cm, vue de dessus) : bord intérieur cousu à la calotte, bord extérieur. */
-function visorOutline(n = 64) {
+export function visorOutline(n = 64) {
   const inner = [], outer = [];
   const P = new THREE.Vector3(), Q = new THREE.Vector3();
   for (let i = 0; i <= n; i++) {
@@ -350,7 +350,7 @@ function paintVisor(S, outline) {
   return { color, height, toUV: (x, z) => [(x + 15) / 30, (z + 7) / 30] };
 }
 
-function visorGeometry(outline) {
+export function visorGeometry(outline) {
   const shape = new THREE.Shape();
   const pts = [...outline.outer, ...outline.inner.slice().reverse()];
   // repère de la forme : (x, -z) ; l'extrusion devient verticale après rotation

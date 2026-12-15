@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr" data-root="{{root}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atelier 3D — PETIT PRINCE® Drop 001</title>
+  <meta name="description" content="L’atelier 3D de PETIT PRINCE® : la presse, le portant et les premiers prototypes du Drop 001, modélisés d’après les premières planches." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#080808" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="PETIT PRINCE®" />
+  <meta property="og:title" content="PETIT PRINCE® — Drop 001 « Made With Love »" />
+  <meta property="og:description" content="L’atelier 3D du Drop 001 : la presse, le portant, les premiers prototypes." />
+  <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" media="(max-aspect-ratio: 4/5)" imagesrcset="{{root}}media/works/petit-prince/drop001/boutique-mobile-640.webp 640w, {{root}}media/works/petit-prince/drop001/boutique-mobile-1080.webp 1080w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" media="(min-aspect-ratio: 801/1000)" imagesrcset="{{root}}media/works/petit-prince/drop001/boutique-960.webp 960w, {{root}}media/works/petit-prince/drop001/boutique-1920.webp 1920w" imagesizes="100vw" fetchpriority="high" />
+  <script type="module" src="/src/concepts/petit-prince/atelier.js"></script>
+</head>
+<body class="pp pp--home pp--atelier" data-page="atelier">
+  <!-- include:pp-top -->
+
+  <!-- Scène 3D (fixe, derrière la page) et son affiche : vue de la boutique rendue depuis les mêmes modèles -->
+  <div class="pp-scene" data-scene>
+    <picture class="pp-scene__poster" data-poster>
+      <source media="(max-aspect-ratio: 4/5)" srcset="{{root}}media/works/petit-prince/drop001/boutique-mobile-640.webp 640w, {{root}}media/works/petit-prince/drop001/boutique-mobile-1080.webp 1080w" sizes="100vw" />
+      <img src="{{root}}media/works/petit-prince/drop001/boutique-1920.webp" srcset="{{root}}media/works/petit-prince/drop001/boutique-960.webp 960w, {{root}}media/works/petit-prince/drop001/boutique-1920.webp 1920w" sizes="100vw" alt="La boutique PETIT PRINCE® : mur de béton, enseigne lumineuse et couronne en néon rouge, la veste, le pantalon et la casquette du Drop 001 suspendus au portant sous les spots." width="1920" height="1080" fetchpriority="high" />
+    </picture>
+    <canvas class="pp-scene__canvas" data-world aria-hidden="true"></canvas>
+    <div class="pp-scene__grain" aria-hidden="true"></div>
+  </div>
+
+  <!-- Ouverture : la presse (chargement, légendes synchronisées, impact) -->
+  <div class="pp-intro" data-intro hidden>
+    <div class="pp-intro__load" data-intro-load>
+      <svg class="pp-intro__crown" viewBox="-6 -4 112 70" aria-hidden="true" focusable="false"><path d="M10 57L3 15L30 37L50 6L70 37L97 15L90 57Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="6" pathLength="1"/></svg>
+      <p class="pp-intro__status" role="status" data-intro-status>Mise en route de l'atelier…</p>
+    </div>
+    <p class="pp-intro__cap pp-intro__cap--atelier" data-cap="atelier" aria-hidden="true"><span class="pp-label">Atelier — Presse 001</span><span class="pp-intro__cap-big">Drop 001</span></p>
+    <div class="pp-intro__slam" data-slam aria-hidden="true">
+      <svg class="pp-intro__slam-crown" viewBox="-6 -4 112 70" focusable="false"><path d="M10 57L3 15L30 37L50 6L70 37L97 15L90 57Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="6"/></svg>
+      <span class="pp-intro__slam-word">PETIT PRINCE<sup>®</sup></span>
+    </div>
+    <p class="pp-intro__cap pp-intro__cap--reveal" data-cap="reveal" aria-hidden="true"><span class="pp-script">Made With Love</span></p>
+    <span class="pp-intro__flash" data-flash aria-hidden="true"></span>
+    <button class="pp-intro__skip" type="button" data-intro-skip>Passer l'ouverture <span aria-hidden="true">→</span></button>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- La boutique : section collée à l'écran, le défilement fait avancer le portant -->
+    <section class="pp-store" data-store aria-labelledby="pp-store-title">
+      <div class="pp-store__sticky">
+        <div class="pp-hud" data-hud>
+          <h1 class="pp-hud__title pp-label" id="pp-store-title">L’atelier 3D · premiers prototypes</h1>
+
+          <div class="pp-hud__item" data-hud-item>
+            <p class="pp-hud__index"><span data-hud-index>01</span><span aria-hidden="true"> / </span><span class="visually-hidden"> sur </span><span data-hud-total>03</span></p>
+            <p class="pp-hud__piece pp-label" data-hud-piece>Veste</p>
+            <h2 class="pp-hud__name" data-hud-name>Windbreaker Set</h2>
+            <p class="pp-hud__price" data-hud-price>Prix au lancement</p>
+            <button class="pp-btn pp-hud__cta" type="button" data-discover>Découvrir<span class="visually-hidden" data-discover-sr> la veste du Windbreaker Set</span><span class="pp-btn__arrow" aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="pp-hud__nav" role="group" aria-label="Parcourir le portant">
+            <button class="pp-round" type="button" data-prev><span class="visually-hidden">Pièce précédente</span><span aria-hidden="true">←</span></button>
+            <div class="pp-hud__ticks" data-ticks></div>
+            <button class="pp-round" type="button" data-next><span class="visually-hidden">Pièce suivante</span><span aria-hidden="true">→</span></button>
+          </div>
+
+          <p class="pp-hud__hint" data-hint aria-hidden="true"><span class="pp-hud__hint-line"></span>Fais défiler · fais glisser le portant</p>
+        </div>
+
+        <!-- étiquette qui suit le pointeur au survol d'une pièce -->
+        <div class="pp-tag" data-tag aria-hidden="true"><span class="pp-tag__name" data-tag-name></span><span class="pp-tag__cta">Découvrir</span></div>
+
+        <!-- repli sans 3D : le portant en images -->
+        <ul class="pp-rack" data-rack hidden></ul>
+      </div>
+    </section>
+
+    <div class="pp-after">
+      <section class="pp-manifest" aria-labelledby="pp-manifest-title">
+        <p class="pp-label" data-c-reveal>L’atelier — premiers prototypes</p>
+        <h2 class="pp-manifest__title" id="pp-manifest-title" data-c-reveal><span class="pp-script">Made With Love</span></h2>
+        <p class="pp-manifest__text" data-c-reveal>Ici, les premières versions des pièces : la veste, le pantalon et la casquette modélisés d’après les premières planches du Drop 001. La collection définitive, en quatre coloris, est sur les fiches produits.</p>
+        <a class="pp-btn" href="{{href:ppCollection}}" data-c-reveal>Découvrir la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="pp-drop" aria-labelledby="pp-drop-title">
+        <header class="pp-section-head">
+          <p class="pp-label">Aujourd’hui dans la collection</p>
+          <h2 class="pp-h2" id="pp-drop-title">Du prototype à la pièce.</h2>
+        </header>
+        <div class="pp-drop__list" data-drop-list></div>
+      </section>
+
+      <section class="pp-boards" aria-labelledby="pp-boards-title">
+        <header class="pp-section-head">
+          <p class="pp-label">Premières planches</p>
+          <h2 class="pp-h2" id="pp-boards-title">Les prototypes, tels que dessinés.</h2>
+          <p class="pp-section-head__text">Les pièces du portant sont construites d’après ces deux premières planches : matières, couleurs, broderies, finitions. Touche une planche pour l’agrandir.</p>
+        </header>
+        <div class="pp-boards__grid" data-boards></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fiche immersive : la pièce se décroche et tourne à gauche, la fiche s'ouvre à droite -->
+  <section class="pp-sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="pp-sheet-title" tabindex="-1" hidden>
+    <div class="pp-sheet__stage" data-sheet-stage>
+      <div class="pp-sheet__still" data-sheet-still></div>
+      <p class="pp-sheet__hint" data-sheet-hint aria-hidden="true">Glisse pour tourner la pièce</p>
+    </div>
+    <div class="pp-sheet__panel" data-sheet-panel>
+      <div class="pp-sheet__head">
+        <p class="pp-label" data-sheet-kicker></p>
+        <button class="pp-icon-btn pp-sheet__close" type="button" data-sheet-close><span aria-hidden="true">✕</span><span class="pp-sheet__close-label">Fermer</span></button>
+      </div>
+      <h2 class="pp-sheet__title" id="pp-sheet-title" data-sheet-title></h2>
+      <div class="pp-seg" role="group" aria-label="Pièce présentée" data-sheet-pieces></div>
+      <p class="pp-sheet__desc" data-sheet-desc></p>
+      <div class="pp-sheet__proto" data-sheet-proto></div>
+      <dl class="pp-specs" data-sheet-specs></dl>
+      <div class="pp-sheet__block">
+        <h3 class="pp-label">Détails techniques</h3>
+        <ul class="pp-details" data-sheet-details></ul>
+      </div>
+      <div class="pp-sheet__block">
+        <h3 class="pp-label">Première planche — vues et détails</h3>
+        <div class="pp-thumbs" data-sheet-thumbs></div>
+      </div>
+      <a class="pp-link pp-sheet__more" href="{{href:ppPiece}}" data-sheet-link>La pièce du Drop 001 en 3D<span aria-hidden="true"> →</span></a>
+    </div>
+  </section>
+
+  <!-- include:pp-bottom -->
+</body>
+</html>

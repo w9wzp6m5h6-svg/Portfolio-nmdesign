@@ -8,25 +8,33 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/geist-mono/wght.css';
 import '@fontsource/yellowtail/400.css';
 import './petit-prince.css';
+import './drop.css';
 import { env } from '../../core/env.js';
 import { esc } from '../../core/escape.js';
 import { asset, pageUrl } from '../../core/asset.js';
-import { initConcept } from '../concept.js';
+import { initConcept, revealIn } from '../concept.js';
 import { cart, MAX_QTY } from './cart.js';
-import { euro, hasPrice, viewSrc, renderSrc, RENDERS, PRODUCTS, boardSrc, BOARD_WIDTHS } from './data.js';
+import { euro, hasPrice, viewSrc, renderSrc, RENDERS, PRODUCTS, boardSrc, BOARD_WIDTHS, renderOf, lookOf, colourOf, textOf, RENDER_WIDTHS } from './data.js';
 import { createSound } from './sound.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const reduce = env.reducedMotion;
 export const media = (path) => asset(path);
-export const pieceUrl = (id, model) => `${pageUrl('concepts/petit-prince/piece')}?p=${encodeURIComponent(id)}${model ? `&m=${encodeURIComponent(model)}` : ''}`;
+/** Fiche produit, coloris éventuel (?c=). */
+export const pieceUrl = (id, colour) => `${pageUrl('concepts/petit-prince/piece')}?p=${encodeURIComponent(id)}${colour ? `&c=${encodeURIComponent(colour)}` : ''}`;
 export const sound = createSound();
 
 const root = document.documentElement;
 root.classList.add('pp-js');
 
-/** Image d'un rendu 3D de pièce (640 / 1200 px, 4:5). */
+/** Image d'un rendu 3D du Drop 001 (coloris, vue ; 640 / 1200 / 1600 px, 4:5, fond transparent). */
+export function lookImg(p, colourId, view, { sizes = '(max-width: 700px) 80vw, 33vw', eager = false, cls = '', alt, widths = RENDER_WIDTHS.slice(0, 2) } = {}) {
+  const r = renderOf(p, colourId, view);
+  return `<img class="${esc(cls)}" src="${esc(media(r.src(640)))}" srcset="${esc(widths.map((w) => `${media(r.src(w))} ${w}w`).join(', '))}" sizes="${esc(sizes)}" alt="${esc(alt ?? r.alt)}" width="1200" height="1500" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`;
+}
+
+/** Image d'un rendu 3D des pièces de l'atelier (premières planches ; 640 / 1200 px, 4:5). */
 export function renderImg(model, { sizes = '(max-width: 700px) 80vw, 33vw', eager = false, cls = '', alt } = {}) {
   const r = RENDERS[model];
   return `<img class="${esc(cls)}" src="${esc(media(renderSrc(model, 640)))}" srcset="${esc(`${media(renderSrc(model, 640))} 640w, ${media(renderSrc(model, 1200))} 1200w`)}" sizes="${esc(sizes)}" alt="${esc(alt ?? r.alt)}" width="1200" height="1500" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`;
@@ -37,50 +45,112 @@ export function viewImg(v, { sizes = '160px', cls = '', alt = v.alt, eager = fal
   return `<img class="${esc(cls)}" src="${esc(media(viewSrc(v)))}" srcset="${esc(`${media(viewSrc(v))} ${v.w}w, ${media(viewSrc(v, 2))} ${v.w * 2}w`)}" sizes="${esc(sizes)}" alt="${esc(alt)}" width="${v.w}" height="${v.h}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />`;
 }
 
+/** Pastilles des coloris d'un produit (liens vers la fiche de chaque coloris). */
+export function swatchLinksHTML(p, current = null) {
+  if (p.colours.length < 2) return '';
+  return `<ul class="pp-dots" aria-label="Coloris">${p.colours.map((c) => `<li><a class="pp-dot${c.id === current ? ' is-current' : ''}" href="${esc(pieceUrl(p.id, c.id))}" data-cw="${esc(c.id)}"${c.id === current ? ' aria-current="true"' : ''}><span class="visually-hidden">${esc(p.name)} ${esc(c.name)}</span></a></li>`).join('')}</ul>`;
+}
+
 /**
- * Carte produit éditoriale (accueil, page Drop 001) : rendus des pièces, textes de la planche,
- * caractéristiques, prix honnête, liens. `railIndex(model)` ajoute « Voir sur le portant » (accueil 3D).
+ * Carte produit éditoriale (atelier, fiche) : rendu du premier coloris, texte, fiche du coloris,
+ * prix honnête, liens. `railIndex(model)` ajoute « Voir sur le portant » (atelier 3D).
  */
-export function productHTML(p, { railIndex = null, heading = 'h3' } = {}) {
-  const sizes = p.models.length > 1 ? '(max-width: 700px) 45vw, 22vw' : '(max-width: 700px) 90vw, 44vw';
+export function productHTML(p, { railIndex = null, railModel = null, heading = 'h3' } = {}) {
+  const c = p.colours[0];
+  const look = lookOf(p, c.id);
+  const specs = look.specs.filter(([k]) => k !== 'Coloris').slice(0, 6);
   return `<article class="pp-product" id="${esc(p.id)}" data-c-reveal>
-    <div class="pp-product__media pp-product__media--${p.models.length}">
-      ${p.models.map(([m, lab]) => `<figure class="pp-product__fig">${renderImg(m, { sizes })}<figcaption class="pp-label">${esc(lab)}</figcaption></figure>`).join('')}
+    <div class="pp-product__media pp-product__media--1">
+      <figure class="pp-product__fig">${lookImg(p, c.id, p.renders.views[0], { sizes: '(max-width: 700px) 90vw, 44vw' })}<figcaption class="pp-label">${esc(c.code)} — ${esc(c.name)}</figcaption></figure>
     </div>
     <div class="pp-product__body">
       <p class="pp-label">${esc(p.kicker)}</p>
       <${heading} class="pp-product__name">${esc(p.name)}</${heading}>
-      <p class="pp-product__pieces">${esc(p.pieces)} · ${esc(p.colours[0].name)}</p>
+      <p class="pp-product__pieces">${esc(p.pieces)} · ${p.colours.length > 1 ? `${p.colours.length} coloris` : esc(c.name)}</p>
+      ${swatchLinksHTML(p)}
       <p class="pp-product__desc">${esc(p.description)}</p>
-      <dl class="pp-specs">${p.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <dl class="pp-specs">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       <p class="pp-product__price">${esc(euro(p.price))}</p>
       <div class="pp-product__ctas">
         <a class="pp-btn" href="${esc(pieceUrl(p.id))}">Voir la fiche<span class="visually-hidden"> ${esc(p.name)}</span><span class="pp-btn__arrow" aria-hidden="true">→</span></a>
-        ${railIndex ? `<button class="pp-link pp-only-3d" type="button" data-to-rail="${railIndex(p.models[0][0])}">Voir sur le portant<span class="visually-hidden"> : ${esc(p.name)}</span></button>` : ''}
+        ${railIndex && railModel ? `<button class="pp-link pp-only-3d" type="button" data-to-rail="${railIndex(railModel)}">Voir sur le portant<span class="visually-hidden"> : ${esc(p.name)}</span></button>` : ''}
       </div>
     </div>
   </article>`;
 }
 
-/** Les deux planches officielles, agrandissables (accueil, Drop 001, Maison). */
-export function mountBoards(grid, list = PRODUCTS) {
+/**
+ * Carte d'un coloris (accueil, collection, « autres coloris ») : rendu de face, rendu de dos au survol,
+ * code, coloris, nom, prix. Toute la carte mène à la fiche du coloris.
+ */
+export function lookCardHTML(p, colourId, { heading = 'h3', sizes = '(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 24vw', eager = false, cls = '' } = {}) {
+  const c = colourOf(p, colourId);
+  const [v1, v2] = p.model === 'outfit' ? ['face', 'dos'] : ['trois-quarts', 'profil'];
+  return `<article class="pp-look ${esc(cls)}" data-cw="${esc(c.id)}">
+    <a class="pp-look__link" href="${esc(pieceUrl(p.id, p.colours.length > 1 ? c.id : null))}">
+      <span class="pp-look__media">
+        ${lookImg(p, c.id, v1, { sizes, eager, cls: 'pp-look__img', alt: renderOf(p, c.id, v1).alt })}
+        ${lookImg(p, c.id, v2, { sizes, cls: 'pp-look__img pp-look__img--alt', alt: '' })}
+      </span>
+      <span class="pp-look__meta">
+        <span class="pp-look__code pp-mono">${esc(c.code)}</span>
+        <${heading} class="pp-look__name">${esc(p.name)}</${heading}>
+        <span class="pp-look__colour"><span class="pp-look__swatch" aria-hidden="true"></span>${esc(c.name)}</span>
+        <span class="pp-look__price">${esc(euro(p.price))}</span>
+      </span>
+    </a>
+  </article>`;
+}
+
+/**
+ * Bloc « pièce mise en avant » (accueil, collection) : deux rendus 3D (le second au survol), texte
+ * et fiche de la planche. root contient [data-feature-media], [data-feature-text], [data-feature-specs].
+ */
+export function fillFeature(root, p, colourId = p.colours[0].id) {
+  if (!root) return;
+  const [v1, v2] = p.model === 'outfit' ? ['trois-quarts', 'dos'] : ['trois-quarts', 'profil'];
+  const sizes = '(max-width: 900px) 92vw, 46vw';
+  root.querySelector('[data-feature-media]').innerHTML = lookImg(p, colourId, v1, { sizes, cls: 'pp-feature__img', alt: '' })
+    + lookImg(p, colourId, v2, { sizes, cls: 'pp-feature__img pp-feature__img--alt', alt: '' });
+  root.querySelector('[data-feature-text]').textContent = textOf(p, colourId);
+  root.querySelector('[data-feature-specs]').innerHTML = lookOf(p, colourId).specs
+    .filter(([k]) => k !== 'Coloris')
+    .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+
+/** Planches officielles d'une liste de produits : une par coloris (Windbreaker Set), une pour la casquette. */
+export function boardsOf(list = PRODUCTS, colourId = null) {
+  const out = [];
+  for (const p of list) {
+    for (const c of p.colours) {
+      if (colourId && c.id !== colourId) continue;
+      out.push({ board: lookOf(p, c.id).board, title: p.colours.length > 1 ? `${p.name} — ${c.name}` : p.name });
+    }
+  }
+  return out;
+}
+
+/** Planches officielles agrandissables. boards : [{ board, title }] (voir boardsOf). */
+export function mountBoards(grid, boards = boardsOf()) {
   if (!grid) return;
-  const items = list.map((p) => ({ src: media(boardSrc(p.board, p.board.w)), alt: p.board.alt, caption: `${p.name} — planche produit, Drop 001` }));
-  grid.innerHTML = list.map((p, i) => {
-    const [w1, w2] = BOARD_WIDTHS(p.board);
+  const items = boards.map((b) => ({ src: media(boardSrc(b.board, b.board.w)), alt: b.board.alt, caption: `${b.title} — planche produit, Drop 001` }));
+  grid.innerHTML = boards.map((b, i) => {
+    const [w1, w2] = BOARD_WIDTHS(b.board);
     return `<figure class="pp-board" data-c-reveal>
-      <button class="pp-board__btn" type="button" data-board="${i}"><img src="${esc(media(boardSrc(p.board, w1)))}" srcset="${esc(`${media(boardSrc(p.board, w1))} ${w1}w, ${media(boardSrc(p.board, w2))} ${w2}w`)}" sizes="(max-width: 900px) 92vw, 46vw" alt="${esc(p.board.alt)}" width="${p.board.w}" height="${p.board.h}" loading="lazy" decoding="async" /><span class="pp-board__zoom" aria-hidden="true">＋</span><span class="visually-hidden">Agrandir la planche ${esc(p.name)}</span></button>
-      <figcaption class="pp-board__cap"><span class="pp-label">${esc(p.name)}</span> planche produit officielle</figcaption>
+      <button class="pp-board__btn" type="button" data-board="${i}"><img src="${esc(media(boardSrc(b.board, w1)))}" srcset="${esc(`${media(boardSrc(b.board, w1))} ${w1}w, ${media(boardSrc(b.board, w2))} ${w2}w`)}" sizes="(max-width: 900px) 92vw, 46vw" alt="${esc(b.board.alt)}" width="${b.board.w}" height="${b.board.h}" loading="lazy" decoding="async" /><span class="pp-board__zoom" aria-hidden="true">＋</span><span class="visually-hidden">Agrandir la planche ${esc(b.title)}</span></button>
+      <figcaption class="pp-board__cap"><span class="pp-label">${esc(b.title)}</span> planche produit officielle</figcaption>
     </figure>`;
   }).join('');
-  grid.addEventListener('click', (e) => {
+  revealIn(grid);
+  // remonté à chaque changement de coloris : un seul gestionnaire, la dernière liste
+  grid.onclick = (e) => {
     const b = e.target.closest('[data-board]');
     if (b) openLightbox(items, Number(b.dataset.board), b);
-  });
+  };
 }
 
 /** Libellé de taille lisible. */
-export const sizeLabel = (s) => (/cm$/.test(s) ? `Tour de tête ${s}` : `Taille ${s}`);
+export const sizeLabel = (s) => (s === 'Unique' ? 'Taille unique' : /cm$/.test(s) ? `Tour de tête ${s}` : `Taille ${s}`);
 
 /* En-tête : suit le bandeau du haut, puis se fixe ------------------------------------- */
 function initHeader() {
@@ -143,14 +213,13 @@ function initSound() {
 }
 
 /* Lignes de panier (tiroir et page) ----------------------------------------------------- */
-const lineModel = (p) => p.models[0][0];
 export function lineHTML(l) {
   const p = l.product;
-  const colour = p.colours.find((c) => c.id === l.colour);
-  const href = pieceUrl(p.id);
+  const colour = colourOf(p, l.colour);
+  const href = pieceUrl(p.id, p.colours.length > 1 ? colour.id : null);
   const price = hasPrice(p) ? euro(p.price * l.qty) : euro(null);
   return `<article class="pp-line" data-sku="${esc(l.sku)}">
-    <a class="pp-line__img" href="${esc(href)}" tabindex="-1" aria-hidden="true">${renderImg(lineModel(p), { sizes: '96px', alt: '' })}</a>
+    <a class="pp-line__img" href="${esc(href)}" tabindex="-1" aria-hidden="true">${lookImg(p, colour.id, p.renders.views[0], { sizes: '96px', alt: '' })}</a>
     <div class="pp-line__info">
       <h3 class="pp-line__name"><a href="${esc(href)}">${esc(p.name)}</a></h3>
       <p class="pp-line__meta">${esc(p.pieces)} · ${esc(colour.name)} · ${esc(sizeLabel(l.size))}</p>
@@ -198,8 +267,8 @@ export function bindLines(container, onEmptyFocus) {
 export function emptyHTML() {
   return `<div class="pp-empty">
     <p class="pp-empty__title">Ton panier est vide.</p>
-    <p class="pp-empty__text">Le Drop 001 est sur le portant : le Windbreaker Set et la NY Plate Cap.</p>
-    <a class="pp-btn" href="${esc(pageUrl('concepts/petit-prince'))}">Entrer dans la boutique<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+    <p class="pp-empty__text">Le Drop 001 : le Windbreaker Set en quatre coloris et la casquette Made With Love.</p>
+    <a class="pp-btn" href="${esc(pageUrl('concepts/petit-prince/collection'))}">Découvrir la collection<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
   </div>`;
 }
 
@@ -289,18 +358,19 @@ function initCart() {
   shell.openDrawer = open;
 }
 
-/* Bloc d'achat : taille, quantité, ajout (fiche immersive et page produit) ------------------- */
+/* Bloc d'achat : taille, quantité, ajout (fiche produit, fiche de l'atelier) -------------------- */
 let uid = 0;
 export function buyHTML(p) {
   const id = `pp-buy-${++uid}`;
   const priced = hasPrice(p);
   const cap = p.sizes[0].endsWith('cm');
+  const single = p.sizes.length === 1;
   return `<form class="pp-buy" data-buy="${esc(p.id)}" novalidate>
     <p class="pp-buy__price"><span class="pp-buy__amount">${esc(euro(p.price))}</span>${priced ? '' : '<span class="pp-buy__when">annoncé à l’ouverture de la boutique</span>'}</p>
     <fieldset class="pp-sizes"${p.sizesConfirmed ? '' : ` aria-describedby="${id}-note"`}>
       <legend class="pp-label">${cap ? 'Tour de tête' : 'Taille'}</legend>
-      <div class="pp-sizes__grid${cap ? ' pp-sizes__grid--cm' : ''}">
-        ${p.sizes.map((s) => `<label class="pp-size"><input type="radio" name="${id}-size" value="${esc(s)}" /><span>${esc(s)}</span></label>`).join('')}
+      <div class="pp-sizes__grid${cap ? ' pp-sizes__grid--cm' : ''}${single ? ' pp-sizes__grid--one' : ''}">
+        ${p.sizes.map((s) => `<label class="pp-size"><input type="radio" name="${id}-size" value="${esc(s)}"${single ? ' checked' : ''} /><span>${esc(single ? `${sizeLabel(s)} · réglable` : s)}</span></label>`).join('')}
       </div>
       ${p.sizesConfirmed ? '' : `<p class="pp-sizes__note" id="${id}-note">Grille indicative, confirmée au lancement.</p>`}
       <p class="pp-buy__error" data-size-error hidden>Choisis ${cap ? 'ton tour de tête' : 'une taille'}.</p>
@@ -311,17 +381,19 @@ export function buyHTML(p) {
         <output class="pp-qty__value" data-qty-value aria-live="polite">1</output>
         <button type="button" class="pp-qty__btn" data-step="1" aria-label="Augmenter la quantité">+</button>
       </div>
-      <button class="pp-btn pp-btn--add" type="submit" data-add>Ajouter au panier</button>
+      <button class="pp-btn pp-btn--add" type="submit" data-add><span class="pp-btn--add__label" data-add-label>Ajouter au panier</span></button>
     </div>
   </form>`;
 }
 
-export function bindBuy(form, p, { onAdd } = {}) {
+/** colour : fonction qui renvoie le coloris choisi (par défaut, le premier du produit). */
+export function bindBuy(form, p, { colour = () => p.colours[0].id, onAdd } = {}) {
   let qty = 1;
   const out = $('[data-qty-value]', form);
   const [minus, plus] = $$('[data-step]', form);
   const err = $('[data-size-error]', form);
   const addBtn = $('[data-add]', form);
+  const addLabel = $('[data-add-label]', form);
   const sync = () => { out.textContent = String(qty); minus.disabled = qty <= 1; plus.disabled = qty >= MAX_QTY; };
   $$('[data-step]', form).forEach((b) => b.addEventListener('click', () => { qty = Math.min(MAX_QTY, Math.max(1, qty + Number(b.dataset.step))); sync(); sound.play('tick'); }));
   form.addEventListener('change', (e) => {
@@ -340,17 +412,49 @@ export function bindBuy(form, p, { onAdd } = {}) {
       form.querySelector('input[type="radio"]')?.focus();
       return;
     }
-    const added = cart.add({ id: p.id, colour: p.colours[0].id, size, qty });
+    const c = colourOf(p, colour());
+    const added = cart.add({ id: p.id, colour: c.id, size, qty });
     sound.play('add');
-    if (added > 0) toast(`${p.name} (${sizeLabel(size).toLowerCase()}) ajouté au panier${added > 1 ? ` × ${added}` : ''}.`);
+    const what = `${p.name}${p.colours.length > 1 ? ` ${c.name}` : ''} (${sizeLabel(size).toLowerCase()})`;
+    if (added > 0) toast(`${what} ajouté au panier${added > 1 ? ` × ${added}` : ''}.`);
     else toast(`Quantité maximale atteinte pour ${p.name} (${MAX_QTY}).`);
+    addBtn.classList.remove('is-done'); void addBtn.offsetWidth;
     addBtn.classList.add('is-done');
-    addBtn.textContent = added > 0 ? 'Ajouté au panier' : 'Quantité maximale';
+    addLabel.textContent = added > 0 ? 'Ajouté au panier' : 'Quantité maximale';
     clearTimeout(timer);
-    timer = setTimeout(() => { addBtn.classList.remove('is-done'); addBtn.textContent = 'Ajouter au panier'; }, 1800);
-    onAdd?.({ size, qty: added });
+    timer = setTimeout(() => { addBtn.classList.remove('is-done'); addLabel.textContent = 'Ajouter au panier'; }, 1800);
+    onAdd?.({ size, qty: added, colour: c.id, button: addBtn });
   });
   sync();
+}
+
+/**
+ * Ajout au panier animé : la vignette du coloris part du bouton (ou de la pièce) et rejoint le compteur
+ * du panier dans l'en-tête, qui rebondit (cart.subscribe). Rien en mouvement réduit.
+ */
+export function flyToCart(from, src) {
+  if (reduce || !from || !src) return;
+  const target = $('[data-cart-count]');
+  if (!target || !target.offsetParent) return;
+  const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.className = 'pp-fly';
+  const size = Math.min(140, Math.max(72, a.height * 0.9));
+  img.style.width = `${size}px`;
+  img.style.left = `${a.left + a.width / 2 - size / 2}px`;
+  img.style.top = `${a.top + a.height / 2 - size * 0.625}px`;
+  document.body.append(img);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const anim = img.animate([
+    { transform: 'translate(0, 0) scale(1)', opacity: 0 },
+    { transform: 'translate(0, -24px) scale(1.06)', opacity: 1, offset: 0.18 },
+    { transform: `translate(${dx * 0.55}px, ${dy * 0.55 - 70}px) scale(0.55)`, opacity: 1, offset: 0.62 },
+    { transform: `translate(${dx}px, ${dy}px) scale(0.12)`, opacity: 0.2 },
+  ], { duration: 900, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' });
+  anim.onfinish = () => img.remove();
+  anim.oncancel = () => img.remove();
 }
 
 /* Agrandissement des planches et de leurs vues ----------------------------------------------- */

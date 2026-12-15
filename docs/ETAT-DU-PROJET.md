@@ -14,7 +14,7 @@
 | Paiement | Checkout Shopify (rien n'est simulé sur le site). À activer dans ta boutique (identité, SIRET, banque) |
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
-| PETIT PRINCE® — Drop 001 | **Pas en ligne** (Noah veut d'abord un aperçu sans publier). Aperçu **privé** sur claude.ai : https://claude.ai/artifact/5bL4s86sVnUW3hbxLsF54A (boutique, collection, fiches, maison, panier ; le portfolio n'y est pas). Marque de streetwear de Noah : expérience e-commerce immersive `concepts/petit-prince/` (presse hydraulique 3D → boutique 3D → portant → fiche immersive → panier) + étude de cas n° 09 « IMMERSIVE STREETWEAR EXPERIENCE ». Produits tirés des 2 planches officielles. **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
+| PETIT PRINCE® — Drop 001 | **Pas en ligne** (Noah veut d'abord un aperçu sans publier). Aperçu **privé** sur claude.ai, même lien mis à jour le 15/12 au soir : https://claude.ai/artifact/5bL4s86sVnUW3hbxLsF54A (accueil, collection, fiches 3D, atelier 3D, maison, panier ; le portfolio n'y est pas). Site de marque en thème clair éditorial : accueil (rideau, hero aux 4 coloris), collection, **fiche 3D par coloris** (rotation 360°, zoom, vues, points de détail, galerie HD, planche), atelier 3D sombre conservé (presse, boutique, portant des premiers prototypes). Windbreaker Set en **4 coloris** + NY Plate Cap, d'après **5 planches officielles**. Étude de cas n° 09 inchangée (première version). **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -47,13 +47,18 @@
 | 14/12/2026 | Script « Made With Love » en Yellowtail (Apache 2.0) | Police de remplacement en attendant les logos vectoriels de la marque |
 | 14/12/2026 | Pages PETIT PRINCE® en `noindex` ; mention « Sans lien avec l'œuvre d'Antoine de Saint-Exupéry » | « Le Petit Prince » est une marque de la succession Saint-Exupéry : n'utiliser ® que si la marque est réellement déposée |
 | 15/12/2026 | Flou de profondeur réduit en vue boutique (fort seulement fiche ouverte) | Sur ordinateur, le flou transformait le ® de l'enseigne et le néon en taches |
+| 15/12/2026 | « Master Website Upgrade » : site de marque en **thème clair** (papier ivoire, encre noire, bordeaux, rose poudré) ; la boutique 3D sombre devient l'**atelier 3D** (`atelier/`), conservée telle quelle | Direction artistique du brief (éditorial, minimaliste) ; « ne détruis pas l'existant sans raison » |
+| 15/12/2026 | Fiche produit : la pièce en 3D **dans la page** (pas de fenêtre), affiche HD au même cadrage que la 3D puis fondu, rendu seulement quand quelque chose bouge | Le visiteur voit la pièce tout de suite, sans saut ; économie de batterie ; repli 2D identique |
+| 15/12/2026 | Matière affichée = **celle des planches** (molleton coton premium 420 g/m², « 450 GSM » pour le rose), pas le « nylon ripstop » du brief | Les planches sont la référence produit ; l'écart est signalé à Noah |
+| 15/12/2026 | Doublure de capuche d'après chaque planche (pas de rose poudré imposé) ; baskets blanches génériques sans logo ; mesures de la planche Noir / Ivoire (taille L) | Fidélité aux planches ; pas de logo d'une autre marque |
+| 15/12/2026 | `viewer.js` (ancienne visionneuse de la fiche) supprimé | Remplacé par `product-stage.js` ; plus aucun import. Reste dans l'historique git |
 
 ## 4. Fait pendant la session du 29/11/2026
 
 - **Lien du site rétabli** (site introuvable → recréé, rendu public, vérifié).
 - **Boutique Shopify** : client Storefront (contexte France, délais, erreurs claires), catalogue + filtres de collection, fiche produit (galerie, options, variantes, prix barré, disponibilité, quantité), panier latéral réel (ajout, +/−, retrait, sous-total/total Shopify, politiques), redirection checkout, panier conservé entre les pages, produits liés aux cartes de la page Offres (identifiants dans `SHOPIFY.md`), canonique par produit.
 - **Corrections** : en-tête qui disparaissait après un lien du menu mobile (défilement automatique) ; `security.txt` introuvable sur Netlify (réécriture `_redirects`) ; zones tactiles portées à 44 px (pied de page, navigation tablette, liens « → », sélecteurs du lab, outils ÉLAN, liens PORTANT, index du showcase, fil d'Ariane) ; « Sac » du concept PORTANT renommé « Sac démo » ; faux positif de l'audit (balise canonical).
-- **Outils** : `tools/qa/shop.mjs` (parcours d'achat), `tools/qa/responsive.mjs` (19 formats × 8 pages), `tools/deploy/netlify.mjs` (déploiement vérifié).
+- **Outils** : `tools/qa/shop.mjs` (parcours d'achat), `tools/qa/responsive.mjs` (19 formats × 9 pages ; `SET=petit-prince` : 7 pages du concept ; `ONLY=touch` formats tactiles ; `PAGE=piece` pages dont l'adresse contient ce texte), `tools/deploy/netlify.mjs` (déploiement vérifié).
 
 ## 4 bis. Fait pendant la session du 04/12/2026
 
@@ -98,6 +103,18 @@
 - **Corrections du 15/12** : le survol, le glisser et le clic sur les pièces ne fonctionnaient pas à la souris (`<main>` recouvrait la scène) ; ® de l'enseigne illisible sous le flou ; aide « Glisse pour tourner » sur deux lignes sur téléphone ; étiquette de survol coupée au bord droit (elle passe à gauche du curseur) ; grain de la scène refusé par la CSP (SVG intégré en `data:`, désormais fichier `grain.svg`) ; lien Panier (32 px) et repères du portant trop étroits au doigt.
 - **Contrôle de sécurité** : `check-security.mjs` signale désormais toute feuille de style contenant `url(data:…)` (bloquée en silence par la CSP).
 
+## 4 quinquies. Session du 15/12/2026 (suite) — PETIT PRINCE® « Master Website Upgrade »
+
+Brief de Noah avec **5 planches** (`tools/petit-prince/planches/` : casquette camouflage ivoire / rouge ; Windbreaker Set rose, bordeaux, noir, ivoire / rouge). Priorité : des vêtements fidèles aux planches.
+
+- **Données** (`data.js`) : 4 coloris du Windbreaker Set (01 Ivory / Red, 02 Black / Ivory, 03 Burgundy / Ivory, 04 Pink / Ivory), même coupe ; textes, matières, camouflages, broderies, caractéristiques et mesures repris des planches ; découpes des planches (`boards.mjs`) pour les gros plans. Points de détail (`HOTSPOTS` : 13 pour l'ensemble, 7 pour la casquette) avec leur vue de planche. Les premières planches et leurs pièces restent pour l'atelier (`ATELIER`).
+- **3D** : ensemble porté (`3d/outfit.js` : veste, pantalon, baskets, matières PBR par coloris, broderies en relief), casquette du Drop 001 (`3d/cap-drop.js`), plateau commun aux rendus et à la fiche (`3d/stage.js`). Rendus HD 4 vues × 4 coloris + casquette (`render-drop.mjs`, `drop-studio.html`), fond transparent, 640 / 1200 / 1600 px.
+- **Fiche** (`piece.js`, `product-stage.js`, `piece/?p=…&c=…`) : rotation 360° (souris, toucher, clavier, inertie), zoom (pincer, Ctrl + molette, ±, double-clic / double toucher), vues face / 3/4 / profil / dos, changement de coloris instantané avec fondu (lien partageable), points de détail sur la pièce (la caméra vient en face, la vue de la planche s'affiche à côté), galerie HD, planche officielle, tailles (taille unique réglable pour la casquette), ajout au panier animé (la pièce rejoint le compteur), « reste de la collection ». Repli 2D (`?mode=2d`, sans WebGL, perte de contexte) ; bouton « Afficher la pièce en 3D » en économie de données.
+- **Accueil** (`home.js`) : rideau bordeaux à la première visite (couronne tracée, « Drop 001 », passable d'un clic ou d'une touche, absent en mouvement réduit), hero PETIT PRINCE® / Made With Love / **Discover the collection** avec les 4 coloris qui se lèvent en décalé, manifeste, collection, casquette, « la fiche en 3D en quatre gestes », bande vers l'atelier, 5 planches.
+- **Collection** (`collection.js`) : les 4 coloris (rendu de dos au survol), la casquette, les 5 planches, lien vers l'atelier. **Maison** et **panier** passés en clair ; palette de la Maison alignée sur le brief (noir profond, ivoire crème, rouge bordeaux, rose poudré).
+- **Atelier 3D** (`atelier/`, `atelier.js` = ancien accueil) : presse, boutique, portant des premiers prototypes, fiches prototypes avec lien vers la fiche du Drop 001. Navigation : Collection, Atelier 3D, Maison, Panier.
+- **Styles** : `drop.css` (thème clair par jetons, composants de la fiche, accueil, collection) ; teintes des coloris par `data-cw` (la CSP refuse les styles en ligne).
+
 ## 5. Tests (29/11/2026)
 
 | Test | Résultat |
@@ -134,6 +151,16 @@
 | Études de cas (`projects.mjs`, version compilée, ordinateur + téléphone, PETIT PRINCE compris) | **18/18** chacun, aucune erreur console |
 | Responsive 19 formats × 5 pages PETIT PRINCE (`SET=petit-prince`) — 1er passage | 0 défilement horizontal, 0 élément hors écran ; relevé : grain bloqué par la CSP, lien Panier 32 px, repères du portant 32 px → corrigés |
 | Responsive 19 formats × 5 pages PETIT PRINCE — après corrections | **0 point signalé** (aucun débordement, aucune erreur console, cibles tactiles ≥ 40 px) |
+| **15/12 (Master Website Upgrade)** — fiche, ordinateur 1440 × 900 et 1280 × 800 : 3D prête en ~4 s, coloris, gros plan broderie, vue de dos, casquette (rotation, gros plan cœur, double-clic aller-retour) | OK, aucune erreur console ; affiche et 3D superposées au pixel près (décalage 0,0) |
+| Fiche, téléphone 390 × 844 : glisser depuis un point de détail → la pièce tourne sans ouvrir le détail ; toucher bref → détail ; ajout au panier (compteur, message) | OK |
+| Fiche en mode 2D (`?mode=2d`) : vues, détail → vue de dos, coloris | OK, aucune erreur |
+| Accueil : ouverture image par image (0,5 · 1,7 · 2,3 · 3,2 s), hero 1440 × 900, 1366 × 680, 820 × 1180, 390 × 844 ; collection, maison, panier (vide et rempli), atelier 3D | OK après corrections (couronne du hero, légendes alignées, nuancier de la Maison lisible, titre de l'atelier raccourci) |
+| Build, contrôle de sécurité (`check:security`) | Tout passe |
+| Aperçu privé assemblé, servi en local : accueil, fiche 3D, atelier 3D | Aucun fichier manquant, aucune erreur console |
+| Fiche à 1280 × 800, 768 × 1024, 1024 × 768 : l'aide recouvrait le zoom et les vues, les pieds passaient sous les vues | Corrigé : bande réservée sous la pièce (`--foot`), aide en haut à droite sur ordinateur (3 lignes), vue « 3/4 » ; casquette entière dans le cadre |
+| Responsive 19 formats × 7 pages PETIT PRINCE (`SET=petit-prince`, accueil, collection, 2 fiches, atelier, maison, panier) | 0 défilement horizontal, 0 élément hors écran, 0 erreur console ; relevé : bouton de vue « 3/4 » à 38 px de large, pastilles de coloris de l'atelier à 28 px → corrigés (44 px et 40 px) |
+| Responsive après corrections (formats tactiles × fiches + atelier, `ONLY=touch PAGE=…`) | **0 point signalé** (12 formats × 3 pages) |
+| Études de cas (`projects.mjs`, version compilée, ordinateur + téléphone) | **18/18** chacun, aucune erreur console |
 
 **Non testé (impossible sans ta boutique)** : tes produits, prix en euros, checkout de ta boutique, paiement en mode test, commande reçue dans l'administration.
 
@@ -155,6 +182,10 @@
   - **Marque** : « Le Petit Prince » est une marque de la succession Saint-Exupéry. N'afficher ® que si PETIT PRINCE est **déposée** (INPI / EUIPO) pour les vêtements ; la mention « Sans lien avec… » reste sur les pages, qui sont en `noindex`.
   - **Shopify non branché** : panier local seulement, aucun bouton « Commander » tant que `SHOPIFY.variants` est vide (`src/concepts/petit-prince/data.js`). Créer les produits dans ta boutique demande ton accord.
   - **Rendu logiciel** (navigateur sans carte graphique, tests automatiques) : l'ouverture est lente ; la version allégée (sans halo ni flou) s'active seule sur les petits appareils.
+  - **Écarts entre le brief et les planches** (signalés à Noah le 15/12) : matière (planches : molleton 420 g/m² / 450 GSM, brief : nylon ripstop) ; doublure de capuche propre à chaque coloris ; baskets génériques (pas d'Air Force 1) ; pas de texte de présentation propre aux coloris bordeaux et rose (texte commun) ; mesures d'une seule planche (Noir / Ivoire, taille L), veste 3D un peu raccourcie pour coller aux images.
+  - **Casquette** : la planche n'est pas cohérente d'une vue à l'autre ; choix faits : bandes camouflage aux coutures côté-dos (±120°), cœur sur le côté gauche porté, calotte rehaussée de 7 %, dessous de visière camouflage, bordure ivoire, laine rasée simulée.
+  - **Limites de la 3D** : pas de scan ni de patronage réel ; tissu simulé maison, broderies en cartes de relief ; planches de type image générée, donc détails parfois ambigus. Des patronages ou photos réelles amélioreraient la fidélité.
+  - **Étude de cas n° 09** : montre la première version (boutique sombre) ; `tools/capture/petit-prince.mjs` pointe désormais l'atelier, la partie fiche est à réécrire si l'étude de cas est refaite (pas de modification du portfolio sans demande).
 - Durée de conservation des données (3 ans) dans la politique de confidentialité : à valider.
 
 ## 7. Prochaine étape

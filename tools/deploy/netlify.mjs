@@ -25,7 +25,7 @@ const ONLY = (args.find((a) => a.startsWith('--site=')) || '').slice(7); // dép
 const TOKEN = process.env.NETLIFY_AUTH_TOKEN || 'proxy-injected';
 const API = 'https://api.netlify.com/api/v1';
 const CHECK = ['', 'projets/', 'a-propos/', 'offres/', 'boutique/', 'concepts/elan/', 'concepts/portant/', 'concepts/azurea/',
-  'concepts/petit-prince/', 'concepts/petit-prince/collection/', 'concepts/petit-prince/piece/', 'concepts/petit-prince/maison/', 'concepts/petit-prince/panier/',
+  'concepts/petit-prince/', 'concepts/petit-prince/collection/', 'concepts/petit-prince/piece/', 'concepts/petit-prince/atelier/', 'concepts/petit-prince/maison/', 'concepts/petit-prince/panier/',
   'media/works/petit-prince/garments/ws-jacket.bin', 'sitemap.xml', '.well-known/security.txt', 'media/og.jpg'];
 
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };

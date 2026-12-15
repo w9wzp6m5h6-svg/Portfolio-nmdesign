@@ -1,7 +1,7 @@
 /**
  * Responsive sur 19 formats réels × toutes les pages (boutique comprise).
  *   node tools/qa/responsive.mjs [baseUrl=http://localhost:4180/] [outDir]
- *   SET=petit-prince node tools/qa/responsive.mjs …   (pages du concept PETIT PRINCE®)
+ *   SET=petit-prince node tools/qa/responsive.mjs …   (les 7 pages du concept PETIT PRINCE®)
  * Signale : défilement horizontal, éléments qui sortent de l'écran (hors zones
  * qui défilent ou rognent volontairement), zones tactiles trop petites sur
  * écran tactile, erreurs console. Une capture par page et par format.
@@ -26,10 +26,13 @@ const ALL = [
 // ONLY=touch : formats tactiles seulement (vérification rapide)
 const FORMATS = process.env.ONLY === 'touch' ? ALL.filter((f) => f.touch) : ALL;
 const PP = 'concepts/petit-prince/';
-// SET=petit-prince : les 5 pages du concept PETIT PRINCE® (accueil 3D, collection, fiche, maison, panier)
-const PAGES = process.env.SET === 'petit-prince'
-  ? [PP, `${PP}collection/`, `${PP}piece/?p=windbreaker-set&m=ws-jacket`, `${PP}maison/`, `${PP}panier/`]
+// SET=petit-prince : les pages du concept PETIT PRINCE® (accueil, collection, fiches ensemble et casquette,
+// atelier 3D, maison, panier)
+const SET_PAGES = process.env.SET === 'petit-prince'
+  ? [`${PP}?intro=0`, `${PP}collection/`, `${PP}piece/?p=windbreaker-set&c=pink-ivory`, `${PP}piece/?p=ny-plate-cap`, `${PP}atelier/?intro=0`, `${PP}maison/`, `${PP}panier/`]
   : ['', 'projets/', 'a-propos/', 'offres/', 'boutique/', `boutique/produit/?p=${PRODUCT}`, 'concepts/elan/', 'concepts/portant/', 'concepts/azurea/'];
+// PAGE=piece : seulement les pages dont l'adresse contient ce texte (vérification ciblée)
+const PAGES = process.env.PAGE ? SET_PAGES.filter((p) => p.includes(process.env.PAGE)) : SET_PAGES;
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
 const browser = await chromium.launch(proxy ? { proxy } : {});

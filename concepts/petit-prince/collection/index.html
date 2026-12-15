@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Drop 001 « Made With Love » — PETIT PRINCE®</title>
-  <meta name="description" content="Le Drop 001 de PETIT PRINCE® : le Windbreaker Set (veste et pantalon en nylon ripstop ivoire) et la NY Plate Cap, d'après les planches produits officielles." />
+  <title>Collection Drop 001 « Made With Love » — PETIT PRINCE®</title>
+  <meta name="description" content="Le Drop 001 de PETIT PRINCE® : le Windbreaker Set (veste et pantalon en molleton coton premium) en quatre coloris et la NY Plate Cap, d'après les planches produits officielles." />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f1ebe2" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="PETIT PRINCE®" />
   <meta property="og:title" content="PETIT PRINCE® — Drop 001 « Made With Love »" />
-  <meta property="og:description" content="Windbreaker Set et NY Plate Cap : la première collection." />
+  <meta property="og:description" content="Le Windbreaker Set en quatre coloris et la NY Plate Cap : la première collection." />
   <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,29 +19,58 @@
   <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
   <script type="module" src="/src/concepts/petit-prince/collection.js"></script>
 </head>
-<body class="pp pp--page" data-page="collection">
+<body class="pp pp--page pp--light" data-page="collection">
   <!-- include:pp-top -->
 
-  <main id="main" class="pp-page" tabindex="-1">
-    <header class="pp-page-head">
-      <p class="pp-label">PETIT PRINCE® — première collection</p>
-      <h1 class="pp-page-title">Drop 001 <span class="pp-script pp-page-title__script">Made With Love</span></h1>
-      <p class="pp-page-lead">Première collection de Petit Prince®, entre héritage sensible et culture contemporaine. Des pièces conçues comme des essentiels, où chaque détail raconte une histoire d'amour, d'identité et de liberté.</p>
-      <p><a class="pp-btn pp-btn--ghost" href="{{href:petitPrince}}">Entrer dans la boutique 3D<span class="pp-btn__arrow" aria-hidden="true">→</span></a></p>
+  <main id="main" class="pp-page pp-coll" tabindex="-1">
+    <header class="pp-page-head pp-coll__head">
+      <p class="pp-label">PETIT PRINCE® — <span class="pp-mono">Drop 001</span></p>
+      <h1 class="pp-page-title">Collection <span class="pp-script pp-page-title__script">Made With Love</span></h1>
+      <p class="pp-page-lead" data-brand-intro></p>
+      <ul class="pp-coll__meta" aria-label="La collection en bref">
+        <li><span class="pp-mono">02</span> pièces</li>
+        <li><span class="pp-mono">04</span> coloris pour le Windbreaker Set</li>
+        <li><span class="pp-mono">05</span> planches officielles</li>
+      </ul>
     </header>
 
-    <section class="pp-drop pp-drop--page" aria-label="Les pièces du Drop 001">
-      <div class="pp-drop__list" data-drop-list></div>
+    <section class="pp-coll__group" aria-labelledby="pp-ws-title">
+      <header class="pp-section-head pp-section-head--row">
+        <div>
+          <p class="pp-label"><span class="pp-mono">01</span> — Ensemble</p>
+          <h2 class="pp-h2" id="pp-ws-title">Windbreaker Set</h2>
+          <p class="pp-section-head__text" data-ws-line></p>
+        </div>
+        <a class="pp-link" href="{{href:ppPiece}}?p=windbreaker-set">Ouvrir la fiche 3D</a>
+      </header>
+      <div class="pp-looks" data-coll-looks></div>
     </section>
 
-    <section class="pp-boards pp-boards--page" aria-labelledby="pp-boards-title">
+    <section class="pp-coll__group pp-feature" aria-labelledby="pp-cap-title" data-feature>
+      <a class="pp-feature__media" data-feature-media href="{{href:ppPiece}}?p=ny-plate-cap" tabindex="-1" aria-hidden="true"></a>
+      <div class="pp-feature__body">
+        <p class="pp-label pp-feature__kicker"><span class="pp-mono">02</span> — Casquette</p>
+        <h2 class="pp-h2" id="pp-cap-title">NY Plate Cap</h2>
+        <p class="pp-feature__text" data-feature-text></p>
+        <dl class="pp-kv" data-feature-specs></dl>
+        <p class="pp-feature__price" data-cap-price></p>
+        <a class="pp-btn" href="{{href:ppPiece}}?p=ny-plate-cap">Voir la casquette en 3D<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="pp-coll__group" aria-labelledby="pp-boards-title">
       <header class="pp-section-head">
         <p class="pp-label">Planches officielles</p>
         <h2 class="pp-h2" id="pp-boards-title">Les pièces, telles que dessinées.</h2>
-        <p class="pp-section-head__text">Matières, couleurs, broderies et finitions : tout ce que montre le site vient de ces deux planches. Touche une planche pour l'agrandir.</p>
+        <p class="pp-section-head__text">Matières, couleurs, broderies et finitions : la 3D, les rendus et les textes du site sont construits d’après ces cinq planches. Touche une planche pour l’agrandir.</p>
       </header>
-      <div class="pp-boards__grid" data-boards></div>
+      <div class="pp-boards__grid pp-boards__grid--strip" data-boards></div>
     </section>
+
+    <aside class="pp-coll__atelier">
+      <p>Les premiers prototypes du Drop 001 sont toujours visibles dans l’atelier 3D : la presse, la boutique en béton, le portant.</p>
+      <a class="pp-btn pp-btn--ghost" href="{{href:ppAtelier}}">Entrer dans l’atelier<span class="pp-btn__arrow" aria-hidden="true">→</span></a>
+    </aside>
   </main>
 
   <!-- include:pp-bottom -->

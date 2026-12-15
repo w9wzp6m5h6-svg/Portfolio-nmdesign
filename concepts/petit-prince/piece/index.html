@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Fiche produit — PETIT PRINCE® Drop 001</title>
-  <meta name="description" content="Fiche produit du Drop 001 de PETIT PRINCE® : vue 3D, vues et détails de la planche officielle, matières, finitions, tailles." />
+  <title>Windbreaker Set — PETIT PRINCE® Drop 001</title>
+  <meta name="description" content="Fiche produit du Drop 001 de PETIT PRINCE® : la pièce en 3D (rotation, zoom, coloris, vues, détails), matières, finitions, broderies, tailles." />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f1ebe2" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="PETIT PRINCE®" />
   <meta property="og:title" content="PETIT PRINCE® — Drop 001 « Made With Love »" />
-  <meta property="og:description" content="Windbreaker Set et NY Plate Cap : la fiche produit, en 3D." />
+  <meta property="og:description" content="Windbreaker Set en quatre coloris et casquette du Drop 001 : la fiche produit, en 3D." />
   <meta property="og:image" content="{{root}}media/works/petit-prince/og-petit-prince.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,62 +19,125 @@
   <link rel="icon" href="{{root}}media/works/petit-prince/favicon.svg" type="image/svg+xml" />
   <script type="module" src="/src/concepts/petit-prince/piece.js"></script>
 </head>
-<body class="pp pp--page" data-page="collection">
+<body class="pp pp--page pp--light" data-page="collection">
   <!-- include:pp-top -->
 
-  <main id="main" class="pp-page" tabindex="-1">
+  <main id="main" class="pp-page pp-pdp" tabindex="-1">
     <nav class="pp-crumbs" aria-label="Fil d'Ariane">
-      <a href="{{href:petitPrince}}">Boutique</a><span aria-hidden="true">/</span>
-      <a href="{{href:ppCollection}}">Drop 001</a><span aria-hidden="true">/</span>
+      <a href="{{href:petitPrince}}">Accueil</a><span aria-hidden="true">/</span>
+      <a href="{{href:ppCollection}}">Collection</a><span aria-hidden="true">/</span>
       <span aria-current="page" data-crumb>Windbreaker Set</span>
     </nav>
 
-    <article class="pp-piece">
-      <div class="pp-piece__media">
-        <div class="pp-viewer" data-viewer>
-          <div class="pp-viewer__still" data-viewer-still></div>
-          <canvas data-viewer-canvas aria-hidden="true" hidden></canvas>
-          <div class="pp-seg pp-viewer__seg" role="group" aria-label="Pièce affichée" data-viewer-pieces hidden></div>
-          <div class="pp-viewer__ui">
-            <p class="pp-viewer__hint" data-viewer-hint>Rendu 3D de la pièce</p>
-            <div class="pp-viewer__tools" data-viewer-tools hidden>
-              <button class="pp-icon-btn" type="button" data-rotate="-45"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg><span class="visually-hidden">Tourner la pièce vers la gauche</span></button>
-              <button class="pp-icon-btn" type="button" data-rotate="45"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg><span class="visually-hidden">Tourner la pièce vers la droite</span></button>
-            </div>
+    <article class="pp-pdp__grid">
+      <!-- la pièce : affiche (rendu du coloris) puis 3D interactive au même cadrage -->
+      <div class="pp-pdp__stage">
+        <section class="pp-stage" data-stage aria-label="La pièce en 3D" aria-roledescription="visionneuse 3D">
+          <div class="pp-stage__poster" data-poster></div>
+          <canvas class="pp-stage__canvas" data-stage-canvas tabindex="0" aria-label="Pièce en 3D : glisser ou flèches pour tourner, + et − pour zoomer, double-clic pour un gros plan" hidden></canvas>
+          <div class="pp-stage__spots" data-spots aria-hidden="true"></div>
+
+          <p class="pp-stage__code pp-mono" data-stage-code>01 — Ivoire / Rouge</p>
+          <div class="pp-stage__status" data-stage-status role="status" aria-live="polite">
+            <span class="pp-stage__ring" aria-hidden="true"></span><span data-stage-status-text>Rendu 3D</span>
           </div>
-        </div>
-        <div class="pp-thumbs pp-piece__thumbs" data-piece-thumbs></div>
+          <button class="pp-stage__load pp-btn pp-btn--ghost" type="button" data-stage-load hidden>Afficher la pièce en 3D</button>
+
+          <div class="pp-stage__views pp-seg" role="group" aria-label="Vue" data-views></div>
+          <div class="pp-stage__zoom" data-zoom hidden>
+            <button class="pp-round pp-round--sm" type="button" data-zoom-step="out" aria-label="Dézoomer"><span aria-hidden="true">−</span></button>
+            <button class="pp-round pp-round--sm" type="button" data-zoom-step="in" aria-label="Zoomer"><span aria-hidden="true">+</span></button>
+            <button class="pp-round pp-round--sm" type="button" data-zoom-step="reset" aria-label="Revenir à la vue d'ensemble" disabled><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+          <p class="pp-stage__hint" data-stage-hint>Glisser pour tourner · double-clic pour un gros plan</p>
+        </section>
+
+        <!-- détail choisi : gros plan 3D et vue de la planche -->
+        <aside class="pp-detail" data-detail hidden aria-labelledby="pp-detail-title">
+          <div class="pp-detail__crop" data-detail-crop></div>
+          <div class="pp-detail__body">
+            <p class="pp-label">Détail</p>
+            <h2 class="pp-detail__title" id="pp-detail-title" data-detail-title></h2>
+            <p class="pp-detail__text" data-detail-text></p>
+            <p class="pp-detail__nav">
+              <button class="pp-link" type="button" data-detail-step="-1">← Précédent</button>
+              <button class="pp-link" type="button" data-detail-step="1">Suivant →</button>
+            </p>
+          </div>
+          <button class="pp-icon-btn pp-detail__close" type="button" data-detail-close><span class="visually-hidden">Fermer le détail</span><span aria-hidden="true">✕</span></button>
+        </aside>
       </div>
 
-      <div class="pp-piece__info">
-        <p class="pp-label" data-piece-kicker>Drop 001 — Made With Love</p>
-        <h1 class="pp-piece__title" data-piece-title>Windbreaker Set</h1>
-        <p class="pp-product__pieces" data-piece-pieces></p>
-        <p class="pp-sheet__desc" data-piece-desc></p>
+      <div class="pp-pdp__info">
+        <header class="pp-pdp__head">
+          <p class="pp-label pp-pdp__kicker" data-piece-kicker>Drop 001 — Made With Love</p>
+          <h1 class="pp-pdp__title" data-piece-title>Windbreaker Set</h1>
+          <p class="pp-pdp__sub"><span class="pp-mono" data-piece-code>01</span> <span data-piece-colour>Ivoire / Rouge</span> <span class="pp-pdp__pieces" data-piece-pieces>· Veste / Pantalon</span></p>
+        </header>
+
+        <fieldset class="pp-colours" data-colours hidden>
+          <legend class="pp-label">Coloris <span class="pp-colours__current" data-colour-legend></span></legend>
+          <div class="pp-colours__grid" data-colours-grid></div>
+        </fieldset>
+
         <div data-piece-buy></div>
-        <dl class="pp-specs" data-piece-specs></dl>
-        <div class="pp-sheet__block">
-          <h2 class="pp-label">Détails techniques</h2>
-          <ul class="pp-details" data-piece-details></ul>
+        <p class="pp-pdp__avail"><span class="pp-label">Disponibilité</span> <span data-piece-avail>Annoncée à l’ouverture de la boutique. Aucune commande n’est prise pour l’instant.</span></p>
+
+        <p class="pp-pdp__desc" data-piece-desc></p>
+
+        <dl class="pp-specs pp-specs--pdp" data-piece-specs></dl>
+
+        <section class="pp-pdp__spots" aria-labelledby="pp-spots-title">
+          <h2 class="pp-label" id="pp-spots-title">Explorer les détails</h2>
+          <ul class="pp-chips" data-spot-list></ul>
+        </section>
+
+        <div class="pp-acc" data-acc>
+          <details class="pp-acc__item" open>
+            <summary class="pp-acc__sum">Caractéristiques <span class="pp-mono" data-details-source></span></summary>
+            <ul class="pp-details" data-piece-details></ul>
+          </details>
+          <details class="pp-acc__item">
+            <summary class="pp-acc__sum">Construction &amp; finitions</summary>
+            <dl class="pp-kv" data-piece-construction></dl>
+          </details>
+          <details class="pp-acc__item" data-measures-item>
+            <summary class="pp-acc__sum">Coupe &amp; dimensions</summary>
+            <div data-piece-measures></div>
+          </details>
+          <details class="pp-acc__item">
+            <summary class="pp-acc__sum">La 3D de cette fiche</summary>
+            <p class="pp-acc__text" data-piece-3d-note></p>
+          </details>
         </div>
       </div>
     </article>
 
-    <section class="pp-piece__board" aria-labelledby="pp-board-title">
+    <section class="pp-pdp__section" aria-labelledby="pp-gallery-title">
+      <header class="pp-section-head">
+        <p class="pp-label">Galerie HD</p>
+        <h2 class="pp-h2" id="pp-gallery-title">Quatre angles, même lumière.</h2>
+        <p class="pp-section-head__text" data-gallery-text>Rendus de la pièce 3D sur le plateau de la fiche, puis les gros plans de la planche officielle. Touche une image pour l’agrandir et zoomer.</p>
+      </header>
+      <div class="pp-gallery" data-gallery></div>
+      <div class="pp-thumbs pp-gallery__crops" data-crops></div>
+    </section>
+
+    <section class="pp-pdp__section" aria-labelledby="pp-board-title">
       <header class="pp-section-head">
         <p class="pp-label">Planche officielle</p>
         <h2 class="pp-h2" id="pp-board-title">La pièce, telle que dessinée.</h2>
-        <p class="pp-section-head__text">Le modèle 3D et les visuels de cette fiche sont construits d'après cette planche. Touche-la pour l'agrandir et zoomer sur les détails.</p>
+        <p class="pp-section-head__text">Le modèle 3D, les rendus et les textes de cette fiche sont construits d’après cette planche.</p>
       </header>
       <div class="pp-boards__grid pp-boards__grid--one" data-piece-board></div>
     </section>
 
-    <section class="pp-piece__more" aria-labelledby="pp-more-title">
+    <section class="pp-pdp__section" aria-labelledby="pp-more-title">
       <header class="pp-section-head">
-        <p class="pp-label">Aussi sur le portant</p>
-        <h2 class="pp-h2" id="pp-more-title">Le reste du Drop 001.</h2>
+        <p class="pp-label">Drop 001</p>
+        <h2 class="pp-h2" id="pp-more-title">Le reste de la collection.</h2>
       </header>
-      <div class="pp-drop__list" data-piece-more></div>
+      <div class="pp-looks pp-looks--more" data-piece-more></div>
     </section>
   </main>
 
