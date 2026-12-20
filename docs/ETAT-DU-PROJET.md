@@ -15,7 +15,7 @@
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
 | PETIT PRINCE® — Drop 001 | **Pas en ligne** (Noah veut d'abord un aperçu sans publier). Aperçu **privé** sur claude.ai, même lien mis à jour le 15/12 au soir : https://claude.ai/artifact/5bL4s86sVnUW3hbxLsF54A (accueil, collection, fiches 3D, atelier 3D, maison, panier ; le portfolio n'y est pas). Site de marque en thème clair éditorial : accueil (rideau, hero aux 4 coloris), collection, **fiche 3D par coloris** (rotation 360°, zoom, vues, points de détail, galerie HD, planche), atelier 3D sombre conservé (presse, boutique, portant des premiers prototypes). Windbreaker Set en **4 coloris** + NY Plate Cap, d'après **5 planches officielles**. Étude de cas n° 09 inchangée (première version). **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
-| **NM AGENCY** (nouvelle façade) | **Construite, testée, pas en ligne.** Aperçu **privé** sur claude.ai : https://claude.ai/artifact/8yautMfC1ubsbLHyy7NebY (build `npm run agency:artifact`). Site à part dans `nm-agency/` (le portfolio actuel n'est pas modifié) : plateau de tournage WebGL, logo NM Agency 3D chrome rouge d'après la photo de Noah, projets du portfolio, 4 offres, studio, formulaire. **Tarifs proposés à valider**, mentions légales et TVA manquantes, destination du formulaire à activer, adresse de publication à choisir. Détails : `nm-agency/README.md` |
+| **NM AGENCY** (nouvelle façade) | **Construite, testée, pas en ligne.** Aperçu **privé** sur claude.ai : https://claude.ai/artifact/8yautMfC1ubsbLHyy7NebY (build `npm run agency:artifact`). Site à part dans `nm-agency/` (le portfolio actuel n'est pas modifié) : plateau de tournage WebGL, logo NM Agency 3D chrome rouge d'après la photo de Noah, projets du portfolio, 4 offres, studio, formulaire. **Plateau optimisé le 20/12** (appels de dessin ÷ 4 environ, ombres calculées une fois, matériaux compilés avant l'intro, logo calculé dans un Worker, résolution adaptative ULTRA / BALANCED / PERFORMANCE, Lighthouse 62 → 75) : mesuré en rendu logiciel, **images/s réelles à relever sur de vrais appareils avec `?perf`**. **Tarifs proposés à valider**, mentions légales et TVA manquantes, destination du formulaire à activer, adresse de publication à choisir. Détails : `nm-agency/README.md` |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -129,6 +129,46 @@ Objectif de Noah : transformer le portfolio NM Design en **NM AGENCY — Creativ
 - **Sécurité** : CSP en `<meta>` sans `unsafe-inline` (empreinte du seul script en ligne), `_headers` généré, mêmes en-têtes en `agency:preview`.
 - **Tests** (build de production, Chromium + SwiftShader) : accueil 3D sans erreur ni requête en échec ni violation de CSP ; téléphone (iPhone 13) ; 3D coupée (three.js non chargé) ; mouvement réduit (image strictement immobile) ; formulaire vide (4 erreurs) et envoi sans service (message d'erreur honnête) ; 8 pages projet sans image cassée ; film Azuréa lu ; liens vers le portfolio en ligne vérifiés (200).
 
+## 4 septies. Session du 20/12/2026 (suite) — NM AGENCY « Master performance & 3D optimization »
+
+Demande de Noah : supprimer les ralentissements et les saccades du plateau 3D, viser 60 images/s sur ordinateur et 30 à 60 sur téléphone, **sans dégrader l'image** : aucun élément retiré, pas de vidéo à la place de la scène, contenus et offres inchangés.
+
+- **Audit mesuré d'abord** (Chromium + SwiftShader, compteurs WebGL, `renderer.info`, profil JavaScript, repères de performance, Lighthouse). Goulots trouvés :
+  - environ 230 appels de dessin par image en ULTRA, dont les ombres recalculées à chaque image alors que la scène est fixe ;
+  - environ 140 maillages séparés ;
+  - 2 programmes compilés au moment où le logo apparaît (à-coup) ;
+  - 276 ms de calcul du logo sur le fil principal ;
+  - mémoire non libérée en coupant la 3D ;
+  - décalage de mise en page à l'arrivée des polices (CLS 0,153).
+- **Corrections** (`nm-agency/src/studio/`) :
+  - ombres statiques, recalculées seulement quand le logo change ;
+  - fusion des objets fixes par matériau (`optimize.js`) ;
+  - un seul maillage pour le logo, calculé dans un Worker (`logo.worker.js`, `logoField.js`, résultat identique au bit près) ;
+  - précompilation de tous les matériaux avant l'intro, reflet compris ;
+  - boucle arrêtée quand l'accueil est caché ;
+  - travail par image réduit ;
+  - libération complète et perte volontaire du contexte WebGL en coupant la 3D ;
+  - préchargement des 2 polices critiques (`vite.config.js`).
+- **Qualité adaptative** (`quality.js`) : niveaux ULTRA / BALANCED / PERFORMANCE (`?tier=ultra|balanced|performance`). La résolution suit le temps réel des images, sans compteur affiché, avec plancher, plafond et sans oscillation. En ULTRA, au plancher, le reflet calculé passe au reflet simulé. WebGL 2 exigé, sinon image fixe.
+- **Image** : caméra cinéma détaillée (viseur, follow focus, tiges, batterie), sacs de sable sur les pieds, câbles au sol, grain de rugosité sur le sol. Les 6 lumières sont conservées, chacune ayant un rôle mesuré. Une carte d'environnement en 512 px a été essayée et écartée (sans gain visible). Les marques de scotch au sol ont été essayées puis retirées (elles ressemblaient à un défaut près du logo).
+- **Mesures** (avant → après, 1280 × 720, résolution fixe) :
+  - appels de dessin par image : ULTRA 234 → 54 ; BALANCED 146 → 31 ; PERFORMANCE 126 → 29 ; téléphone 94 → 25 ;
+  - JavaScript three.js par image : 3,47 → 1,95 ms en ULTRA ;
+  - 0 programme compilé après le chargement ;
+  - Lighthouse 62 → 75, FCP 2,1 → 1,4 s, CLS 0,153 → 0.
+
+  Tableau complet dans `nm-agency/README.md` → « Performance du plateau 3D ». Les temps d'image en rendu logiciel ne sont pas des images/s réelles.
+- **Tests repassés** :
+  - CSP sans violation ;
+  - mouvement réduit immobile ;
+  - 8 pages projet ;
+  - téléphone ;
+  - 3D coupée ;
+  - formulaire ;
+  - aperçu claude.ai ;
+  - console propre (hors messages du pilote logiciel SwiftShader) ;
+  - écart d'image avant/après : 0,35 % des pixels en ULTRA.
+
 ## 5. Tests (29/11/2026)
 
 | Test | Résultat |
@@ -204,7 +244,7 @@ Objectif de Noah : transformer le portfolio NM Design en **NM AGENCY — Creativ
 
 ## 7. Prochaine étape
 
-0 ter. **Toi — NM AGENCY** : valider ou corriger les 4 tarifs (puis `PRICES_VALIDATED = true`), donner le régime de TVA et les mentions légales, choisir l'adresse de publication (nouveau site Netlify), envoyer si possible le logo vectoriel d'origine. Puis, avec ton accord : mise en ligne, activation de la détection des formulaires Netlify et des notifications e-mail, test d'un envoi réel.
+0 ter. **Toi — NM AGENCY** : ouvrir l'aperçu (ou `npm run agency:preview` puis `http://localhost:5191/?perf`) sur ton ordinateur et ton téléphone, et me donner les images/s affichées dans la console (relevé `[NM Agency · mesure]`). Valider ou corriger les 4 tarifs (puis `PRICES_VALIDATED = true`), donner le régime de TVA et les mentions légales, choisir l'adresse de publication (nouveau site Netlify), envoyer si possible le logo vectoriel d'origine. Puis, avec ton accord : mise en ligne, activation de la détection des formulaires Netlify et des notifications e-mail, test d'un envoi réel.
 
 0. **Toi** : écouter le Reel v2 au casque et sur un téléphone (niveau de la voix réglable avec `VOIX_DB` dans `musique/song.js`), puis le publier (`azurea-reel-instagram-1080.mp4`). Dire si la typographie Cormorant + Jost doit aussi être appliquée au site en ligne (modification + déploiement, avec ton accord).
 

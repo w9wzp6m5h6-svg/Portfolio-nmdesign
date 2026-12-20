@@ -1,4 +1,5 @@
 /** Éléments communs à toutes les pages NM Agency : préférences, navigation, apparitions, transitions. */
+import { ALIASES } from '../studio/quality.js';
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,20 +22,25 @@ export const pref3D = {
 
 /**
  * Choisit le niveau de qualité, ou null quand la 3D n'a pas sa place :
- * WebGL absent, rendu logiciel (trop lent), économie de données, ou plateau désactivé.
- * ?tier=high|mid|low|off force un niveau (essais).
+ * WebGL 2 absent, rendu logiciel (trop lent), économie de données, ou plateau désactivé.
+ * high = ULTRA (ordinateur), mid = BALANCED (tablette, carte graphique intégrée), low = PERFORMANCE (téléphone).
+ * La résolution s'ajuste ensuite en continu (studio/quality.js).
  */
 export function detectTier() {
-  const forced = new URLSearchParams(location.search).get('tier');
+  const params = new URLSearchParams(location.search);
+  // ?tier=ultra|balanced|performance (ou high|mid|low, ou off) force un niveau, pour les tests
+  const asked = (params.get('tier') || '').toLowerCase();
+  const forced = ALIASES[asked] || asked;
   if (forced === 'off') return null;
   if (!pref3D.get() && !forced) return null;
+  // three.js (r181) ne fonctionne qu'en WebGL 2 : sans lui, image fixe tout de suite, sans télécharger le moteur
   let gl = null;
-  try { const c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch { gl = null; }
+  try { gl = document.createElement('canvas').getContext('webgl2'); } catch { gl = null; }
   if (!gl) return null;
-  if (['high', 'mid', 'low'].includes(forced)) return forced;
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
-  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  gl.getExtension('WEBGL_lose_context')?.loseContext(); // contexte d'essai rendu aussitôt
+  if (['high', 'mid', 'low'].includes(forced)) return forced;
   if (/swiftshader|llvmpipe|software|basic render/i.test(gpu)) return null;
   if (navigator.connection?.saveData) return null;
   const coarse = matchMedia('(pointer: coarse)').matches;

@@ -54,8 +54,11 @@ async function startStudio() {
   try {
     const { createStudio } = await import('./studio/scene.js');
     setProgress(0.2, 'Montage des projecteurs');
+    const params = new URLSearchParams(location.search);
     studio = await createStudio($('#studio'), {
       tier,
+      adaptive: params.get('adapt') !== '0', // ?adapt=0 : résolution figée (comparaisons de mesures)
+      debug: { perf: params.has('perf'), shot: params.get('shot') }, // ?perf : relevé des images/s réelles dans la console ; ?shot= : plan fixe (mouvement réduit)
       onProgress: (p) => setProgress(0.2 + p * 0.8, p > 0.8 ? 'Mise en lumière' : 'Construction du décor'),
     });
   } catch (err) {
@@ -65,6 +68,7 @@ async function startStudio() {
     return;
   }
   body.classList.add('has-3d');
+  if (new URLSearchParams(location.search).has('perf')) window.__nmStudio = studio; // mesures (aucun affichage)
   // laisser le temps au premier rendu avant d'enlever le noir
   await new Promise((r) => setTimeout(r, 250));
   body.classList.add('is-ready');
@@ -110,10 +114,12 @@ function bindStage() {
   const tc = $('[data-timecode]');
   const t0 = performance.now();
   const pad = (n) => String(n).padStart(2, '0');
+  let shown = -1;
   const tick = () => {
     if (heroVisible && tc) {
       const f = Math.floor(((performance.now() - t0) / 1000) * 24);
-      tc.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
+      // texte réécrit seulement quand l'image du code temporel change (24 fois par seconde, pas à chaque rafraîchissement)
+      if (f !== shown) { shown = f; tc.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`; }
     }
     requestAnimationFrame(tick);
   };

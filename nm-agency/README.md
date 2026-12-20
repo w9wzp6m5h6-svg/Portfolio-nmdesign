@@ -58,9 +58,13 @@ nm-agency/
     │   └── site.js        coordonnées et destination du formulaire
     ├── studio/
     │   ├── scene.js       plateau WebGL (three.js) : lumières, décor, caméra, intro GSAP
-    │   ├── logoMesh.js    volume du logo : distance signée → profil arrondi → maillage
+    │   ├── quality.js     niveaux ULTRA / BALANCED / PERFORMANCE, résolution adaptative
+    │   ├── optimize.js    fusion des objets fixes par matériau, libération de la mémoire
+    │   ├── logoMesh.js    volume du logo : lit l'image des calques, confie le calcul au Worker
+    │   ├── logo.worker.js calcul du maillage du logo hors du fil principal
+    │   ├── logoField.js   calcul pur : distance signée → profil arrondi → maillage + normales
     │   └── props.js       accessoires procéduraux : caméra cinéma, rails, projecteurs,
-    │                      softbox, truss, chaise de réalisateur, flight cases
+    │                      softbox, truss, chaise de réalisateur, flight cases, câbles
     ├── ui/common.js       navigation, apparitions, niveau 3D, préférence 3D
     └── styles/            main.css, project.css
 ```
@@ -81,18 +85,27 @@ L'intro enchaîne : noir → allumage du diffuseur → faisceaux et poussière �
 - On peut la passer avec « Enter the studio », Échap, Entrée, Espace, la molette ou un glissé.
 - La version complète joue à la première visite ; une version courte ensuite, pendant la session.
 
-| Niveau | Quand | Contenu |
-| --- | --- | --- |
-| `high` | ordinateur récent | sol réfléchissant réel, ombres 2048, poussière, logo le plus fin |
-| `mid` | ordinateur modeste | reflet simulé, ombres 1024 |
-| `low` | téléphone, petit écran | sans ombres ni poussière, cadrage portrait dédié |
-| aucun | pas de WebGL, rendu logiciel, économie de données, 3D désactivée | image fixe du plateau, site complet |
+| Niveau | Quand | Contenu | Résolution (départ · plancher · plafond) |
+| --- | --- | --- | --- |
+| **ULTRA** (`high`) | ordinateur récent | sol réfléchissant réel, ombres 2048, poussière dense, logo le plus fin | 1,75 · 1 · 1,75 |
+| **BALANCED** (`mid`) | ordinateur modeste, tablette | reflet simulé du logo, ombres 1024, poussière | 1,25 · 0,85 · 1,25 |
+| **PERFORMANCE** (`low`) | téléphone, petit écran, carte graphique intégrée faible | sans ombres dynamiques ni poussière, logo allégé, cadrage portrait dédié | 1 · 0,8 · 1,5 |
+| aucun | pas de WebGL 2, rendu logiciel, économie de données, 3D désactivée | image fixe du plateau, site complet | — |
 
-- `?tier=high|mid|low|off` force un niveau, pour les essais.
+La résolution ne dépasse jamais la densité réelle de l'écran.
+
+- `?tier=ultra|balanced|performance|off` force un niveau, pour les essais ; `high|mid|low` fonctionne aussi.
 - Le bouton « 3D ON/OFF » (menu et pied de page) est mémorisé dans le navigateur (`localStorage`, clé `nm-agency-3d`).
 - **Mouvement réduit** (réglage du système) : image fixe, sans intro ni parallaxe.
 - Le rendu s'arrête quand le haut de page n'est plus visible ou que l'onglet est caché.
 - three.js (~240 ko compressés) n'est chargé que si le plateau démarre.
+
+**Résolution adaptative** (`src/studio/quality.js`) : la résolution suit le temps réel de chaque image, mesuré avec `requestAnimationFrame`. Rien n'est affiché à l'écran.
+- Cible : 60 images/s sur ordinateur et tablette. Sur téléphone, 30 images/s régulières sont acceptées.
+- Si la cadence n'est plus tenue pendant plus de 1,2 s, la résolution baisse de 15 %, jusqu'au plancher du niveau. Le plancher garde le logo net.
+- En ULTRA seulement, au plancher, le reflet calculé du sol laisse place au reflet simulé du logo, sans recompilation.
+- Si la marge revient pendant 6 s, la résolution remonte d'un palier. Si une remontée fait rechuter la cadence, elle est annulée et n'est plus retentée, ce qui évite les oscillations.
+- `?adapt=0` coupe l'adaptation, pour comparer des mesures à résolution fixe.
 
 **Régénérer les images du plateau** (après un changement de scène) :
 1. lancer `npm run agency:dev` ;
@@ -100,6 +113,78 @@ L'intro enchaîne : noir → allumage du diffuseur → faisceaux et poussière �
 3. l'enregistrer en WebP sous `public/media/studio/plateau-still-1600.webp`, avec une version 800 px.
 
 Les paramètres `shot=reveal|hero|close`, `wire` et `step=7` donnent les autres cadrages et le maillage.
+
+---
+
+## Performance du plateau 3D
+
+### Mesurer sur un vrai appareil
+
+Ajouter `?perf` à l'adresse, par exemple `http://localhost:5191/?perf`, puis ouvrir la console.
+- Toutes les 5 s, un relevé `[NM Agency · mesure]` donne :
+  - les images par seconde réelles ;
+  - le temps d'image médian et le 95ᵉ centile ;
+  - le niveau, la densité de pixels et le type de reflet ;
+  - les appels de dessin et les triangles.
+- `window.__nmStudio.stats()` donne l'état complet et `window.__nmStudio.inspect()` le détail par objet.
+- Dans l'onglet **Performance** des outils de développement, les repères `nm:*` jalonnent le démarrage : `scene-debut`, `environnement`, `fusion`, `decor`, `logo-maillage`, `precompilation`, `premiere-image`.
+- Pour un relevé à résolution fixe : `?perf&adapt=0`. Pour un niveau précis : `?perf&tier=balanced`.
+
+### Ce qui a été optimisé (session du 20/12/2026)
+
+Aucun élément du plateau n'a été retiré, et la scène n'a pas été remplacée par une vidéo.
+
+| Poste | Avant | Après | Comment |
+| --- | --- | --- | --- |
+| Ombres | recalculées à chaque image | calculées une fois, puis seulement quand le logo apparaît ou change d'échelle | `shadowMap.autoUpdate = false` : la scène est fixe, seule la caméra bouge |
+| Objets du décor | ~140 maillages séparés | ~25 (fusion des objets fixes qui partagent un matériau) | `mergeStatic` dans `optimize.js` ; le logo, la poussière et les faisceaux animés restent à part |
+| Logo | 2 maillages (NM, Agency) | 1 maillage, calculé dans un Worker | même géométrie au bit près, sans bloquer la page |
+| Compilation des matériaux | 2 programmes compilés au moment où le logo apparaît (à-coup visible) | tout est compilé avant le début de l'intro, reflet compris | `renderer.compile` / `compileAsync` |
+| Travail par image | matrice de projection et texte du timecode réécrits à chaque image | uniquement quand ils changent | — |
+| Onglet caché, accueil hors écran | — | la boucle de rendu est vraiment arrêtée (`cancelAnimationFrame`) | — |
+| Mémoire en coupant la 3D | tampons et programmes laissés au navigateur | tout est libéré, puis le contexte WebGL est rendu | `disposeTree` + `forceContextLoss` |
+| Polices | décalage de la page à l'arrivée des polices (CLS 0,153) | polices critiques préchargées (CLS 0) | `fontPreloadPlugin` dans `vite.config.js` |
+
+Améliorations visuelles :
+- caméra cinéma détaillée : viseur, œilleton, tiges, follow focus, batterie ;
+- pieds lestés de sacs de sable ;
+- câbles au sol ;
+- grain de rugosité sur le sol, qui casse l'aspect plastique du reflet.
+
+Les 6 lumières ont été conservées : leur contribution a été mesurée, et chacune a un rôle distinct : diffuseur au-dessus du logo, projecteur principal (avec les ombres), débouchage, lavis du fond, ambiance, contre-jour rouge.
+Une carte d'environnement en 512 px a été essayée : sans gain visible, elle n'a pas été retenue.
+
+### Mesures (avant → après)
+
+Ces mesures ont été prises dans un navigateur sans carte graphique (Chromium avec le rendu logiciel SwiftShader), en 1280 × 720 et avec `adapt=0`.
+- Les compteurs de travail sont indépendants du matériel : appels de dessin, triangles, appels d'uniformes, temps JavaScript de three.js par image.
+- Les temps d'image en rendu logiciel ne servent qu'à comparer avant et après. Ce ne sont pas des images par seconde réelles.
+
+| Niveau | Appels de dessin / image | Triangles | Uniformes / image | JS three.js / image |
+| --- | --- | --- | --- | --- |
+| ULTRA, ordinateur | 234,1 → 53,6 | 648 874 → 453 130 | 991 → 503 | 3,47 → 1,95 ms |
+| ULTRA, écran Retina | 210,4 → 52,6 | 648 464 → 453 128 | 932 → 502 | — |
+| BALANCED | 145,5 → 30,7 | 380 260 → 262 814 | 563 → 266 | 1,71 → 0,89 ms |
+| PERFORMANCE, ordinateur | 125,8 → 28,5 | 140 544 → 146 438 | 386 → 105 | 1,20 → 0,63 ms |
+| PERFORMANCE, téléphone | 94,4 → 25,3 | 139 392 → 146 398 | 301 → 97 | 1,24 → 0,67 ms |
+
+En PERFORMANCE, les triangles augmentent légèrement à cause des nouveaux détails (câbles, caméra).
+
+Autres mesures, en ULTRA :
+- Géométries en mémoire : 142 → 28. Programmes de rendu : 35 → 33, et 0 compilé après le chargement (2 avant).
+- Après coupure de la 3D : 47 tampons et 35 programmes restaient alloués ; il n'en reste aucun, et le contexte est perdu volontairement.
+- Calcul du logo sur le fil principal : 276 ms → 0 (Worker).
+
+Lighthouse 12.8, ordinateur, accueil (sans 3D en rendu logiciel), 2 passages :
+
+| | Score | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- |
+| avant | 62 | 2,1 s | 3,7 s | 60 ms | 0,153 |
+| après | 75 | 1,4 s | 3,5 s | 40 ms | 0 |
+
+**Reste à vérifier sur de vrais appareils** :
+- les images par seconde réelles (`?perf`) sur un Mac récent, un portable à carte intégrée et un téléphone ;
+- l'anticrénelage activé en PERFORMANCE sur téléphone : presque gratuit sur une puce mobile, mais coûteux en rendu logiciel (temps d'image 100 → 150 ms en SwiftShader).
 
 ---
 

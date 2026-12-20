@@ -125,6 +125,27 @@ function portfolioMediaPlugin() {
   }
 
   /**
+   * Préchargement des deux polices du haut de page (Archivo et Geist Mono, alphabet latin) :
+   * sans lui, elles arrivaient après le premier affichage et le titre de l'accueil se recomposait
+   * (décalage de mise en page mesuré par Lighthouse : 0,153).
+   */
+  function fontPreloadPlugin() {
+    const CRITICAL = [/^assets\/archivo-latin-standard-normal-[\w-]+\.woff2$/, /^assets\/geist-mono-latin-wght-normal-[\w-]+\.woff2$/];
+    return {
+      name: 'nm-agency-font-preload',
+      apply: 'build',
+      transformIndexHtml: { order: 'post', handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const up = ctx.filename && resolve(ctx.filename) !== resolve(root, 'index.html') ? '../' : './';
+        const files = Object.keys(ctx.bundle).filter((f) => CRITICAL.some((re) => re.test(f)));
+        if (files.length !== CRITICAL.length) throw new Error('nm-agency-font-preload : police critique introuvable (' + files.join(', ') + ')');
+        const links = files.map((f) => `<link rel="preload" href="${up}${f}" as="font" type="font/woff2" crossorigin />`).join('\n  ');
+        return html.replace('</title>', `</title>\n  ${links}`);
+      } },
+    };
+  }
+
+  /**
    * Aperçu privé sur claude.ai (ARTIFACT=1, `npm run agency:artifact` → nm-agency/dist-artifact) :
    *  - liens « dossier/ » réécrits en « dossier/index.html » (l'hébergeur ne sert pas les index de dossier) ;
    *  - pas de CSP propre (le cadre de l'aperçu applique déjà la sienne) ;
@@ -155,7 +176,7 @@ function portfolioMediaPlugin() {
     base: './',
     publicDir: resolve(root, 'public'),
     define: { __EXPLICIT_INDEX__: JSON.stringify(artifact) },
-    plugins: [portfolioMediaPlugin(), artifact ? artifactPlugin() : securityPlugin(env.VITE_FORM_ENDPOINT)],
+    plugins: [portfolioMediaPlugin(), fontPreloadPlugin(), artifact ? artifactPlugin() : securityPlugin(env.VITE_FORM_ENDPOINT)],
     build: {
       outDir: resolve(root, artifact ? 'dist-artifact' : 'dist'),
       emptyOutDir: true,

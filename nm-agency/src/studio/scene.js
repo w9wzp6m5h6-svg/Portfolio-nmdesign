@@ -16,6 +16,8 @@ import { gsap } from 'gsap';
 gsap.ticker.lagSmoothing(0);
 import * as P from './props.js';
 import { loadLogoGeometry } from './logoMesh.js';
+import { mergeStatic, disposeTree } from './optimize.js';
+import { LEVELS, createGovernor } from './quality.js';
 
 const LOGO_URL = 'brand/nm-agency-logo-layers.png'; // dessin relevé sur la photo de référence
 const LOGO_SVG = 'brand/nm-agency-logo.svg';
@@ -52,9 +54,34 @@ function studioEnvironment(renderer) {
   panel(10, 6, 0x3a332e, 0.2, [-9, 3, 0], [0, 2, 0]); panel(10, 6, 0x3a332e, 0.2, [9, 3, 0], [0, 2, 0]);
   panel(0.5, 5, 0xffffff, 9, [3.2, 2.5, 6], [0, 1.5, 0]); panel(0.35, 4, 0xffffff, 7, [-2.6, 2.6, 6.5], [0, 1.5, 0]); // bandes de lumière (reflets blancs)
   const pmrem = new THREE.PMREMGenerator(renderer);
+  // 256 px, flou 0,02 rad : essai en 512 px sans gain visible sur le chrome (et 4× la mémoire) — conservé tel quel
   const tex = pmrem.fromScene(s, 0.02).texture;
   pmrem.dispose();
+  s.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); // panneaux d'éclairage : utiles une seule fois
   return tex;
+}
+
+/* Grain du sol peint : bruit doux sans raccord visible (3 octaves + grain fin), utilisé comme carte de rugosité.
+   La brillance varie légèrement d'un endroit à l'autre, comme un vrai sol de studio, au lieu d'un miroir uniforme. */
+function floorGrain(size = 256) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'); const img = g.createImageData(size, size);
+  let seed = 9001; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const octs = [[4, 0.5], [9, 0.3], [32, 0.2]].map(([n, w]) => ({ n, w, L: Float32Array.from({ length: n * n }, rnd) }));
+  const sm = (t) => t * t * (3 - 2 * t);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    let v = 0;
+    for (const { n, w, L } of octs) {
+      const fx = (x / size) * n, fy = (y / size) * n, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = sm(fx - x0), ty = sm(fy - y0);
+      const at = (i, j) => L[(j % n) * n + (i % n)];
+      v += w * ((at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx) * (1 - ty) + (at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx) * ty);
+    }
+    const u = Math.round(Math.min(1, Math.max(0, 0.6 + 0.34 * v + (rnd() - 0.5) * 0.05)) * 255);
+    const k = (y * size + x) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = u; img.data[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = 4;
+  return t;
 }
 
 /* Faisceau dans la brume : cône additif, plus dense près de la lentille, bords adoucis. */
@@ -82,14 +109,25 @@ function beamMaterial(color) {
   });
 }
 
-export async function createStudio(canvas, { tier = 'high', onProgress = () => {}, debug = {} } = {}) {
+export async function createStudio(canvas, { tier = 'high', onProgress = () => {}, adaptive = true, debug = {} } = {}) {
+  const mark = (n) => performance.mark('nm:' + n); // repères pour l'onglet Performance des outils de développement
+  mark('scene-debut');
+  // densité de pixels : départ, plancher et plafond de la résolution adaptative (studio/quality.js)
+  // slow : temps d'image moyen (ms) au-delà duquel la résolution baisse — 60 images/s visées sur ordinateur et tablette ;
+  // sur téléphone, 30 images/s régulières sont acceptées (36 ms ≈ sous 28 images/s)
+  const px = (v) => Math.min(devicePixelRatio || 1, v);
   const Q = {
-    high: { dpr: Math.min(devicePixelRatio, 1.75), shadows: 2048, reflector: true, mirror: false, dust: 420, seg: 16, step: 2 },
-    mid: { dpr: Math.min(devicePixelRatio, 1.25), shadows: 1024, reflector: false, mirror: true, dust: 200, seg: 12, step: 3 },
-    low: { dpr: Math.min(devicePixelRatio, 1.0), shadows: 0, reflector: false, mirror: true, dust: 0, seg: 10, step: 4 },
+    high: { dpr: px(1.75), min: px(1), max: px(1.75), slow: 19, shadows: 2048, reflector: true, mirror: false, dust: 420, seg: 16, step: 2 },
+    mid: { dpr: px(1.25), min: px(0.85), max: px(1.25), slow: 19, shadows: 1024, reflector: false, mirror: true, dust: 200, seg: 12, step: 3 },
+    // téléphone : même résolution qu'avant au départ, plus l'anticrénelage (voir plus bas) ;
+    // si l'appareil tient 60 images/s, la netteté remonte par paliers jusqu'à 1,5 ; s'il peine, elle descend jusqu'à 0,8
+    low: { dpr: px(1), min: px(0.8), max: px(1.5), slow: 36, shadows: 0, reflector: false, mirror: true, dust: 0, seg: 10, step: 4 },
   }[tier];
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier !== 'low', powerPreference: 'high-performance', alpha: false });
+  // anticrénelage : partout, sauf sur les ordinateurs modestes classés PERFORMANCE (carte intégrée, où il coûte cher) ;
+  // les puces de téléphone et de tablette le résolvent dans leur mémoire de tuiles, presque sans coût
+  const antialias = tier !== 'low' || matchMedia('(pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias, powerPreference: 'high-performance', alpha: false });
   renderer.setPixelRatio(Q.dpr);
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -97,6 +135,10 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   renderer.toneMappingExposure = 0.98;
   renderer.shadowMap.enabled = Q.shadows > 0;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // plateau immobile : la carte d'ombre n'est recalculée que si ce qui porte ombre change (logo qui apparaît, qui grandit)
+  renderer.shadowMap.autoUpdate = false;
+  // compteurs par image (le Reflector fait un rendu imbriqué : remise à zéro manuelle en début d'image)
+  renderer.info.autoReset = false;
   RectAreaLightUniformsLib.init();
 
   const scene = new THREE.Scene();
@@ -104,6 +146,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   scene.fog = new THREE.FogExp2(0x0d0a09, 0.022);
 
   const env = studioEnvironment(renderer);
+  mark('environnement');
   const camera = new THREE.PerspectiveCamera(SHOTS.start.fov, canvas.clientWidth / canvas.clientHeight, 0.05, 80);
   const look = new THREE.Vector3();
   const camState = { x: 0, y: 0, z: 0, lx: 0, ly: 0, lz: 0, fov: 44 };
@@ -123,19 +166,20 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   grad.addColorStop(0, '#b9ab9c'); grad.addColorStop(0.33, '#b3a596'); grad.addColorStop(0.45, '#7f7468'); grad.addColorStop(0.62, '#4a423b'); grad.addColorStop(1, '#2a2521');
   fg.fillStyle = grad; fg.fillRect(0, 0, 8, 512);
   const floorTex = new THREE.CanvasTexture(fc); floorTex.colorSpace = THREE.SRGBColorSpace;
+  // rugosité moyenne inchangée (≈ 0,3), mais modulée par le grain : 0,23 à 0,37 selon l'endroit
   const floorMat = new THREE.MeshStandardMaterial({
-    map: floorTex, color: 0xffffff, roughness: 0.3, metalness: 0, envMap: env, envMapIntensity: 0.3,
+    map: floorTex, roughnessMap: floorGrain(), color: 0xffffff, roughness: 0.39, metalness: 0, envMap: env, envMapIntensity: 0.3,
     transparent: Q.reflector || Q.mirror, opacity: Q.reflector ? 0.8 : Q.mirror ? 0.84 : 1,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = Q.shadows > 0; floor.position.y = 0.002;
-  scene.add(floor);
+  floor.name = 'sol'; scene.add(floor);
   let reflector = null;
   if (Q.reflector) {
     reflector = new Reflector(new THREE.PlaneGeometry(44, 44), {
       textureWidth: Math.round(canvas.clientWidth * 0.5), textureHeight: Math.round(canvas.clientHeight * 0.5), color: 0x777370,
     });
-    reflector.rotation.x = -Math.PI / 2;
+    reflector.rotation.x = -Math.PI / 2; reflector.name = 'reflecteur';
     scene.add(reflector);
   }
 
@@ -147,14 +191,15 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   prof.absarc(Zf, R, R, -Math.PI / 2, -Math.PI, true);
   prof.lineTo(Z0, 8.5); prof.lineTo(Z0 - 0.05, 8.5); prof.lineTo(Z0 - 0.05, 0); prof.lineTo(Zf, 0);
   const cyc = new THREE.Mesh(new THREE.ExtrudeGeometry(prof, { depth: 20, bevelEnabled: false, curveSegments: 28 }), cycMat);
-  cyc.rotation.y = -Math.PI / 2; cyc.position.x = 10; cyc.receiveShadow = Q.shadows > 0;
+  cyc.rotation.y = -Math.PI / 2; cyc.position.x = 10; cyc.receiveShadow = Q.shadows > 0; cyc.name = 'cyclo';
   scene.add(cyc);
   // pans noirs (rideaux) de part et d'autre du cyclo
+  const fixed = []; // éléments immobiles, fusionnés par matériau une fois le décor monté
   const drape = new THREE.MeshStandardMaterial({ color: 0x0a0908, roughness: 1 });
-  for (const x of [-10.2, 10.2]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(14, 8.5), drape); d.position.set(x, 4.25, -3); d.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(d); }
+  for (const x of [-10.2, 10.2]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(14, 8.5), drape); d.position.set(x, 4.25, -3); d.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; d.name = 'rideau'; scene.add(d); fixed.push(d); }
 
   // grand diffuseur au plafond (cadre + toile), légèrement incliné vers le logo
-  const diff = new THREE.Group(); diff.position.set(0, 4.45, -5.0); diff.rotation.x = 0.2; scene.add(diff);
+  const diff = new THREE.Group(); diff.position.set(0, 4.45, -5.0); diff.rotation.x = 0.2; diff.name = 'diffuseur'; scene.add(diff); fixed.push(diff);
   const cloth = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 3.8), new THREE.MeshBasicMaterial({ color: 0xe8dccb, side: THREE.DoubleSide }));
   cloth.rotation.x = Math.PI / 2; diff.add(cloth);
   for (const [w, h, d, x, z] of [[9.3, 0.06, 0.06, 0, 1.92], [9.3, 0.06, 0.06, 0, -1.92], [0.06, 0.06, 3.9, 4.62, 0], [0.06, 0.06, 3.9, -4.62, 0]]) {
@@ -166,14 +211,15 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
 
   // structure de plateau : grill au plafond, deux tours, suspentes
   const trussY = 5.3;
-  scene.add(P.truss(M, [
+  const truss = P.truss(M, [
     [[-8, trussY, 1.5], [8, trussY, 1.5]], [[-8, trussY, -8.2], [8, trussY, -8.2]],
     [[-7.8, trussY, -8.2], [-7.8, trussY, 1.5]], [[7.8, trussY, -8.2], [7.8, trussY, 1.5]],
     [[-8, trussY, -5.0], [8, trussY, -5.0]],
     [[-7.8, 0, 1.5], [-7.8, trussY, 1.5]], [[7.8, 0, 1.5], [7.8, trussY, 1.5]],
-  ]));
+  ]);
+  truss.name = 'structure'; scene.add(truss);
   for (const [x, z] of [[-4.5, -3.3], [4.5, -3.3], [-4.5, -6.7], [4.5, -6.7]]) {
-    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.85, 4), M.alu); s.position.set(x, 4.9, z); scene.add(s);
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.85, 4), M.alu); s.position.set(x, 4.9, z); s.name = 'suspente'; scene.add(s); fixed.push(s);
   }
   onProgress(0.3);
 
@@ -184,7 +230,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   const key = new THREE.SpotLight(0xffd8a6, 0, 24, 0.34, 0.6, 1.5);
   key.position.set(4.6, 3.1, -4.2); key.target.position.copy(target);
   key.castShadow = Q.shadows > 0;
-  if (key.castShadow) { key.shadow.mapSize.set(Q.shadows, Q.shadows); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; key.shadow.camera.near = 1; key.shadow.camera.far = 18; key.shadow.radius = 6; key.shadow.intensity = 0.55; }
+  if (key.castShadow) { key.shadow.mapSize.set(Q.shadows, Q.shadows); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; key.shadow.camera.near = 1; key.shadow.camera.far = 18; key.shadow.intensity = 0.55; } // (radius sans effet en PCFSoft : retiré)
   scene.add(key, key.target);
 
   const fill = new THREE.SpotLight(0xf3ede6, 0, 22, 0.55, 0.95, 1.6);
@@ -212,22 +258,22 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   mctx.fillStyle = '#ff2a2a'; mctx.beginPath(); mctx.arc(16, 16, 5, 0, 7); mctx.fill();
   const monitorTex = new THREE.CanvasTexture(monitorCanvas); monitorTex.colorSpace = THREE.SRGBColorSpace;
 
-  const rails = P.track(M, 7.5); rails.position.set(-0.4, 0, -1.9); rails.rotation.y = -0.12; shadowAll(rails); scene.add(rails);
-  const cam = P.cinemaCamera(M, monitorTex); cam.group.position.set(-2.35, 0, -1.75); cam.group.rotation.y = -0.42; shadowAll(cam.group); scene.add(cam.group);
+  const rails = P.track(M, 7.5); rails.position.set(-0.4, 0, -1.9); rails.rotation.y = -0.12; rails.name = 'rails'; shadowAll(rails); scene.add(rails);
+  const cam = P.cinemaCamera(M, monitorTex); cam.group.position.set(-2.35, 0, -1.75); cam.group.rotation.y = -0.42; cam.group.name = 'camera-cinema'; shadowAll(cam.group); scene.add(cam.group);
 
-  const fr = P.fresnel(M, { height: 2.5, size: 1.05, seg: Q.seg }); fr.group.position.set(4.6, 0, -4.2); shadowAll(fr.group); scene.add(fr.group);
+  const fr = P.fresnel(M, { height: 2.5, size: 1.05, seg: Q.seg }); fr.group.position.set(4.6, 0, -4.2); fr.group.name = 'fresnel'; shadowAll(fr.group); scene.add(fr.group);
   scene.updateMatrixWorld(true);
   fr.head.lookAt(target);
-  const sb = P.softbox(M, { height: 2.1, w: 1.25, h: 0.9 }); sb.group.position.set(-4.3, 0, -4.0); shadowAll(sb.group); scene.add(sb.group);
+  const sb = P.softbox(M, { height: 2.1, w: 1.25, h: 0.9 }); sb.group.position.set(-4.3, 0, -4.0); sb.group.name = 'softbox'; shadowAll(sb.group); scene.add(sb.group);
   scene.updateMatrixWorld(true);
   sb.head.lookAt(target);
-  const fr2 = P.fresnel(M, { height: 3.6, size: 0.75, seg: Q.seg }); fr2.group.position.set(-6.6, 0, -7.2); shadowAll(fr2.group); scene.add(fr2.group);
+  const fr2 = P.fresnel(M, { height: 3.6, size: 0.75, seg: Q.seg }); fr2.group.position.set(-6.6, 0, -7.2); fr2.group.name = 'fresnel-2'; shadowAll(fr2.group); scene.add(fr2.group);
   scene.updateMatrixWorld(true);
   fr2.head.lookAt(new THREE.Vector3(-1, 3.4, -9.6));
 
-  const chair = P.directorChair(M); chair.position.set(3.2, 0, -3.0); chair.rotation.y = -0.85; shadowAll(chair); scene.add(chair);
-  const case1 = P.flightCase(M, { w: 1.25, h: 0.78, d: 0.72 }); case1.position.set(2.45, 0, -2.1); case1.rotation.y = -0.55; shadowAll(case1); scene.add(case1);
-  const case2 = P.flightCase(M, { w: 0.7, h: 0.42, d: 0.5 }); case2.position.set(-3.9, 0, -2.6); case2.rotation.y = 0.45; shadowAll(case2); scene.add(case2);
+  const chair = P.directorChair(M); chair.position.set(3.2, 0, -3.0); chair.rotation.y = -0.85; chair.name = 'fauteuil'; shadowAll(chair); scene.add(chair);
+  const case1 = P.flightCase(M, { w: 1.25, h: 0.78, d: 0.72 }); case1.position.set(2.45, 0, -2.1); case1.rotation.y = -0.55; case1.name = 'flight-case-1'; shadowAll(case1); scene.add(case1);
+  const case2 = P.flightCase(M, { w: 0.7, h: 0.42, d: 0.5 }); case2.position.set(-3.9, 0, -2.6); case2.rotation.y = 0.45; case2.name = 'flight-case-2'; shadowAll(case2); scene.add(case2);
 
   // éléments lumineux, éteints pendant le noir d'ouverture
   const emissives = [cloth.material, fr.lens.material, fr2.lens.material, sb.face.material];
@@ -242,7 +288,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     const geo = new THREE.CylinderGeometry(r0, r1, len, 40, 1, true);
     geo.translate(0, -len / 2, 0); geo.rotateX(-Math.PI / 2);
     const mat = beamMaterial(color);
-    const mesh = new THREE.Mesh(geo, mat); mesh.position.copy(from); mesh.lookAt(to); mesh.renderOrder = 2;
+    const mesh = new THREE.Mesh(geo, mat); mesh.position.copy(from); mesh.lookAt(to); mesh.renderOrder = 2; mesh.name = 'faisceau';
     scene.add(mesh); beams.push(mat);
   };
   scene.updateMatrixWorld(true);
@@ -255,28 +301,46 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     for (let i = 0; i < Q.dust; i++) { pos[i * 3] = (Math.random() - 0.5) * 11; pos[i * 3 + 1] = Math.random() * 5.2; pos[i * 3 + 2] = -8 + Math.random() * 9; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffe2c0, size: 0.011, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-    scene.add(dust);
+    dust.name = 'poussiere'; scene.add(dust);
   }
+
+  // câbles d'alimentation au sol, des pieds vers les coulisses
+  const cables = [
+    [[4.6, 0.32, -4.2], [4.72, 0.05, -3.92], [5.15, 0, -3.45], [5.9, 0, -3.15], [6.7, 0, -2.55], [7.5, 0, -1.7], [8.8, 0, -1.1]],
+    [[-4.3, 0.32, -4.0], [-4.45, 0.05, -3.7], [-4.95, 0, -3.25], [-5.8, 0, -3.25], [-6.7, 0, -2.85], [-7.7, 0, -2.3], [-9.2, 0, -2.1]],
+    [[-6.6, 0.32, -7.2], [-6.82, 0.05, -6.85], [-7.3, 0, -6.35], [-8.1, 0, -6.4], [-9.6, 0, -5.9]],
+    [[-2.62, 0.2, -1.45], [-2.85, 0.03, -1.1], [-3.5, 0, -0.75], [-4.4, 0, -0.55], [-5.5, 0, 0.05], [-7.2, 0, 0.45]],
+  ].map((pts) => { const c = P.cable(M, pts); c.name = 'cable'; shadowAll(c); scene.add(c); return c; });
+
+  /* ---------------- Fusion des éléments fixes : un appel de dessin par matériau ---------------- */
+  fixed.push(rails, cam.group, fr.group, sb.group, fr2.group, chair, case1, case2, ...cables);
+  const fusion = mergeStatic(scene, fixed);
+  mark('fusion');
 
   /* ---------------- Logo NM Agency en chrome rouge ---------------- */
   const chrome = new THREE.MeshPhysicalMaterial({
     color: 0xa8101c, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.02,
     envMap: env, envMapIntensity: 1.9,
   });
-  const logo = new THREE.Group(); scene.add(logo);
-  const geo = await loadLogoGeometry(LOGO_URL, { width: LOGO_W, step: debug.step || Q.step });
+  const logo = new THREE.Group(); logo.name = 'logo'; scene.add(logo);
+  mark('decor');
+  // maillage calculé dans un Worker : la page reste fluide pendant ce calcul
+  const { geometry: logoGeo, size: logoSize } = await loadLogoGeometry(LOGO_URL, { width: LOGO_W, step: debug.step || Q.step });
+  mark('logo-maillage');
   const pivot = new THREE.Group(); logo.add(pivot);
-  for (const g of [geo.nm, geo.agency]) { const mesh = new THREE.Mesh(g, chrome); mesh.castShadow = Q.shadows > 0; pivot.add(mesh); }
+  const logoMesh = new THREE.Mesh(logoGeo, chrome); logoMesh.castShadow = Q.shadows > 0; pivot.add(logoMesh);
   // posé au sol devant le cyclo, comme l'enseigne de la photo
-  logo.position.set(0, geo.size.y / 2 + 0.01, LOGO_Z);
+  logo.position.set(0, logoSize.y / 2 + 0.01, LOGO_Z);
   logo.rotation.y = -0.015;
   // reflet du logo dans le sol (niveaux sans Reflector) : copie miroir sous le sol semi-transparent
-  if (Q.mirror) {
-    const ghost = new THREE.Group(); ghost.scale.y = -1; ghost.position.set(0, -(geo.size.y / 2 + 0.01), LOGO_Z); ghost.rotation.y = -0.015;
-    const ghostMat = chrome.clone(); ghostMat.envMapIntensity = 0.7;
-    for (const g of [geo.nm, geo.agency]) ghost.add(new THREE.Mesh(g, ghostMat));
-    scene.add(ghost); logo.userData.ghost = ghost;
-  }
+  const addGhost = () => {
+    if (logo.userData.ghost) return;
+    const ghost = new THREE.Group(); ghost.scale.y = -1; ghost.position.set(0, -(logoSize.y / 2 + 0.01), LOGO_Z); ghost.rotation.y = -0.015;
+    const ghostMat = chrome.clone(); ghostMat.envMapIntensity = 0.7; // même programme que le chrome : rien à recompiler
+    ghost.add(new THREE.Mesh(logoGeo, ghostMat));
+    ghost.name = 'logo-miroir'; ghost.visible = logo.visible; scene.add(ghost); logo.userData.ghost = ghost;
+  };
+  if (Q.mirror) addGhost();
   logo.visible = false; if (logo.userData.ghost) logo.userData.ghost.visible = false;
   const showLogo = () => { logo.visible = true; if (logo.userData.ghost) logo.userData.ghost.visible = true; };
   onProgress(0.85);
@@ -312,12 +376,51 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     if (dust) dust.material.opacity = level.dust;
   };
 
+  // ombres : recalculées seulement quand le logo apparaît ou change d'échelle (le reste du plateau ne bouge pas)
+  let shadowSig = '';
+  const updateShadows = () => {
+    if (!renderer.shadowMap.enabled) return;
+    const sig = logo.visible + ':' + pivot.scale.x.toFixed(5);
+    if (sig !== shadowSig) { shadowSig = sig; renderer.shadowMap.needsUpdate = true; }
+  };
+  let lastFov = 0, lastAspect = 0;
+
+  /* Qualité adaptative : la résolution suit le temps réel des images ; en dernier recours (ULTRA),
+     le reflet calculé du sol laisse place au reflet simulé du logo, sans recompilation ni saccade. */
+  const dropReflector = () => {
+    if (!reflector) return;
+    reflector.removeFromParent(); reflector.dispose(); reflector = null;
+    floorMat.opacity = 0.84; addGhost();
+  };
+  const governor = createGovernor({
+    dpr: Q.dpr, min: Q.min, max: Q.max, slowMs: Q.slow, fastMs: 17.6,
+    onChange: (v) => renderer.setPixelRatio(v),
+    onFloor: () => { if (tier === 'high') dropReflector(); },
+  });
+  // ?perf : relevé réel dans la console toutes les 5 s (rien n'est affiché sur la page)
+  const perfLog = debug.perf ? { t0: performance.now(), d: [] } : null;
+  const report = (now) => {
+    const d = perfLog.d.sort((a, b) => a - b), n = d.length;
+    if (n) {
+      console.info('[NM Agency · mesure]', {
+        'images/s': +((n * 1000) / (now - perfLog.t0)).toFixed(1),
+        'temps image médian (ms)': +d[n >> 1].toFixed(1), 'temps image p95 (ms)': +d[Math.min(n - 1, Math.floor(n * 0.95))].toFixed(1),
+        niveau: LEVELS[tier], 'densité de pixels': renderer.getPixelRatio(), 'reflet du sol': reflector ? 'calculé' : 'simulé',
+        'appels de dessin': renderer.info.render.calls, triangles: renderer.info.render.triangles,
+      });
+    }
+    perfLog.t0 = now; perfLog.d = [];
+  };
+
   let running = true, raf = 0, last = performance.now();
   const clock = new THREE.Clock();
   const frame = () => {
+    // en pause (onglet caché, accueil hors écran) : plus aucune image demandée au navigateur
+    if (!running) { raf = 0; return; }
     raf = requestAnimationFrame(frame);
-    if (!running) return;
-    const now = performance.now(); const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const now = performance.now(); const ms = now - last; const dt = Math.min(0.05, ms / 1000); last = now;
+    if (adaptive) governor.sample(ms, now);
+    if (perfLog) { perfLog.d.push(ms); if (now - perfLog.t0 > 5000) report(now); }
     const t = clock.getElapsedTime();
     mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
     const push = scroll * 1.4;
@@ -325,15 +428,37 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     // en portrait : le logo remonte dans le haut de l'écran, le texte occupe le bas
     const back = portrait ? 4.6 : 0;
     camera.fov = camState.fov + (portrait ? 16 : 0);
-    camera.updateProjectionMatrix();
+    if (camera.fov !== lastFov || camera.aspect !== lastAspect) { lastFov = camera.fov; lastAspect = camera.aspect; camera.updateProjectionMatrix(); }
     camera.position.set(camState.x + mouse.x * 0.2, camState.y - mouse.y * 0.08 + scroll * 0.2 + (portrait ? 0.5 : 0), camState.z + back - push);
     look.set(camState.lx + mouse.x * 0.06, camState.ly - mouse.y * 0.03 - (portrait ? 3.3 : 0), camState.lz);
     camera.lookAt(look);
     if (dust && !calm) { dust.rotation.y += dt * 0.006; dust.position.y = Math.sin(t * 0.1) * 0.08; }
     applyLevels(t);
+    updateShadows();
+    renderer.info.reset();
     renderer.render(scene, camera);
   };
-  frame();
+
+  /* Précompilation de tous les shaders pendant l'écran de chargement, logo compris (encore invisible) :
+     auparavant, l'apparition du logo déclenchait la compilation de son chrome en pleine séquence d'ouverture. */
+  showLogo();
+  // compilation en parallèle quand la carte le permet (KHR_parallel_shader_compile), sinon d'un bloc, toujours avant l'ouverture
+  const parallel = renderer.extensions.has('KHR_parallel_shader_compile');
+  const compile = () => (parallel ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera)));
+  try {
+    await compile();
+    if (reflector) {
+      // variantes du reflet du sol (rendu hors écran : sans mappage tonal)
+      renderer.setRenderTarget(reflector.getRenderTarget());
+      const wait = compile();
+      renderer.setRenderTarget(null);
+      await wait;
+    }
+  } catch { /* compilation au premier affichage, comme avant */ }
+  mark('precompilation');
+  frame(); // première image complète (ombres, profondeur) encore cachée par l'écran de chargement
+  logo.visible = false; if (logo.userData.ghost) logo.userData.ghost.visible = false;
+  mark('premiere-image');
   onProgress(1);
 
   /* ---------------- Séquence d'ouverture ---------------- */
@@ -374,13 +499,44 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
 
   return {
     intro, skip, still,
+    // ?perf : accès aux niveaux de lumière pour les essais (aucun effet hors mesures)
+    lab: debug.perf ? { level, goal, scene, renderer } : undefined,
+    stats: () => ({ tier, niveau: LEVELS[tier], dpr: renderer.getPixelRatio(), reflet: reflector ? 'calculé' : 'simulé', adaptation: { ...governor.state }, fusion, render: { ...renderer.info.render }, memory: { ...renderer.info.memory }, programs: renderer.info.programs?.length || 0 }),
+    // détail par élément du plateau (mesures seulement)
+    inspect: () => {
+      const rows = {}; const all = new Set();
+      scene.children.forEach((o, i) => {
+        let meshes = 0, tris = 0, casters = 0, visible = 0; const mats = new Set();
+        o.traverse((m) => {
+          if (!m.isMesh && !m.isPoints) return;
+          meshes++; if (m.visible) visible++;
+          const g = m.geometry, n = g.index ? g.index.count : g.attributes.position.count;
+          tris += m.isPoints ? 0 : (n / 3) * (m.isInstancedMesh ? m.count : 1);
+          if (m.castShadow) casters++;
+          [].concat(m.material).forEach((x) => { mats.add(x.uuid); all.add(x.uuid); });
+        });
+        if (meshes) rows[(o.name || o.type) + '#' + i] = { meshes, tris: Math.round(tris), casters, mats: mats.size };
+      });
+      rows.total_materiaux = all.size;
+      return rows;
+    },
     setScroll: (p) => { scroll = calm ? 0 : Math.max(0, Math.min(1, p)); },
-    pause: () => { running = false; },
-    resume: () => { if (!running) { running = true; last = performance.now(); } },
+    pause: () => { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } },
+    resume: () => {
+      if (running) return;
+      running = true; last = performance.now(); governor.reset(last); if (perfLog) { perfLog.t0 = last; perfLog.d = []; }
+      if (!raf) raf = requestAnimationFrame(frame);
+    },
+    // 3D coupée : tout ce qui a été envoyé à la carte graphique est rendu (géométries, matériaux, textures, cibles, contexte)
     dispose: () => {
-      cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('pointermove', onMove);
-      scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); } });
+      running = false; cancelAnimationFrame(raf); raf = 0; ro.disconnect(); removeEventListener('pointermove', onMove);
+      tl?.kill(); tl = null; gsap.killTweensOf([level, camState, pivot.scale]);
+      reflector?.dispose();
+      key.shadow.dispose();
+      disposeTree(scene, new Set([env]));
+      env.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

@@ -47,8 +47,19 @@ export function labelTexture(text = 'NM Agency', { w = 512, h = 160, color = '#d
   return t;
 }
 
-/** Trépied à trois branches + colonne. */
-function legs(height, spread, mat, seg) {
+/** Sac de lest à cheval sur une branche de pied, comme sur tout plateau : deux poches de toile et une sangle. */
+function sandbag(mat, a, r, hLeg) {
+  const g = new THREE.Group();
+  g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+  g.rotation.y = -(a + Math.PI / 2); // x local perpendiculaire à la branche
+  const lobe = new THREE.SphereGeometry(0.1, 12, 8);
+  for (const sgn of [-1, 1]) { const m = new THREE.Mesh(lobe, mat); m.scale.set(0.72, 0.55, 1.3); m.position.set(sgn * 0.078, 0.055, 0); g.add(m); }
+  const strap = box(0.17, 0.018, 0.08, mat); strap.position.y = Math.max(hLeg, 0.1) + 0.014; g.add(strap);
+  return g;
+}
+
+/** Trépied à trois branches + colonne ; bag : matériau d'un sac de lest posé sur une branche. */
+function legs(height, spread, mat, seg, bag = null) {
   const g = new THREE.Group();
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
@@ -59,13 +70,20 @@ function legs(height, spread, mat, seg) {
     leg.rotateX(Math.PI / 2);
     g.add(leg);
   }
+  if (bag) g.add(sandbag(bag, Math.PI / 3, spread * 0.84, height * 0.16));
   return g;
+}
+
+/** Câble au sol : tube souple qui descend d'un appareil puis serpente vers la coulisse. pts : [[x, y, z], …] dans le repère du plateau. */
+export function cable(M, pts, r = 0.011) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, Math.max(y, r), z)), false, 'centripetal');
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, pts.length * 14, r, 6, false), M.rubber);
 }
 
 /** Projecteur Fresnel sur pied, coupe-flux ouverts. Renvoie aussi la position de la lentille. */
 export function fresnel(M, { height = 2.6, size = 1, seg = 16 } = {}) {
   const g = new THREE.Group();
-  g.add(legs(0.9, 1.1, M.graphite, seg));
+  g.add(legs(0.9, 1.1, M.graphite, seg, M.fabric));
   const pole = cyl(0.025, height, M.alu, seg); pole.position.y = height / 2 + 0.3; g.add(pole);
   const head = new THREE.Group(); head.position.y = height + 0.35; g.add(head);
   const yoke = box(0.9 * size, 0.04, 0.04, M.graphite); yoke.position.y = -0.05; head.add(yoke);
@@ -87,7 +105,7 @@ export function fresnel(M, { height = 2.6, size = 1, seg = 16 } = {}) {
 /** Boîte à lumière sur pied (face avant émissive). */
 export function softbox(M, { height = 2.2, w = 1.1, h = 0.8 } = {}) {
   const g = new THREE.Group();
-  g.add(legs(0.8, 1, M.graphite, 12));
+  g.add(legs(0.8, 1, M.graphite, 12, M.fabric));
   const pole = cyl(0.022, height, M.alu); pole.position.y = height / 2 + 0.3; g.add(pole);
   const head = new THREE.Group(); head.position.y = height + 0.3; g.add(head);
   const shell = new THREE.Mesh(new THREE.CylinderGeometry(Math.max(w, h) * 0.72, 0.12, 0.55, 4, 1, true), M.fabric);
@@ -116,6 +134,13 @@ export function cinemaCamera(M, monitorTexture) {
   const matte = box(0.26, 0.2, 0.14, M.matte); matte.position.set(0, 0.15, -0.58); head.add(matte);
   const hole = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.14), new THREE.MeshBasicMaterial({ color: 0x000000 })); hole.position.set(0, 0.15, -0.651); hole.rotation.y = Math.PI; head.add(hole);
   const handle = box(0.03, 0.03, 0.55, M.graphite); handle.position.set(0.11, 0.34, 0.2); handle.rotation.x = -0.15; head.add(handle);
+  // viseur électronique, tiges et bague de mise au point, batterie à l'arrière
+  const evf = box(0.05, 0.05, 0.12, M.matte); evf.position.set(-0.14, 0.27, 0.12); head.add(evf);
+  const cup = cyl(0.027, 0.045, M.rubber, 12); cup.rotation.x = Math.PI / 2; cup.position.set(-0.14, 0.27, 0.2); head.add(cup);
+  for (const x of [-0.035, 0.035]) { const rod = cyl(0.0075, 0.62, M.alu, 8); rod.rotation.x = Math.PI / 2; rod.position.set(x, 0.035, -0.2); head.add(rod); }
+  const gear = cyl(0.034, 0.022, M.brushed, 20); gear.rotation.z = Math.PI / 2; gear.position.set(0.085, 0.095, -0.33); head.add(gear);
+  const knob = cyl(0.018, 0.05, M.rubber, 12); knob.rotation.z = Math.PI / 2; knob.position.set(0.125, 0.095, -0.33); head.add(knob);
+  const batt = box(0.13, 0.11, 0.05, M.graphite); batt.position.set(0, 0.15, 0.235); head.add(batt);
   // moniteur de contrôle : affiche le logo, comme sur la photo de référence
   const mon = new THREE.Group(); mon.position.set(-0.17, 0.33, 0.08); mon.rotation.y = 0.5; head.add(mon);
   mon.add(box(0.2, 0.13, 0.03, M.matte));
@@ -166,7 +191,9 @@ export function flightCase(M, { w = 0.9, h = 0.6, d = 0.6 } = {}) {
     edge(w / 2, y, 0, 0.012, 0.02, d + 0.01); edge(-w / 2, y, 0, 0.012, 0.02, d + 0.01);
   }
   for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) edge(x, 0.06 + h / 2, z, 0.035, h + 0.01, 0.035);
-  const label = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.7, w * 0.22), new THREE.MeshStandardMaterial({ map: labelTexture('NM Agency', { color: '#bdbab5' }), transparent: true, roughness: 0.6 }));
+  // une seule étiquette (texture + matériau) partagée par tous les flight cases du plateau
+  M.caseLabel ||= new THREE.MeshStandardMaterial({ map: labelTexture('NM Agency', { color: '#bdbab5' }), transparent: true, roughness: 0.6 });
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.7, w * 0.22), M.caseLabel);
   label.position.set(0, 0.06 + h * 0.3, d / 2 + 0.007); g.add(label);
   for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) for (const z of [-d / 2 + 0.1, d / 2 - 0.1]) {
     const c = cyl(0.04, 0.04, M.rubber, 12); c.rotation.x = Math.PI / 2; c.position.set(x, 0.04, z); g.add(c);
