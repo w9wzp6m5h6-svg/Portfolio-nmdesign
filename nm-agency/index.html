@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr" data-root="./" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NM Agency — Creative Digital Studio &amp; Video Production</title>
+  <meta name="description" content="NM Agency, studio créatif de Noah Milsztajn : sites web sur mesure, e-commerce, expériences 3D et production vidéo (clips, films de marque). Côte d’Azur et à distance." />
+  <meta name="theme-color" content="#070606" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NM Agency — We design. We direct. We create." />
+  <meta property="og:description" content="Studio créatif : expériences digitales et production vidéo." />
+  <meta property="og:image" content="media/studio/plateau-still-1600.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"ProfessionalService","name":"NM Agency","founder":{"@type":"Person","name":"Noah Milsztajn"},"email":"nm.officestudiodesign@gmail.com","areaServed":"Côte d’Azur, France","description":"Studio créatif : web design, e-commerce, expériences 3D et production vidéo."}
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- ============ Plateau (WebGL) + image fixe de secours ============ -->
+  <div class="stage" aria-hidden="true">
+    <img class="stage__still" src="media/studio/plateau-still-1600.webp" srcset="media/studio/plateau-still-800.webp 800w, media/studio/plateau-still-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" />
+    <canvas class="stage__canvas" id="studio"></canvas>
+    <div class="stage__shade"></div>
+  </div>
+
+  <!-- viseur de caméra, comme sur l'image de référence -->
+  <div class="viewfinder" aria-hidden="true">
+    <span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span>
+    <span class="vf__rec"><i></i>REC</span>
+    <span class="vf__fmt">4K&nbsp;&nbsp;24FPS</span>
+    <span class="vf__tc" data-timecode>00:00:00:00</span>
+    <span class="vf__bat"><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <!-- ============ Chargement ============ -->
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <img class="loader__logo" src="brand/nm-agency-logo-red.svg" alt="NM Agency" width="180" height="97" />
+      <div class="loader__bar"><span data-progress></span></div>
+      <p class="loader__label mono"><span data-progress-label>Préparation du plateau</span> <span data-progress-pct>0 %</span></p>
+    </div>
+  </div>
+  <button class="enter" type="button" data-enter hidden>
+    <span class="enter__dot" aria-hidden="true"></span> Enter the studio
+  </button>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="NM Agency, retour en haut">
+      <img src="brand/nm-agency-logo-red.svg" alt="" width="74" height="40" />
+      <span class="nav__word">NM AGENCY</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#projects">Selected Projects</a>
+      <a href="#services">Services</a>
+      <a href="#studio-section">The Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="nav__toggle mono" type="button" data-toggle-3d aria-pressed="true" title="Activer ou désactiver le plateau 3D">3D <span data-3d-state>ON</span></button>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="#projects"><small class="mono">02</small> Selected Projects</a>
+      <a href="#services"><small class="mono">03</small> Services</a>
+      <a href="#studio-section"><small class="mono">04</small> The Studio</a>
+      <a href="#contact"><small class="mono">05</small> Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============ A. Accueil ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <p class="sr">Plateau de tournage en 3D&nbsp;: le logo NM Agency en chrome rouge, posé devant un cyclo, entre une caméra cinéma sur rails, un projecteur Fresnel, un fauteuil de réalisateur et des flight cases.</p>
+      <div class="hero__bottom">
+        <p class="eyebrow mono">Creative Digital Studio &amp; Video Production</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="sr">NM Agency — </span>
+          <span class="t-line"><span>We design.</span></span>
+          <span class="t-line"><span>We direct.</span></span>
+          <span class="t-line"><span class="is-red">We create.</span></span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__sub"><span>Digital Experiences</span><span class="slash">/</span><span>Film Production</span></p>
+          <div class="doors">
+            <a class="door" href="#services" data-family-link="web">
+              <span class="door__n mono">01</span><span class="door__t">Web Design</span><span class="door__a" aria-hidden="true">→</span>
+            </a>
+            <a class="door" href="#services" data-family-link="video">
+              <span class="door__n mono">02</span><span class="door__t">Video Production</span><span class="door__a" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <a class="cta-line" href="#projects">Découvrir les projets <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ============ B. Projets ============ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="slate mono" aria-hidden="true"><span>SC. 02</span><span>Selected Projects</span><span>Take 01</span></div>
+      <header class="section__head">
+        <h2 class="display reveal" id="projects-title">Selected<br />Projects <sup class="mono" data-count></sup></h2>
+        <div class="section__aside">
+          <p class="lede reveal">Le projet client en ligne d’abord, puis les concepts personnels&nbsp;: chaque projet est présenté pour ce qu’il est.</p>
+          <div class="filters" role="group" aria-label="Filtrer les projets">
+            <button type="button" class="filter" aria-pressed="true" data-filter="all">Tous <span data-n="all"></span></button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="web">Web Design <span data-n="web"></span></button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="video">Vidéo <span data-n="video"></span></button>
+          </div>
+        </div>
+      </header>
+      <ol class="work" data-work></ol>
+      <div class="work__empty" data-work-empty hidden>
+        <p class="display-s">Aucun film publié pour l’instant.</p>
+        <p>Les productions vidéo NM Agency apparaîtront ici dès leur sortie, avec leurs vraies images. En attendant, l’offre est détaillée plus bas.</p>
+        <a class="cta-line" href="#services" data-family-link="video">Voir l’offre vidéo <span aria-hidden="true">→</span></a>
+      </div>
+      <noscript><p class="noscript">La liste des projets nécessite JavaScript. Voir aussi le portfolio&nbsp;: <a href="https://nmdesignportfolio.netlify.app/projets/">nmdesignportfolio.netlify.app/projets</a></p></noscript>
+    </section>
+
+    <!-- ============ C. Services & tarifs ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="slate mono" aria-hidden="true"><span>SC. 03</span><span>Services &amp; Pricing</span><span>Take 01</span></div>
+      <header class="section__head">
+        <h2 class="display reveal" id="services-title">Services<br /><span class="is-outline">&amp; Pricing</span></h2>
+        <div class="section__aside">
+          <p class="lede reveal">Deux métiers, deux offres chacun. Un prix de départ, un cadre clair, des options chiffrées&nbsp;: le devis final suit l’échange.</p>
+          <div class="tabs" role="tablist" aria-label="Familles d’offres">
+            <button type="button" role="tab" class="tab" id="tab-web" aria-controls="panel-offers" aria-selected="true" data-family="web">Web Design</button>
+            <button type="button" role="tab" class="tab" id="tab-video" aria-controls="panel-offers" aria-selected="false" data-family="video" tabindex="-1">Production vidéo</button>
+          </div>
+        </div>
+      </header>
+      <p class="notice mono" data-price-notice hidden></p>
+      <div class="offers" id="panel-offers" role="tabpanel" aria-labelledby="tab-web" data-offers></div>
+    </section>
+
+    <!-- ============ D. Le studio ============ -->
+    <section class="section studio" id="studio-section" aria-labelledby="studio-title">
+      <div class="slate mono" aria-hidden="true"><span>SC. 04</span><span>The Studio</span><span>Take 01</span></div>
+      <header class="section__head">
+        <h2 class="display reveal" id="studio-title">The<br />Studio</h2>
+        <div class="section__aside">
+          <p class="lede lede--serif reveal">Un site et un film répondent à la même question&nbsp;: que doit ressentir la personne qui regarde, dès les premières secondes&nbsp;?</p>
+          <p class="reveal">NM Agency réunit deux métiers sous une même direction&nbsp;: concevoir des expériences digitales et réaliser des images. Chaque projet est mené de bout en bout par Noah Milsztajn, de la première conversation à la livraison, avec la même exigence de rythme, de lumière et de détail.</p>
+        </div>
+      </header>
+
+      <ol class="process">
+        <li class="step reveal"><span class="step__n mono">01</span><h3>Discover</h3><p>Votre projet, votre public, vos contraintes, votre budget et votre calendrier. Un échange, puis une proposition claire.</p></li>
+        <li class="step reveal"><span class="step__n mono">02</span><h3>Concept</h3><p>La direction artistique&nbsp;: références, ton, palette, typographie. Pour un film&nbsp;: l’intention, le découpage, le moodboard.</p></li>
+        <li class="step reveal"><span class="step__n mono">03</span><h3>Design <i>/</i> Direction</h3><p>Maquettes et prototype pour le web. Storyboard, repérages et préparation du tournage pour la vidéo.</p></li>
+        <li class="step reveal"><span class="step__n mono">04</span><h3>Production</h3><p>Développement, intégration et tests. Ou tournage, montage, étalonnage et son.</p></li>
+        <li class="step reveal"><span class="step__n mono">05</span><h3>Delivery</h3><p>Mise en ligne, prise en main et suivi. Ou livraison des formats prêts à diffuser&nbsp;: 16:9, 9:16, teaser.</p></li>
+      </ol>
+
+      <div class="bts">
+        <div class="bts__head">
+          <p class="eyebrow mono">Behind the scenes</p>
+          <h3 class="display-s reveal">Du dessin au volume&nbsp;: le logo de ce site.</h3>
+          <p class="reveal">Le logo en chrome du plateau n’est pas une vidéo&nbsp;: son dessin a été relevé sur l’image de référence, transformé en carte de relief, puis en maillage 3D éclairé en temps réel.</p>
+        </div>
+        <ol class="bts__strip">
+          <li class="reveal"><figure><img loading="lazy" decoding="async" src="media/studio/bts-1-dessin-800.webp" width="800" height="432" alt="Le dessin du logo relevé sur l’image de référence : le NM en rouge, le script Agency en bleu" /><figcaption><span class="mono">01</span> Le dessin, en deux couches</figcaption></figure></li>
+          <li class="reveal"><figure><img loading="lazy" decoding="async" src="media/studio/bts-2-relief-800.webp" width="800" height="432" alt="Carte de relief du logo : plus le gris est clair, plus le volume est épais" /><figcaption><span class="mono">02</span> La carte de relief</figcaption></figure></li>
+          <li class="reveal"><figure><img loading="lazy" decoding="async" src="media/studio/bts-3-maillage-800.webp" width="800" height="432" alt="Le maillage 3D du logo, en fil de fer" /><figcaption><span class="mono">03</span> Le maillage (allégé ici pour rester lisible)</figcaption></figure></li>
+          <li class="reveal"><figure><img loading="lazy" decoding="async" src="media/studio/bts-4-chrome-800.webp" width="800" height="432" alt="Le logo NM Agency rendu en chrome rouge sur le plateau" /><figcaption><span class="mono">04</span> Le chrome, en temps réel</figcaption></figure></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ E. Contact ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="slate mono" aria-hidden="true"><span>SC. 05</span><span>Contact</span><span>Take 01</span></div>
+      <header class="section__head">
+        <h2 class="display reveal" id="contact-title">Start a<br /><span class="is-red">project</span></h2>
+        <div class="section__aside contact__direct">
+          <p class="lede reveal">Décrivez votre projet en quelques lignes&nbsp;: type, objectif, budget et délais. Chaque demande reçoit une réponse personnelle.</p>
+          <ul class="direct mono">
+            <li><a href="mailto:nm.officestudiodesign@gmail.com">nm.officestudiodesign@gmail.com</a></li>
+            <li><a href="tel:+33767599770">07 67 59 97 70</a></li>
+            <li><a href="https://www.instagram.com/noah.mlzn_/" target="_blank" rel="noopener">Instagram @noah.mlzn_</a></li>
+            <li>Côte d’Azur — et à distance</li>
+          </ul>
+        </div>
+      </header>
+
+      <form class="form" name="project-inquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-form>
+        <input type="hidden" name="form-name" value="project-inquiry" />
+        <p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        <fieldset class="form__types">
+          <legend class="form__label">Type de projet <span aria-hidden="true">*</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="Web Design" required /><span>Web Design</span></label>
+            <label class="chip"><input type="radio" name="type" value="E-commerce" /><span>E-commerce</span></label>
+            <label class="chip"><input type="radio" name="type" value="Clip musical" /><span>Clip musical</span></label>
+            <label class="chip"><input type="radio" name="type" value="Publicité / Film de marque" /><span>Publicité / Film de marque</span></label>
+            <label class="chip"><input type="radio" name="type" value="Autre projet" /><span>Autre projet</span></label>
+          </div>
+          <p class="form__error" id="err-type" data-error-for="type" hidden>Choisissez un type de projet.</p>
+        </fieldset>
+
+        <div class="form__grid">
+          <div class="field">
+            <label class="form__label" for="f-name">Nom <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="err-name" />
+            <p class="form__error" id="err-name" data-error-for="name" hidden>Indiquez votre nom.</p>
+          </div>
+          <div class="field">
+            <label class="form__label" for="f-email">Email <span aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="err-email" />
+            <p class="form__error" id="err-email" data-error-for="email" hidden>Indiquez une adresse e-mail valide.</p>
+          </div>
+          <div class="field field--wide">
+            <label class="form__label" for="f-desc">Description du projet <span aria-hidden="true">*</span></label>
+            <textarea id="f-desc" name="description" rows="6" required minlength="20" maxlength="4000" aria-describedby="err-desc hint-desc"></textarea>
+            <p class="form__hint" id="hint-desc">Objectif, public, références, ce qui existe déjà… (20 caractères minimum)</p>
+            <p class="form__error" id="err-desc" data-error-for="description" hidden>Décrivez le projet en quelques lignes (20 caractères minimum).</p>
+          </div>
+          <div class="field">
+            <label class="form__label" for="f-budget">Budget indicatif</label>
+            <select id="f-budget" name="budget">
+              <option value="">À préciser</option>
+              <option>Moins de 1 000 €</option>
+              <option>1 000 – 2 500 €</option>
+              <option>2 500 – 5 000 €</option>
+              <option>Plus de 5 000 €</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="form__label" for="f-delay">Délais</label>
+            <select id="f-delay" name="delais">
+              <option value="">Flexible</option>
+              <option>Moins d’un mois</option>
+              <option>1 à 3 mois</option>
+              <option>Plus de 3 mois</option>
+            </select>
+          </div>
+        </div>
+        <p class="form__legal">Vos informations servent uniquement à répondre à votre demande&nbsp;; elles ne sont ni revendues ni utilisées à d’autres fins.</p>
+        <div class="form__foot">
+          <button class="submit" type="submit" data-submit><span>Envoyer la demande</span> <span aria-hidden="true">→</span></button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="footer__logo" src="brand/nm-agency-logo-red.svg" alt="NM Agency" width="260" height="140" loading="lazy" />
+    <p class="footer__sig display-s">We design. We direct. We create.</p>
+    <div class="footer__row mono">
+      <span>© 2026 NM Agency — Noah Milsztajn</span>
+      <a href="https://nmdesignportfolio.netlify.app/" target="_blank" rel="noopener">Portfolio NM Design</a>
+      <button type="button" class="linklike" data-toggle-3d>Plateau 3D&nbsp;: <span data-3d-state>ON</span></button>
+    </div>
+  </footer>
+
+  <div class="curtain" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # NM Design — état du projet
 
 > Document de continuité : à lire en début de session, à mettre à jour en fin de session.
-> Dernière mise à jour : **15/12/2026**.
+> Dernière mise à jour : **20/12/2026**.
 
 ## 1. En bref
 
@@ -15,6 +15,7 @@
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
 | PETIT PRINCE® — Drop 001 | **Pas en ligne** (Noah veut d'abord un aperçu sans publier). Aperçu **privé** sur claude.ai, même lien mis à jour le 15/12 au soir : https://claude.ai/artifact/5bL4s86sVnUW3hbxLsF54A (accueil, collection, fiches 3D, atelier 3D, maison, panier ; le portfolio n'y est pas). Site de marque en thème clair éditorial : accueil (rideau, hero aux 4 coloris), collection, **fiche 3D par coloris** (rotation 360°, zoom, vues, points de détail, galerie HD, planche), atelier 3D sombre conservé (presse, boutique, portant des premiers prototypes). Windbreaker Set en **4 coloris** + NY Plate Cap, d'après **5 planches officielles**. Étude de cas n° 09 inchangée (première version). **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
+| **NM AGENCY** (nouvelle façade) | **Construite, testée, pas en ligne.** Site à part dans `nm-agency/` (le portfolio actuel n'est pas modifié) : plateau de tournage WebGL, logo NM Agency 3D chrome rouge d'après la photo de Noah, projets du portfolio, 4 offres, studio, formulaire. **Tarifs proposés à valider**, mentions légales et TVA manquantes, destination du formulaire à activer, adresse de publication à choisir. Détails : `nm-agency/README.md` |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -115,6 +116,19 @@ Brief de Noah avec **5 planches** (`tools/petit-prince/planches/` : casquette ca
 - **Atelier 3D** (`atelier/`, `atelier.js` = ancien accueil) : presse, boutique, portant des premiers prototypes, fiches prototypes avec lien vers la fiche du Drop 001. Navigation : Collection, Atelier 3D, Maison, Panier.
 - **Styles** : `drop.css` (thème clair par jetons, composants de la fiche, accueil, collection) ; teintes des coloris par `data-cw` (la CSP refuse les styles en ligne).
 
+## 4 sexies. Session du 20/12/2026 — NM AGENCY (« Master creative & development brief »)
+
+Objectif de Noah : transformer le portfolio NM Design en **NM AGENCY — Creative Digital Studio & Video Production** (« We design. We direct. We create. »). Construit à côté du site actuel, dans `nm-agency/` (Vite, `npm run agency:dev | agency:build | agency:preview`), sans toucher au portfolio.
+
+- **Plateau 3D** (`src/studio/`) : studio sombre, sol réfléchissant, cyclo, diffuseur au plafond, truss, rails de travelling, caméra cinéma, projecteurs fresnel, softbox, chaise de réalisateur NM Agency, flight cases, faisceaux et poussière, lumière chaude. Intro noir → lumières → révélation → logo → travelling → interface, passable (« Enter the studio »). Parallaxe souris, chargement, niveaux high / mid / low, cadrage téléphone, bouton 3D ON/OFF mémorisé, mouvement réduit = image fixe immobile, image fixe sans WebGL.
+- **Logo** : le logo de la photo envoyée par Noah, détouré (NM et Agency séparés, `public/brand/nm-agency-logo-layers.png`, SVG tracé), puis gonflé en volume (`logoMesh.js`), chrome rouge. La photo elle-même n'est pas publiée. Le fichier vectoriel d'origine améliorerait la netteté.
+- **Projets** : ceux du portfolio, importés directement (`src/data/projects.js`, filtré par `nm-agency/src/data/work.js`), avec une page par projet (`projet/?p=…`), le filtre Web / Vidéo et un état vide honnête pour la vidéo (aucun film publié). **PETIT PRINCE® masqué** (pas encore publié, aperçu privé voulu par Noah) : liste `UNPUBLISHED`.
+- **Offres** (`src/data/offers.js`) : Digital Essential 890 €, Digital Signature 2 400 €, Clip Session 1 200 €, Cinematic Production 2 800 € (« à partir de »). **Propositions affichées « à valider »** (`PRICES_VALIDATED = false`) ; elles diffèrent de la grille actuelle du portfolio.
+- **Studio** : approche, processus 01 Discover → 05 Delivery, coulisses = vraies étapes de fabrication du logo 3D (aucune équipe ni aucun matériel inventés).
+- **Formulaire** : envoi réel par Netlify Forms (`project-inquiry`) ou `VITE_FORM_ENDPOINT` ; « envoyé » seulement sur réponse 2xx réelle, sinon erreur + e-mail prérempli.
+- **Sécurité** : CSP en `<meta>` sans `unsafe-inline` (empreinte du seul script en ligne), `_headers` généré, mêmes en-têtes en `agency:preview`.
+- **Tests** (build de production, Chromium + SwiftShader) : accueil 3D sans erreur ni requête en échec ni violation de CSP ; téléphone (iPhone 13) ; 3D coupée (three.js non chargé) ; mouvement réduit (image strictement immobile) ; formulaire vide (4 erreurs) et envoi sans service (message d'erreur honnête) ; 8 pages projet sans image cassée ; film Azuréa lu ; liens vers le portfolio en ligne vérifiés (200).
+
 ## 5. Tests (29/11/2026)
 
 | Test | Résultat |
@@ -189,6 +203,8 @@ Brief de Noah avec **5 planches** (`tools/petit-prince/planches/` : casquette ca
 - Durée de conservation des données (3 ans) dans la politique de confidentialité : à valider.
 
 ## 7. Prochaine étape
+
+0 ter. **Toi — NM AGENCY** : valider ou corriger les 4 tarifs (puis `PRICES_VALIDATED = true`), donner le régime de TVA et les mentions légales, choisir l'adresse de publication (nouveau site Netlify), envoyer si possible le logo vectoriel d'origine. Puis, avec ton accord : mise en ligne, activation de la détection des formulaires Netlify et des notifications e-mail, test d'un envoi réel.
 
 0. **Toi** : écouter le Reel v2 au casque et sur un téléphone (niveau de la voix réglable avec `VOIX_DB` dans `musique/song.js`), puis le publier (`azurea-reel-instagram-1080.mp4`). Dire si la typographie Cormorant + Jost doit aussi être appliquée au site en ligne (modification + déploiement, avec ton accord).
 

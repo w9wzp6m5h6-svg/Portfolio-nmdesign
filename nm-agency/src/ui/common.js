@@ -1,0 +1,116 @@
+/** Éléments communs à toutes les pages NM Agency : préférences, navigation, apparitions, transitions. */
+
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- Plateau 3D : préférence et niveau de qualité ---------------- */
+const KEY = 'nm-agency-3d';
+export const pref3D = {
+  get: () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } },
+  set: (on) => { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* navigation privée */ } },
+};
+
+/**
+ * Choisit le niveau de qualité, ou null quand la 3D n'a pas sa place :
+ * WebGL absent, rendu logiciel (trop lent), économie de données, ou plateau désactivé.
+ * ?tier=high|mid|low|off force un niveau (essais).
+ */
+export function detectTier() {
+  const forced = new URLSearchParams(location.search).get('tier');
+  if (forced === 'off') return null;
+  if (!pref3D.get() && !forced) return null;
+  let gl = null;
+  try { const c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch { gl = null; }
+  if (!gl) return null;
+  if (['high', 'mid', 'low'].includes(forced)) return forced;
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  if (/swiftshader|llvmpipe|software|basic render/i.test(gpu)) return null;
+  if (navigator.connection?.saveData) return null;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const small = Math.min(screen.width, screen.height) < 700;
+  const mem = navigator.deviceMemory || 8;
+  const cores = navigator.hardwareConcurrency || 8;
+  if ((coarse && small) || mem <= 3) return 'low';
+  if (coarse || cores <= 4 || mem <= 4 || /intel|mali|adreno [1-5]/i.test(gpu)) return 'mid';
+  return 'high';
+}
+
+/* ---------------- Navigation ---------------- */
+export function initNav() {
+  const burger = document.querySelector('[data-burger]');
+  const menu = document.getElementById('menu');
+  const setMenu = (open) => {
+    if (!burger || !menu) return;
+    burger.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  const onScroll = () => document.body.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // section courante dans la navigation
+  const links = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+}
+
+/* ---------------- Apparitions au défilement (titres de film) ---------------- */
+export function initReveal(root = document) {
+  const els = [...root.querySelectorAll('.reveal:not(.is-in)')];
+  if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  els.forEach((e) => io.observe(e));
+}
+
+/* ---------------- Transition de page (rideau noir) ---------------- */
+export function initCurtain() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-transition]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reducedMotion()) return;
+    e.preventDefault();
+    document.body.classList.add('is-leaving');
+    setTimeout(() => { location.href = a.href; }, 480);
+  });
+  // retour arrière depuis le cache : retirer le rideau
+  addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+}
+
+/* ---------------- Boutons « 3D ON / OFF » ---------------- */
+export function initToggle3D(onOff) {
+  const on = pref3D.get();
+  document.querySelectorAll('[data-3d-state]').forEach((s) => { s.textContent = on ? 'ON' : 'OFF'; });
+  document.querySelectorAll('[data-toggle-3d]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(on));
+    b.addEventListener('click', () => {
+      const next = !pref3D.get();
+      pref3D.set(next);
+      if (next) location.reload();
+      else {
+        onOff?.();
+        document.querySelectorAll('[data-3d-state]').forEach((s) => { s.textContent = 'OFF'; });
+        document.querySelectorAll('[data-toggle-3d]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      }
+    });
+  });
+}
+
+/* Image responsive à partir des objets image du portfolio ({ src, srcset, alt }) */
+export function imgTag(im, { sizes = '100vw', lazy = true, cls = '' } = {}) {
+  if (!im) return '';
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return `<img${cls ? ` class="${cls}"` : ''} src="${esc(im.src)}"${im.srcset ? ` srcset="${esc(im.srcset)}" sizes="${esc(sizes)}"` : ''} alt="${esc(im.alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''} />`;
+}
+
+export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

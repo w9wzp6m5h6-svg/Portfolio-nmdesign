@@ -26,3 +26,6 @@ tools/reel-azurea/voix/phrases.json
 
 # utilitaires jetables des sessions de travail
 tools/.tmp-*
+
+# NM Agency : sortie de build
+nm-agency/dist

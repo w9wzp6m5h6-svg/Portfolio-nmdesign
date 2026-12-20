@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>dev studio</title>
+<style>html,body{margin:0;height:100%;background:#000}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { createStudio } from './src/studio/scene.js';
+const q = new URLSearchParams(location.search);
+const s = await createStudio(document.getElementById('c'), { tier: q.get('tier') || 'high', debug: { wireframe: q.has('wire'), shot: q.get('shot'), step: Number(q.get('step')) || 0 } });
+window.__studio = s;
+if (q.has('still')) s.still(); else s.intro().then(() => { window.__done = true; });
+window.__ready = true;
+</script></body></html>
