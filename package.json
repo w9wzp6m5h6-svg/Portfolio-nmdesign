@@ -13,6 +13,7 @@
     "agency:dev": "vite --config nm-agency/vite.config.js",
     "agency:build": "vite build --config nm-agency/vite.config.js",
     "agency:preview": "vite preview --config nm-agency/vite.config.js",
+    "agency:artifact": "ARTIFACT=1 vite build --config nm-agency/vite.config.js",
     "check:security": "node tools/qa/check-security.mjs dist",
     "build:artifact": "ARTIFACT=1 VITE_MODEL_FORMAT=json vite build --outDir build-artifact && node tools/pack-models-json.mjs build-artifact"
   },

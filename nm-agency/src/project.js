@@ -6,7 +6,7 @@ import './styles/project.css';
 
 import { bySlug, ordered, DISCIPLINES } from './data/work.js';
 import { site } from './data/site.js';
-import { initNav, initReveal, initCurtain, imgTag, esc } from './ui/common.js';
+import { initNav, initReveal, initCurtain, imgTag, esc, homeHref } from './ui/common.js';
 
 const main = document.querySelector('[data-case]');
 const slug = new URLSearchParams(location.search).get('p');
@@ -73,7 +73,7 @@ function render() {
         <strong class="display">${esc(next.title)}</strong>
         <span class="card__go">${esc(next.category)} <span aria-hidden="true">→</span></span>
       </a>
-      <a class="cta-line" href="../#projects" data-transition>Tous les projets</a>
+      <a class="cta-line" href="${esc(homeHref('#projects'))}" data-transition>Tous les projets</a>
     </nav>`;
   // couleurs des palettes appliquées par le script (pas d'attribut style : compatible avec la CSP)
   main.querySelectorAll('[data-swatch]').forEach((el) => { el.style.background = el.dataset.swatch; });

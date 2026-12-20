@@ -6,7 +6,7 @@ import './styles/main.css';
 import { ordered, cardImage, DISCIPLINES } from './data/work.js';
 import { offers, PRICES_VALIDATED, eur } from './data/offers.js';
 import { form as FORM, site } from './data/site.js';
-import { detectTier, reducedMotion, initNav, initReveal, initCurtain, initToggle3D, imgTag, esc } from './ui/common.js';
+import { detectTier, reducedMotion, initNav, initReveal, initCurtain, initToggle3D, imgTag, esc, projectHref, PREVIEW } from './ui/common.js';
 
 const body = document.body;
 const $ = (s, r = document) => r.querySelector(s);
@@ -134,7 +134,7 @@ function renderWork() {
     const im = cardImage(p);
     const feature = i === 0 && p.real;
     return `<li class="card reveal${feature ? ' card--feature' : ''}${p.real ? ' card--real' : ''}" data-discipline="${p.discipline}">
-      <a href="projet/?p=${encodeURIComponent(p.slug)}" data-transition>
+      <a href="${esc(projectHref(p.slug))}" data-transition>
         <div class="card__media">
           ${imgTag(im, { sizes: feature ? '100vw' : '(max-width: 860px) 100vw, 50vw' })}
           <span class="card__tag"><i aria-hidden="true"></i>${esc(p.kind)}</span>
@@ -260,6 +260,10 @@ function initForm() {
     if (!validate()) { show('error', 'Certains champs sont à compléter.'); return; }
     const d = new FormData(f);
     if (d.get('bot-field')) return; // robot : on ignore sans rien dire
+    if (PREVIEW) { // aperçu privé : aucun service d'envoi branché, on le dit au lieu de simuler
+      show('error', `Aperçu privé : ce formulaire n’est relié à aucun service ici, rien n’a été transmis. Pour écrire à NM Agency&nbsp;: ${esc(site.email)}.`);
+      return;
+    }
     btn.disabled = true; show('pending', 'Envoi en cours…');
     try {
       let res;

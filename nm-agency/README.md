@@ -7,7 +7,16 @@ Le site NM Design actuel n'est pas modifié. NM Agency est construit à côté, 
 npm run agency:dev       # développement  → http://localhost:5190
 npm run agency:build     # production     → nm-agency/dist (site statique)
 npm run agency:preview   # sert le build  → http://localhost:5191 (avec les en-têtes de sécurité)
+npm run agency:artifact  # aperçu privé claude.ai → nm-agency/dist-artifact
 ```
+
+**Aperçu privé** (visible par Noah seul) : https://claude.ai/artifact/8yautMfC1ubsbLHyy7NebY.
+Cette version :
+- écrit les liens vers les pages avec `index.html` en entier, parce que l'hébergeur ne sert pas les index de dossier ;
+- n'a pas de CSP propre, parce que le cadre de l'aperçu applique la sienne ;
+- garde un formulaire qui n'envoie rien et le dit.
+
+Pour la mettre à jour, reconstruire avec `agency:artifact` et republier les fichiers de `dist-artifact` sur le même aperçu.
 
 ---
 
@@ -24,7 +33,7 @@ npm run agency:preview   # sert le build  → http://localhost:5191 (avec les en
 | **Logo 3D** | Reconstruit à partir de l'image de référence fournie par Noah : NM et Agency détourés, puis gonflés en volume (chrome rouge). Le fichier vectoriel d'origine donnerait des bords plus nets. | `public/brand/` |
 | **Coulisses** | Les 4 visuels « The Studio » montrent les vraies étapes de fabrication du logo 3D (dessin, relief, maillage, chrome). Ce ne sont pas des photos de tournage. Aucune équipe ni aucun matériel n'est inventé. | `public/media/studio/` |
 | **Démos interactives, sites concepts** | Les pages projet renvoient vers le portfolio en ligne, où ces démos fonctionnent déjà. | `site.portfolio` dans `src/data/site.js` |
-| **Mise en ligne** | **Non faite.** Il faut créer un site Netlify et choisir son adresse, puis rendre `og:image` absolue et ajouter l'URL canonique. | — |
+| **Mise en ligne** | **Non faite** (aperçu privé seulement, voir plus haut). Il faut créer un site Netlify et choisir son adresse, puis rendre `og:image` absolue et ajouter l'URL canonique. | — |
 
 ---
 

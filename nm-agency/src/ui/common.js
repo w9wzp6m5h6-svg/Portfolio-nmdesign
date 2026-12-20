@@ -2,6 +2,16 @@
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------------- Liens entre pages ----------------
+ * Aperçu privé sur claude.ai (build ARTIFACT=1) : l'hébergeur ne sert pas les index de dossier,
+ * les liens pointent donc vers « index.html » ; le formulaire n'y est relié à aucun service. */
+/* global __EXPLICIT_INDEX__ */
+export const PREVIEW = typeof __EXPLICIT_INDEX__ !== 'undefined' && __EXPLICIT_INDEX__;
+const ROOT = document.documentElement.dataset.root || './';
+const INDEX = PREVIEW ? 'index.html' : '';
+export const homeHref = (hash = '') => ROOT + INDEX + hash;
+export const projectHref = (slug) => `${ROOT}projet/${INDEX}?p=${encodeURIComponent(slug)}`;
+
 /* ---------------- Plateau 3D : préférence et niveau de qualité ---------------- */
 const KEY = 'nm-agency-3d';
 export const pref3D = {
