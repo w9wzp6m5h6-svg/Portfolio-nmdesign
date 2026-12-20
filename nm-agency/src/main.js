@@ -43,11 +43,48 @@ const fallbackStill = () => {
   goLive();
 };
 
+/* Arrivée directement sous l'accueil (lien « Tous les projets », #contact, retour arrière, rechargement en bas de page) :
+   l'accueil n'est pas à l'écran, rien ne justifie d'attendre le plateau. */
+const arrivedDeep = () => {
+  const h = location.hash;
+  try { if (h && h !== '#top' && document.querySelector(h)) return true; } catch { /* ancre invalide */ }
+  return scrollY > innerHeight * 0.5;
+};
+/* Résolu dès que l'accueil réapparaît sous la barre de navigation (en remontant). Arrivé sur #projects,
+   le bas de l'accueil reste caché sous la barre : il ne compte pas. */
+const heroNear = () => new Promise((resolve) => {
+  const hero = $('.hero'), nav = $('.nav');
+  const check = () => {
+    if (hero.offsetHeight - scrollY > (nav?.offsetHeight || 0) + 24) { removeEventListener('scroll', check); resolve(); }
+  };
+  // le navigateur descend d'abord vers l'ancre (défilement animé) : on attend qu'il soit arrivé
+  // (300 ms sans mouvement), puis seul un vrai retour vers l'accueil déclenche la construction
+  let quietTimer = 0;
+  const settle = () => { clearTimeout(quietTimer); quietTimer = setTimeout(arm, 300); };
+  const arm = () => { removeEventListener('scroll', settle); addEventListener('scroll', check, { passive: true }); check(); };
+  const begin = () => { addEventListener('scroll', settle, { passive: true }); settle(); };
+  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+});
+const twoFrames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 async function startStudio() {
   const tier = detectTier();
   if (!tier) { fallbackStill(); return; }
-  body.classList.add('is-intro');
-  document.documentElement.style.overflow = 'hidden'; // pas de défilement pendant l'ouverture
+  let seen = false;
+  try { seen = sessionStorage.getItem('nm-intro-seen') === '1'; } catch { /* rien */ }
+  const deep = arrivedDeep();
+  // Première visite : ouverture complète, l'écran de chargement couvre la préparation.
+  // Retour sur l'accueil pendant la session, ou arrivée sur une section : l'interface tout de suite,
+  // l'image fixe du plateau en attendant, puis le plateau en fondu quand il est prêt (jamais de blocage).
+  const quiet = seen || deep;
+  if (quiet) goLive();
+  else {
+    body.classList.add('is-intro');
+    document.documentElement.style.overflow = 'hidden'; // pas de défilement pendant l'ouverture
+  }
+  // arrivée plus bas dans la page : le plateau n'est construit qu'à l'approche de l'accueil
+  if (deep) await heroNear();
+  if (body.classList.contains('no-3d')) return; // 3D coupée par le bouton pendant l'attente
   // le dessin du logo se télécharge pendant que three.js arrive (seulement si le plateau 3D démarre)
   document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: 'brand/nm-agency-logo-layers.png' }));
   setProgress(0.05, 'Préparation du plateau');
@@ -67,16 +104,25 @@ async function startStudio() {
     fallbackStill();
     return;
   }
-  body.classList.add('has-3d');
+  if (body.classList.contains('no-3d')) { studio.dispose(); studio = null; return; }
   if (new URLSearchParams(location.search).has('perf')) window.__nmStudio = studio; // mesures (aucun affichage)
+  stageSync?.();
+
+  if (quiet) {
+    // même cadre que l'image fixe, lumières allumées : le fondu de l'image vers la 3D est presque invisible
+    studio.still();
+    await twoFrames();
+    body.classList.add('has-3d');
+    return;
+  }
+
+  body.classList.add('has-3d');
   // laisser le temps au premier rendu avant d'enlever le noir
   await new Promise((r) => setTimeout(r, 250));
   body.classList.add('is-ready');
 
   if (reducedMotion()) { studio.still(); goLive(); return; }
 
-  let seen = false;
-  try { seen = sessionStorage.getItem('nm-intro-seen') === '1'; } catch { /* rien */ }
   const enter = $('[data-enter]');
   if (enter) enter.hidden = false;
   const skip = () => { if (live) return; studio.skip(); goLive(); };
@@ -91,39 +137,44 @@ async function startStudio() {
   goLive();
 }
 
-/* Le plateau ne tourne que lorsqu'il est visible ; il avance doucement quand on quitte l'accueil. */
+/* Le plateau ne tourne que lorsqu'il est visible ; il avance doucement quand on quitte l'accueil.
+   Pendant le défilement, seule la bande encore visible de l'accueil est dessinée (le reste est sous les sections opaques),
+   et le rendu s'arrête dès que cette bande passe sous la barre de navigation. */
+let stageSync = null;
 function bindStage() {
   const hero = $('.hero');
-  let heroVisible = true;
-  new IntersectionObserver(([en]) => {
-    heroVisible = en.isIntersecting;
-    if (!studio) return;
-    if (heroVisible && !document.hidden) studio.resume(); else studio.pause();
-  }).observe(hero);
-  document.addEventListener('visibilitychange', () => {
-    if (!studio) return;
-    if (document.hidden) studio.pause(); else if (heroVisible) studio.resume();
-  });
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { ticking = false; studio?.setScroll(scrollY / Math.max(1, hero.offsetHeight)); });
-  }, { passive: true });
-
-  // code temporel du viseur (24 images / seconde)
+  const nav = $('.nav');
+  let heroH = hero.offsetHeight, navH = nav?.offsetHeight || 0, shown = true, ticking = false;
   const tc = $('[data-timecode]');
+  const sync = () => {
+    ticking = false;
+    const vh = Math.max(0, Math.min(innerHeight, heroH - scrollY)); // hauteur de l'accueil encore à l'écran
+    shown = vh > navH + 4 && !document.hidden;
+    body.classList.toggle('on-stage', vh > navH + 4);
+    if (shown) startTimecode();
+    if (!studio) return;
+    studio.setScroll(scrollY / Math.max(1, heroH));
+    studio.setView(vh / Math.max(1, innerHeight));
+    if (shown) studio.resume(); else studio.pause();
+  };
+  stageSync = sync;
+  new ResizeObserver(() => { heroH = hero.offsetHeight; navH = nav?.offsetHeight || 0; sync(); }).observe(hero);
+  document.addEventListener('visibilitychange', sync);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+
+  // code temporel du viseur (24 images / seconde), arrêté quand l'accueil n'est plus visible
   const t0 = performance.now();
   const pad = (n) => String(n).padStart(2, '0');
-  let shown = -1;
+  let shownTc = -1, tcOn = false;
   const tick = () => {
-    if (heroVisible && tc) {
-      const f = Math.floor(((performance.now() - t0) / 1000) * 24);
-      // texte réécrit seulement quand l'image du code temporel change (24 fois par seconde, pas à chaque rafraîchissement)
-      if (f !== shown) { shown = f; tc.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`; }
-    }
+    if (!shown || !tc) { tcOn = false; return; }
+    const f = Math.floor(((performance.now() - t0) / 1000) * 24);
+    // texte réécrit seulement quand l'image du code temporel change (24 fois par seconde, pas à chaque rafraîchissement)
+    if (f !== shownTc) { shownTc = f; tc.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`; }
     requestAnimationFrame(tick);
   };
-  if (!reducedMotion()) requestAnimationFrame(tick);
+  function startTimecode() { if (!tcOn && !reducedMotion()) { tcOn = true; requestAnimationFrame(tick); } }
+  sync();
 }
 
 /* =====================================================================

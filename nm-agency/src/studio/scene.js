@@ -4,7 +4,7 @@
  * softbox à gauche, caméra cinéma sur rails au premier plan, fauteuil et flight cases NM Agency,
  * brume légère, et le logo NM Agency en volume, chrome rouge, posé au sol devant le cyclo.
  *
- * createStudio(canvas, { tier }) → { intro(), skip(), still(), setScroll(p), pause(), resume(), dispose() }
+ * createStudio(canvas, { tier }) → { intro(), skip(), still(), setScroll(p), setView(f), pause(), resume(), dispose() }
  * tier : 'high' (ordinateur), 'mid' (tablette / petite carte graphique), 'low' (téléphone).
  */
 import * as THREE from 'three';
@@ -353,6 +353,8 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   if (tier !== 'low' && !calm) addEventListener('pointermove', onMove, { passive: true });
 
   let scroll = 0; // 0 → 1 pendant que l'accueil sort de l'écran
+  let scrollS = 0; // même valeur, amortie : la caméra suit le défilement comme un opérateur, sans à-coups de molette
+  let view = 1; // part de l'écran où l'accueil est encore visible (le reste est caché par les sections opaques)
   let portrait = false;
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -422,20 +424,28 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     if (adaptive) governor.sample(ms, now);
     if (perfLog) { perfLog.d.push(ms); if (now - perfLog.t0 > 5000) report(now); }
     const t = clock.getElapsedTime();
-    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
-    const push = scroll * 1.4;
+    // amortissements réglés dans le temps, pas par image : même mouvement à 30, 60 ou 120 images/s
+    const km = 1 - Math.exp(-dt * 2.45), ks = 1 - Math.exp(-dt * 9);
+    mouse.x += (mouse.tx - mouse.x) * km; mouse.y += (mouse.ty - mouse.y) * km;
+    scrollS += (scroll - scrollS) * ks; if (Math.abs(scroll - scrollS) < 1e-4) scrollS = scroll;
+    const push = scrollS * 1.4;
     // en portrait (téléphone) : on recule et on élargit pour garder le logo entier
     // en portrait : le logo remonte dans le haut de l'écran, le texte occupe le bas
     const back = portrait ? 4.6 : 0;
     camera.fov = camState.fov + (portrait ? 16 : 0);
     if (camera.fov !== lastFov || camera.aspect !== lastAspect) { lastFov = camera.fov; lastAspect = camera.aspect; camera.updateProjectionMatrix(); }
-    camera.position.set(camState.x + mouse.x * 0.2, camState.y - mouse.y * 0.08 + scroll * 0.2 + (portrait ? 0.5 : 0), camState.z + back - push);
+    camera.position.set(camState.x + mouse.x * 0.2, camState.y - mouse.y * 0.08 + scrollS * 0.2 + (portrait ? 0.5 : 0), camState.z + back - push);
     look.set(camState.lx + mouse.x * 0.06, camState.ly - mouse.y * 0.03 - (portrait ? 3.3 : 0), camState.lz);
     camera.lookAt(look);
     if (dust && !calm) { dust.rotation.y += dt * 0.006; dust.position.y = Math.sin(t * 0.1) * 0.08; }
     applyLevels(t);
     updateShadows();
     renderer.info.reset();
+    // seule la bande visible est dessinée (le coût des pixels baisse à mesure que les sections recouvrent le plateau)
+    if (view < 0.995) {
+      const h = canvas.clientHeight, vis = Math.ceil(h * view) + 2;
+      renderer.setScissorTest(true); renderer.setScissor(0, h - vis, canvas.clientWidth, vis);
+    } else renderer.setScissorTest(false);
     renderer.render(scene, camera);
   };
 
@@ -520,7 +530,8 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
       rows.total_materiaux = all.size;
       return rows;
     },
-    setScroll: (p) => { scroll = calm ? 0 : Math.max(0, Math.min(1, p)); },
+    setScroll: (p) => { scroll = calm ? 0 : Math.max(0, Math.min(1, p)); if (calm) scrollS = 0; },
+    setView: (f) => { view = Math.max(0, Math.min(1, f)); },
     pause: () => { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } },
     resume: () => {
       if (running) return;

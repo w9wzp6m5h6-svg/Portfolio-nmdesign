@@ -95,6 +95,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- navigation ---------- */
 .nav { position: fixed; z-index: 50; left: 0; right: 0; top: 0; height: var(--nav-h); display: flex; align-items: center; gap: 2rem; padding: 0 var(--pad); transition: background 0.4s, border-color 0.4s, transform 0.5s var(--ease); border-bottom: 1px solid transparent; }
 .is-scrolled .nav { background: rgb(7 6 6 / 0.86); backdrop-filter: blur(10px); border-color: var(--line); }
+/* au-dessus du plateau 3D en mouvement, un flou d'arrière-plan serait recalculé à chaque image : fond presque opaque à la place */
+.is-scrolled.on-stage .nav { background: rgb(7 6 6 / 0.93); backdrop-filter: none; }
 .nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .nav__brand img { width: 62px; height: auto; }
 .nav__word { font-weight: 860; font-stretch: 70%; font-size: 1.05rem; letter-spacing: 0.04em; }

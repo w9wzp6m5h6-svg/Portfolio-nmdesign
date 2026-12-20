@@ -101,6 +101,15 @@ export function initCurtain() {
   });
   // retour arrière depuis le cache : retirer le rideau
   addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+  // page suivante téléchargée dès l'intention (survol, focus, toucher) : elle est prête quand le rideau tombe
+  const fetched = new Set();
+  const prefetch = (e) => {
+    const a = e.target.closest?.('a[data-transition]');
+    if (!a || fetched.has(a.href) || navigator.connection?.saveData) return;
+    fetched.add(a.href);
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.href }));
+  };
+  for (const ev of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(ev, prefetch, { passive: true });
 }
 
 /* ---------------- Boutons « 3D ON / OFF » ---------------- */
