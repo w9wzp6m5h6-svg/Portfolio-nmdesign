@@ -18,6 +18,9 @@ import * as P from './props.js';
 import { loadLogoGeometry } from './logoMesh.js';
 import { mergeStatic, disposeTree } from './optimize.js';
 import { LEVELS, createGovernor } from './quality.js';
+import { CYC } from './bake.js';
+import { loadBake, bakedLighting } from './surfaces.js';
+import { captureEnvironment } from './reflections.js';
 
 const LOGO_URL = 'brand/nm-agency-logo-layers.png'; // dessin relevé sur la photo de référence
 const LOGO_SVG = 'brand/nm-agency-logo.svg';
@@ -140,6 +143,9 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   // compteurs par image (le Reflector fait un rendu imbriqué : remise à zéro manuelle en début d'image)
   renderer.info.autoReset = false;
   RectAreaLightUniformsLib.init();
+  // éclairage précalculé dans Blender (tools/agency-3d) : téléchargé pendant que le reste du plateau se monte
+  const bakeSize = tier === 'high' ? 1024 : 512; // ~400 Ko en ULTRA, ~110 Ko ailleurs
+  const bakeP = debug.bake === false ? Promise.resolve(null) : loadBake('media/studio/bake/', bakeSize);
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x060505);
@@ -185,11 +191,11 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
 
   // cyclorama : sol + gorge arrondie + mur, profil extrudé sur la largeur du plateau
   const cycMat = new THREE.MeshStandardMaterial({ color: 0xb4a798, roughness: 0.94, metalness: 0, side: THREE.DoubleSide });
-  const R = 2.4, Z0 = -9.8, Zf = Z0 + R;
+  const { R, Z0 } = CYC, Zf = Z0 + R; // dimensions partagées avec l'éclairage précalculé (bake.js)
   const prof = new THREE.Shape();
   prof.moveTo(Zf, 0.004);
   prof.absarc(Zf, R, R, -Math.PI / 2, -Math.PI, true);
-  prof.lineTo(Z0, 8.5); prof.lineTo(Z0 - 0.05, 8.5); prof.lineTo(Z0 - 0.05, 0); prof.lineTo(Zf, 0);
+  prof.lineTo(Z0, CYC.TOP); prof.lineTo(Z0 - 0.05, CYC.TOP); prof.lineTo(Z0 - 0.05, 0); prof.lineTo(Zf, 0);
   const cyc = new THREE.Mesh(new THREE.ExtrudeGeometry(prof, { depth: 20, bevelEnabled: false, curveSegments: 28 }), cycMat);
   cyc.rotation.y = -Math.PI / 2; cyc.position.x = 10; cyc.receiveShadow = Q.shadows > 0; cyc.name = 'cyclo';
   scene.add(cyc);
@@ -240,6 +246,16 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   const rim = new THREE.PointLight(0xff2a1f, 0, 7, 1.8); rim.position.set(0, 0.5, -8.9); scene.add(rim);
   const wash = new THREE.SpotLight(0xffe2c4, 0, 16, 0.62, 1, 1.3);
   wash.position.set(0, 5.0, -3.5); wash.target.position.set(0, 1.5, -9.6); scene.add(wash, wash.target);
+
+  // sol et cyclo : ombres douces du diffuseur et du lavis, occlusion ambiante (Cycles), lumière par lumière.
+  // three.js range les projecteurs qui portent ombre en premier : on retrouve ici le rang du lavis et du débouchage.
+  const spots = [key, fill, wash].sort((a, b) => b.castShadow - a.castShadow);
+  const bakeU = { uLogo: { value: 0 } };
+  const bakeOpts = { washIndex: spots.indexOf(wash), fillIndex: spots.indexOf(fill) };
+  const setFloorBake = bakedLighting(floorMat, 'floor', bakeU, bakeOpts);
+  const setCycBake = bakedLighting(cycMat, 'cyc', bakeU, bakeOpts);
+  let bake = null, disposed = false, setEnv = null;
+  const applyBake = (b) => { if (!b) return; if (disposed) { b.dispose(); return; } bake = b; setFloorBake(b.floor); setCycBake(b.cyc); };
 
   /* ---------------- Accessoires ---------------- */
   // logo plat (même dessin que le volume) pour les étiquettes et l'écran de contrôle
@@ -336,7 +352,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   const addGhost = () => {
     if (logo.userData.ghost) return;
     const ghost = new THREE.Group(); ghost.scale.y = -1; ghost.position.set(0, -(logoSize.y / 2 + 0.01), LOGO_Z); ghost.rotation.y = -0.015;
-    const ghostMat = chrome.clone(); ghostMat.envMapIntensity = 0.7; // même programme que le chrome : rien à recompiler
+    const ghostMat = chrome.clone(); ghostMat.envMapIntensity = chrome.envMapIntensity * 0.37; // même programme que le chrome : rien à recompiler
     ghost.add(new THREE.Mesh(logoGeo, ghostMat));
     ghost.name = 'logo-miroir'; ghost.visible = logo.visible; scene.add(ghost); logo.userData.ghost = ghost;
   };
@@ -407,7 +423,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
       console.info('[NM Agency · mesure]', {
         'images/s': +((n * 1000) / (now - perfLog.t0)).toFixed(1),
         'temps image médian (ms)': +d[n >> 1].toFixed(1), 'temps image p95 (ms)': +d[Math.min(n - 1, Math.floor(n * 0.95))].toFixed(1),
-        niveau: LEVELS[tier], 'densité de pixels': renderer.getPixelRatio(), 'reflet du sol': reflector ? 'calculé' : 'simulé',
+        niveau: LEVELS[tier], 'densité de pixels': renderer.getPixelRatio(), 'reflet du sol': reflector ? 'calculé' : 'simulé', 'ombres précalculées': bake ? bakeSize + ' px' : 'non',
         'appels de dessin': renderer.info.render.calls, triangles: renderer.info.render.triangles,
       });
     }
@@ -436,9 +452,16 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     if (camera.fov !== lastFov || camera.aspect !== lastAspect) { lastFov = camera.fov; lastAspect = camera.aspect; camera.updateProjectionMatrix(); }
     camera.position.set(camState.x + mouse.x * 0.2, camState.y - mouse.y * 0.08 + scrollS * 0.2 + (portrait ? 0.5 : 0), camState.z + back - push);
     look.set(camState.lx + mouse.x * 0.06, camState.ly - mouse.y * 0.03 - (portrait ? 3.3 : 0), camState.lz);
+    if (!calm) {
+      // respiration d'opérateur (steadicam) : quelques millimètres et un dixième de degré, fréquences sans répétition visible
+      camera.position.x += Math.sin(t * 0.31) * 0.011 + Math.sin(t * 0.83 + 1.7) * 0.004;
+      camera.position.y += Math.sin(t * 0.47 + 0.6) * 0.008 + Math.sin(t * 1.13) * 0.003;
+    }
     camera.lookAt(look);
+    if (!calm) camera.rotateZ(Math.sin(t * 0.23 + 0.4) * 0.0018);
     if (dust && !calm) { dust.rotation.y += dt * 0.006; dust.position.y = Math.sin(t * 0.1) * 0.08; }
     applyLevels(t);
+    bakeU.uLogo.value = logo.visible ? 1 : 0;
     updateShadows();
     renderer.info.reset();
     // seule la bande visible est dessinée (le coût des pixels baisse à mesure que les sections recouvrent le plateau)
@@ -452,6 +475,10 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   /* Précompilation de tous les shaders pendant l'écran de chargement, logo compris (encore invisible) :
      auparavant, l'apparition du logo déclenchait la compilation de son chrome en pleine séquence d'ouverture. */
   showLogo();
+  // images précalculées : attendues au plus 2,5 s de plus ; au-delà, elles se brancheront à leur arrivée (sans recompilation)
+  const late = await Promise.race([bakeP.then((b) => { applyBake(b); return false; }), new Promise((r) => setTimeout(() => r(true), 2500))]);
+  if (late) bakeP.then(applyBake);
+  mark('eclairage-precalcule');
   // compilation en parallèle quand la carte le permet (KHR_parallel_shader_compile), sinon d'un bloc, toujours avant l'ouverture
   const parallel = renderer.extensions.has('KHR_parallel_shader_compile');
   const compile = () => (parallel ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera)));
@@ -467,6 +494,17 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
   } catch { /* compilation au premier affichage, comme avant */ }
   mark('precompilation');
   frame(); // première image complète (ombres, profondeur) encore cachée par l'écran de chargement
+  // ULTRA : le chrome reflète le vrai plateau, capturé une fois, lumières à leur niveau final (studio/reflections.js).
+  // Les variantes hors écran des shaders sont déjà compilées (reflet du sol) : la capture ne compile rien.
+  if (reflector && debug.envcap !== false) {
+    const saved = { ...level }, programs = renderer.info.programs?.length;
+    Object.assign(level, goal); applyLevels(0); floorMat.opacity = 1;
+    setEnv = captureEnvironment(renderer, scene, { at: logo.position.clone(), hide: [logo, reflector, dust].filter(Boolean), boost: emissives, boostBy: debug.envb || 24 });
+    Object.assign(level, saved); applyLevels(0); floorMat.opacity = 0.8;
+    chrome.envMap = setEnv; chrome.envMapIntensity = debug.envk || 0.4; // réglé pour garder le rouge profond du logo de référence
+    if (debug.perf) console.info('[NM Agency] reflets du plateau capturés', { programmes: programs + ' → ' + renderer.info.programs?.length });
+    mark('reflets-plateau');
+  }
   logo.visible = false; if (logo.userData.ghost) logo.userData.ghost.visible = false;
   mark('premiere-image');
   onProgress(1);
@@ -511,7 +549,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
     intro, skip, still,
     // ?perf : accès aux niveaux de lumière pour les essais (aucun effet hors mesures)
     lab: debug.perf ? { level, goal, scene, renderer } : undefined,
-    stats: () => ({ tier, niveau: LEVELS[tier], dpr: renderer.getPixelRatio(), reflet: reflector ? 'calculé' : 'simulé', adaptation: { ...governor.state }, fusion, render: { ...renderer.info.render }, memory: { ...renderer.info.memory }, programs: renderer.info.programs?.length || 0 }),
+    stats: () => ({ tier, niveau: LEVELS[tier], dpr: renderer.getPixelRatio(), reflet: reflector ? 'calculé' : 'simulé', precalcul: bake ? bakeSize : 0, adaptation: { ...governor.state }, fusion, render: { ...renderer.info.render }, memory: { ...renderer.info.memory }, programs: renderer.info.programs?.length || 0 }),
     // détail par élément du plateau (mesures seulement)
     inspect: () => {
       const rows = {}; const all = new Set();
@@ -544,6 +582,7 @@ export async function createStudio(canvas, { tier = 'high', onProgress = () => {
       tl?.kill(); tl = null; gsap.killTweensOf([level, camState, pivot.scale]);
       reflector?.dispose();
       key.shadow.dispose();
+      disposed = true; bake?.dispose(); bake = null; setEnv?.dispose();
       disposeTree(scene, new Set([env]));
       env.dispose();
       renderer.dispose();

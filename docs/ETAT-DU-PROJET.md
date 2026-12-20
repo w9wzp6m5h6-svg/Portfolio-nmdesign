@@ -15,7 +15,7 @@
 | Mentions légales | **Incomplètes** : statut, SIRET, adresse (et TVA) à fournir — obligatoires pour vendre |
 | Reel Instagram AZURÉA | **Version 2 livrée le 05/12/2026** (concept fictif) : voix off de Noah calée sur l'image, musique réarrangée « prestige » autour de la voix, typographie luxe du site dans la capture (Cormorant + Jost), master **4K 2160 × 3840** et version Instagram 1080 réduite depuis le 4K. v1 (sans voix) conservée. Fabrication dans `tools/reel-azurea/` |
 | PETIT PRINCE® — Drop 001 | **Pas en ligne** (Noah veut d'abord un aperçu sans publier). Aperçu **privé** sur claude.ai, même lien mis à jour le 15/12 au soir : https://claude.ai/artifact/5bL4s86sVnUW3hbxLsF54A (accueil, collection, fiches 3D, atelier 3D, maison, panier ; le portfolio n'y est pas). Site de marque en thème clair éditorial : accueil (rideau, hero aux 4 coloris), collection, **fiche 3D par coloris** (rotation 360°, zoom, vues, points de détail, galerie HD, planche), atelier 3D sombre conservé (presse, boutique, portant des premiers prototypes). Windbreaker Set en **4 coloris** + NY Plate Cap, d'après **5 planches officielles**. Étude de cas n° 09 inchangée (première version). **Prix, grilles de tailles, logos vectoriels et produits Shopify à fournir** ; aucun paiement |
-| **NM AGENCY** (nouvelle façade) | **Construite, testée, pas en ligne.** Aperçu **privé** sur claude.ai : https://claude.ai/artifact/8yautMfC1ubsbLHyy7NebY (build `npm run agency:artifact`). Site à part dans `nm-agency/` (le portfolio actuel n'est pas modifié) : plateau de tournage WebGL, logo NM Agency 3D chrome rouge d'après la photo de Noah, projets du portfolio, 4 offres, studio, formulaire. **Plateau optimisé le 20/12** (appels de dessin ÷ 4 environ, ombres calculées une fois, matériaux compilés avant l'intro, logo calculé dans un Worker, résolution adaptative ULTRA / BALANCED / PERFORMANCE, Lighthouse 62 → 75) : mesuré en rendu logiciel, **images/s réelles à relever sur de vrais appareils avec `?perf`**. **Tarifs proposés à valider**, mentions légales et TVA manquantes, destination du formulaire à activer, adresse de publication à choisir. Détails : `nm-agency/README.md` |
+| **NM AGENCY** (nouvelle façade) | **Construite, testée, pas en ligne.** Aperçu **privé** sur claude.ai : https://claude.ai/artifact/8yautMfC1ubsbLHyy7NebY (build `npm run agency:artifact`). Site à part dans `nm-agency/` (le portfolio actuel n'est pas modifié) : plateau de tournage WebGL, logo NM Agency 3D chrome rouge d'après la photo de Noah, projets du portfolio, 4 offres, studio, formulaire. **Plateau optimisé le 20/12** (appels de dessin ÷ 4 environ, ombres calculées une fois, matériaux compilés avant l'intro, logo calculé dans un Worker, résolution adaptative ULTRA / BALANCED / PERFORMANCE, Lighthouse 62 → 75) : mesuré en rendu logiciel, **images/s réelles à relever sur de vrais appareils avec `?perf`**. **Puis, le même jour** : navigation instantanée (retour aux projets 5,7 s → 0,5 s, plateau chargé seulement quand l'accueil redevient visible), défilement allégé, ombres douces et occlusion **calculées dans Blender (Cycles)** sur le vrai décor, chrome qui reflète le vrai plateau (ULTRA), respiration de caméra. **Tarifs proposés à valider**, mentions légales et TVA manquantes, destination du formulaire à activer, adresse de publication à choisir. Détails : `nm-agency/README.md` |
 | Formulaire « Démarrer un projet » | Prépare un e-mail (honnête, rien n'est envoyé à ta place). Envoi direct possible avec Formspree/Web3Forms (voir MISE-EN-LIGNE.md § 3) |
 
 ## 2. Architecture
@@ -168,6 +168,49 @@ Demande de Noah : supprimer les ralentissements et les saccades du plateau 3D, v
   - aperçu claude.ai ;
   - console propre (hors messages du pilote logiciel SwiftShader) ;
   - écart d'image avant/après : 0,35 % des pixels en ULTRA.
+
+## 4 octies. Session du 20/12/2026 (suite) — NM AGENCY « Master 3D realism & performance overhaul »
+
+Demande de Noah :
+- supprimer d'abord les ralentissements pendant la navigation, puis rapprocher le plateau d'un rendu Blender (matériaux, ombres douces, reflets, lumière, caméra) ;
+- garder 60 images/s visées, sans faux 3D en CSS, sans rien retirer et sans toucher à l'identité.
+
+Ajout en cours de session : prendre Blender Cycles comme référence et utiliser de vrais assets Blender quand ils apportent un gain réel.
+
+- **Audit de navigation mesuré** (build précédent, rendu logiciel). Causes trouvées :
+  - le retour vers `/#projects` ou le bouton Précédent rechargeait l'écran de chargement et reconstruisait toute la 3D : 5,7 s ;
+  - le défilement au-dessus du plateau gardait le rendu 3D plein écran à chaque image, ce qui saturait le processus graphique (27,6 s sur un parcours).
+  - Le flou du menu ne pesait que 4 %.
+- **Navigation** (`src/main.js`, `src/studio/scene.js`, `src/ui/common.js`, `src/styles/main.css`) :
+  - arrivée directe sur une section sans écran de chargement : plateau chargé seulement quand l'accueil redevient visible, puis affiché en fondu ;
+  - rendu limité à la bande visible de l'accueil, puis arrêt ;
+  - menu opaque au-dessus du plateau ;
+  - mouvements amortis dans le temps ;
+  - pages projet préchargées au survol.
+  - Mesures : retour aux projets 5 685 → 541 ms, Précédent 5 768 → 579 ms, ouverture d'un projet 2 506 → 664 ms. Défilement : processus graphique 27,6 → 18,9 à 22,2 s, p95 450 → 317 à 417 ms. Commit `96975b7`.
+- **Chaîne Blender** (`tools/agency-3d/`, Blender 4.0 + Cycles) :
+  - export du vrai décor depuis le site (glTF) ;
+  - calcul des ombres douces du diffuseur et du lavis, et de l'occlusion ambiante, avec et sans logo (128 échantillons, 1024 px, 285 s) ;
+  - conversion en WebP presque sans perte.
+  - Le sol et le cyclo les appliquent lumière par lumière (`surfaces.js`) : ombre douce du logo dans la gorge du cyclo, ombres des rails, des valises et des câbles, recoins assombris.
+  - Taille : 1024 px en ULTRA (~400 Ko), 512 px ailleurs (~110 Ko). En PERFORMANCE, ce sont les seules ombres du plateau.
+  - Coût non mesurable en rendu logiciel (écart de ±9 % d'un passage à l'autre).
+- **Reflets du chrome** (ULTRA, `reflections.js`) : capture HDR du vrai plateau depuis le logo, une fois, pendant le chargement, sans compilation supplémentaire. Intensité réglée sur 6 essais comparés pour garder le rouge profond.
+- **Caméra** : respiration d'opérateur de quelques millimètres, coupée en mouvement réduit.
+- **Non fait, faute de temps dans cette session** :
+  - textures de matières procédurales issues de Blender (béton, métal brossé, tissu) ;
+  - biseaux des accessoires ;
+  - essai d'autres mappages tonals (AgX, Neutral) ;
+  - post-traitement (bloom).
+- **Tests repassés sur le build final** :
+  - CSP sans violation (accueil, 3 projets, téléphone) ;
+  - mouvement réduit immobile (0,24 contre 31,14) ;
+  - variantes (téléphone, 3D coupée, mouvement réduit, formulaire, projet inconnu) ;
+  - 8 pages projet ;
+  - arrivée différée de la 3D ;
+  - mémoire stable sur 6 allers-retours ;
+  - aucune erreur de console.
+- **Images/s réelles à relever sur de vrais appareils** avec `?perf` (la mesure ici est en rendu logiciel).
 
 ## 5. Tests (29/11/2026)
 

@@ -30,3 +30,6 @@ tools/.tmp-*
 # NM Agency : sortie de build
 nm-agency/dist
 nm-agency/dist-artifact
+
+# NM Agency : fichiers intermédiaires de la chaîne Blender (régénérables)
+tools/agency-3d/build

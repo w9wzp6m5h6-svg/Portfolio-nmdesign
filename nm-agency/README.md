@@ -114,6 +114,31 @@ La résolution ne dépasse jamais la densité réelle de l'écran.
 
 Les paramètres `shot=reveal|hero|close`, `wire` et `step=7` donnent les autres cadrages et le maillage.
 
+### Réalisme : éclairage précalculé, reflets du plateau, caméra
+
+- **Ombres douces et occlusion ambiante calculées dans Blender (Cycles)**, sur le vrai décor exporté du site : ombres du grand diffuseur sous les rails, les valises, la caméra et les câbles ; ombre douce du logo dans la gorge du cyclo ; assombrissement des recoins.
+  - Le sol et le cyclo les lisent dans deux images par surface (`public/media/studio/bake/`, `src/studio/surfaces.js`), lumière par lumière. Le projecteur principal garde ses ombres en temps réel.
+  - Taille : 1024 px en ULTRA (~400 Ko), 512 px ailleurs (~110 Ko). Les images se téléchargent pendant le montage du plateau ; si elles manquent, le plateau s'affiche comme avant.
+  - En PERFORMANCE (téléphone), qui n'a aucune ombre en temps réel, ce sont les seules ombres du plateau : le logo et les rails ne flottent plus.
+  - Chaîne complète et commandes : `tools/agency-3d/README.md`.
+- **Reflets du chrome (ULTRA)** : le logo reflète le vrai plateau (cyclo éclairé, diffuseur, projecteurs, structure, accessoires), capturé une fois depuis sa position, en HDR (`src/studio/reflections.js`).
+  - Avant, il reflétait un décor de panneaux approximatif, qui reste utilisé en BALANCED et PERFORMANCE.
+  - Les sources sont renforcées pendant la capture, et des bandes de lumière hors champ dessinent les reflets blancs.
+  - L'intensité (0,4) est réglée pour garder le rouge profond du logo de référence.
+  - Aucune compilation supplémentaire : 33 programmes avant et après.
+- **Caméra** : respiration d'opérateur (quelques millimètres, un dixième de degré), coupée en mouvement réduit.
+- Comparaisons : `?bake=0` (sans précalcul), `?env=0` (reflets sans capture du plateau).
+
+### Navigation
+
+- **Arrivée directe** sur une section (`/#projects`, retour depuis une page projet, bouton Précédent) : l'interface s'affiche aussitôt, sans écran de chargement ni intro.
+  - three.js et le plateau ne sont chargés que lorsque le haut de page redevient visible, une fois le défilement vers l'ancre terminé.
+  - Le plateau apparaît alors en fondu.
+- **Retour en haut pendant la même visite** : interface immédiate, plateau en fondu, sans intro.
+- **Défilement** : seule la bande encore visible de l'accueil est dessinée (`setScissor`). Le rendu s'arrête dès que les sections recouvrent l'accueil. Le menu devient opaque au-dessus du plateau, ce qui évite un flou d'arrière-plan recalculé à chaque image.
+- **Mouvements** amortis dans le temps et non par image : même trajectoire à 30, 60 ou 120 images/s.
+- **Pages projet préchargées au survol** (ou au toucher) des liens, sauf en mode économie de données.
+
 ---
 
 ## Performance du plateau 3D
@@ -127,7 +152,8 @@ Ajouter `?perf` à l'adresse, par exemple `http://localhost:5191/?perf`, puis ou
   - le niveau, la densité de pixels et le type de reflet ;
   - les appels de dessin et les triangles.
 - `window.__nmStudio.stats()` donne l'état complet et `window.__nmStudio.inspect()` le détail par objet.
-- Dans l'onglet **Performance** des outils de développement, les repères `nm:*` jalonnent le démarrage : `scene-debut`, `environnement`, `fusion`, `decor`, `logo-maillage`, `precompilation`, `premiere-image`.
+- Dans l'onglet **Performance** des outils de développement, les repères `nm:*` jalonnent le démarrage : `scene-debut`, `environnement`, `fusion`, `decor`, `logo-maillage`, `eclairage-precalcule`, `precompilation`, `reflets-plateau` (ULTRA), `premiere-image`.
+- Le relevé indique aussi si l'éclairage précalculé est chargé (`ombres précalculées`).
 - Pour un relevé à résolution fixe : `?perf&adapt=0`. Pour un niveau précis : `?perf&tier=balanced`.
 
 ### Ce qui a été optimisé (session du 20/12/2026)
@@ -181,6 +207,23 @@ Lighthouse 12.8, ordinateur, accueil (sans 3D en rendu logiciel), 2 passages :
 | --- | --- | --- | --- | --- | --- |
 | avant | 62 | 2,1 s | 3,7 s | 60 ms | 0,153 |
 | après | 75 | 1,4 s | 3,5 s | 40 ms | 0 |
+
+### Mesures — navigation et réalisme (session du 20/12/2026, suite)
+
+Mêmes conditions : rendu logiciel SwiftShader, 1280 × 720, BALANCED, `adapt=0`. Le build avant les corrections a été comparé au build final.
+
+| Parcours | Avant | Après |
+| --- | --- | --- |
+| Retour à `/#projects` depuis une page projet | 5 685 ms (écran de chargement, plateau reconstruit) | 541 ms |
+| Bouton Précédent | 5 768 ms | 579 ms |
+| Ouverture d'une page projet | 2 506 ms | 664 ms |
+| Défilement complet de l'accueil, temps d'image p95 | 450 ms | 317 à 417 ms (3 passages) |
+| Idem, occupation du processus graphique | 27,6 s | 18,9 à 22,2 s |
+| Idem, tâches longues cumulées | 26,9 s | 18,2 à 21,3 s |
+
+- **Éclairage précalculé** : 20,6 s de processus graphique en moyenne avec, 19,7 s sans (3 et 2 passages). L'écart d'un passage à l'autre atteint ±9 % : le coût n'est pas mesurable à cette précision.
+- **Capture des reflets** : faite une seule fois, pendant l'écran de chargement. Démarrage du plateau en ULTRA : 3,5 s avec la capture et le précalcul, 4,0 s sans (même ordre de grandeur, rendu logiciel).
+- **Mémoire** : après 6 allers-retours entre l'accueil et les sections, rien ne change (tas JavaScript 15,4 Mo, 28 géométries, 16 textures, 33 programmes).
 
 **Reste à vérifier sur de vrais appareils** :
 - les images par seconde réelles (`?perf`) sur un Mac récent, un portable à carte intégrée et un téléphone ;

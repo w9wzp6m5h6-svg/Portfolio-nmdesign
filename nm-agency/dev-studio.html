@@ -4,8 +4,9 @@
 <script type="module">
 import { createStudio } from './src/studio/scene.js';
 const q = new URLSearchParams(location.search);
-const s = await createStudio(document.getElementById('c'), { tier: q.get('tier') || 'high', adaptive: false, debug: { wireframe: q.has('wire'), shot: q.get('shot'), step: Number(q.get('step')) || 0 } });
+const s = await createStudio(document.getElementById('c'), { tier: q.get('tier') || 'high', adaptive: false, debug: { wireframe: q.has('wire'), shot: q.get('shot'), step: Number(q.get('step')) || 0, perf: q.has('export') || q.has('perf'), bake: q.get('bake') !== '0', envcap: q.get('env') !== '0', envk: Number(q.get('envk')) || 0, envb: Number(q.get('envb')) || 0 } });
 window.__studio = s;
 if (q.has('still')) s.still(); else s.intro().then(() => { window.__done = true; });
+if (q.has('export')) { s.still(); const { exportSet } = await import('./dev/export-set.js'); window.__export = () => exportSet(s.lab.scene); }
 window.__ready = true;
 </script></body></html>

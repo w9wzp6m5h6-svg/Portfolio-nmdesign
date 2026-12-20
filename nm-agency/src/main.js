@@ -95,7 +95,7 @@ async function startStudio() {
     studio = await createStudio($('#studio'), {
       tier,
       adaptive: params.get('adapt') !== '0', // ?adapt=0 : résolution figée (comparaisons de mesures)
-      debug: { perf: params.has('perf'), shot: params.get('shot') }, // ?perf : relevé des images/s réelles dans la console ; ?shot= : plan fixe (mouvement réduit)
+      debug: { perf: params.has('perf'), shot: params.get('shot'), bake: params.get('bake') !== '0', envcap: params.get('env') !== '0' }, // ?perf : relevé des images/s réelles dans la console ; ?shot= : plan fixe (mouvement réduit) ; ?bake=0 : sans l'éclairage précalculé, ?env=0 : reflets sans capture du plateau (comparaisons)
       onProgress: (p) => setProgress(0.2 + p * 0.8, p > 0.8 ? 'Mise en lumière' : 'Construction du décor'),
     });
   } catch (err) {
