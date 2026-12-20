@@ -210,6 +210,7 @@ Ajout en cours de session : prendre Blender Cycles comme référence et utiliser
   - arrivée différée de la 3D ;
   - mémoire stable sur 6 allers-retours ;
   - aucune erreur de console.
+- Image fixe de secours (3D coupée) régénérée avec les nouvelles ombres et les nouveaux reflets. **Aperçu privé claude.ai mis à jour** (même lien, 186 fichiers) ; rien n'est en ligne.
 - **Images/s réelles à relever sur de vrais appareils** avec `?perf` (la mesure ici est en rendu logiciel).
 
 ## 5. Tests (29/11/2026)
