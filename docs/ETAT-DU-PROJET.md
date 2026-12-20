@@ -53,6 +53,7 @@
 | 15/12/2026 | Matière affichée = **celle des planches** (molleton coton premium 420 g/m², « 450 GSM » pour le rose), pas le « nylon ripstop » du brief | Les planches sont la référence produit ; l'écart est signalé à Noah |
 | 15/12/2026 | Doublure de capuche d'après chaque planche (pas de rose poudré imposé) ; baskets blanches génériques sans logo ; mesures de la planche Noir / Ivoire (taille L) | Fidélité aux planches ; pas de logo d'une autre marque |
 | 15/12/2026 | `viewer.js` (ancienne visionneuse de la fiche) supprimé | Remplacé par `product-stage.js` ; plus aucun import. Reste dans l'historique git |
+| 20/12/2026 | NM AGENCY : le chrome du logo **reflète le vrai plateau** en ULTRA (capture HDR, intensité 0,4) au lieu du décor de panneaux | **Validé par Noah** après la planche avant/après : même teinte de rouge, environ 8 % plus lumineux, reflets du plateau en plus. Retour possible en une ligne (`chrome.envMap` dans `scene.js`) ; `?env=0` pour comparer |
 
 ## 4. Fait pendant la session du 29/11/2026
 
